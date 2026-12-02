@@ -22,6 +22,8 @@ Start with the roadmap in [Tome A](pdf/Tome_A.pdf), then follow the manuscripts 
 | [D](pdf/Tome_D.pdf) | Determinants, periods, and arithmetic comparison | 341 |
 | [E](pdf/Tome_E.pdf) | Congruences, twisting, and the analytic conclusion | 387 |
 
+The [complete five-tome PDF](pdf/GRH_Complete_v480_rc4.pdf) joins A–E in reading order. Its 2,692 pages retain the printed page numbers of each tome, restarting at 1 for each tome; PDF page labels and bookmarks follow the same organization. The individual PDFs and LaTeX sources are the revised `v480-rc4` edition. [SHA-256 checksums](pdf/SHA256SUMS) identify the six PDF files.
+
 The editable LaTeX is in [`latex/`](latex/). See its [build instructions](latex/BUILD.md). Four inherited PDF annexes supply eight pages for which editable LaTeX was unavailable; they are source inputs for rebuilding, not additional reading volumes.
 
 ## Provenance and review
