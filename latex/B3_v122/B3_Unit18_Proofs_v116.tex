@@ -1,0 +1,321 @@
+\clearpage
+\section{Exchange theorem for matched partners}\label{unit-18}
+We now prove the nonzero exchange theorem, including its character-independent normalization. Retain the pointed spaces, Weil data and measures of the preceding chapters. Let $W,V,U$ have signs $s,t,u$ and ranks $n,a,b$, respectively, and let $\sigma:b\sqcup a\simeq n$ be the row ordering. Use $q(s)=\operatorname{neg}(s)$, $C_Z=\Psi_Z$, $R_{\sigma,Z}=\Phi_{\sigma,Z}$, and the signed products $L_*(j)$ of Unit~12. Write $[P]=\Gamma_P\backslash G_P$ and use $\mathcal K^{P,Q}_{\alpha,\beta}(f;g,h)$ for the pointwise kernel $\theta_{P,Q}(\omega_{\alpha,\beta}(g,h)f)$, and $I^{P,Q}_{\alpha,\beta}(f;g)$ for its integral over $[Q]$. The scalar twist is $\alpha(\det h)\beta(\det g)^{-1}$. Put $\gamma_j^-=\nu^{-1}\upsilon_1^{\lfloor j/2\rfloor}$ and $\gamma_j^+=\nu\upsilon_1^{\lfloor j/2\rfloor}$. Thus $\Theta_L$ uses $\gamma_n^-,\gamma_n^-$ and $\Theta_S$ uses $\gamma_n^+,\upsilon_1^b$ with conjugate transpose reading as in Unit~14 (the transpose of the argument and conjugate reading, not conjugation of the function value). The notation $\operatorname{loc}(P,Q;y,\Psi;S)$ means the real insertion of $y$ into the vector named by $\Psi$ at $S$ on the vacuum. All moments and all Schwartz conditions refer to the given integrable reproducing model.
+
+\subsection{Adjoint transport}
+For the adjoint construction let $c_0\in\widehat{\mathcal O}_E^\times$ be the fixed unit satisfying $\bar c_0c_0=-1$, and let $\alpha_f$ be the finite scale of the Weil data. Define $d=(1,c_0\alpha_f/\bar\alpha_f)\in\mathbb A_E^\times$ and let $U^-$ denote the flipped pointed space $( -J_U,\bar d x_U)$ with signs $-u$. This is a valid pointed space: at infinity $d=1$, and at the finite places $\bar d d=-1$, so the point gives the required standard form. For clarity distinguish the rational forms $J_U,J_W$ from the standard adelic forms $J_u,J_s$. The adjoint change of coordinates pulls arguments of functions on the original pair $(U,W)$ back from the new pair $(W,U^-)$. In raw adelic coordinates it is
+\[
+ A(X)=dJ_s X^*J_u,\qquad X\in M_{b,n}(\mathbb A_E).
+\]
+In normalized real coordinates it is $A_\infty(X)_w=J_{s,w}X_w^*J_{u,w}$. In normalized finite coordinates the formula is the following lemma. Let $\mathcal F_{\rm ad}$ denote pullback by this transformation, and $y^{\rm ad}=y\circ A_\infty$ its action on real vectors.
+
+\begin{lemma}[Finite adjoint coordinates]\label{res-B3.F18.L92}
+In the direction of pullback of arguments, the finite map is $A_f(X)=c_0 X^*$ in the normalized coordinates, entrywise $A_f(X)_{ij}=c_0\overline{X_{ji}}$.
+\end{lemma}
+\begin{proof}
+The standard forms at finite places are both identity. If the normalized argument is $X$, the raw argument is $\alpha_f X$. Apply $A$ to it: $(c_0\alpha_f/\bar\alpha_f)\bar\alpha_f X^*=\alpha_f c_0X^*$. Divide by the same scale $\alpha_f$ on the output. This gives the stated finite map, including the factor $c_0$ rather than its conjugate or inverse.
+\end{proof}
+
+\begin{lemma}[Schwartz property of the adjoint]\label{res-B3.F18.L103}
+For every Schwartz real vector $y$ of $(U,W)$ the adjoint vector $y^{\rm ad}$ of $(W,U^-)$ is Schwartz.
+\end{lemma}
+\begin{proof}
+The real pullback permutes entries, conjugates and multiplies them by signs. It preserves the coordinate maximum norm, Euclidean Gaussian and normalized additive measure. It also preserves the Heisenberg bicharacter of the two signed spaces: the sign change negates the form and conjugation reverses the alternating imaginary part. Thus it transports the reproducing identity, and substitution in $m_N(y)=\int(1+\|x\|)^N|y(x)|\,dx$ gives $m_N(y^{\rm ad})=m_N(y)$ for all $N\ge0$.
+\end{proof}
+
+\begin{lemma}[Rational group of the flipped space]\label{res-B3.F18.L127}
+For every $g\in G_U$, its same-matrix image $g^-$ belongs to $\Gamma_{U^-}$ if and only if $g\in\Gamma_U$.
+\end{lemma}
+\begin{proof}
+The rational unitary group of $-J_U$ equals that of $J_U$ as a matrix group. Moreover conjugation by the point $\bar d x_U$ equals conjugation by $x_U$ because $\bar d$ is scalar. The rational subgroups in standard coordinates therefore agree. In particular Lemma~\ref{res-B3.F16.L70} identifies the exact quotient integrals under $g\mapsto g^-$.
+\end{proof}
+
+\begin{lemma}[Scalar covariance of the column partner]\label{res-B3.F18.L134}
+Over any commutative ring with subring $O$, suppose $(\Phi,\Psi)$ are matched for $\sigma,\chi$. For $\epsilon\in O^\times$ and any $n\times b$ matrix $X$,
+\[
+ \Psi(X)=\chi(\epsilon)^b\Psi(\epsilon X).
+\]
+\end{lemma}
+\begin{proof}
+If $X$ is the first $b$ columns of $k\in\mathrm{GL}_n(O)$ (with the prescribed ordering), replace $k$ by $k\operatorname{diag}(\epsilon I_b,I_a)$. Its inverse last rows are unchanged, its first columns are $\epsilon X$, and its determinant is multiplied by $\epsilon^b$. The two matching equations give the result after cancellation of the unit character value $\chi(\det k)$. Off this column support both values vanish, since scaling by $\epsilon$ and by $\epsilon^{-1}$ preserves the support locus. This argument is valid over the indicated ring, not only over local fields.
+\end{proof}
+
+\begin{lemma}[Local adjoint datum and its phase]\label{res-B3.F18.L153}
+Fix $W,U,\sigma,\mathfrak c$ and any real Fock vector $y$ of $(U,W)$. There is a complex $A_0$ of modulus one, independent of $\Phi,\Psi$, such that for every pair matched over $O_S$ for $\chi$ with $\Psi$ Schwartz--Bruhat on left-invertible matrices,
+\begin{equation}\label{b3-ex-adjoint-data}
+ \operatorname{loc}(W,U^-;y^{\rm ad},\Psi^t;\bar S)
+ = A_0\mathcal F_{\rm ad}\operatorname{loc}(U,W;y,\Psi;S).
+\end{equation}
+Here $\Psi^t(X)=\Psi(X^t)$ and $\bar S$ includes the conjugate reading.
+\end{lemma}
+\begin{proof}
+The finite map in Lemma~\ref{res-B3.F18.L92} exchanges $S$ with $\bar S$ and maps the integral lattice bijectively to itself. In the normalized finite bicharacter, conjugation reverses the normalized additive character and multiplication by $c_0$ multiplies the Hermitian pairing by $-1$. The two changes cancel: for the entry pairing $\langle X,Y\rangle$ the new old-coordinate pairing is $-\overline{\langle X,Y\rangle}$, and $\psi_0(-\bar z)=\psi_0(z)$. The same calculation at a single vector preserves the phase of the finite vacuum on the integral lattice; outside the lattice both vacuum values are zero. The additive measure is preserved by the unit scalar and conjugation, since the integral lattice has mass one. With the real calculation of Lemma~\ref{res-B3.F18.L103}, these facts show that the pullback preserves the full vacuum and transports the Heisenberg operators exactly: $\mathcal F_{\rm ad}H_z=H_{A^{-1}z}\mathcal F_{\rm ad}$. In this identity the argument of $H$ is in raw coordinates, or equivalently in normalized coordinates with the corresponding normalized map.
+
+The finite Schr\"odinger translation formula \eqref{b3-eqv-schrod} is preserved under this change as well. Indeed $A_f$ interchanges the idempotents of $\bar S,S$ and conjugates the entry pairing by $-\mathrm{conj}$, leaving $\psi_0$ unchanged. Consequently the pullback of a Schr\"odinger translate on $S$ is the translate by the inverse-transformed vector on $\bar S$. The integral box on $S$ pulls back to the integral box on $\bar S$. By the finite spanning argument preceding \eqref{b3-eqv-inner}, all compactly supported locally constant test functions on $S$ are finite linear combinations of such translates. Their named vacuum vectors obey exactly the same translation identities, so pullback takes the named vacuum vector of $\Psi$ to the vector named on $\bar S$ by $X\mapsto\Psi(c_{0,S}X^t)$ in conjugate reading. This verifies the transformation on the actual prescribed vectors, irrespective of the linear extension used to define named-data operators away from test functions. Real insertion commutes with pullback by the product-coordinate coherent integral. On applying Lemma~\ref{res-B3.F18.L134} to the unit $c_{0,S}$, the required phase is $A_0=\chi(c_{0,S})^b$; its modulus is one because the tame character on integral units is circle-valued. This proves \eqref{b3-ex-adjoint-data} for arbitrary real $y$ in the model, without imposing a moment hypothesis on it.
+\end{proof}
+
+\begin{lemma}[Returning the small integral to the original pair]\label{res-B3.F18.L204}
+Suppose $n$ is even. Fix $W,U,\sigma,\mathfrak c,y$ as above and put $\gamma=\gamma_n^-$. There is a complex scalar $D_0$, $|D_0|=1$, independent of the matched data and $g$, such that for all matched $\Phi,\Psi$ with $\Psi$ Schwartz--Bruhat on left-invertible matrices,
+\begin{align}\label{b3-ex-return}
+ &\gamma(\det g)\Theta_S^{W,U^-}(y^{\rm ad},\Psi;g)\notag\\
+ &\qquad=D_0\int_{[U]}\mathcal K^{U,W}_{\gamma,\gamma}
+       (\operatorname{loc}(U,W;y,\Psi;S);h,g)\,dh.
+\end{align}
+\end{lemma}
+\begin{proof}
+We check the Weil multiplier and the theta phase, since an adjoint identity without these checks would not suffice. For an old pair of points $(h,g)$ the hom-action is $M:X\mapsto gXh^{-1}$. The new pair $(g,h^-)$ acts by $M':X\mapsto hXg^{-1}$. The rational standard-coordinate Gram identities give $AM'=MA$. On the flattened matrix spaces $M'$ is the reindexed transpose of $M^{-1}$. The real signatures of the two flattened spaces are opposite under that reindexing.
+
+At each real place the defining untwisted multiplier is $\overline{\det M_{--}}$ (Unit~3). The multiplier for $M'$ is $\det M_{++}$: its negative principal block corresponds to the transpose of the positive block of $M^{-1}$, which is the conjugate transpose of $M_{++}$ by signed unitarity. Jacobi's principal complementary-minor identity gives
+\[
+ \det M_{++}=\det M\,\overline{\det M_{--}}.
+\]
+Both principal determinants are nonzero, because the diagonal blocks of an indefinite unitary matrix have singular values at least one by its Gram equations. Empty blocks contribute one. Thus the old-to-new multiplier ratio at infinity is $(\det M)^{-1}$. At each finite place write the elementary-divisor exponents of $M$ as $a_i$. The finite saturated-lattice determinant for $M$ has valuation $\sum_i\max(-a_i,0)$, and for the reindexed inverse transpose it has valuation $\sum_i\max(a_i,0)$. This is exactly the saturated-lattice formula of Unit~3 (basis changes by integral invertibles have character one). Their difference is $-\sum_i a_i$. The finite multiplier ratio is therefore $\upsilon_f(\det M)^{-1}|\det M|_f^{1/2}$; the last factor is one since $\det M$ is a finite norm-one idele. The splitting character at the real places has weight one. Combining these ratios, and $\det M=(\det g)^b(\det h)^{-n}$, gives the exact untwisted ratio
+\[
+ \upsilon_1(\det h)^n\upsilon_1(\det g)^{-b}.
+\]
+Pullback transports the coherent integral without a measure factor by the preceding proof; consequently it intertwines the twisted action with characters $\alpha,\beta$ on $(U,W)$ and the action on $(W,U^-)$ with characters $\beta^{-1}\upsilon_1^n,\alpha^{-1}\upsilon_1^b$ at $(g,h^-)$. Indeed multiplying the old ratio by $\alpha(\det g)\beta(\det h)^{-1}$ gives exactly the new twist.
+
+Next, the pullback matches the rational Heisenberg lattices. In raw coordinates if $R=x_W A(X)x_U^{-1}$ is the old rational matrix, then
+\[
+ (\bar d x_U)X x_W^{-1}=J_U^{-1}R^*J_W.
+\]
+To verify this, use $X=\bar d^{-1}J_u A(X)^*J_s$ and the two frame Gram identities. Rational adjoint is a bijection of the rational matrix spaces, so this identifies both lattices, not merely their inclusions. The transported theta functional is rationally invariant. The uniqueness argument of Unit~3, including its unit squared mean on the vacuum, gives one scalar $\eta$ with $\theta_{W,U^-}\circ\mathcal F_{\rm ad}=\eta\theta_{U,W}$. Its modulus is one because the adjoint transports the rational quotient probability measure and the vacuum Heisenberg translates, so the two normalized squared means coincide. This scalar is independent of all characters and data.
+
+For $\alpha=\beta=\gamma$ and even $n$, the new characters are $\gamma^{-1}\upsilon_1^n=\gamma_n^+$ and $\gamma^{-1}\upsilon_1^b$. Their new kernel is $\gamma(\det g)$ times the small-side kernel with second character $\upsilon_1^b$. Insert the datum comparison \eqref{b3-ex-adjoint-data}; the pointwise identity has scalar $A_0\eta$. Finally transport the integration group and its exact Haar quotient by Lemmas~\ref{res-B3.F18.L127} and~\ref{res-B3.F16.L70}. The equality holds for the source convention on integrals even without a moment hypothesis: substitution and the common unit phase identify integrability on both sides, and a nonintegrable integral is assigned zero. This proves \eqref{b3-ex-return} with $D_0=A_0\eta$.
+\end{proof}
+
+\subsection{Semilocal exchange at a prescribed equal-rank ratio}
+\begin{lemma}[Extension from standard to matched functions]\label{res-B3.F18.L241}
+Let $n$ be even, fix $W,V,U,\sigma,\mathfrak c$, and take Schwartz vectors $v,y$ of $(W,V),(W,U)$. If for a scalar $c$ the identity $\Theta_L(v,R_{\sigma,Z})=c\Theta_S(y,C_Z)$ holds for every integral $Z$, then for every matched pair $\Phi,\Psi$ over $O_S$ with $\Psi$ locally constant, the column function is Schwartz--Bruhat on left-invertible matrices and $\Theta_L(v,\Phi)=c\Theta_S(y,\Psi)$.
+\end{lemma}
+\begin{proof}
+Use the equivariant difference of Lemma~\ref{res-B3.F07.L281}, with stable domain $M$ and linear map $\mathcal D$ on all column functions, so that for these matched functions $\Psi\in M$ and $\mathcal D\Psi=\Theta_L(v,\Phi)-c\Theta_S(y,\Psi)$. Its kernel in $M$ is stable under all $\mathrm{GL}_n(F)$ precompositions by the supported finite group covariance (every matrix of this group has a supported unitary extension). This kernel lies in the Schwartz--Bruhat test space. Take the first frame $x_0$ and its coordinate projection $Z_0$ in the ordering $\sigma$, so $Z_0x_0=1_b$ and both matrices are integral. The standard pair for $Z_0$ belongs to the domain by Unit~2; the assumed equality makes $C_{Z_0}$ a member of the stable kernel. Apply Lemma~\ref{res-B3.F08.L150} with the constant integer multiplicity one. It gives $\Psi$ in the kernel for every locally constant matched column function. The defining difference formula then gives the required identity. This step involves algebraic stability, not closure under arbitrary Haar integrals.
+\end{proof}
+
+\begin{lemma}[Exchange on the even-rank tower]\label{res-B3.F18.L284}
+Let $n$ be even, $q(u)+q(s)=b+q(t)$, $W_0=H\oplus W$, and fix $\mu,\sigma$. For every Schwartz $z$ on $(W_0,W_0)$ and Schwartz $y$ on $(W,U)$ there is a Schwartz $v$ on $(W,V)$ satisfying the normalized row--column exchange relation with $y$ and multiplier $\ell(\mathfrak c)=\mathcal R_{W_0}(\mathfrak c,z)$ of Unit~14.
+\end{lemma}
+\begin{proof}
+Write $A:W_0\to W$ for its standard plane splitting. Lemma~\ref{res-B3.F15.L120} lifts $y$ to a real Schwartz vector $w$ on $(W_0,U)$ with zero slice $y$ along $A$. Put $X=H^b\oplus W_0$ and let $D:X\to W_0$ be its standard adapted splitting of $b$ planes. The rank of $W_0$ is even and it contains the plane of $A$. Apply Lemma~\ref{res-B3.F15.L748} to $w,z$ with the row ordering of $U\oplus (U\oplus W_0)$ in $X$ from the disjoint index sets. It gives Schwartz real vectors $x,x'$ for $(X,U\oplus W_0)$ and $(X,U)$, with $\operatorname{sl}_{D^{\rm opp},U}(0)x'=w$ and the required exchange at the top with multiplier $\mathcal R_{W_0}(\mathfrak c,z)$. Here the opposite splitting exchanges its two isotropic frames. The composite $D^{\rm opp}\circ A$ is adapted and has $b+1$ planes; it is nonempty even if $b=0$. The top large target has $q(u)+q(s)+1=b+1+q(t)$ negative signs, while its rank exceeds that of $V$ by $2(b+1)$ by the row orderings. These are the exact sign and rank requirements of Lemma~\ref{res-B3.F16.L646}. That lemma descends the exchange, leaving its multiplier unchanged. Lemma~\ref{res-B3.F16.L279} identifies the final small vector as the zero term of $w$ along $A$, namely the prescribed $y$. All choices occur before the split tame character is chosen.
+\end{proof}
+
+\begin{lemma}[Exchange for matched functions in the original pairs]\label{res-B3.F18.L321}
+Suppose $q(s)=q(t)+q(u)$, $n$ is even, and $\sigma:b\sqcup a\simeq n$. For fixed weight $\mu$, Schwartz $z$ on $(W_0,W_0)$ with $W_0=H\oplus W$, and Schwartz $y$ on $(U,W)$, there exist a real $B$ and a Schwartz $v$ on $(W,V)$ such that for every split tame character of weight $\mu$ there is a complex $c$ satisfying
+\begin{align}
+ B|c|^2&=L_*(a-n/2)\mathcal R_{W_0}(\mathfrak c,z),\label{b3-ex-core-norm}\\
+ I^{W,V}_{\gamma,1}(\operatorname{loc}(W,V;v,\Phi;S);g)
+ &=c\int_{[U]}\mathcal K^{U,W}_{\gamma,\gamma}
+ (\operatorname{loc}(U,W;y,\Psi;S);h,g)\,dh,\label{b3-ex-core-id}
+\end{align}
+for all $g$ and every matched $\Phi,\Psi$ with $\Psi$ locally constant, where $\gamma=\gamma_n^-$. No nonzero condition is claimed at this point for $B$ or $c$.
+\end{lemma}
+\begin{proof}
+Use Lemma~\ref{res-B3.F18.L103} on $y$. Since $q(-u)=b-q(u)$, the given sign equation is equivalent to $q(-u)+q(s)=b+q(t)$. Hence Lemma~\ref{res-B3.F18.L284} with $U^-$ and $y^{\rm ad}$ gives $B,v$ and the standard-data identity with the stated squared norm. Extend it to all matched data by Lemma~\ref{res-B3.F18.L241}; this also supplies the Schwartz--Bruhat premise for the column function in \eqref{b3-ex-return}. The untwisting of the second character on the large side multiplies its integral by $\gamma(\det g)$, by the pointwise character formula. Applying \eqref{b3-ex-return} to the resulting small integral multiplies the original comparison scalar by $D_0$ of modulus one. Rename the product $c$. Its norm is unchanged, giving \eqref{b3-ex-core-norm} and \eqref{b3-ex-core-id} with the same $B,v$ and all the stated quantifiers. In particular the argument does not choose a new real vector for each character or finite datum.
+\end{proof}
+
+\subsection{Equal-rank nonvanishing and normalization}
+\begin{lemma}[Vanishing under contraction of a general real vector]\label{res-B3.F18.L417}
+Fix $W,\mathfrak c$ and suppose $\Theta_L^{W,W}(v,C_1;g)=0$ for every Schwartz $v$ and every $g$. Let $V$ be any pointed space, $w$ a Schwartz vector of $(W,V\oplus W)$, $\alpha=\gamma_n^-$, $\beta$ any norm-one character, $f\in\mathcal S(W,V)$ any full datum, $x$ an adelic hom-matrix, and $g\in G_W$, $y\in G_V$. Write $F_0$ for the vacuum vector named by $C_1$ at $S$ on $(W,W)$. Then
+\[
+ \int_{[W]}\mathcal T^{W,V\oplus W}_{\alpha,\alpha\beta}
+ (f\boxtimes F_0,\binom x0,(g,y\oplus l);w)\,dl=0.
+\]
+\end{lemma}
+\begin{proof}
+Split the normalized real coordinates into $a,b$ for the two hom-spaces. The product coherent state on the larger space is $(H_a e_1)\boxtimes(H_b e_2)$ by the tensor formula of Unit~3. Let $T$ be the bounded linear functional on the first real model obtained by inserting $f$, moving by $(g,y)$ with characters $\alpha,\beta$, translating by $x$, and applying its theta functional. Its value on $H_a e_1$ is bounded independently of $a$ because the Heisenberg action is isometric in the reproducing $L^1$ norm. Define in the second real model
+\[
+ w_2=\int w(a,b)\,T(H_a e_1)\,H_b e_2\,da\,db.
+\]
+The integrand is strongly measurable by continuity of coherent states; its norm is integrable because $m_0(w)<\infty$. More generally the Gaussian translation estimate $m_N(H_be_2)\le m_N(e_2)(1+\|b\|)^N$ follows by translating the integral and using $1+\|z+b\|\le(1+\|z\|)(1+\|b\|)$. The maximum norm of $b$ is at most that of $(a,b)$. Bounded point evaluation and Tonelli therefore give $m_N(w_2)\le\|T\|\|e_1\|_1m_N(e_2)m_N(w)<\infty$ for every $N$. Hence $w_2$ is Schwartz.
+
+For each fixed $l$, expand $w$ by \eqref{b3-neg-reproduce} and use Lemma~\ref{res-B3.F14.L337} on the coherent product. Its first factor is $T(H_a e_1)$ and its second is the bounded theta functional of the second real vector at $(g,l)$ with finite datum $F_0$ and characters $\alpha,\alpha$. Passing this bounded functional through the absolutely convergent integral shows that the original integrand at $l$ equals $\mathcal K^{W,W}_{\alpha,\alpha}(\operatorname{loc}(W,W;w_2,C_1;S);g,l)$. The vector $w_2$ is independent of $l$. Thus the integral in the statement is exactly $\Theta_L^{W,W}(w_2,C_1;g)$, which is zero by hypothesis. No uniform norm bound on the second bounded functional as $l$ varies was needed for the interchange, which was carried out pointwise before this integration.
+\end{proof}
+
+\begin{lemma}[Real pair action preserves Schwartz vectors]\label{res-B3.F18.L480}
+For any two sign vectors and any integer weight families $\alpha,\beta$ at the infinite places, the corresponding real pair action of any real pair of group points preserves the real vectors having all moments finite.
+\end{lemma}
+\begin{proof}
+For a fixed pair let $M$ be its real hom-action, $\Delta(M)$ its fixed real Weil multiplier and $\xi$ its determinant twist, of modulus one. The defining action has the coherent integral $\xi\Delta(M)\int v(z)H_{Mz}e\,dz$. With the preceding Gaussian translation estimate,
+\[
+ m_N(\omega_{\alpha,\beta}^{\mathbb R}v)
+ \le |\Delta(M)|m_N(e)\max(1,\|M\|)^N m_N(v).
+\]
+Indeed the vector integral converges in the reproducing norm, and point evaluation followed by Tonelli bounds its moment by the integral of the corresponding translated moments. All constants are finite for fixed $M$ and $N$. This proves the full assertion for arbitrary weights, including negative ones.
+\end{proof}
+
+We also use the Schwartz stability of every fixed adapted slice, not only the zero slice. In the mixed coordinates of Unit~4, the slice of a coherent state is a residual coherent state multiplied by a unit phase and the normalized Gaussian evaluated at the fixed slice parameter plus the translating component. The residual translation is a fixed linear function of the coherent parameter. For fixed slice parameter the Gaussian is bounded by one, so the same estimate gives a finite constant times $m_N(v)$ after coherent integration. This is the fixed-parameter form of the Gaussian slice argument in Unit~16; there is no Mellin integral in this assertion.
+
+\begin{lemma}[Universal vanishing above the first floor]\label{res-B3.F18.L501}
+Let $J$ be the standard positive-definite space of even rank $m$ and let $Y=H\oplus J$. Fix a split tame character $\mathfrak c$. If $\mathcal R_Y(\mathfrak c,v)=0$ for every Schwartz $v$ on $(Y,Y)$, then $\mathcal V(H^m\oplus Y,J^-\oplus Y,\sigma')$ holds, where $J^-$ here is the prescribed opposite pointed space of Lemma~\ref{res-B3.F16.L61} (rather than the adjoint flip), and $\sigma'$ is the disjoint-sum ordering identifying $m\sqcup(m\sqcup\mathrm{indices}(Y))$ with the indices of $H^m\oplus Y$.
+\end{lemma}
+\begin{proof}
+The signed $L$-product is finite and strictly positive by Unit~12, so the ratio hypothesis implies the equal-rank integral on $C_1$ is zero at identity for all Schwartz vectors. Lemma~\ref{res-B3.F14.L387} makes these functions constant, hence identically zero. Apply Lemma~\ref{res-B3.F18.L417} with $W=Y$, $V=J^-$.
+
+Put $X=H^m\oplus Y$ and let $D:X\to Y$ be its standard adapted splitting. For an arbitrary Schwartz large vector $v$ of $(X,J^-\oplus Y)$, take the small vector to be the real vacuum of $(X,J^-)$. The exact period condition $\mathsf P(\mathfrak c;v,v',1,0)$ from Unit~14 holds. To see it, choose the witness $p_h=1$ at every real point $h$ before any other variables. The large real slice at the indicated frame is Schwartz by fixed-slice stability, and its prescribed real action is Schwartz by Lemma~\ref{res-B3.F18.L480}. Then the left side of the period condition vanishes by Lemma~\ref{res-B3.F18.L417} for arbitrary $f,x,g,y,\beta$ and invertible $B$. The right side is zero because $I_0=0$. The constant weight one meets all positivity and neighborhood hypotheses. The adapted one-plane splitting $Y\to J$ exists by construction; $Y$ has rank $m+2$, has one negative sign, and contains a positive sign. The signs of $J^-$ are all negative. Thus the alternative sign hypothesis \eqref{b3-large-neg-signs} holds, including $m=0$. Lemma~\ref{res-B3.F14.L1101} gives the standard-data identity with scalar of modulus $K|0|=0$. As $v$ was arbitrary and all integral row parameters and source points occur, the claimed universal vanishing follows.
+\end{proof}
+
+\begin{lemma}[Nonvanishing at the first floor for one character]\label{res-B3.F18.L542}
+Let $J$ be standard positive definite of rank $m=2k$, and let $k\le\mu_w$ at every infinite place. For any split tame character of this weight there is a Schwartz $v$ for $(H\oplus J,H\oplus J)$ with $\mathcal R_{H\oplus J}(\mathfrak c,v)\ne0$.
+\end{lemma}
+\begin{proof}
+Suppose all the ratios vanish. By the preceding lemma the pair $(X,V_+)=(H^m\oplus(H\oplus J),J^-\oplus(H\oplus J))$ satisfies universal vanishing. Its source rank is $3m+2$ and target rank $2m+2$, and both have $m+1$ negative signs. The smaller pair $(J,0)$ has ranks $m,0$, both with no negative signs; the auxiliary row rank in the two pairs is $m$. The positive number of planes to remove is $m+1$. The smaller source is even and its difference index is $-m/2=-k$. Lemma~\ref{res-B3.F17.L153} applies with precisely these ranks, the indicated row orderings, and the given weight bound. It implies universal vanishing for $(J,0)$.
+
+On that pair take the real vacuum and the standard row datum with prescribed matrix $Z=I_m$. The variable matrix has no rows and the determinant of the completed matrix is one, so the finite function is one at the unique zero matrix. The zero-dimensional hom-space has the one-dimensional model generated by its vacuum. Its theta functional on that vacuum is one in the prescribed normalization: it is the empty product of the line theta functionals, equivalently the construction on the zero additive group. At the identity source point the Weil action and its twists are identity. Thus the large theta integral is the volume $v_0$ of $[0]$, which is strictly positive and finite (the group is a singleton with its prescribed nonzero Haar measure). This contradicts vanishing. This proves nonvanishing without selecting any vector through an unproved positivity of a global theta period.
+\end{proof}
+
+\begin{lemma}[Double integration on a definite space]\label{res-B3.F18.L568}
+Let $J$ be any pointed positive-definite space and $f$ a full datum for $(J,J)$. Let $\gamma$ be a character and suppose, for constants $A,B,c\in\mathbb C$, that
+\[
+ \int_{[J]}\mathcal K_{\gamma,\gamma}(f;g,h)\,dh=A,
+ \qquad B=c\int_{[J]}\mathcal K_{\gamma,\gamma}(f;h,g)\,dh
+\]
+for every $g$. Then $B=cA$.
+\end{lemma}
+\begin{proof}
+The definite real groups are compact. The finite-class-number theorem specialized in Unit~4 gives a finite set of representatives for the double quotient by the rational points and the finite standard level (with real points projected away). Since the real compact group times the finite level is compact, this gives compact representatives for the full rational quotient. The kernel is continuous and rationally invariant in both variables (Unit~3); on the product of compact representatives it is bounded. The quotient measure is finite and positive. Therefore the kernel is absolutely integrable on the product for every full datum $f$, even if no moment condition is imposed. Integrating the second equation and using Fubini and the first yields $B\operatorname{vol}[J]=cA\operatorname{vol}[J]$. Cancel the nonzero volume. This also covers rank zero.
+\end{proof}
+
+\begin{lemma}[Exchange from $(J,J,0)$]\label{res-B3.F18.L598}
+Let $J$ be pointed positive definite of rank $2k$ and $v$ a Schwartz real vector of $(Y,Y)$, $Y=H\oplus J$. For any fixed weight $\mu$ there exist a real constant $B$ and a Schwartz $y$ of $(J,J)$ such that for every split tame character of weight $\mu$ there is a scalar $c_1$ satisfying
+\[
+ B|c_1|^2=L_*(k)\mathcal R_Y(\mathfrak c,v),\qquad
+ \Theta_L^{J,J}(y,C_1;g)=c_1v_0\quad(g\in G_J).
+\]
+Here $v_0=\operatorname{vol}[0]$ for the standard zero space.
+\end{lemma}
+\begin{proof}
+Apply Lemma~\ref{res-B3.F18.L321} with $W=V=J$, $U=0$, auxiliary row ordering the empty first block, and prescribed right-hand real vacuum for $(0,J)$. The sign equation is $0=0$ and the source is even. The multiplier is $\mathcal R_Y(\mathfrak c,v)$ and the difference index is $k$. The matched row function is $C_1$ on square matrices and the column function is one on the sole $m\times0$ matrix: the matching equation reads $\chi(\det k^{-1})^{-1}=\chi(\det k)$. The latter is locally constant. In the rank-zero hom-space of $(0,J)$, the bare Weil operator is identity, the datum is the vacuum, and the kernel equals $\gamma(\det g)$ by the character twist, with $\gamma=\gamma_{2k}^-$. Thus \eqref{b3-ex-core-id} gives $I^{J,J}_{\gamma,1}(f;g)=c_1\gamma(\det g)v_0$. The left is $\gamma(\det g)\Theta_L^{J,J}(y,C_1;g)$. Cancelling the circle-valued factor and using \eqref{b3-ex-core-norm} gives both claims. The same $B,y$ work for every character.
+\end{proof}
+
+\begin{lemma}[Reverse exchange from $(J,0,J)$]\label{res-B3.F18.L642}
+With $J,k,Y,\mu,v$ as in the previous lemma, take any given Schwartz $y$ for $(J,J)$. There are a real $C$ and a complex $\xi$, independent of the character, such that for each split tame character of that weight there is a scalar $c_2$ with
+\begin{align*}
+ C|c_2|^2&=L_*(-k)\mathcal R_Y(\mathfrak c,v),\\
+ v_0\xi&=c_2\int_{[J]}\mathcal K^{J,J}_{\gamma,\gamma}
+       (\operatorname{loc}(J,J;y,C_1;S);h,g)\,dh
+       \quad(g\in G_J).
+\end{align*}
+\end{lemma}
+\begin{proof}
+Use Lemma~\ref{res-B3.F18.L321} with $W=U=J$, $V=0$, prescribed $y$, and the ordering with empty last block. It produces $C$ and a Schwartz real vector $x$ of $(J,0)$ before the character. The difference index is $-k$. Take prescribed row parameter $Z=I_{2k}$, so the standard row function is one on the only empty variable and the standard column function is $C_1$. They are matched by the determinant identity (or Unit~2), and $C_1$ is locally constant. In the zero hom-space the named vector of the function one is the vacuum; the full datum is its real insertion of $x$. The bare group action is identity and the left integral with characters $\gamma,1$ has both twists trivial, since the target determinant is one and the second character is one. Consequently the left side of \eqref{b3-ex-core-id} is $v_0\xi$, with $\xi$ the theta value of this inserted vector, independent of the character. The formula of the lemma and its squared norm are now exactly \eqref{b3-ex-core-id} and \eqref{b3-ex-core-norm}.
+\end{proof}
+
+\begin{lemma}[Independence of the square of the ratio]\label{res-B3.F18.L686}
+For fixed $\mu$ and any pointed positive-definite $J$ of rank $2k$, and every Schwartz $v$ for $(H\oplus J,H\oplus J)$, there is a real $D$ such that $\mathcal R_{H\oplus J}(\mathfrak c,v)^2=D$ for every split tame character of weight $\mu$.
+\end{lemma}
+\begin{proof}
+Choose $B,y$ using Lemma~\ref{res-B3.F18.L598}, then $C,\xi$ using Lemma~\ref{res-B3.F18.L642} with that same $y$. All four quantities precede the choice of character. For each character choose $c_1,c_2$ from these two lemmas. Lemma~\ref{res-B3.F18.L568} applied to the same full datum of $y$ gives $v_0\xi=c_2c_1v_0$. Since $v_0\ne0$, $\xi=c_2c_1$. Multiply the two squared norm identities and use $L_*(k)L_*(-k)=1$ to obtain
+\[
+ \mathcal R_{H\oplus J}(\mathfrak c,v)^2
+ =BC|c_1c_2|^2=BC|\xi|^2.
+\]
+Thus $D=BC|\xi|^2$ works. We have not divided by $B,C,c_1$ or $c_2$: all may at this stage vanish. This handles the full scope including a vacuous family of characters.
+\end{proof}
+
+\begin{lemma}[A nonzero uniform ratio on the first floor]\label{res-B3.F18.L719}
+Let $J$ be the standard positive-definite space of rank $2k$ with $k\le\mu_w$ at every infinite place. There are a Schwartz $v$ on $(H\oplus J,H\oplus J)$ and $C\in\mathbb R\setminus\{0\}$ such that $\mathcal R_{H\oplus J}(\mathfrak c,v)=C$ for every split tame character of that weight.
+\end{lemma}
+\begin{proof}
+If there are no such characters take the real vacuum and $C=1$. Otherwise fix one $\mathfrak c_0$. Lemma~\ref{res-B3.F18.L542} gives $v$ with nonzero ratio at $\mathfrak c_0$. By Lemma~\ref{res-B3.F18.L686} its squared ratio is independent of the character, and all ratios are nonnegative by the positivity of $L_*$. Equality of their squares implies equality of the ratios themselves. Take $C=\mathcal R_{H\oplus J}(\mathfrak c_0,v)>0$. This is a single vector for the entire weight family.
+\end{proof}
+
+\begin{lemma}[Adding a hyperbolic plane to the ratio]\label{res-B3.F18.L745}
+Let $A:W'\to W$ be a base-adapted one-plane splitting with $n=\dim W$ even. For fixed weight $\mu$ and every Schwartz $v$ for $(W,W)$ there exist a Schwartz $v'$ for $(W',W')$ and $C>0$ such that $\mathcal R_{W'}(\mathfrak c,v')=C\mathcal R_W(\mathfrak c,v)$ for every split tame character of this weight.
+\end{lemma}
+\begin{proof}
+Write $n=2d_1$. Apply the fixed-exponent image lemma (Lemma~\ref{b3-cone-453}) to the two splittings $A,A$, row ordering with no prescribed rows and exponent $d_1+1$. It gives a single Schwartz $v'$ such that the theta integral of its ordinary cone at that exponent equals the theta integral of $v$ on the determinant datum $C_1$, for every character and every source point. The cone-image lemma permits empty prescribed rows. The equal-rank large integral on $(W',W')$ is constant by Lemma~\ref{res-B3.F14.L387}, since its rank is even and $A$ is adapted. Hence its value at identity equals its probability constant term at the identity Levi coordinates. With no prescribed rows, both standard row data are exactly the determinant data, and the enlarged prescribed zero-row matrix remains the unique zero-row matrix after projection. Apply the quantitative ordinary-branch formula of Unit~16, \eqref{b3-remove-ct-modulus}--\eqref{b3-remove-ct-exact}, with difference index $d_1$ and $t=d_1+1$. We obtain
+\[
+ \Theta_L^{W',W'}(v',C_1;1)
+ =\zeta_{\mathfrak c}\Theta_L^{W,W}(v,C_1;1),\qquad
+ |\zeta_{\mathfrak c}|=A_{+,d_1+1}L^\sharp_{\mathfrak c}(d_1+1).
+\]
+The factor $A_{+,d_1+1}$ is positive independent of $\mathfrak c$. By the positive-index recurrence $L_*(d_1+1)=L^\sharp(d_1+1)^2 L_*(d_1)$, the ratio equality holds with $C=A_{+,d_1+1}^2$. There is no requirement that $W$ itself contain a hyperbolic plane or that its theta integral be constant.
+\end{proof}
+
+\begin{lemma}[Ratio transport across spaces of the same signs]\label{res-B3.F18.L792}
+Let $A:Y\to W$ be base adapted with one plane and $\dim Y$ even. If $Y_1$ has the same signs as $Y$, then for every split tame character and every Schwartz real vector $v$ of those common hom-signs, $\mathcal R_{Y_1}(\mathfrak c,v)=\mathcal R_Y(\mathfrak c,v)$.
+\end{lemma}
+\begin{proof}
+Lemma~\ref{res-B3.F16.L202} transports the equal-rank large integral from $(Y_1,Y_1)$ to $(Y,Y)$ by a fixed source translate and a unit-modulus scalar. By Lemma~\ref{res-B3.F14.L387} the transported integral is constant on its source group, so its absolute value at the translated point equals its absolute value at one. The ranks and the $L$-products in the denominator agree. This proves the ratio identity for the very same vector, not for a separately transported real vector.
+\end{proof}
+
+\begin{lemma}[Uniform ratio for all permitted signatures]\label{res-B3.F18.L812}
+Let $W$ have signs $s$ and rank $2k+2q(s)$ with $k\ge0$ and $k\le\mu_w$ at every infinite place. There exist a Schwartz $v$ of $(H\oplus W,H\oplus W)$ and a nonzero real $C$ with $\mathcal R_{H\oplus W}(\mathfrak c,v)=C$ for all split tame characters of weight $\mu$.
+\end{lemma}
+\begin{proof}
+Induct on $q=q(s)$. For $q=0$ the signs are all positive and the rank is $2k$. Apply Lemma~\ref{res-B3.F18.L719} to the standard positive-definite space with the same indices, then Lemma~\ref{res-B3.F18.L792} to transport its hyperbolic sum ratio to $H\oplus W$ with the same vector. For $q>0$, take $W_0=H^{q-1}\oplus J$ with $J$ standard positive definite of rank $2k$. Its rank is $2k+2(q-1)$ and its negative count is $q-1$, so induction supplies $v_0,C_0\ne0$ for $H\oplus W_0$. The desired signs of $H\oplus W$ have rank two larger and negative count one larger than those of $H\oplus W_0$. By Lemma~\ref{res-B3.F16.L245} there is a space $Y$ of exactly the desired signs with adapted plane splitting over $H\oplus W_0$. Lemma~\ref{res-B3.F18.L745} gives one Schwartz $v'$ of the new hom-signs and a positive factor $C_1$ for the ratio on $Y$. Use Lemma~\ref{res-B3.F18.L792} to transport the ratio to $H\oplus W$. Its value is $C_1 C_0\ne0$ for every character, as required. The induction does not require an a priori rational Witt splitting of the originally specified $W$.
+\end{proof}
+
+\subsection{Passage to data modulo a split modulus}
+\begin{lemma}[Product condition on splitting characters]\label{res-B3.F18.L862}
+Let $N=p+q$ be even, and let $\alpha,\alpha',\nu$ be norm-one automorphic characters. With $\alpha_{[p]}(a)=\alpha(a/\bar a)\upsilon(a)^{-p}$ the space character, the following conditions are equivalent:
+\[
+ \alpha_{[p]}\alpha'_{[q]}=(\nu^{\rm bc})^{-1},
+ \qquad \alpha\alpha'=\nu^{-1}\upsilon_1^{N/2}.
+\]
+\end{lemma}
+\begin{proof}
+The product on the left is $(\alpha\alpha')^{\rm bc}\upsilon^{-N}$. Since $\upsilon_1^{\rm bc}=\upsilon^2$ by Unit~12, the first equation is equivalent to
+\[
+ (\alpha\alpha')^{\rm bc}=(\nu^{-1}\upsilon_1^{N/2})^{\rm bc}.
+\]
+Base change on these characters is injective. Indeed $a\mapsto a/\bar a$ from ideles onto the norm-one ideles is surjective by Hilbert 90, with a restricted-product choice as follows. At a split pair the two components are mutually inverse under conjugation, so one can choose the given component on one side and one on the other. At a field place a norm-one element $t\ne-1$ has preimage $1+t$; for $t=-1$ take any nonzero anti-invariant element. At the unramified nonsplit finite places, any such nonzero preimage can be multiplied by a fixed-field uniformizer power to make it integral and a unit, since the extension is unramified. Only finitely many exceptional finite places remain, and the infinite places are covered by the same elementary complex calculation. Thus the local choices give an idele. Equality of base changes implies equality of the characters on all norm-one ideles. This proves both implications.
+\end{proof}
+
+\begin{lemma}[Lifting matched functions from the residue ring]\label{res-B3.F18.L884}
+Fix a split tame character $\mathfrak c$, a split modulus $\mathfrak m$ with place set $S$ equal to its ramification set, and matching order $\sigma$. Suppose $\Phi,\Psi$ on the matrix spaces over $R=\mathcal O_E/\mathfrak m$ are matched over $R$ for the character $\chi_R$ obtained from its tame part. Then there exist semilocal functions $\Phi',\Psi'$ matched over $O_S$ for $\chi$, with $\Psi'$ locally constant, such that for every real vector on the respective pair,
+\begin{align*}
+ \operatorname{mod}(W,V;x,\Phi,\mathfrak m)&=\operatorname{loc}(W,V;x,\Phi';S),\\
+ \operatorname{mod}(U,W;y,\Psi,\mathfrak m)&=\operatorname{loc}(U,W;y,\Psi';S).
+\end{align*}
+Here $\operatorname{mod}$ is the prescribed finite datum lift modulo $\mathfrak m$ with the real insertion and vacuum elsewhere.
+\end{lemma}
+\begin{proof}
+The Chinese remainder theorem and completion identify $R$ with $\prod_{w\in S}\mathcal O_w/\mathfrak p_w^{v_w(\mathfrak m)}$. Let $\pi:O_S\twoheadrightarrow R$ be entrywise local reduction. It is continuous into a finite discrete ring and detects units: all components of an element of $O_S$ are units precisely when their residue modulo each maximal ideal is nonzero, the same criterion in the local quotient. It is compatible with each residue character, so $\chi(x)=\chi_R(\pi x)$ for $x\in O_S^\times$. Define the lifted functions by reducing integral matrices and assigning zero on all nonintegral matrices. The integral locus is clopen and compact; on it the reductions are locally constant. In particular $\Psi'$ is locally constant on the entire semilocal matrix space.
+
+For clarity, the support condition of matching survives this lift, not merely the relation on invertible square matrices. If $\Psi'(Y)\ne0$, the integral matrix $Y$ reduces to the first column block of an invertible $\bar k$ over $R$. Choose integral lifts of the remaining columns of $\bar k$, keeping the prescribed columns $Y$. The resulting matrix $k$ has unit determinant by the unit-detection property, and has exactly $Y$ as its first columns. The row support is proved in the same way, lifting the first rows of $\bar k^{-1}$ while keeping the specified last rows. For every integral invertible $k$, reduction commutes with inverse and with the two block restrictions, and the character value of its determinant reduces to $\chi_R(\det\bar k)$. Apply matching over $R$ to obtain the exact matching equation over $O_S$. This proof allows arbitrary positive powers in the modulus.
+
+On normalized finite adelic arguments, the lift in $\operatorname{mod}$ first checks integrality at the places of $\mathfrak m$ and then reduces those same integral coordinates modulo its local prime powers. The semilocal named-data operation for $\Phi'$ (or $\Psi'$) is obtained by reading those components first, performing the identical integrality check and then applying the identical reduction map $\pi$. Outside $S$ neither function depends on the coordinates, and the accompanying vacuum factors are the same. Thus the two functions specifying each finite operator are pointwise equal, including at nonintegral arguments. Apply the same operator to the vacuum and insert any real vector by the bounded linear insertion. This yields both asserted equalities, with no scalar or choice of real vector involved.
+\end{proof}
+
+\begin{lemma}[Nonzero exchange for matched residue-ring functions]\label{res-B3.F18.L975}
+Suppose the ranks satisfy $n=a+b$, $a=b+2e$ for $e\in\mathbb N$, and the signs satisfy $q(s)=q(t)+q(u)$. Write $q=q(s)$ and assume
+\[
+ 2q+2\le n,\qquad n\le 2\mu_w+2q\quad\text{at every infinite place }w.
+\]
+Fix any Schwartz real vector $y$ on $(U,W)$. Then there exist a real $C$ and a Schwartz $x$ on $(W,V)$, chosen before the modulus and character, such that for every $\mathfrak m,\nu,\chi_R$ tame for $\mathfrak m$ of weight $\mu$ with the specified residue character, there is $c\ne0$ satisfying
+\begin{align}
+ |c|^2&=C L_{\mathfrak m}(e),\label{b3-ex-final-size}\\
+ I^{W,V}_{\gamma,1}(\operatorname{mod}(W,V;x,\Phi,\mathfrak m);g)
+ &=c\int_{[U]}\mathcal K^{U,W}_{\gamma,\gamma}
+ (\operatorname{mod}(U,W;y,\Psi,\mathfrak m);h,g)\,dh,\label{b3-ex-final-base}
+\end{align}
+where $\gamma=\gamma_n^-$, for all matched $\Phi,\Psi$ over $R=\mathcal O_E/\mathfrak m$ for $\chi_R,\sigma$ and all $g$. Here $L_{\mathfrak m}(e)=Q^{e^2}\prod_{i=1}^e|L^S(i,\nu)|^2$, with $S$ the place set of $\mathfrak m$ and $Q=\prod_{w\in S}q_w$ (the radical norm, not the cardinality of the full prime-power residue ring).
+\end{lemma}
+\begin{proof}
+The rank conditions give $n=2(b+e)$, hence even. Set $k=n/2-q$. The inequalities give $k\ge1$ and $k\le\mu_w$ for all $w$, with $n=2k+2q$. Lemma~\ref{res-B3.F18.L812} therefore supplies a single Schwartz real vector $z$ on $(H\oplus W,H\oplus W)$ and a nonzero real $C_0$ with ratio $C_0$ for all split tame characters of weight $\mu$. Apply Lemma~\ref{res-B3.F18.L321} with this $z$ and the prescribed $y$, obtaining $B,x$ independently of the modulus and character.
+
+For any of the admissible tame triples $(\mathfrak m,\nu,\chi_R)$, its tame-part family is nontrivial precisely at the nonempty places of $\mathfrak m$, which are disjoint from their conjugates. Since $\mu_w\ge k\ge1$, it defines a split tame character of the kind used throughout this unit, with the same norm-one character, weights and residue character. The semilocal size identity becomes
+\[
+ B|c|^2=L_{\mathfrak m}(e)C_0,
+\]
+because $a-n/2=e$ and the two partial $L$-products use exactly the same set of places. The right side is nonzero by Unit~12 and $C_0\ne0$. Hence $B\ne0$ and $c\ne0$ whenever an admissible triple exists. Choose $C=C_0/B$ (using the given totalized inverse convention if the family is empty and $B=0$). For every actual triple this yields \eqref{b3-ex-final-size}. Apply Lemma~\ref{res-B3.F18.L884} to any matched functions over the residue ring. It gives locally constant matched column data and the exact two datum equalities. Substitute these in \eqref{b3-ex-core-id}. This proves \eqref{b3-ex-final-base}, with one $c$ for all the finite pairs and all source points. The construction of $C,x$ did not depend on a selected modulus or character.
+\end{proof}
+
+\begin{lemma}[Positive normalization and all compatible twists]\label{res-B3.F18.L1051}
+Under the hypotheses of the preceding lemma there are $C>0$ and a Schwartz $x$, independent of the tame triple $(\mathfrak m,\nu,\chi_R)$, such that each triple has a scalar $c$ with
+\[
+ |c|^2=C L_{\mathfrak m}(e)\ne0.
+\]
+For every $\alpha,\alpha'$ satisfying $\alpha_{[a]}\alpha'_{[b]}=(\nu^{\rm bc})^{-1}$, every matched $\Phi,\Psi$ modulo $\mathfrak m$ and every $g$, this same $c$ satisfies
+\begin{align*}
+ I^{W,V}_{\gamma,\alpha}(\operatorname{mod}(W,V;x,\Phi,\mathfrak m);g)
+ &=c\int_{[U]}\mathcal K^{U,W}_{\alpha',\gamma}
+ (\operatorname{mod}(U,W;y,\Psi,\mathfrak m);h,g)\,dh.
+\end{align*}
+\end{lemma}
+\begin{proof}
+Take $C,x$ from Lemma~\ref{res-B3.F18.L975}. If $C\le0$, there can be no admissible tame triple: its squared norm identity has positive left side since $c\ne0$, and nonpositive right side since $L_{\mathfrak m}(e)>0$. In that case replace $C$ by one, keeping $x$; all the quantified conclusions are vacuous. Otherwise retain $C>0$. For every admissible triple use its scalar from the preceding lemma; its norm identity is already the required positive and nonzero one.
+
+By Lemma~\ref{res-B3.F18.L862} and $a+b=n$ even, the character condition is precisely $\alpha\alpha'=\gamma$, so $\alpha'=\gamma\alpha^{-1}$. The left kernel in \eqref{b3-ex-final-base} changes by $\alpha(\det g)^{-1}$ when its second character is changed from one to $\alpha$. The right kernel changes by this same factor when its first character changes from $\gamma$ to $\alpha'$. Both changes follow pointwise from the displayed twist convention, and the factor is constant in the integrated variable. Pull it out of both integrals, which preserves the source convention on integrability as well. The preceding identity now gives the asserted one. In particular $c$ is independent of the compatible characters $\alpha,\alpha'$, the matched functions and $g$. This completes the nonzero, normalized exchange theorem at the stated rank and weight bounds.
+\end{proof}

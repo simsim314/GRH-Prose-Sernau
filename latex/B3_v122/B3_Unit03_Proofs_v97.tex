@@ -1,0 +1,452 @@
+\clearpage
+\section{Negative-index vanishing}\label{unit-3}
+The preceding matching theory works at the finite places. The following argument controls the real places. Its purpose is to eliminate a Fourier index whose Hermitian matrix is not negative semidefinite. We first establish the precise obstruction in the real Fock model, then use compact averaging to obtain vanishing of an adelic theta functional. We then prove the normalized mixed-model slice covariance and the final coefficient vanishing, including the exact phase and quotient integration.
+
+Throughout the real arguments, $n,a,b$ denote finite index sets (their sizes are written $|n|,|a|,|b|$). For signs $s:n\to\{\pm1\}$ and $t:a\to\{\pm1\}$ put
+\[
+ J_s=\operatorname{diag}(s),\quad q_s=\#\{i:s_i=-1\},\quad p_t=\#\{j:t_j=1\},\quad q_t=|a|-p_t.
+\]
+Write $K_s=U(J_s)\cap U(I_n)$; $*$ denotes conjugate transpose, ${}^{\mathsf T}$ ordinary transpose, and $\bar r$ denotes componentwise conjugation. An ordinary row-column product $rx$ is bilinear, without implicit conjugation.
+
+\subsection{The compact stabilizer at a real place}
+\begin{lemma}[A positive unit direction]\label{b3-neg-50}\label{res-B3.F03.L50}
+Let $s_i=1$, $x\in M_{n,b}(\mathbb C)$, and suppose there is no $c\in M_{b,b}(\mathbb C)$ satisfying $x^*J_sx=-c^*c$. Then there are $u\in U(J_s)$ and $v\in\mathbb C^b$ with $uxv=e_i$.
+\end{lemma}
+\begin{proof}
+Set $H=x^*J_sx$, which is Hermitian. If every eigenvalue of $H$ were nonpositive, the spectral decomposition of $-H$ would give its positive semidefinite square root $c$, with $c^*c=-H$. Hence $H$ has a positive eigenvalue. Choose an associated nonzero eigenvector $v_0$ and put $v=v_0/(v_0^*Hv_0)^{1/2}$. Then $w=xv$ has $J_s$-length one. The coordinate vector $e_i$ has the same length. For completeness, the needed one-line specialization of Witt's extension theorem follows by orthogonal decomposition: each of the positive lines $\mathbb Cw$ and $\mathbb Ce_i$ is nondegenerate; its Hermitian orthogonal complement is nonsingular and has signature $(|n|-q_s-1,q_s)$ by the law of inertia. Diagonalize the Hermitian forms on these complements and scale the eigenvectors to lengths $+1$ or $-1$. Sending their respective orthonormal bases of each sign to one another and sending $w$ to $e_i$ defines a complex-linear isometry of the whole space. Thus $uxv=e_i$. This argument uses no nonsingularity hypothesis on $H$ itself.
+\end{proof}
+
+\begin{lemma}[A negative unit row in a common kernel]\label{b3-neg-78}\label{res-B3.F03.L78}
+Suppose $s_i=1$, $|b|+q_t=q_s$, and $xv=e_i$ for $x\in M_{n,b}(\mathbb C)$ and $v\in\mathbb C^b$. For every $y\in M_{n,a}(\mathbb C)$ there is a row $r\in\mathbb C^{1\times n}$ such that
+\[
+ rx=0,\qquad ry_j=0\quad(t_j=-1),\qquad r_k=0\quad(s_k\ne-1),\qquad r\bar r^{\mathsf T}=1.
+\]
+Here $y_j$ is column $j$ of $y$.
+\end{lemma}
+\begin{proof}
+Consider the linear map
+\[
+ r\longmapsto \bigl(rx,(ry_j)_{t_j=-1},(r_k)_{s_k\ne-1}\bigr).
+\]
+Its target has dimension $|b|+q_t+|n|-q_s=|n|$, equal to its domain. It is not surjective: the target vector with zero first and second blocks and all entries one in the last block would require $rx=0$ and $r_i=1$; but $r_i=rxv=0$. It therefore has a nonzero kernel. Normalize any nonzero row in this kernel by its Euclidean norm. The positive coordinate $i$ gives the required linear dependence of the constraints even when their number equals the dimension of the negative coordinate subspace.
+\end{proof}
+
+\begin{lemma}[Rank-one compact rotation]\label{b3-neg-110}\label{res-B3.F03.L110}
+If $r_k=0$ for $s_k\ne-1$, $r\bar r^{\mathsf T}=1$, and $\eta\bar\eta=1$, then
+\[
+ c=I_n+(\bar\eta-1)P_r\in K_s,\qquad P_r=\bar r^{\mathsf T}r.
+\]
+\end{lemma}
+\begin{proof}
+Direct multiplication gives $P_r^*=P_r$ and $P_r^2=P_r$. The support condition gives $J_sP_r=P_rJ_s=-P_r$. The image of $P_r$ is the line spanned by $\bar r^{\mathsf T}$ and is orthogonal to the kernel of $P_r$ for both forms. The matrix $c$ acts by $\bar\eta$ on that line and by one on the kernel. Both scalars have modulus one, so $c^*c=I_n$ and $c^*J_sc=J_s$. In particular $c$ is invertible, with inverse $I_n+(\eta-1)P_r$.
+\end{proof}
+
+\begin{lemma}[Block preservation]\label{b3-neg-135}\label{res-B3.F03.L135}
+Let $E$ be a number field as in the real Fock construction and $\tau$ an infinite place. For $c\in K_s$, write $c_\tau$ for the tuple equal to $c$ at $\tau$ and to the identity elsewhere. Every component of $c_\tau$ is block diagonal for the two signs of $s$.
+\end{lemma}
+\begin{proof}
+Since $c^*c=I_n$ and $c^*J_sc=J_s$, multiplication on the left by $c$ gives $J_sc=cJ_s$. Thus $c$ preserves the two eigenspaces of $J_s$. The other components are identities and also preserve them. This proves the required block condition, including an empty sign block.
+\end{proof}
+
+\subsection{The real Fock action and its normalization}
+We use the integrable-function model of the real oscillator representation, rather than a Hilbert completion with a different norm. On $\mathbb C^I$ for a finite signed index set $(I,\epsilon)$, let
+\[
+ e(z)=\exp(-|z|^2/2),\qquad
+ \zeta_i(z)=\begin{cases}\bar z_i&\epsilon_i=1,\\z_i&\epsilon_i=-1.\end{cases}
+\]
+The additive measure is Lebesgue measure divided by $\pi^{|I|}$, denoted $dz$. The Heisenberg factor and action are
+\begin{align*}
+ \beta(y,z)&=\exp\bigl((z^*J_\epsilon y-y^*J_\epsilon z)/2\bigr),\\
+ (H_yv)(z)&=\beta(y,z)v(z-y).
+\end{align*}
+The Banach model consists of integrable functions satisfying the reproducing identity
+\begin{equation}\label{b3-neg-reproduce}
+ v=\int v(y)H_y e\,dy .
+\end{equation}
+This is an identity in the $L^1$ norm: $H_y$ preserves that norm, $y\mapsto H_ye$ is continuous, and the integral is absolutely convergent in the Banach model. The pointwise reproducing equation gives the same equality. The polynomial vector is $v(P)(z)=P(\zeta(z))e(z)$. These are the polynomial vectors in the established model, not a new choice of normalization. Their membership can also be seen directly: multiplication of the Gaussian factors and the Heisenberg phase in the reproducing integral gives
+\[
+ e(z)\int P(\zeta(y))\exp\!\left(\sum_i\overline{\zeta_i(y)}\zeta_i(z)\right)e^{-|y|^2}\,dy.
+\]
+The change of coordinates $w=\zeta(y)$ preserves normalized volume. For one variable the Gaussian integral of $w^k\bar w^l$ is zero unless $k=l$, when it equals $k!$, by polar coordinates. The product of these identities and the Taylor series of the exponential evaluate the integral to $P(\zeta(z))$. Termwise integration for each fixed $z$ follows from domination by a polynomial times $\exp(-|y|^2+|y|\,|z|)$. Thus each polynomial vector is integrable and reproduces itself.
+
+Here are the two elementary consequences of the model needed in this chapter. First, the polynomial vectors are injectively parameterized by $P$, since $\zeta$ is an involution and $e$ is everywhere nonzero. Equality in $L^1$ of these continuous functions implies equality everywhere, because every nonempty open set has positive measure. Second, if $A$ preserves both the signed and the positive Hermitian forms, its Weil action is
+\begin{equation}\label{b3-neg-basic-action}
+ W(A)v(z)=\overline{\det A_-}\,v(A^{-1}z).
+\end{equation}
+Indeed, the normalized multiplier for the signed model is the conjugate negative principal minor. The defining operator is the multiplier times $\int v(y) H_{Ay}e\,dy$. As $A$ preserves the Gaussian and $\beta$, $H_{Ay}e(z)=H_ye(A^{-1}z)$. Equation~\eqref{b3-neg-reproduce} gives \eqref{b3-neg-basic-action}. This derives the compact-block action used in the earlier manuscript B1, Theorem B1.8.24, before its specialization to a definite target. In particular no definite-target restriction from that theorem is used here.
+
+For $\mathcal F_{t,s}$ the index set is $I=\{(w,k,j):w\mid\infty,\ k\in n,\ j\in a\}$, with sign $\epsilon_{w,k,j}=s_kt_j$. The archimedean pair action at weights $(\mu,0)$ is denoted $\rho_\mu$. For a block-preserving target tuple $c=(c_w)_w$ and identity on the source, the underlying isometry on matrices is $z_w\mapsto c_wz_w$, and the character twist is $\prod_w\det(c_w)^{\mu_w}$. Negative signed coordinates consist of the negative target rows paired with positive source columns, and the positive target rows paired with negative source columns. Consequently the scalar in \eqref{b3-neg-basic-action} after twisting is
+\begin{equation}\label{b3-neg-multiplier}
+ \prod_w\det(c_{w,+})^{\mu_w-q_t}\det(c_{w,-})^{\mu_w-p_t}.
+\end{equation}
+We used $\overline{\det B}=(\det B)^{-1}$ on a unitary block. In the substitution, a variable $Z_{w,k,j}$ goes to $\sum_i(c_w)_{ik}Z_{w,i,j}$ if $s_k=t_j$, and to $\sum_i(c_w^{-1})_{ki}Z_{w,i,j}$ otherwise: apply $c_w^{-1}$ to the ordinary coordinates and then conjugate exactly the positive signed coordinates. This is the general compact-block formula, with all its scalar factors retained. It holds for any integer $\mu_w$, and determinants of empty blocks are one. The precise source and the earlier-manuscript crosswalk are recorded in the working notes.
+
+\begin{lemma}[The action of a negative-line rotation]\label{b3-neg-146}\label{res-B3.F03.L146}
+Fix a place $\tau$ and $N\in\mathbb N$ with $\mu_\tau+N=p_t$. Let $r$ and $\eta$ satisfy Lemma~\ref{b3-neg-110}, and let $c\in K_s$ have the matrix given there. For any polynomial $P$,
+\[
+ \rho_\mu(1,c_\tau)v(P)=\eta^N v(\sigma P),
+\]
+where $\sigma$ is the algebra substitution fixing the variables at $w\ne\tau$ and defined at $\tau$ by
+\begin{equation}\label{b3-neg-substitution}
+ \sigma Z_{\tau,k,j}=Z_{\tau,k,j}+\begin{cases}
+ (\bar\eta-1)r_k\sum_l\bar r_l Z_{\tau,l,j},&t_j=-1,\\
+ (\eta-1)\bar r_k\sum_l r_l Z_{\tau,l,j},&t_j=1.
+ \end{cases}
+\end{equation}
+\end{lemma}
+\begin{proof}
+The positive block of $c$ is the identity. Its negative block has eigenvalues $\bar\eta$ on the line of $P_r$ and one on the complement. Its determinant is therefore $\bar\eta=\eta^{-1}$. Formula~\eqref{b3-neg-multiplier} is then $(\eta^{-1})^{\mu_\tau-p_t}=\eta^N$; all other place factors equal one. For $s_k=-1$, the equal-sign substitution uses the $k$-th column of $I+(\bar\eta-1)\bar r^{\mathsf T}r$ when $t_j=-1$. The unequal-sign substitution uses row $k$ of the inverse when $t_j=1$. These give the two displayed terms. If $s_k=1$, then $r_k=0$, so both correction terms are zero. This also checks the equality for variables with positive target sign, where the general rule uses the other case. The multiplicative substitution determines the action on all polynomials.
+\end{proof}
+
+\begin{lemma}[Vanishing at a point for a rotation-fixed polynomial]\label{b3-neg-191}\label{res-B3.F03.L191}
+Suppose $\mu_\tau<p_t$ and $r$ is a negative-supported unit row. Let $P$ be a polynomial such that $v(P)$ is fixed by $\rho_\mu(1,c_\tau)$ for every $c\in K_s$ whose matrix is $I+\lambda P_r$ for some $\lambda\in\mathbb C$. If a point $z$ satisfies
+\[
+ \sum_k\bar r_k z_{\tau,k,j}=0\quad\text{for every }j\text{ with }t_j=-1,
+\]
+then $P(z)=0$.
+\end{lemma}
+\begin{proof}
+Let $N=p_t-\mu_\tau>0$. Define $z'$ to be zero at all other places and for all $j$ with $t_j=-1$, and to have entries $\bar r_k\sum_l r_l z_{\tau,l,j}$ at the remaining coordinates. For $|\eta|=1$, Lemma~\ref{b3-neg-110} supplies $c$ with $\lambda=\bar\eta-1$. By Lemma~\ref{b3-neg-146} and the assumed fixed-vector property, injectivity of the polynomial-vector map gives the polynomial equality $P=\eta^N\sigma P$. Evaluating at $z$, the negative-source correction terms in \eqref{b3-neg-substitution} vanish by hypothesis, while the positive-source terms give $(\eta-1)z'$. Thus
+\[
+ P(z)=\eta^N P\bigl(z+(\eta-1)z'\bigr)\qquad(|\eta|=1).
+\]
+The right side is the value of an ordinary polynomial $g(\eta)$ in the single complex variable $\eta$. It is constant on the infinite unit circle and hence identically equal to $P(z)$. But $g(0)=0$ because $N>0$. Therefore $P(z)=0$. This is the polynomial specialization of the circle-mean argument; it does not use a bound or limit on $P$.
+\end{proof}
+
+\begin{lemma}[Compact averaging with no fixed vectors]\label{b3-neg-231}\label{res-B3.F03.L231}
+Let $G$ be a compact Hausdorff topological group acting through a group representation $\rho$ by bounded complex-linear operators on a complex Banach space $V$. Let $W\subseteq V$ be a finite-dimensional stable subspace, with $W^G=\{0\}$. Suppose $l:V\to\mathbb C$ is bounded linear and $l(\rho(g)w)=l(w)$ for every $g\in G,w\in V$. For each $v\in W$ with continuous orbit map $g\mapsto\rho(g)v$, one has $l(v)=0$.
+\end{lemma}
+\begin{proof}
+Let $dg$ be the normalized Haar probability on $G$. The continuous orbit map on a compact set is Bochner integrable: it has separable compact image and bounded norm. Its integral $A(v)=\int_G\rho(g)v\,dg$ belongs to $W$, since the orbit lies in the closed finite-dimensional subspace and integrals are limits of finite linear combinations there. For each $h\in G$, bounded linearity and left invariance give
+\[
+ \rho(h)A(v)=\int_G\rho(hg)v\,dg=A(v).
+\]
+Thus $A(v)=0$. Bounded linearity also gives $l(A(v))=\int_G l(\rho(g)v)\,dg=l(v)$, proving the claim. Continuity of the orbit at the chosen vector is sufficient; a globally norm-continuous representation is not assumed.
+\end{proof}
+
+\begin{lemma}[A compact frame stabilizer fixes no nonzero polynomial vector]\label{b3-neg-255}\label{res-B3.F03.L255}
+Suppose $\mu_\tau<p_t$, $s_i=1$, $|b|+q_t=q_s$, and $xv=e_i$. If for every $c\in K_s$ with $cx=x$ the vector $v(P)$ is fixed by $\rho_\mu(1,c_\tau)$, then $P=0$.
+\end{lemma}
+\begin{proof}
+Fix an arbitrary evaluation point $z$. Use Lemma~\ref{b3-neg-78} with $y_{k,j}=\overline{z_{\tau,k,j}}$. It gives $rx=0$ and $ry_j=0$ for $t_j=-1$. Conjugation of the latter equality gives $\sum_k\bar r_k z_{\tau,k,j}=0$ at exactly those columns. For every $\lambda$ for which $c=I+\lambda P_r$ belongs to $K_s$, we have $cx=x$ because $P_rx=\bar r^{\mathsf T}(rx)=0$. Thus the fixed-vector hypothesis of Lemma~\ref{b3-neg-191} holds for the row $r$ selected at this $z$. That lemma gives $P(z)=0$. The point was arbitrary, so $P$ is zero as a polynomial over the infinite field $\mathbb C$. No single row $r$ independent of $z$ is required.
+\end{proof}
+
+\begin{lemma}[Stability of the homogeneous subspaces]\label{b3-neg-277}\label{res-B3.F03.L277}
+For $c\in K_s$, a place $\tau$ and $d\ge0$, the image under $v$ of the homogeneous polynomials of degree $d$ is stable under $\rho_\mu(1,c_\tau)$.
+\end{lemma}
+\begin{proof}
+Lemma~\ref{b3-neg-135} permits the use of the compact-block action. The substitution preceding Lemma~\ref{b3-neg-146} sends every variable to a homogeneous linear polynomial; therefore every product of $d$ variables is carried to a homogeneous polynomial of degree $d$. The common scalar \eqref{b3-neg-multiplier} leaves that subspace invariant, including the zero polynomial. This also covers $d=0$.
+\end{proof}
+
+\subsection{From polynomial vectors to all real and adelic data}
+We record the density argument in the actual model. The normalized real coherent vector at $y$ is $H_ye$. Its value can be written
+\begin{equation}\label{b3-neg-coherent}
+ (H_ye)(z)=e^{-|y|^2/2}e(z)\exp\left(\sum_{i\in I}\overline{\zeta_i(y)}\zeta_i(z)\right).
+\end{equation}
+To check this, multiply the Gaussian at $z-y$ by $\beta(y,z)$; the cross term for $\epsilon_i=1$ is $\bar z_i y_i$, and that for $\epsilon_i=-1$ is $z_i\bar y_i$. Taylor polynomials in the linear holomorphic expression in \eqref{b3-neg-coherent}, times the fixed constant, converge to $H_ye$ in $L^1$. Indeed, their pointwise absolute values are at most $e^{-|y|^2/2}\exp(-|z|^2/2+|y|\,|z|)$, an integrable Gaussian bound. Hence the closed linear span of polynomial vectors contains every coherent vector. Equation~\eqref{b3-neg-reproduce}, a Bochner integral of scalar multiples of these vectors, then puts every model vector in that closed span. This proves exactly the norm density needed here, not just density for the Fischer inner product.
+
+\begin{lemma}[Vanishing of invariant bounded Fock functionals]\label{b3-neg-297}\label{res-B3.F03.L297}
+Fix $\tau$ with $\mu_\tau<p_t$. Suppose $s_i=1$, $|b|+q_t=q_s$, and $x^*J_sx$ is not of the form $-c^*c$ for a square complex matrix $c$. There exists $u\in U(J_s)$ such that every bounded linear $l:\mathcal F_{t,s}\to\mathbb C$ satisfying
+\[
+ l(\rho_\mu(1,c_\tau)w)=l(w)\quad
+ \text{for all }w\in\mathcal F_{t,s},\ c\in K_s\text{ with }cux=ux
+\]
+is the zero functional.
+\end{lemma}
+\begin{proof}
+Choose $u$ and $v$ by Lemma~\ref{b3-neg-50}, so $uxv=e_i$. This choice precedes that of the functional. The subgroup $C_\infty=\{c\in K_s:cux=ux\}$ is closed, by continuity of matrix multiplication. The group $K_s$ is closed in the ordinary compact unitary group, hence $C_\infty$ is compact. For each degree $d$, let $W_d$ be the image of the homogeneous polynomials of that degree. It is finite dimensional (there are finitely many variables), stable by Lemma~\ref{b3-neg-277}, and has no nonzero fixed vector by Lemma~\ref{b3-neg-255}, applied to $ux$. The orbit of any polynomial vector in $W_d$ is continuous in $L^1$: the substitution coefficients and scalar are continuous in $c$, and the space of polynomials of degree $d$ is finite dimensional with a continuous map into the model. Lemma~\ref{b3-neg-231} therefore gives $l=0$ on every $W_d$. Each polynomial is the finite sum of its homogeneous components. The preceding density argument and boundedness of $l$ now give $l=0$ on the whole Fock space.
+\end{proof}
+
+\begin{lemma}[Compact right translations of left Haar measure]\label{b3-neg-345}\label{res-B3.F03.L345}
+Let $H$ be a locally compact, second-countable Hausdorff topological group with its Borel structure and left Haar measure $dh$. If $C$ is a compact subgroup, then the pushforward of $dh$ by $h\mapsto hk$ equals $dh$ for each $k\in C$.
+\end{lemma}
+\begin{proof}
+Right translation commutes with left translations, so the pushforward is a left Haar measure. Choose a compact neighborhood $A$ of the identity and let $K=AC$. The set $K$ is compact, contains the neighborhood $A$ and satisfies $Kk^{-1}=K$ for every $k\in C$. Thus $0<dh(K)<\infty$ and the translated measure gives $K$ the same mass. Uniqueness of left Haar measure up to a positive scalar, applied to this set, makes that scalar one. No unimodularity of $H$ is assumed. This is also the compact-subgroup specialization of the modular homomorphism.
+\end{proof}
+
+\paragraph{Adelic model and the pure real action.}
+In the CM setting, the symbol $\mathcal S(V)$ denotes the Banach model of the given adelic Heisenberg data for a signed Hermitian space $V$. Its vectors are integrable reproducing functions, with bounded theta functional $\theta_V$, not merely the classical test functions with an unspecified topology. The fixed coordinate identification of the additive adeles with real coordinates and finite coordinates gives a product bicharacter, a product vacuum, and a product vacuum measure. The real factor is precisely the model above. In particular, if $e_f$ is the finite vacuum, $f_f$ is a finite Heisenberg translate of it, and $v$ is a real model vector, the product $v\otimes f_f$ belongs to the adelic model. To see this directly, the reproducing integral of that product separates into the two reproducing integrals by Fubini: the absolute integrals are bounded by products of $L^1$ norms and vacuum bounds. The $L^1$ norm of the product is $\|v\|_1\|f_f\|_1$. This is the needed specialization of the integrated Fock-vector construction. In particular it is a bounded linear map in $v$ for each fixed $f_f$.
+
+The coherent vectors of the adelic vacuum are products of real and finite coherent vectors (the bicharacter and vacuum both factor). The analogue of \eqref{b3-neg-reproduce} in the adelic model implies that their linear span is dense: each vector is the Bochner integral of scalar multiples of the adelic vacuum translates, whose norms are constant. Thus the above products suffice to test a bounded linear functional on all adelic data. No assertion of algebraic finite tensor rank for an arbitrary datum is used.
+
+For a pure real target point $d=(c_\tau,1_f)$ with $c\in K_s$, the normalized twisted Weil action of the pair $(Z,Y)$ on this product is
+\begin{equation}\label{b3-neg-tensor-action}
+ \omega_{\nu,\delta}^{Z,Y}(1,d)(v\otimes f_f)
+ =\rho_\mu(1,c_\tau)v\otimes f_f,
+\end{equation}
+when $\nu$ has weight $\mu$ and its prescribed tame part, and $\delta$ is arbitrary. Indeed the isometry of the hom-space is left multiplication by $d$ on matrices, trivial on the finite coordinates. In the defining Weil integral, the multiplier and the action on the translated vacuum factor into the real Weil operator and the identity at the finite places. Separating the reproducing integrals proves the displayed product identity; the character twist on this element is $\nu(\det d)$, equal to $\det(c)^{\mu_\tau}$ by the weight presentation, while the source character evaluates at one. This establishes the exact normalization of the pure real action; the product-coordinate and action formulas have the source matches recorded in the accompanying reference notes.
+
+\begin{lemma}[Zero compact mean of the theta functional]\label{b3-neg-369}\label{res-B3.F03.L369}
+Let $E$ be CM with its fixed Weil data, $Y,Z$ signed Hermitian spaces of ranks $|n|,|a|$ with signs $s,t$, and $\nu,\delta$ automorphic norm-one characters, with $\nu$ of weight $\mu$ and a prescribed tame part $\psi$. Write $G_s$ for the adelic unitary group of $Y$ in the chosen adelic frame, and $K$ for its compact subgroup of ordinary unitary real matrices and integral finite points. For an arbitrary adelic matrix $x'\in M_{n,b}(\mathbb A_E)$, a place $\tau$ and $u\in U(J_s)$, assume that every bounded Fock functional invariant under $\rho_\mu(1,c_\tau)$ for every $c\in K_s$ with $cu x'_\tau=u x'_\tau$ is zero. Set
+\[
+ S=\operatorname{Stab}_{G_s}(x'),\qquad w=(u_\tau^{-1},1_f),\qquad C=S\cap wKw^{-1}.
+\]
+For any right-invariant probability measure $\kappa$ on $C$, any $k\in S$ and every $\phi\in\mathcal S(\operatorname{Hom}(Z,Y))$,
+\[
+ \int_C\theta_{Z,Y}\bigl(\omega^{Z,Y}_{\nu,\delta}(1,kcw)\phi\bigr)\,d\kappa(c)=0.
+\]
+\end{lemma}
+\begin{proof}
+The stabilizer $S$ is closed by continuity of the matrix action. Thus $C$ is a closed subset of the compact conjugate of $K$, and is compact. For each $c$ define a bounded linear functional $L_c=\theta_{Z,Y}\circ\omega^{Z,Y}_{\nu,\delta}(1,kcw)$. The orbit of every datum under the Weil representation is continuous. In the integral model this follows from the continuous multiplier and the norm-continuous translates of the vacuum: for an operator with underlying isometry $A$, the integral $\int \phi(y)H_{Ay}e\,dy$ varies continuously by dominated convergence, since the norms of the coherent vectors are constant. The character twist is continuous as well. Consequently $\sup_{c\in C}|L_c(\phi)|<\infty$ for each $\phi$. The uniform boundedness principle on the Banach space gives $\sup_c\|L_c\|<\infty$. The scalar integral $L(\phi)=\int_C L_c(\phi)\,d\kappa(c)$ is therefore a bounded linear functional. This verifies boundedness without assuming norm continuity of the family of operators.
+
+Fix any finite coherent datum $f_f$, and define the bounded real Fock functional $l(v)=L(v\otimes f_f)$. If $c_0\in K_s$ satisfies $c_0u x'_\tau=u x'_\tau$, put $d=(c_{0,\tau},1_f)$ and $p=wdw^{-1}$. At $\tau$, $p$ fixes $x'_\tau$ by the stated condition; all its other components are identities. Thus $p\in S$, and since $d\in K$, also $p\in C$. By \eqref{b3-neg-tensor-action} and the representation law,
+\begin{align*}
+ l(\rho_\mu(1,c_{0,\tau})v)
+ &=\int_C L_c\bigl(\omega^{Z,Y}_{\nu,\delta}(1,d)(v\otimes f_f)\bigr)\,d\kappa(c)\\
+ &=\int_C\theta_{Z,Y}\bigl(\omega^{Z,Y}_{\nu,\delta}(1,kcpw)(v\otimes f_f)\bigr)\,d\kappa(c)\\
+ &=l(v).
+\end{align*}
+Here $wd=pw$, and the last equality uses right invariance, not a change of variables in $G_s$. The hypothesis on Fock functionals gives $l=0$. Since $f_f$ was arbitrary, $L$ vanishes on every product of real and finite coherent vectors. The density argument just given shows $L=0$ on all adelic model vectors. Evaluating at $\phi$ proves the result, even if $x'$ has deficient rank.
+\end{proof}
+
+
+\subsection{The normalized mixed-model operator}
+We give the normalization argument in the same integrable reproducing model. This is essential: a Levi intertwining identity only up to scalar would not prove the next lemma. The following calculations establish that normalization.
+
+\paragraph{Theta-function uniqueness and the bounded zero term.}
+Use $H_y$ for the Heisenberg translates in any of the given adelic models and $e$ for its vacuum. They satisfy $H_yH_z=\beta(y,z)H_{y+z}$, with $\beta$ alternating and of modulus one. The given normalized theta functional is bounded, is invariant under the rational Heisenberg lattice $\Lambda$, and satisfies
+\[
+ \int_{W/\Lambda}|\theta(H_xe)|^2\,dx=1
+\]
+for Haar probability on the compact additive quotient. Here $W$ is the adelic coordinate space and $\Lambda$ is the rational vector space expressed in those coordinates. Model values and theta-function values are different: the latter are $\theta(H_y f)$. We use the model inner product, conjugate linear in the first variable.
+
+We recall the invariant-pairing calculation of A3, \S A3.5.5, equation (25) (pp.~36--37), and give its specialization to signed adelic coordinates. The reproducing identities give $\langle H_y e,f\rangle=f(y)$, $\langle e,e\rangle=1$ and
+\[
+ P_e f:=\int e(y)H_y f\,dy=\langle e,f\rangle e.
+\]
+The last identity follows first for $f=H_z e$ by the twisted vacuum convolution identity and then by superposition \eqref{b3-neg-reproduce}; the integrated operator is bounded since $e$ is integrable. In these identities $f(y)$ denotes its reproducing-model value. If $B$ is any bounded sesquilinear form invariant under simultaneous Heisenberg translation, then $B(P_e f,g)=B(f,P_e g)$: use $H_y^{-1}=H_{-y}$ and the real even vacuum $e(-y)=e(y)$. In particular $B(e,f)=B(e,e)\langle e,f\rangle$. Translate both arguments and use superposition in the first to conclude $B(f,g)=B(e,e)\langle f,g\rangle$ for all $f,g$. This is precisely the calculation of A3; the argument requires no positive-definiteness assumption on the underlying Hermitian form.
+
+For any bounded rationally invariant functional $\lambda$, apply this calculation to
+\[
+ B(f,g)=\int_{W/\Lambda}\overline{\theta(H_x f)}\lambda(H_xg)\,dx.
+\]
+The integrand is periodic: the commutation factors for a rational shift cancel. It is continuous and bounded on the compact quotient, and simultaneous translation preserves the integral. Thus $B=c\langle\cdot,\cdot\rangle$. In particular for $\lambda=\theta$ we have $c=1$, so the theta-function map is injective by definiteness of the model inner product. For any rational $\gamma\in\Lambda$, invariance gives $\lambda(H_xH_\gamma g)=\beta(x,\gamma)^2\lambda(H_xg)$, and the same equality for $\theta$. Apply the pairing formula to $(f,H_\gamma g)$ to see that the Fourier coefficients of $\overline{\theta(H_x f)}(\lambda-c\theta)(H_x g)$ vanish for every $\gamma$. These characters separate points of $W/\Lambda$: the square of the bicharacter removes the factor $1/2$, and the remaining character is given by the nondegenerate rational trace pairing with the fixed nonzero imaginary scalar of the Weil data. The annihilator of the rational adeles is the rational field, by additive adelic self-duality. In coordinates this means that a vector pairing trivially with every rational vector is rational, since the rational Gram matrix is invertible. Hence the character algebra is dense in the continuous functions by Stone--Weierstrass. The continuous function with all these coefficients zero is identically zero. Evaluate at $x=0$ and take $f$ with $\theta(f)\ne0$ (such an $f$ exists by normalization). We obtain $\lambda=c\theta$. This proves both uniqueness and the injectivity used below, also for rank zero.
+
+Let $V$ have a Witt decomposition into dual isotropic frames $l,k$ of rank $p$ and an orthogonal complement $V_0$ with inclusion $\iota$. Frames in the remainder of the calculation are expressed in the given adelic coordinates, so that $l^*Jk=I_p$, and the complement has its prescribed standard adelic form. Denote by $V_H$ the hyperbolic space of rank $2p$ in standard coordinates. The point of its hyperbolic form $\left(\begin{smallmatrix}0&I\\I&0\end{smallmatrix}\right)$ is
+\[
+ X_{H,\tau}=2^{-1/2}\begin{pmatrix}I&-I\\I&I\end{pmatrix},\qquad
+ X_{H,f}=\begin{pmatrix}I&-cI\\\epsilon I&c\bar\epsilon I\end{pmatrix},
+\]
+where $c,\epsilon$ are the given integral Weil data with $c\bar c=-1$, $\epsilon+\bar\epsilon=1$. The finite inverse is $\left(\begin{smallmatrix}\bar\epsilon I&I\\\bar c\epsilon I&-\bar c I\end{smallmatrix}\right)$, as multiplication verifies. Both finite matrices are integral, and direct multiplication with the hyperbolic form gives the identity form at finite places and $\operatorname{diag}(I,-I)$ at infinity. The adapted point $U=(l,k,\iota)\operatorname{diag}(X_H,I)$ identifies the standard adelic direct sum with $V$. At the real places the signs can be reordered by the law of inertia. In that order $U$ is an adelic isometry. Product measures, bicharacters and vacua in standard coordinates give the tensor-product formulas for the models. In particular the action of an isometry on a direct sum of two blocks is the product of their actions: both the real negative minors and the finite saturated lattice determinants multiply, and the defining coherent-vector integral separates. The product of model vectors is bounded bilinear in the $L^1$ norms, and the linear span of products is dense by superposition of coherent vectors.
+
+In this product model, define the bounded functional
+\[
+ M(F)=\int_{\mathbb A_E^p/E^p}\theta_V(H_{kb}W(U)F)\,db .
+\]
+The integral is Haar probability. The integrand descends to the quotient by rational invariance and isotropy, and its absolute value is bounded by $\|\theta_V\|\|W(U)\|\|F\|_1$. For each fixed $v$ on $V_H$, the functional $v_0\mapsto M(v\otimes v_0)$ is rationally invariant on $V_0$: rational vectors in $V_0$ embed rationally via $\iota$ and commute with the translations by $kb$. By the uniqueness just proved, it equals $\lambda_H(v)\theta_0(v_0)$, with $\lambda_H$ bounded (fix $v_0$ with $\theta_0(v_0)=1$). Define on the product model
+\[
+ TF=\int F(y_H,y_0)\lambda_H(H_{y_H}e_H)H_{y_0}e_0\,dy_H\,dy_0 .
+\]
+This Bochner integral is absolutely convergent and bounded by a constant times $\|F\|_1$, since the coherent norms are constant. The reproducing formula gives $T(v\otimes v_0)=\lambda_H(v)v_0$. Consequently $\theta_0(H_y TF)=M(H_{(0,y)}F)$, first on products and then on all vectors by continuity and density. Heisenberg covariance of $W(U)$ now gives the bounded zero term $\mathcal Z=TW(U)^{-1}$ with defining identity
+\begin{equation}\label{b3-neg-zero-term}
+ \theta_0(H_y\mathcal Z f)=\int_{\mathbb A_E^p/E^p}\theta_V(H_{\iota y+kb}f)\,db.
+\end{equation}
+Uniqueness follows from injectivity of the theta-function map. This is the zero term of the prescribed splitting, not an arbitrary identification with another representation.
+
+Write $S_x=\mathcal Z H_{lx}$. Translating the mean in \eqref{b3-neg-zero-term} gives $\mathcal Z H_{kb}=\mathcal Z$ and moving the orthogonal complement through the integrand gives $\mathcal Z H_{\iota y}=H_y\mathcal Z$. The latter uses the equality of the bicharacters on the isometric complement. The Heisenberg multiplication law gives the precise mixed-model formula
+\begin{equation}\label{b3-neg-mixed-law}
+ S_x H_{la+\iota y+kb}=\beta(l(2x+a),kb)H_yS_{x+a}.
+\end{equation}
+Indeed the first multiplication contributes $\beta(lx,kb)$, and moving $H_{kb}$ to the left before applying the zero term contributes $\beta(l(x+a),kb)$. In adapted coordinates $\lambda_H$ is invariant under every hyperbolic $k$-translation, by the same change of variable in its defining mean.
+
+\paragraph{Exact scalar on the hyperbolic Levi.}
+We compute it directly, including its phase. In this paragraph write $la+kb$ for the hyperbolic coordinates, using the fixed scale of the Weil data to identify them with normalized real and finite additive coordinates. This common scalar change of coordinates commutes with every Levi matrix. The adapted matrix $X_H$ is ordinary unitary at the real places and an integral automorphism at the finite places. Thus the vacuum in these coordinates is the product of the real Gaussian $\exp(-(|a|^2+|b|^2)/2)$ and the prescribed finite signed indicator of the integral lattice in $(a,b)$. Each complex additive coordinate has measure $d^2z/\pi$, and the finite integral lattice has mass one. In the finite coordinates the bicharacter of $la,kb$ is $\psi_0(b^*a/2)$, where $\psi_0$ is the given additive character for which the integral lattice is self-dual. In particular $\beta(la,kb)^2=\psi_0(b^*a)$ there. On the integral lattice the vacuum satisfies $e(y+z)=e(y)e(z)\beta(y,z)$, takes the value one on each isotropic frame, and $\beta(y,z)^2=1$ for integral $y,z$. These follow from the given signed vacuum $\psi_0(\epsilon y^*Jy/2)$ on the integral lattice and self-duality; they apply to the hyperbolic coordinates since $X_{H,f}$ is integral and preserves the indicated Gram form.
+
+For any bounded $k$-translation-invariant functional $\lambda$ on the hyperbolic model put $F(x)=\lambda(H_{lx}e_H)$, a bounded continuous function. Invariance gives $\lambda(H_{la+kb}e_H)=\beta(la,kb)F(a)$. Apply the reproducing formula to $H_{lx}e_H$ to get
+\[
+ F(x)=\int e_H(l(a-x)+kb)\,\beta(l(a+x),kb)F(a)\,da\,db .
+\]
+The integral is absolutely convergent because $F$ is bounded and the translated vacuum is integrable. At a complex place the $b$-integral is evaluated by
+\[
+ \int_{\mathbb C^p}e^{-|b|^2/2}e^{i\operatorname{Im}(b^*v)}\frac{d^{2p}b}{\pi^p}
+ =2^p e^{-|v|^2/2}.
+\]
+This follows from the ordinary one-dimensional Gaussian Fourier integral, or by differentiating that integral in its real frequency and integrating by parts; the initial value is the Gaussian mass. Set $v=a+x$ and multiply by the Gaussian at $a-x$. At the finite places only integral $a-x,b$ contribute. The vacuum law cancels $\beta(l(a-x),kb)$, since its square is one; the remaining factor is $\beta(l(2x),kb)=\psi_0(b^*x)$. Integrating over the integral $b$ gives exactly its self-dual lattice indicator at $x$, and then $a$ must be integral as well. Put $d=p\#\{\tau\mid\infty\}$ and
+\[
+ w(x)=e^{-|x_\infty|^2}\mathbf 1_{\widehat{\mathcal O}_E^p}(x_f).
+\]
+We have proved
+\begin{equation}\label{b3-neg-adapted-vac}
+ F(x)=2^d w(x)\int w(a)F(a)\,da=F(0)w(x).
+\end{equation}
+Thus $\lambda$ is determined by $\lambda(e_H)$ on every coherent vector and hence everywhere. In the original coordinates $w$ is the squared modulus of the prescribed vacuum of rank $p$. No nonvanishing assumption on $\lambda(e_H)$ is needed for the uniqueness assertion.
+
+Let $g_A$ act by $A^{-*}$ on $l$ and $A$ on $k$, for $A\in\mathrm{GL}_p(\mathbb A_E)$. The functional $\lambda W(g_A)$ is again $k$-translation invariant. Its value on the vacuum, computed from the defining Weil integral, is
+\[
+ \lambda(W(g_A)e_H)=\Delta(g_A)\lambda(e_H)\,2^d\int w(a)w(A^{-*}a)\,da.
+\]
+Indeed the same integration in $b$ at $x=0$ gives $2^d w(a)$; the translated functional value contributes $w(A^{-*}a)$. Since $\int w^2=2^{-d}$, we calculate the scalar as the multiplier $\Delta(g_A)$ times the overlap integral divided by $\int w^2$.
+
+At a complex place, $X_H^{-1}\operatorname{diag}(A^{-*},A)X_H$ has negative principal block $(A^{-*}+A)/2$. The real multiplier and the Gaussian overlap ratio at that place are respectively
+\[
+ \frac{\det(I+A^*A)}{2^p\det A},\qquad
+ \frac{2^p}{\det(I+(A^*A)^{-1})}.
+\]
+For the first equality take the conjugate determinant of the indicated block; the second follows by diagonalizing the positive Hermitian matrix in the Gaussian integral. Their product is $\overline{\det A}$. In terms of the idele norm at a complex place this is $\upsilon_\tau(\det A)^{-1}|\det A|_\tau^{1/2}$: $|z|_\tau=|z|^2$ and the splitting character has infinite factor $z/|z|$.
+
+For the finite factor let $n_{vi}$ be the integer elementary-divisor exponents of $A_v$ over the local ring of integers, and let $d_v^+=\sum_i\max(n_{vi},0)$ and $d_v^-=\sum_i\max(-n_{vi},0)$. Only finitely many places contribute. The finite multiplier in the prescribed Weil integral is $\chi_f(\det B)$, where $B$ is any basis matrix of the saturated lattice $L\cap g_A^{-1}L$, $L=\widehat{\mathcal O}_E^{2p}$, and $\chi_f(t)=\upsilon_f(t)|t|_f^{-1/2}$. This formula is the defining finite multiplier, with integral changes of lattice basis having character one. Since $X_{H,f}$ and its inverse are integral, one may compute this lattice in $(l,k)$ coordinates. Its $k$ part is $\mathcal O_v^p\cap A_v^{-1}\mathcal O_v^p$, of determinant exponent $d_v^-$; its $l$ part is $\mathcal O_v^p\cap A_v^*\mathcal O_v^p$, of exponent $d_{\bar v}^+$. These assertions follow by integral elementary-divisor diagonalization, including negative exponents, and conjugate transpose interchanges $v$ and $\bar v$. Thus, writing $q_v$ for the residue cardinality, the finite overlap integral is $\prod_v q_v^{-d_{\bar v}^+}$, whereas the multiplier is
+\[
+ \prod_v\upsilon_v(\varpi_v)^{d_v^-+d_{\bar v}^+}
+ q_v^{(d_v^-+d_{\bar v}^+)/2}.
+\]
+Here $\varpi_v$ is a uniformizer; the character is unramified at the finite places. Use $q_v=q_{\bar v}$ and $\upsilon_{\bar v}(\varpi_{\bar v})=\upsilon_v(\varpi_v)^{-1}$. Their product becomes
+\[
+ \prod_v\upsilon_v(\varpi_v)^{-(d_v^+-d_v^-)}
+ q_v^{-(d_v^+-d_v^-)/2}=\upsilon_f(\det A)^{-1}|\det A|_f^{1/2}.
+\]
+These computations also apply for $p=0$, with empty products and determinant one. Combining the real and finite factors and using the uniqueness established by \eqref{b3-neg-adapted-vac} gives
+\[
+ \lambda W(g_A)=\chi_{\mathbb A}(\det A)^{-1}\lambda,
+ \qquad \chi_{\mathbb A}(z)=\upsilon(z)|z|_{\mathbb A}^{-1/2}.
+\]
+The computation did not divide by the value of the functional. Returning to the adapted product and using the action of the middle block $g_0$ on its second factor proves, first on products and then by boundedness,
+\begin{equation}\label{b3-neg-levi-normalized}
+ \mathcal Z W(\operatorname{Levi}(A,g_0))
+ =\chi_{\mathbb A}(\det A)^{-1} W_0(g_0)\mathcal Z.
+\end{equation}
+This proves the full normalization needed for the slice, in the original Banach model. The elementary-divisor and Gaussian calculation replaces the longer adapted-vacuum pairing route, with the same scalar including phase.
+
+\begin{lemma}[Slice covariance on a stabilizer]\label{b3-neg-428}\label{res-B3.F03.L428}
+Let $E$ be CM with the given Weil data, $X,Y,Z$ signed Hermitian spaces of ranks $|m|,|n|,|a|$ and respective signs $r,s,t$. Let $D$ be a splitting of $X$ into two dual isotropic spaces of rank $|b|$ and the orthogonal $Z$. Write $\delta=\nu\upsilon_{U(1)}^{|b|}$ for norm-one characters, $x'\in M_{n,b}(\mathbb A_E)$, and $k\in\operatorname{Stab}_{G_s}(x')$. Then for $g\in G_r$, $h\in G_s$ and $f\in\mathcal S(\operatorname{Hom}(X,Y))$,
+\[
+ D\operatorname{slice}_{x'}\omega^{X,Y}_{\delta,\delta}(g,kh)f
+ =\omega^{Z,Y}_{\nu,\delta}(1,k)D\operatorname{slice}_{x'}\omega^{X,Y}_{\delta,\delta}(g,h)f.
+\]
+\end{lemma}
+\begin{proof}
+In the hom-space, the prescribed splitting consists of maps supported on one isotropic frame, those from the complement, and maps supported on the dual frame. The pairing between the two isotropic parts is the nondegenerate trace pairing obtained from the form of $Y$. The slice at $x'$ is the zero term after the Heisenberg translation by the map whose value on the designated frame $k_X$ of $X$ is $x'$ and whose other two blocks are zero. A pure target isometry $k$ acts on all the map blocks by left multiplication, hence preserves the induced isotropic frames and acts by $k$ on each of the $|b|$ isotropic columns. Choosing dual coordinates for the isotropic block only conjugates this matrix. Its determinant is $(\det k)^{|b|}$ and its idele norm is one, since $\det k$ has norm one. The complement action is the smaller pure target action. Formula~\eqref{b3-neg-levi-normalized} therefore contributes exactly $\upsilon_{U(1)}(\det k)^{-|b|}$. The twisted pair action on $\operatorname{Hom}(X,Y)$ has scalar $\delta(\det k)$ on the pure target element. Multiplication gives $\nu(\det k)$, the required twist on the smaller hom-space. The source character evaluates at one. Heisenberg covariance moves the slice translation past the operator and changes its coordinate from $x'$ to $k^{-1}x'$. This proves the general identity
+\begin{equation}\label{b3-neg-slice-general}
+ D\operatorname{slice}_{x'}\omega^{X,Y}_{\delta,\delta}(1,k)F
+ =\omega^{Z,Y}_{\nu,\delta}(1,k)D\operatorname{slice}_{k^{-1}x'}F
+\end{equation}
+for every $k\in G_s$. Now $k^{-1}x'=x'$ by hypothesis. Apply the identity to $F=\omega^{X,Y}_{\delta,\delta}(g,h)f$ and use the representation law. This proves the assertion without a weight, rank-nondegeneracy or integrability hypothesis.
+\end{proof}
+
+
+\subsection{Fourier expansion and unfolding at an invertible index}
+For the last lemma we justify the particular Fourier and quotient-measure identities at the stated integrability hypothesis. In particular we do not assume that compact stabilizers act by right translation on the entire rational quotient.
+
+\paragraph{The zero term on the full parabolic.}
+Let $P$ be the parabolic stabilizing the span of $k$ in the preceding general Witt decomposition. Its element $g$ acts by an invertible $A$ on this span and by an isometry $g_0$ on $k^\perp/k$. The map $W_0(g_0)^{-1}\mathcal ZW(g)$ obeys the two relations $LH_{kb}=L$ and $LH_{\iota y}=H_yL$: indeed $g\iota y=\iota g_0y+kb(y)$ and these two summands are orthogonal. There is at most a one-dimensional space of bounded maps satisfying these relations. To prove this in adapted coordinates, fix the hyperbolic vector $v$; the map $v_0\mapsto L(v\otimes v_0)$ commutes with all Heisenberg operators on the complement. It commutes also with $P_{e_0}$, the rank-one vacuum projection from the preceding calculation. Thus it sends $e_0$ to a scalar multiple of $e_0$, and then sends every coherent vector to the same scalar times that vector. Density proves it is scalar. The scalar is a bounded linear functional of $v$ (evaluate at $e_0$ using the bounded vacuum coefficient). This functional is invariant under all hyperbolic $k$-translations, and hence belongs to the one-dimensional space identified by \eqref{b3-neg-adapted-vac}. Products are dense, proving the assertion.
+
+The map $\mathcal Z$ is not zero. For each rational $\xi\in E^p$, the theta value of $S_\xi f$ is, by \eqref{b3-neg-zero-term},
+\begin{equation}\label{b3-neg-rational-fourier}
+ \theta_0(S_\xi f)=\int_{\mathbb A_E^p/E^p}\beta(kb,l\xi)^2\theta_V(H_{kb}f)\,db .
+\end{equation}
+In fact, commute $H_{l\xi}$ to the left of $H_{kb}$ and remove it by rational invariance. These characters separate the additive quotient by rational trace self-duality. If $\mathcal Z=0$, all Fourier coefficients of the continuous periodic theta function in this formula would vanish, in particular its value at $b=0$ would be zero for every $f$. This contradicts normalization. The preceding uniqueness therefore shows
+\[
+ \mathcal ZW(g)=c(g)W_0(g_0)\mathcal Z\quad(g\in P).
+\]
+Since $\mathcal Z\ne0$ and the operators are invertible, $c$ is a nonzero multiplicative character on $P$. Its restriction to the Levi is known from \eqref{b3-neg-levi-normalized}.
+
+To check the radical, use the coordinates $(k,\iota,l)$ with Gram matrix having off-diagonal identity blocks and middle form $J_0$. The radical consists of the matrices
+\[
+ R(C,B)=\begin{pmatrix}I&C^*J_0&-\tfrac12 C^*J_0C+B\\0&I&-C\\0&0&I\end{pmatrix},\qquad B^*=-B.
+\]
+This follows by multiplying a block upper triangular matrix with identity diagonal blocks against the Gram form: the upper middle block is forced to be $C^*J_0$, and the Hermitian part of the upper right block to be $-C^*J_0C/2$. The block upper triangular description of $P$ follows because it preserves $k$ and $k^\perp$; its diagonal blocks are $A,g_0,A^{-*}$. Removing these gives the indicated radical matrix. Conjugation by the Levi with $A=2I$, $g_0=1$, sends $R(C,B)$ to $R(2C,4B)$. Direct multiplication gives $R(C,B/3)R(C,B)=R(2C,4B/3)$. Thus for $a=\operatorname{Levi}(2I,1)$ and $b=R(C,B/3)$, one has $ab=bR(C,B)a$. Since $c$ is multiplicative with nonzero values, it is trivial on $R(C,B)$. We conclude that on the whole parabolic
+\begin{equation}\label{b3-neg-parabolic}
+ \mathcal ZW(g)=\chi_{\mathbb A}(\det A)^{-1} W_0(g_0)\mathcal Z .
+\end{equation}
+In particular the zero term is unchanged by the radical. This calculation uses characteristic zero for the scalars $2,3$ and does not introduce a new rank restriction.
+
+\paragraph{Absolute expansion of the theta functional.}
+We first justify the sum of the slices at rational points. For the adapted vacuum $u=W(U)(e_H\otimes e_0)$, formula \eqref{b3-neg-adapted-vac} gives $S_xu=\lambda_H(e_H)w(x)e_0$. For a general datum $f=W(U)F$, superpose the coherent vectors of $F$. In $V$ coordinates write the transformed translation vector as $la(y)+\iota v(y)+kb(y)$. Formula \eqref{b3-neg-mixed-law} and norm invariance of $H_v$ give
+\begin{equation}\label{b3-neg-slice-bound}
+ \|S_x f\|_1\le |\lambda_H(e_H)|\|e_0\|_1\int |F(y)|\, w(x+a(y))\,dy.
+\end{equation}
+The function $w$ here is understood in original coordinates, the squared modulus of the rank-$p$ vacuum. Its periodization over $E^p$ is uniformly bounded on $\mathbb A_E^p$. To verify this, the finite indicator at a translate selects either no rational vectors or a coset of the fixed fractional-ideal lattice $\{\xi\in E^p:\xi_f\in\alpha_f\widehat{\mathcal O}_E^p\}$, where $\alpha_f$ is the fixed finite coordinate scale. Under the infinite embeddings, and after the fixed real rescaling, this is a full Euclidean lattice. A Gaussian summed over translates of a full lattice is uniformly bounded: reduce the translate to a bounded fundamental parallelepiped, and bound the number of lattice points in shells of integer radius by a polynomial in the radius, using disjoint balls of fixed positive radius about lattice points. The Gaussian dominates that polynomial. This also covers rank zero. Hence Tonelli applied to \eqref{b3-neg-slice-bound} gives $\sum_{\xi\in E^p}\|S_\xi f\|_1<\infty$. By boundedness of $\theta_0$ the Fourier coefficients in \eqref{b3-neg-rational-fourier} are absolutely summable. Their Fourier series converges uniformly, and equals the continuous periodic function because their characters separate points, as already proved by uniqueness of Fourier coefficients. Evaluating at zero gives
+\begin{equation}\label{b3-neg-theta-expansion}
+ \theta_V(f)=\sum_{\xi\in E^p}\theta_0(S_\xi f).
+\end{equation}
+The proof is in the integrable model; no additional Schwartz regularity of $f$ is used.
+
+\paragraph{Rational covariance of the theta functional.}
+We spell out the consequence of \eqref{b3-neg-parabolic} needed for rational unfolding. First suppose $V$ is split with zero middle part. For a rational isometry $\gamma$ preserving the span of $k$, the determinant of its action on that span belongs to $E^\times$. The splitting character is trivial on rational ideles, and the product formula makes their idele norm one. Thus \eqref{b3-neg-parabolic} gives $\mathcal ZW(\gamma)=\mathcal Z$. Change the splitting to $(\gamma l,\gamma k)$: its zero term is the same as before by the rational change of variables in the normalized additive quotient mean, since $\gamma k$ spans the same rational space as $k$. Heisenberg covariance then gives $S_{\xi}^{\gamma D}W(\gamma)=S_\xi^D$ for each rational $\xi$. Applying \eqref{b3-neg-theta-expansion} proves $\theta_V W(\gamma)=\theta_V$ on this rational parabolic, and the same argument works on the opposite one.
+
+These two parabolics generate the rational isometry group in the split space. Indeed write $\gamma k=kA+lC$. Then $A^*C+C^*A=0$ and the stacked matrix has full column rank. At any complex place $(A+C)^*(A+C)=A^*A+C^*C$ is positive definite, so $\det(A+zC)$ is not the zero polynomial. Infinitely many purely imaginary rational multiples of the fixed imaginary scalar of the CM field are available, so choose a skew scalar $z$ for which $A'=A+zC$ is invertible. The upper radical element $l\mapsto l+kzI$ changes the frame to $kA'+lC$. The lower radical element $k\mapsto k-lCA'^{-1}$ sends that frame to $kA'$; its coefficient is skew because $A'^*C+C^*A'=0$. The resulting isometry lies in the original rational parabolic. This proves generation, hence rational invariance in the split case.
+
+For a general $V$, the space $V\oplus(-V)$ is split: the diagonal and antidiagonal are dual isotropic spaces after rescaling their pairing. On its adelic product model the functional $f\mapsto\theta_{V\oplus(-V)}(f\otimes v)$ is rationally Heisenberg-invariant for each $v$. By the uniqueness proved above it is a scalar times $\theta_V(f)$. For some $v$ that scalar is nonzero, since products are dense and the normalized theta functional of the sum is nonzero. Apply the rational isometry $(\gamma,1)$ of the split sum and the already established product action. Rational invariance there gives rational invariance of $\theta_V$ after cancelling the nonzero scalar. This is the needed result for the actual normalized Weil operator, not merely for a projective action. In twisted pair actions, the norm-one automorphic characters are trivial on the determinants of rational isometries.
+
+\paragraph{The central coefficient in hom-space coordinates.}
+Return to the spaces $X,Y,Z$ and their splitting $D$ from Lemma~\ref{b3-neg-428}. Denote the adelic point of $Y$ by $x_Y$, so $x_Y^*J_Yx_Y=J_s^{\mathbb A}$, the standard form with real signs $s$ and finite identity. For a rational matrix $x\in M_{n,b}(E)$ set $x'=x_Y^{-1}x$, and define
+\[
+ F_x(h)=\theta_{Z,Y}\bigl(D\operatorname{slice}_{x'}\omega^{X,Y}_{\delta,\delta}(g,h)f\bigr).
+\]
+These are the rational terms of \eqref{b3-neg-theta-expansion} for the hom-space splitting. Indeed its rational slice coordinate is precisely the matrix of values on the source frame $k_X$; passing to the standard target frame replaces it by $x'$. The theta kernel at $(g,h)$ is therefore $\sum_x F_x(h)$. By \eqref{b3-neg-slice-general} and rational invariance in the smaller model, for $\gamma\in U(J_Y)(E)$,
+\begin{equation}\label{b3-neg-rat-cov}
+ F_{\gamma x}(\gamma h)=F_x(h),
+\end{equation}
+where rational group elements in adelic coordinates are conjugated by $x_Y$. This equality also shows that the sum of the absolute values descends to the rational quotient. Every term is continuous by the bounded slice and theta maps and strong continuity of the Weil operators.
+
+Write $j_H$ for the fixed nonzero scalar with $\overline{j_H}=-j_H$ in the Weil data, and $\psi_{\mathbb A}$ for the standard additive adelic character, invariant under conjugation. In the splitting coordinates the prescribed central element $z(M)$ of $X$ is the identity on $k_X$ and on the complement and sends $l_X$ to $l_X+k_X(M-M^*)$. In particular its determinant is one. The central coefficient at a rational $B$ of a function $\mathcal I$ is the Haar probability mean
+\[
+ \operatorname{Coeff}_{D,B}\mathcal I(g)=
+ \int_{M_{b,b}(\mathbb A_E)/M_{b,b}(E)}
+  \psi_{\mathbb A}(\operatorname{tr}(BM))\mathcal I(z(M)g)\,dM .
+\]
+Here all matrix coordinates are used, not just a choice of independent skew coordinates. Rational matrices are periodic for the theta kernel by the preceding rational covariance; the exact integrability at $g$ needed for this mean will be checked by the term expansion.
+
+On maps from $X$ to $Y$, write the two isotropic coordinates as $(P,Q)$, with $P$ the values on $l_X$ and $Q$ those on $k_X$. The central element acts on them by $(P,Q)\mapsto(P-Q(M-M^*),Q)$ because the source acts by inverse precomposition. It belongs to the hom-space radical preserving the integrated $P$-space and acting trivially on the middle part, so it fixes the zero term by \eqref{b3-neg-parabolic}; the character twist is also one. Move the slice translation $(0,x')$ past this action using Heisenberg covariance. It becomes $(x'(M-M^*),x')$. In \eqref{b3-neg-mixed-law} with base coordinate zero its phase is
+\[
+ \psi_{\mathbb A}\left(\frac{j_H}{2}\operatorname{tr}((M-M^*)^*x'^*J_s^{\mathbb A}x')\right).
+\]
+This uses the hom-space pairing between the two isotropic coordinates, namely $\operatorname{tr}(P^*J_s^{\mathbb A}Q)$, and the bicharacter $\psi_{\mathbb A}(j_H\langle\cdot,\cdot\rangle/2)$. Put $T_x=x^*J_Yx=x'^*J_s^{\mathbb A}x'$ in adelic coordinates. Because $T_x$ is Hermitian and $\psi_{\mathbb A}$ is conjugation-invariant, the displayed phase equals $\psi_{\mathbb A}(-j_H\operatorname{tr}(T_xM))$. This verifies the sign and factor $1/2$ in the central action. Consequently the term at $(z(M)g,h)$ is exactly
+\begin{equation}\label{b3-neg-central-phase}
+ \psi_{\mathbb A}(-j_H\operatorname{tr}(T_x M))F_x(h).
+\end{equation}
+
+\begin{lemma}[Vanishing of a coefficient at an index not represented by the negative identity]\label{b3-neg-451}\label{res-B3.F03.L451}
+Let $E,X,Y,Z,D,r,s,t,f,g$ be as in Lemma~\ref{b3-neg-428}. Assume that $\nu$ has prescribed weight $\mu$ and tame part $\psi$, and that some $i\in n$ satisfies $s_i=1$. Suppose
+\[
+ \mu_\tau<p_t\ \text{for every infinite place }\tau,\qquad |b|+q_t=q_s,\qquad
+ \delta=\nu\upsilon_{U(1)}^{|b|}.
+\]
+Let $T\in M_{b,b}(E)$ be invertible and suppose that, at some infinite place, $T_\tau$ is not of the form $-c^*c$ for any complex square matrix $c$. Assume the absolute-term integrability condition
+\begin{equation}\label{b3-neg-abs-integrability}
+ \int_{[U(Y)]}\sum_{x\in M_{n,b}(E)}|F_x(h)|\,dh<\infty .
+\end{equation}
+For the theta integral $\mathcal I(g')=\int_{[U(Y)]}\theta_{X,Y}(\omega^{X,Y}_{\delta,\delta}(g',h)f)\,dh$, one has
+\[
+ \operatorname{Coeff}_{D,j_HT}\mathcal I(g)=0.
+\]
+\end{lemma}
+\begin{proof}
+By \eqref{b3-neg-theta-expansion} and \eqref{b3-neg-central-phase}, the theta kernel along $z(M)g$ is the sum of the phased terms. Its absolute value is bounded by the integrable function in \eqref{b3-neg-abs-integrability}, uniformly in $M$. Thus the theta integral exists there and Fubini with the Haar probability mean and the absolutely integrable sum is justified. Integrating each character against $\psi_{\mathbb A}(j_H\operatorname{tr}(TM))$ gives one precisely when $T_x=T$ and zero otherwise: the rational trace pairing on the full matrix space is nondegenerate, and $j_H\ne0$. Hence
+\begin{equation}\label{b3-neg-coeff-orbit}
+ \operatorname{Coeff}_{D,j_HT}\mathcal I(g)=
+ \int_{[U(Y)]}\sum_{x:T_x=T}F_x(h)\,dh.
+\end{equation}
+In particular the result holds if there is no such rational matrix, including a non-Hermitian index. Suppose there is one, denoted $x$. Its column space is nondegenerate because $T$ is invertible. All matrices of the same Gram matrix form one rational unitary orbit. Here is the required specialization of Witt extension. An isometry between the two nondegenerate column spaces sends an orthogonal basis of nonzero lengths to one of the same lengths (Hermitian diagonalization over the CM field by polarization and induction). For vectors $v,w$ of common nonzero length $N$ in any nondegenerate complement, put $d=v-w$. If $d^*J_Yv\ne0$, the map
+\[
+ z\longmapsto z-d\,\frac{d^*J_Yz}{d^*J_Yv}
+\]
+sends $v$ to $w$ and preserves the form: multiplying out uses $d^*J_Yd=d^*J_Yv+\overline{d^*J_Yv}$. If the denominator vanishes, use $v$ and $-w$ instead (the new denominator is $2N\ne0$), then reflect the nondegenerate line of $w$. Match the basis vectors successively in the orthogonal complement of the previously matched ones. Each step fixes those previous vectors; the composition extends the column-space isometry. This proves the asserted orbit over $E$, not only locally.
+
+Let $G=G_s$ and $\Gamma$ its rational subgroup in the given adelic frame; let $\Gamma_x$ be the rational stabilizer of $x'$. The orbit is indexed by $\Gamma/\Gamma_x$. By \eqref{b3-neg-rat-cov}, its sum at $h$ is $\sum_{\gamma\in\Gamma_x\backslash\Gamma}F_x(\gamma h)$, with the inverse indexing. Both rational subgroups are discrete. All quotient measures here are induced by the same left Haar measure on $G$ and counting measure on the discrete subgroups. The quotient integration formula for counting measure, or decomposition of a fundamental domain into its translates, unfolds \eqref{b3-neg-coeff-orbit} to
+\begin{equation}\label{b3-neg-unfold}
+ \operatorname{Coeff}_{D,j_HT}\mathcal I(g)=\int_{\Gamma_x\backslash G}F_x(h)\,dh.
+\end{equation}
+Applying the same formula to absolute values proves absolute integrability of this last integrand. In detail, a Borel fundamental domain for $\Gamma$ is obtained by a countable cover of the quotient by images of open sets on which the projection is injective, and the disjoint differences of the images give a measurable section. The translates of that section by representatives of $\Gamma_x\backslash\Gamma$ form a fundamental domain for $\Gamma_x$; left invariance of Haar and countable additivity prove the stated unfolding, with no factor from the stabilizer size.
+
+By Gram transport, at the place $\tau$ in the hypothesis we have $x_\tau'^*J_sx_\tau'=T_\tau$. Apply Lemma~\ref{b3-neg-297} to obtain $u$ with its stated invariant-functional property. Put $S=\operatorname{Stab}_{G}(x')$, a closed subgroup containing $\Gamma_x$, $w=(u_\tau^{-1},1_f)$ and $C=S\cap wKw^{-1}$ as in Lemma~\ref{b3-neg-369}. Use normalized Haar probability $\kappa$ on the compact subgroup $C$ (both left and right invariant). For any $k\in S$ and $h\in G$ let $\phi=D\operatorname{slice}_{x'}\omega^{X,Y}_{\delta,\delta}(g,h)f$. Lemma~\ref{b3-neg-428} applied to $kc\in S$ gives
+\[
+ F_x(kch)=\theta_{Z,Y}(\omega^{Z,Y}_{\nu,\delta}(1,kc)\phi).
+\]
+Insert $w$ and $w^{-1}$ and apply Lemma~\ref{b3-neg-369} to $\omega^{Z,Y}_{\nu,\delta}(1,w^{-1})\phi$. This yields $\int_CF_x(kch)\,d\kappa(c)=0$ for every $k,h$.
+
+We justify integrating this mean along the stabilizer quotient. There is a nonnegative Borel function $b$ on $G$ with $\int_S b(s^{-1}h)\,ds=1$ for all $h$, where $ds$ is left Haar on $S$. For completeness, choose a countable family of nonnegative compactly supported continuous functions on $G$ whose positivity sets cover it. Choose positive coefficients decreasing sufficiently rapidly so that the sum $p$ is finite and $\int_Sp(s^{-1}h)ds$ is finite locally uniformly in $h$: for each compact exhaustion set and each summand the orbit integral is bounded, since contributing $s$ lie in the product of that compact set with the inverse of the summand's compact support, intersected with $S$. Bound the summands on each exhaustion set and choose coefficient $i$ so that its contribution to the first $i$ bounds is at most $2^{-i}$. Positivity of $p$ everywhere and positivity of Haar on open sets give a positive orbit integral $I(h)$. It is invariant under left $S$ by left invariance of $ds$. Take $b=p/I$. For any nonnegative Borel test function $a$ on $G$, Tonelli and the left change of variable $h\mapsto s h$ give
+\[
+ \int_G b(h)\int_S a(sh)\,ds\,dh=\int_G a(h)\,dh.
+\]
+Decompose the inner $S$-integral by the discrete subgroup $\Gamma_x$, using its counting quotient measure on $\Gamma_x\backslash S$. This proves that the measure obtained from $b(h)dh$ and that quotient measure by $(h,\Gamma_x s)\mapsto\Gamma_x sh$ is exactly the given quotient measure on $\Gamma_x\backslash G$: its integral against the periodization of every nonnegative test function $a$ is the Haar integral of $a$, which characterizes the quotient measure (use a measurable section for the discrete subgroup as above). Therefore for the integrable function $F_x$ we have the identity
+\begin{equation}\label{b3-neg-stages}
+ \int_{\Gamma_x\backslash G}F_x(h)dh
+ =\int_G b(h)\int_{\Gamma_x\backslash S}F_x(kh)\,dk\,dh .
+\end{equation}
+The same identity for $|F_x|$ proves integrability of the inner function for $b(h)dh$-almost every $h$. By Lemma~\ref{b3-neg-345} right translation by every $c\in C$ preserves left Haar on $S$; since it commutes with the left action of $\Gamma_x$, it also preserves the induced counting quotient measure. This last assertion follows directly from the quotient integration formula applied to the right-translated periodization. For almost every $h$ as above, Tonelli shows that $F_x(kch)$ is absolutely integrable over $(\Gamma_x\backslash S)\times C$, with total integral of the absolute value equal to $\int_{\Gamma_x\backslash S}|F_x(kh)|dk$. Fubini and right invariance therefore give
+\[
+ \int_{\Gamma_x\backslash S}F_x(kh)dk
+ =\int_{\Gamma_x\backslash S}\int_C F_x(kch)\,d\kappa(c)dk=0.
+\]
+Substitute this into \eqref{b3-neg-stages} and then \eqref{b3-neg-unfold}. The coefficient vanishes. In particular neither the quotient-in-stages argument nor the compact averaging requires global unimodularity of $S$ or compactness of the full rational quotient.
+\end{proof}

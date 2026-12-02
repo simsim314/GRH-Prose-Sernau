@@ -1,0 +1,1651 @@
+\paperheading{A2}{Cyclotomic CM fields, places and Weil data}{A}
+
+\section{Mathematical role and setting}
+
+Fix natural numbers $q_0,d$ with $18480\mid q_0$, $d$ prime, $q_0\mid2(d+1)$ and $q_0\nmid d+1$. Section 4.1 proves the equivalent positive-modulus formulation $q_0>0$, $d\equiv q_0/2-1\pmod{q_0}$. Put $K=\mathbb Q(\sqrt{-d})$. The construction adjoins a primitive root of unity of order $q_1=q_0\,3l_0(s)2^s$ to $K$, where $l_0(s)=3^{\lfloor\log_3 s\rfloor+4}$ for $s\ge1$, and $l_0(0)=81$. The infinite places of $E=K(\zeta_{q_1})$ are identified using embeddings extending the fixed embedding of $K$. Their group structure will make the partner rule for derivatives and the prime-sum count compatible.
+
+A finite idele is prescribed from the relative different at places dividing the chosen element of $K$; the Weil datum uses the imaginary element $-1/\sqrt{-d}$ and the splitting character. The vacuum root is a root of the inverse finite character value. Its conjugate absolute values set the global archimedean scale.
+
+\section{Principal statements}
+
+\textit{The following are the principal conclusions. Sections 4.1--4.10 establish the construction and the identities in full at the stated mathematical scope, using the cited classical field and reciprocity theorems.}
+
+\begin{theorem}[Vacuum root normalization]
+For the above fixed parameters, every tower exponent $s\ge0$, and every automorphism $\sigma$ of $\mathbb C$ over $K$, the vacuum root $s_0$ associated to the prescribed Weil datum of $E$ satisfies
+\[ |\sigma(s_0)|^2=\frac{\operatorname{rd}(E)}{\sqrt d},\qquad \operatorname{rd}(E)=|\operatorname{disc}(E)|^{1/[E:\mathbb Q]}. \]
+\end{theorem}
+For a rational prime $p\equiv1\pmod{q_1d}$, the finite places above $p$ have residue cardinality $p$. A chosen integer $a\in\mathcal O_E$ with $a\bar a=pc$, $c$ a positive integer coprime to $p$, selects one place of each conjugate pair above $p$.
+
+\clearpage
+
+\section{Structure of the argument}
+
+Establish the disjointness and conductor calculation for the fields; identify embeddings over $K$ with the cyclotomic automorphisms and keep the complex conjugation action separate.
+
+Read the local different and prime decomposition from the cyclotomic polynomial and from Frobenius. At split primes the valuations of $a\bar a$ force the two complementary valuations to sum to one.
+
+Construct the finite idele using the relative different generator and the designated primes. The finite character transformation determines the vacuum root up to the prescribed power; calculate its modulus through the product of local absolute values. Identify that product with the discriminant normalization.
+
+\section{Detailed mathematical reconstruction}
+
+\subsection{Parameter arithmetic}\label{a2:u1}
+\begin{theorem}[Parameter and conductor arithmetic]\label{a2:F80}\label{a2:F85}
+Let $q_0,d\in\mathbb N$, with $18480\mid q_0$, $d$ prime, $q_0\mid2(d+1)$ and $q_0\nmid d+1$. For each $s\in\mathbb N$ define $L(s)=\lfloor\log_3 s\rfloor$ for $s\ge1$ and $L(0)=0$, and put
+\[
+ l_0=3^{L(s)+4},\quad T_s=3^{L(s)+5}2^s,\quad
+ q_1=q_0 T_s,\qquad q_2=(q_0d)^{s+6}.
+\]
+Write $\chi_K(n)=(n/d)$ for the quadratic character. Then $q_0>0$, $d\equiv7\pmod8$, and the following identities and estimates hold:
+\begin{align*}
+ &2\mid q_0,\quad 3\mid q_0,\quad 64<d,\\
+ &27s<l_0,\qquad l_0\le81s\quad(s\ge1),\qquad T_s=3l_0 2^s,\\
+ &p\mid q_1,\ p\text{ prime}\quad\Longrightarrow\quad p\mid(d+1)/4,\quad\chi_K(p)=1,\\
+ &p\text{ prime},\ \chi_K(p)\ne1\quad\Longrightarrow\quad p\ge13,\\
+ &\gcd(q_1,d)=1,\qquad q_1d\mid q_2,\qquad 2^{s+1}\mid q_1,\\
+ &d^n\not\equiv-1\pmod{q_0}\qquad(n\in\mathbb N).
+\end{align*}
+\end{theorem}
+\begin{proof}
+\textbf{The parameter conditions.} Since $2(d+1)>0$ and $q_0$ divides it, $q_0>0$. Put $Q=q_0/2$. Since $18480=16\cdot3\cdot5\cdot7\cdot11$, $Q$ is divisible by 8. The two divisibility conditions give $d+1=Qt$ for a positive odd integer $t$. Consequently
+\[
+ d\equiv Q-1\pmod{q_0},\qquad d\equiv-1\pmod8,
+ \qquad d\ge Q-1\ge9239>64.
+\]
+\label{a2:F112}\label{a2:F114}\label{a2:F136}In particular $2$ and $3$ divide $q_0$.
+
+\textbf{Tower bounds, including level zero.}\label{a2:F92}\label{a2:F97}\label{a2:F106} If $s\ge1$, the definition of the integer logarithm gives $3^{L(s)}\le s<3^{L(s)+1}$. Multiplying the second inequality by 27 and the first by 81 yields the asserted lower and upper bounds. At zero, $l_0=81$, so the strict lower bound still holds; no upper bound at zero is asserted. Separating one factor of 3 gives $T_s=3l_0 2^s$.
+
+\textbf{Prime support.}\label{a2:F119} Every prime divisor $p$ of $q_1=q_0T_s$ divides $q_0$: all additional factors are powers of 2 or 3, already in $q_0$. If $p$ is odd, $p\mid2(d+1)$ implies $p\mid d+1$. Since $4\mid d+1$ and $p$ is coprime to 4, $p\mid(d+1)/4$. For $p=2$, the same conclusion follows from $8\mid d+1$. In particular $4p\mid d+1$ in both cases.
+
+\textbf{Quadratic character.}\label{a2:F144} For odd $p\mid q_1$, we have $p\ne d$ since $p\mid d+1$. As $d\equiv3\pmod4$, quadratic reciprocity gives
+\[
+ \left(\frac p d\right)=(-1)^{(p-1)/2}\left(\frac d p\right)
+ =\left(\frac{-d}{p}\right)=1.
+\]
+The final equality uses $-d\equiv1\pmod p$. We use the reciprocity law and Euler criterion in Sutherland, \emph{18.782 Introduction to Arithmetic Geometry}, Lecture 3, \S3.1, Theorem 3.1 and the preceding paragraph (MIT, 2013, p.~1).
+
+For $p=2$, write $d=8k+7$ and $h=(d-1)/2=4k+3$. The residues $2j$ for $1\le j\le h$ have distinct representatives up to sign in $\{1,\ldots,h\}$: equality up to sign forces $j\equiv\pm j'\pmod d$, and the negative case is impossible in this range. Hence these representatives exhaust that set. The number whose least positive residue exceeds $d/2$ is $h-\lfloor d/4\rfloor=2k+2$, which is even. Multiplying the signed congruences and cancelling $h!$ modulo the prime $d$ gives $2^h\equiv1\pmod d$. Euler's criterion gives $(2/d)=1$. This proves the character assertion for every prime dividing $q_1$.
+
+\label{a2:F162}\label{a2:F188}The primes below 13 are $2,3,5,7,11$, all dividing $18480$. Thus any prime at which the character is not 1 is at least 13. If $d\mid q_1$, the same assertion would give $(d/d)=1$, whereas $(d/d)=0$. Since $d$ is prime, this proves $\gcd(q_1,d)=1$.
+
+\textbf{Auxiliary modulus.}\label{a2:F181}\label{a2:F393} We have $L(s)\le s$ for all $s$ (for $s>0$, use $3^{L(s)}\le s$ and $3^j\ge j+1$; at zero use the definition). Thus $T_s\mid6^{s+5}$. Since $6\mid q_0d$, we obtain $q_1d=q_0dT_s\mid(q_0d)^{s+6}=q_2$. The factor $2^s$ in $T_s$ and $2\mid q_0$ give the stated power of two.
+
+\textbf{Exclusion of the class $-1$.}\label{a2:F436} Since $Q$ is even, $Q^2$ is divisible by $2Q=q_0$. Thus $d^2\equiv(Q-1)^2\equiv1\pmod{q_0}$. Every nonnegative power of $d$ is congruent to either 1 or $d$; the former is not $-1$ because $q_0>2$, and the latter is not $-1$ by $q_0\nmid d+1$. This completes the proof.
+\end{proof}
+The character calculation supplies the coprimality needed to identify the cyclotomic field over $K$. The next section uses this coprimality to construct the field. The finite-place and Weil-data assertions are established separately below.
+
+\subsection{Field and CM-type identification}\label{a2:u2}
+\begin{theorem}[The prescribed cyclotomic number field]\label{a2:F195}
+Under the hypotheses of Section~4.1, for each natural number $s\ge0$ set $n=q_1=q_0T_s$, $D=i\sqrt d$ and $K=\mathbb Q(D)\subset\mathbb C$. Let $E$ be a splitting field of $\Phi_n(X)$ over this specified field $K$. Then $E$ is a number field equipped with its structural inclusion of $K$. It contains a primitive $n$-th root of unity, and for every such root $\zeta\in E$,
+\[
+ E=K[\zeta]=K(\zeta)=K\bigl(\{x\in E:x^n=1\}\bigr).
+\]
+It is a splitting field of $X^n-1$ as well. In particular this is the cyclotomic extension of the prescribed level over the actual $K$, without yet asserting the degree $[E:K]=\varphi(n)$.
+\end{theorem}
+\begin{proof}
+Section~4.1 gives $q_0>0$, and $T_s$ is a product of positive powers of $2$ and $3$ (allowing the exponent zero), so $n>0$ for every $s\ge0$. Since $d$ is prime, $d>0$. The element $D$ satisfies $D^2=-d$; thus $K$ is finite over $\mathbb Q$ and has characteristic zero. Indeed $D$ is nonreal, so its quadratic minimal polynomial over $\mathbb Q$ is $X^2+d$.
+
+The primitive-root and generation assertions are precisely the characteristic-not-dividing-$n$ case of Milne, \emph{Fields and Galois Theory} (v5.10), Proposition~5.8(a)--(b), pp.~64--65, and the root-factor description on p.~65. The characteristic-zero and positive-level conditions have just been checked. In particular $E=K[\zeta]=K(\zeta)$ is finite over $K$ and hence over $\mathbb Q$; all $n$-th roots lie in this field. In a complex realization the field generated by $K$ and a primitive $n$-th root is a splitting field of the same polynomial. By Corollary~2.13, p.~30, it is $K$-isomorphic to the prescribed splitting field. We fix such a realization when needed; no canonical choice of root or additional irreducibility is assumed.
+\end{proof}
+
+\begin{theorem}[Cyclotomic irreducibility over the specified quadratic field]\label{a2:F211}
+Under exactly the hypotheses of Section~4.1, for every $s\in\mathbb N$ including zero, put $n=q_1=q_0T_s$ and $K=\mathbb Q(i\sqrt d)\subset\mathbb C$. Then $\Phi_n(X)$ is irreducible in $K[X]$. For the prescribed field of the preceding theorem this implies
+\[
+ [E:K]=\varphi(n),\qquad [E:\mathbb Q]=2\varphi(n).
+\]
+\end{theorem}
+\begin{proof}
+By the preceding parameter theorem, $d$ is an odd prime, $d\equiv3\pmod4$, and $\gcd(n,d)=1$. Let $M=\mathbb Q(\eta)$, with $\eta$ any primitive $d$-th root in $\mathbb C$. The quadratic Gauss sum
+\[
+ T=\sum_{a=1}^{d-1}\left(\frac a d\right)\eta^a
+ \quad\text{satisfies}\quad T^2=(-1)^{(d-1)/2}d=-d.
+\]
+This uses the precise square formula in K. Conrad, \href{https://ctnt-summer-math.media.uconn.edu/wp-content/uploads/sites/1632/2024/06/CTNT-background-on-QR.pdf#page=7}{\emph{Background on Quadratic Reciprocity (CTNT 2024)}, Lemma 4.3, pp.~7--8}; its hypothesis is an odd prime and any nontrivial $d$-th root. Thus $T=\pm D$ and $K$ embeds into $M$ (indeed $K\subset M$ in this realization). The embedding may send the specified radical to either square root; irreducibility below holds for either embedding.
+
+Choose a primitive $n$-th root $z$ in $\mathbb C$ and put $L=M(z)$. Because $n$ and $d$ are coprime, $\eta z$ has order $nd$. To see this, if $(\eta z)^k=1$, then $\eta^k=z^{-k}$ has order dividing both $n$ and $d$, hence is 1, and $nd\mid k$. Conversely $(\eta z)^{nd}=1$. Powers of $\eta z$ recover both $\eta$ and $z$: raising to $n$ and $d$, respectively, and using inverses of those exponents modulo $d$ and $n$ gives the two generators. Consequently $L=\mathbb Q(\eta z)$. By the cyclotomic degree theorem over $\mathbb Q$,
+\[
+ [M:\mathbb Q]=\varphi(d),\qquad [L:\mathbb Q]=\varphi(nd)=\varphi(n)\varphi(d).
+\]
+The last equality is the Chinese remainder theorem on unit groups, valid by the established coprimality. The tower law now gives $[L:M]=\varphi(n)$. The minimal polynomial of $z$ over $M$ divides the monic $\Phi_n$ and has its full degree; thus it equals $\Phi_n$. In particular $\Phi_n$ is irreducible in $M[X]$, hence over $K$ since any factorization over $K$ would map to one over $M$. In this argument only cyclotomic irreducibility over $\mathbb Q$ is imported, not the assertion over $K$ that we are proving. The imported results are Milne, \href{https://www.jmilne.org/math/CourseNotes/FT.pdf#page=65}{\emph{Fields and Galois Theory} (v5.10, 2022), Lemma 5.9 and Theorem 5.10, pp.~65--66}, applied in characteristic zero with positive orders $d,n,nd$. Irreducibility over $K$ then yields $[E:K]=\varphi(n)$, and $D^2=-d$ with $D$ nonreal gives $[K:\mathbb Q]=2$.
+\end{proof}
+
+\begin{theorem}[Embedding in the prescribed cyclotomic field]\label{a2:F236}
+Retain the hypotheses of Section~4.1, and let $s\in\mathbb N$, $n=q_1$, $D=i\sqrt d$, $K=\mathbb Q(D)$ and $E$ be the prescribed splitting field of $\Phi_n$ over $K$. Let $L=\mathbb Q(\xi)$ be the cyclotomic field of order $nd$, with its chosen primitive root $\xi$. Put
+\[
+ \eta=\xi^n,\qquad u=\xi^d,\qquad
+ T_\eta=\sum_{a=1}^{d-1}\left(\frac a d\right)\eta^a.
+\]
+There is a $\mathbb Q$-embedding $\iota:E\hookrightarrow L$ whose restriction to the structural copy of $K$ is the embedding $\kappa:K\hookrightarrow L$ given by $\kappa(D)=T_\eta$. In particular, for the chosen primitive $n$-th root $\zeta$ of $E$, $\iota(\zeta)$ has order $n$. The extension $\iota$ is chosen; its value on $\zeta$ is not prescribed to be $u$.
+\end{theorem}
+\begin{proof}
+The parameter theorem gives $n>0$ also at $s=0$, $d$ an odd prime, and $d\equiv3\pmod4$. Both $K$ and $L$ are fields of characteristic zero. The construction of the cyclotomic field at order $nd$ is legitimate by the same splitting-field argument as in the preceding field-construction theorem, with base $\mathbb Q$ in place of $K$.
+
+\textbf{The two roots have precisely the required orders.} For any positive integer $r$, $\eta^r=1$ if and only if $nd\mid nr$, which is equivalent to $d\mid r$ by cancellation of the positive integer $n$. Likewise $u^r=1$ if and only if $nd\mid dr$, equivalently $n\mid r$. Thus $\eta$ has order $d$ and $u$ has order $n$. This uses only positivity, not a choice of compatible complex embeddings or an additional splitting hypothesis.
+
+\textbf{The base-field embedding.} The quadratic Gauss-sum square formula already used in the irreducibility proof gives $T_\eta^2=(-1)^{(d-1)/2}d=-d$. It applies because $d$ is odd prime and $\eta$ has order $d$; the formula in Conrad, \href{https://ctnt-summer-math.media.uconn.edu/wp-content/uploads/sites/1632/2024/06/CTNT-background-on-QR.pdf#page=7}{Lemma~4.3, pp.~7--8}, holds for every nontrivial $d$-th root. To apply it to the algebraic target field, one may embed $L$ in $\mathbb C$ and use injectivity to read the polynomial identity back in $L$: $L$ is generated by the roots of $\Phi_{nd}$, which splits in $\mathbb C$, so Milne, Proposition~2.12 (pp.~29--30), supplies this embedding. Since the minimal polynomial of $D$ over $\mathbb Q$ is $X^2+d$, the evaluation $X\mapsto T_\eta$ induces the unital homomorphism
+\[
+ K\simeq\mathbb Q[X]/(X^2+d)\longrightarrow L,
+ \qquad D\longmapsto T_\eta.
+\]
+Its kernel is zero because the source is a field and $1$ maps to $1$. This is the specified $\kappa$, not an arbitrary identification of two quadratic fields. Regard $L$ as a field over $K$ via $\kappa$.
+
+\textbf{Extension to the prescribed splitting field.} The primitive root $u$ generates all $n$-th roots: its $n$ powers are distinct and exhaust the roots of $X^n-1$. The cyclotomic polynomial has integral coefficients, so applying $\kappa$ to its coefficients does not change them. By its root factorization (Milne, \emph{Fields and Galois Theory}, v5.10, \href{https://www.jmilne.org/math/CourseNotes/FT.pdf#page=65}{Proposition~5.8 and p.~65}), in $L[X]$ one has
+\[
+ \kappa_*(\Phi_n)(X)=\Phi_n(X)
+ =\prod_{\substack{0\le a<n\\\gcd(a,n)=1}}(X-u^a).
+\]
+Hence $L$ with this $K$-structure splits the defining polynomial of $E$. The field $E$ is generated over the actual $K$ by its roots, as proved in the field-construction theorem. The extension theorem for homomorphisms of algebraic extensions (Milne, \href{https://www.jmilne.org/math/CourseNotes/FT.pdf#page=29}{Proposition~2.12, pp.~29--30}) therefore supplies a unital $K$-homomorphism $E\to L$ for this structure. In concrete terms, it extends $\kappa$. This theorem does not require irreducibility, although irreducibility has already been established in the preceding theorem. Equivalently, that preceding result allows the map to be constructed by evaluation on the quotient $K[X]/(\Phi_n)$ at any root of $\kappa_*(\Phi_n)$.
+
+The homomorphism is injective since $E$ is a field. It fixes $\mathbb Q$ because $\kappa$ fixes $\mathbb Q$. For every $r>0$, $\iota(\zeta)^r=1$ if and only if $\zeta^r=1$, by injectivity, so the image of $\zeta$ is primitive of order $n$. We choose an extension given by the splitting-field theorem, without identifying its particular value on $\zeta$. All asserted properties follow.
+\end{proof}
+
+\begin{theorem}[Abelian Galois extension of the rational field]\label{a2:F244}
+Under the hypotheses of Section~4.1, for every $s\in\mathbb N$ the prescribed field $E=K(\zeta)$ of level $n=q_1$ is a finite Galois extension of $\mathbb Q$, and its Galois group is abelian.
+\end{theorem}
+\begin{proof}
+Use the embedding $\iota:E\hookrightarrow L$ established in the preceding theorem, where $L=\mathbb Q(\xi)$ and $\xi$ is primitive of order $N=nd$. The parameter arithmetic gives $n,d>0$, hence $N>0$. In characteristic zero, the polynomial $X^N-1$ is separable: its derivative is $NX^{N-1}$, which cannot vanish at a root. The $N$ distinct powers of $\xi$ exhaust its roots, and they generate $L$ over $\mathbb Q$. Thus $L$ is the finite splitting field of that separable polynomial.
+
+Each $g\in\operatorname{Gal}(L/\mathbb Q)$ sends $\xi$ to a root of the same multiplicative order, so $g(\xi)=\xi^{a_g}$ for a unique class $a_g\in(\mathbb Z/N\mathbb Z)^\times$. Since $\xi$ generates $L$, the map $g\mapsto a_g$ is injective. For $g,h$ in the group, $(gh)(\xi)=g(\xi^{a_h})=\xi^{a_ga_h}$, so this map is a homomorphism. Its target is abelian. Consequently $L/\mathbb Q$ is finite abelian Galois. This is also the characteristic-zero specialization of Milne, \emph{Fields and Galois Theory}, v5.10, \href{https://www.jmilne.org/math/CourseNotes/FT.pdf#page=64}{Proposition~5.8(c), pp.~64--65}. No surjectivity of the exponent homomorphism is needed.
+
+Put $E'=\iota(E)\subseteq L$ and $H=\operatorname{Gal}(L/E')$. The homomorphism $\iota$ fixes $\mathbb Q$, so $E'$ is an intermediate field over $\mathbb Q$. By the fundamental theorem of Galois theory, $E'=L^H$; since the ambient Galois group is abelian, $H$ is normal. The same theorem gives
+\[
+ E'/\mathbb Q\ \text{Galois},\qquad
+ \operatorname{Gal}(E'/\mathbb Q)\cong
+ \operatorname{Gal}(L/\mathbb Q)/H.
+\]
+Here we use Milne, \href{https://www.jmilne.org/math/CourseNotes/FT.pdf#page=39}{Theorem~3.17(d), p.~39}; its finite Galois and intermediate-field hypotheses were just established. The quotient is abelian. Finally the $\mathbb Q$-isomorphism $\iota:E\to E'$ transports both normality and separability, and induces the group isomorphism $\tau\mapsto\iota^{-1}\circ\tau\circ\iota$ from $\operatorname{Gal}(E'/\mathbb Q)$ to $\operatorname{Gal}(E/\mathbb Q)$. This proves the assertion for the original field, not just its image. No assertion about the subsequent identification of its infinite places or about a choice of embedding of $E$ over $K$ is required.
+\end{proof}
+
+\begin{theorem}[Abelian Galois extension over the quadratic field]\label{a2:F246}
+The prescribed extension $E/K$ is finite Galois and its Galois group is abelian.
+\end{theorem}
+\begin{proof}
+The structural inclusion identifies $K$ with an intermediate field in the finite Galois extension $E/\mathbb Q$ proved above. In a finite Galois extension, the upper extension over any intermediate field is Galois (Milne, \emph{Fields and Galois Theory}, v5.10, Corollary~3.13, p.~38 and Theorem~3.17, p.~39). Its group is the subgroup of $\operatorname{Gal}(E/\mathbb Q)$ fixing every element of $K$. Every subgroup of an abelian group is abelian. Both finiteness and the original inclusion of $K$ are retained.
+\end{proof}
+
+\begin{theorem}[Total complexity and conjugation]\label{a2:F248}
+The number field $E$ is totally complex. It is a CM field, with a single involution $c$ such that $\phi(c(x))=\overline{\phi(x)}$ for every complex embedding $\phi$ of $E$ and every $x\in E$.
+\end{theorem}
+\begin{proof}
+Every embedding sends $D=i\sqrt d$ to $D$ or $-D$, neither real, since $D^2=-d$ and $d>0$. Thus no embedding of $E$ is real. Fix a complex realization $j:E\hookrightarrow\mathbb C$. Normality over $\mathbb Q$ makes its image stable under conjugation, which defines an automorphism $c=j^{-1}\circ\mathrm{conj}\circ j$ of $E$. It has order two because it negates $D$. Every other complex embedding has the form $j\circ g$ for a rational automorphism $g$ of $E$: the two images are the same by normality, and $j^{-1}\circ\phi$ is the requisite automorphism. Since $E/\mathbb Q$ is abelian, this involution acts as complex conjugation at every complex embedding. Indeed $gc=cg$, so $\overline{\phi(x)}=\phi(c(x))$. Put $E^+=E^{\langle c\rangle}$. Every embedding of $E^+$ in $\mathbb C$ extends to $E$ by the extension theorem (Milne, Proposition~2.12, pp.~29--30, since the target is algebraically closed); on $E^+$ the displayed conjugation identity then makes its image real. Hence $E^+$ is totally real. The fixed-field degree theorem gives $[E:E^+]=2$. This proves the CM property and the claimed common involution.
+\end{proof}
+
+\begin{theorem}[The unique representative of an infinite place]\label{a2:F253}
+Every infinite place of $E$ has exactly one representative that extends the specified inclusion $K\hookrightarrow\mathbb C$. In particular two embeddings over $K$ that induce the same infinite place are equal.
+\end{theorem}
+\begin{proof}
+An infinite place of a number field corresponds to one real embedding or a pair of conjugate nonreal embeddings (Milne, \emph{Algebraic Number Theory}, v3.08, Theorem~7.14(c), p.~111). The first possibility is excluded by total complexity. Put $t_d=D$ and let $\Phi$ be the set of embeddings taking $t_d$ to $i\sqrt d$. Each embedding sends $t_d$ to one of $\pm i\sqrt d$, and exactly one member of each conjugate pair belongs to $\Phi$. Since $K=\mathbb Q(t_d)$, membership in $\Phi$ is exactly the condition of extending the fixed inclusion of $K$. The two embeddings in the pair are distinct because their values at $D$ differ. This gives both existence and uniqueness at every place.
+\end{proof}
+
+\begin{theorem}[The group of infinite places]\label{a2:F264}
+Fix once and for all an embedding $\phi_1:E\hookrightarrow\mathbb C$ over the specified $K$, and write $G$ for the set of infinite places. There is a commutative group law on $G$ with identity the place of $\phi_1$. There are isomorphisms
+\[
+ G\xrightarrow{\sim}\operatorname{Gal}(E/K)
+   \xrightarrow{\sim}(\mathbb Z/n\mathbb Z)^\times,
+ \qquad v\longmapsto\sigma_v\longmapsto a_v.
+\]
+The first is the inverse of $\sigma\mapsto[\phi_1\circ\sigma]$, where brackets here denote the place induced by an embedding. For the second, $a_v$ is the exponent class of the action on the chosen primitive $n$-th root $\zeta$.
+\end{theorem}
+\begin{proof}
+A $K$-embedding $\phi_1$ exists by the extension theorem into $\mathbb C$. Every embedding over $K$ has image $\phi_1(E)$ since $E/K$ is normal; composing with $\phi_1^{-1}$ gives a unique element of $\operatorname{Gal}(E/K)$. The preceding unique-representative result therefore proves that the displayed map onto places is bijective. Transport multiplication through this bijection. Its inverse $v\mapsto\sigma_v$ is a group isomorphism, and the group law is commutative by the relative Galois theorem. This uses composition with $\sigma$, not with $\sigma^{-1}$, to name a place.
+
+Choose $\zeta$ from the primitive $n$-th roots in the prescribed field, as in its defining cyclotomic construction. Every $K$-automorphism sends the generator $\zeta$ to a primitive root $\zeta^a$ with a unique $a$ modulo $n$ coprime to $n$. This gives an injective homomorphism into the unit group: uniqueness uses $E=K(\zeta)$, and the exponent of a composite is the product of the exponents. Conversely every such $\zeta^a$ has minimal polynomial $\Phi_n$ over $K$ by irreducibility, so evaluation induces a $K$-isomorphism from $K(\zeta)$ to $K(\zeta^a)$. Since $a$ is invertible modulo $n$, the latter field contains $\zeta$, and is $E$ itself. Thus every unit class occurs. The resulting isomorphism is precisely the cyclotomic exponent isomorphism used to label $G$ (cf. Milne, \emph{Fields and Galois Theory}, Lemma~5.9, p.~65).
+\end{proof}
+
+\begin{theorem}[Compatible representatives of the CM type]\label{a2:F300}
+For each $v\in G$, the embedding $\phi_v=\phi_1\circ\sigma_v$ induces the place $v$. These embeddings form a CM type of $E$.
+\end{theorem}
+\begin{proof}
+By the inverse-bijection definition of $\sigma_v$, the place of $\phi_1\circ\sigma_v$ is $v$. Thus this construction chooses one embedding for every infinite place, equivalently one from every conjugate pair in the totally complex field. It is a CM type. The same $\phi_1$ is used throughout; at the identity it gives the original embedding because $\sigma_1$ is the identity.
+\end{proof}
+
+\begin{theorem}[Restriction to the fixed quadratic field]\label{a2:F307}
+For every $v\in G$ and $x\in K$, $\phi_v(x)=x$ in $\mathbb C$, where the argument $x$ is included in $E$ via the structural map.
+\end{theorem}
+\begin{proof}
+By construction $\sigma_v$ fixes the structural copy of $K$ pointwise, and $\phi_1$ is over the specified inclusion of $K$. Their composite therefore sends the image of $x$ to $x$. This is the asserted equality for every place with no conjugation or change of base embedding.
+\end{proof}
+
+\subsection{Place arithmetic, roots of unity and norms}\label{a2:u3}
+Retain the parameters of Section~4.1 and the group $G$, embeddings $\phi_v$ and automorphisms $\sigma_v$ of Section~4.2. We write $n=q_1$, and keep the cyclotomic exponent isomorphism $a:G\to(\mathbb Z/n\mathbb Z)^\times$ fixed. The notation $\Phi_N$ in the next two results denotes the cyclotomic polynomial, not the set of CM embeddings.
+
+\begin{theorem}[Cyclotomic substitution]\label{a2:F335}
+Let $p$ be prime, $N,k\in\mathbb N$ with $p\mid N$, and $R$ any commutative ring with identity. With the convention $\Phi_0=1$, the polynomial identity in $R[X]$ is
+\[
+ \Phi_N(X^{p^k})=\Phi_{Np^k}(X).
+\]
+\end{theorem}
+\begin{proof}
+For $N=0$ both polynomials are 1. For positive $M$ divisible by $p$, first work over $\mathbb C$. If $z^p$ is primitive of order $M$, then $z^{pM}=1$. Write $t$ for the order of $z$. The order of $z^p$ is $t/\gcd(t,p)$: the condition $(z^p)^j=1$ is exactly $t\mid pj$. Since $p\mid M$, $p$ must divide $t$, and then $t=pM$. Conversely if $t=pM$ then $z^p$ has order $M$. Hence the roots of $\Phi_M(X^p)$ are precisely the primitive $pM$-th roots. Each is simple, since the primitive roots of $\Phi_M$ are distinct, $z\ne0$, and the derivative of $X^p$ at $z$ is nonzero. Both polynomials are monic, so $\Phi_M(X^p)=\Phi_{Mp}(X)$. This equality holds in $\mathbb Z[X]$ by injectivity of the coefficient map to $\mathbb C[X]$. Reduction of the integral coefficients to $R$ preserves it, even in positive characteristic. For $k=0$ the assertion is immediate. If it holds for $k$, substitute $X^p$ for $X$; as $p\mid Np^k$, the one-step identity at $M=Np^k$ proves the assertion for $k+1$. This handles all $k$ and all the indicated coefficient rings.
+\end{proof}
+
+\begin{theorem}[Substitution along the prescribed tower]\label{a2:F345}
+For every $s\ge0$, $\Phi_{q_0}(X^{T_s})=\Phi_{q_1}(X)$ in $\mathbb C[X]$.
+\end{theorem}
+\begin{proof}
+Put $b=L(s)+5$, so $T_s=3^b2^s$. First apply cyclotomic substitution with $p=2$, $N=q_0$, $k=s$, permitted by $2\mid q_0$. Then apply it with $p=3$, $N=q_0 2^s$, $k=b$, permitted by $3\mid q_0$. The composite substitution gives $\Phi_{q_0}(X^{2^s3^b})=\Phi_{q_0 2^s3^b}(X)$, exactly the assertion, including $s=0$.
+\end{proof}
+
+\begin{theorem}[Number of infinite places]\label{a2:F353}
+Writing $f=\#G$, one has $f=T_s\varphi(q_0)$.
+\end{theorem}
+\begin{proof}
+The fixed place-group isomorphism gives $f=\varphi(q_1)$. By the tower substitution identity, degrees of the two monic complex polynomials satisfy $\deg\Phi_{q_1}=T_s\deg\Phi_{q_0}$. Here $q_0>0$ and $T_s>0$, so both cyclotomic degrees have their usual value $\varphi$ of the index. Thus $\varphi(q_1)=T_s\varphi(q_0)$, as required.
+\end{proof}
+
+For every positive divisor $m$ of $n$, write $r_m:G\to(\mathbb Z/m\mathbb Z)^\times$ for reduction modulo $m$ of the exponent class $a_v$. This is a homomorphism, since reduction of a unit remains a unit (including the trivial group at $m=1$).
+\begin{theorem}[The kernel of reduction to the base modulus]\label{a2:F362}
+Exactly $T_s$ elements $v\in G$ satisfy $r_{q_0}(v)=1$.
+\end{theorem}
+\begin{proof}
+The reduction homomorphism on units is surjective here: any unit class modulo $q_0$ has a representative coprime to $q_0$, which is also coprime to $n=q_1$ because the two moduli have exactly the same prime divisors. The first isomorphism theorem gives the index of the kernel as $\varphi(q_0)$. Since this is positive, the preceding cardinality theorem yields $\#\ker r_{q_0}=f/\varphi(q_0)=T_s$.
+\end{proof}
+
+\begin{theorem}[The chosen primitive generator]\label{a2:F371}
+The selected root $\zeta$ has multiplicative order exactly $n$.
+\end{theorem}
+\begin{proof}
+In the prescribed cyclotomic extension, $\zeta$ is chosen from the primitive $n$-th roots, whose nonempty set was established in the construction of $E$. Each is a root of $X^n-1$ and no polynomial $X^j-1$ with $0<j<n$, by the characteristic-zero cyclotomic root description. The selected root therefore has exactly that order.
+\end{proof}
+
+\begin{theorem}[Composition of the representatives]\label{a2:F377}
+For all $v,v'\in G$ and $x\in E$, $\phi_{vv'}(x)=\phi_v(\sigma_{v'}(x))$.
+\end{theorem}
+\begin{proof}
+The transported group law gives $\sigma_{vv'}=\sigma_v\circ\sigma_{v'}$. Substitute this identity in $\phi_{vv'}=\phi_1\circ\sigma_{vv'}$ and use associativity of composition.
+\end{proof}
+
+\begin{theorem}[Conjugation of the root of unity]\label{a2:F381}
+The CM involution satisfies $\overline\zeta=\zeta^{-1}$.
+\end{theorem}
+\begin{proof}
+Under $\phi_1$ the primitive root is nonzero of complex modulus one, since its $n$-th power is 1 and $n>0$. Thus complex conjugation of its image is its inverse. The common involution proved in Section~4.2 represents complex conjugation under $\phi_1$, and $\phi_1$ is injective. The identity follows in $E$ itself.
+\end{proof}
+
+\begin{theorem}[Positive representative of the exponent class]\label{a2:F389}
+If $a_v^0$ is the least nonnegative representative of $a(v)$ modulo $n$, then $\sigma_v(\zeta)=\zeta^{a_v^0}$.
+\end{theorem}
+\begin{proof}
+By the exponent isomorphism of Section~4.2, $a(v)$ is the unique residue class of exponents taking $\zeta$ to $\sigma_v(\zeta)$. Exponents differing by a multiple of $n$ give the same power because $\zeta^n=1$. Taking the indicated representative proves the exact formula.
+\end{proof}
+
+\paragraph{Integer labels.} For any integer $\nu$, let $[\nu]$ denote the element of $G$ corresponding to the unit class of $\nu$ modulo $n$ if this residue is invertible, and let $[\nu]=1_G$ otherwise. This is a total naming convention, not a claim that all integers are units. The symbol $[\phi]$ used for the place induced by an embedding is distinct from this integer label.
+
+\begin{theorem}[Powers of integer labels]\label{a2:F398}
+For every $\nu\in\mathbb Z$ and $i\in\mathbb N$, $[\nu]^i=[\nu^i]$.
+\end{theorem}
+\begin{proof}
+When the residue of $\nu$ is a unit, so is each power and the identity follows from the group isomorphism. If it is not a unit and $i>0$, some prime dividing $n$ divides $\nu$, hence also $\nu^i$, so both labels are the identity. If $i=0$, both are the identity because $\nu^0=1$ (also at $\nu=0$).
+\end{proof}
+
+\begin{theorem}[Labels of integers prime to the base modulus]\label{a2:F406}
+If $\nu\in\mathbb Z$ and $\gcd(\nu,q_0)=1$, then $a([\nu])$ is the unit $\nu\bmod n$.
+\end{theorem}
+\begin{proof}
+The prime support of $n=q_0T_s$ is that of $q_0$, so the given coprimality implies $\gcd(\nu,n)=1$. The defining unit branch of the label convention applies, giving the assertion in $(\mathbb Z/n\mathbb Z)^\times$. No condition on the sign of $\nu$ is needed.
+\end{proof}
+
+\begin{theorem}[Reduction of integer labels]\label{a2:F418}
+For $\gcd(\nu,q_0)=1$ and $m\mid n$, with $m>0$, $r_m([\nu])$ has residue $\nu\bmod m$.
+\end{theorem}
+\begin{proof}
+The previous result identifies the unit at level $n$ with the residue of the actual integer $\nu$. The definition of $r_m$ reduces this residue modulo $m$. Since $m\mid n$, this is precisely $\nu\bmod m$, a unit as well. Positivity of $m$ is automatic for a natural divisor of positive $n$.
+\end{proof}
+
+\begin{theorem}[Integer exponents on the chosen root]\label{a2:F424}
+For every $\nu\in\mathbb Z$ with $\gcd(\nu,q_0)=1$, $\sigma_{[\nu]}(\zeta)=\zeta^\nu$, including negative exponents.
+\end{theorem}
+\begin{proof}
+Let $a$ be the least nonnegative representative of $\nu\bmod n$. The preceding label identity and positive-representative formula give $\sigma_{[\nu]}(\zeta)=\zeta^a$. Write $\nu=a+jn$ with $j\in\mathbb Z$. Since $\zeta$ is nonzero and $\zeta^n=1$, $\zeta^\nu=\zeta^a(\zeta^n)^j=\zeta^a$. This computation applies for every integer $j$.
+\end{proof}
+
+\begin{theorem}[The label of the negative unit]\label{a2:F458}
+For every $\nu\in\mathbb Z$, $r_{q_0}([\nu])=-1$ if and only if $\nu\equiv-1\pmod{q_0}$.
+\end{theorem}
+\begin{proof}
+If $\nu$ is a nonunit modulo $n$, the left side cannot hold: its label reduces to 1, distinct from $-1$ since $q_0>2$. In the unit case it is coprime to $q_0$ and the reduction formula makes the left side exactly the asserted congruence. Conversely the congruence makes $\nu$ coprime to $q_0$, hence to $n$, so the same reduction formula gives the left side. This includes nonunits and negative integers without replacing their label convention.
+\end{proof}
+
+\begin{theorem}[All roots of unity in the prescribed field]\label{a2:F482}
+If $y\in E^\times$ has finite multiplicative order, then $y=\zeta^k$ for some integer $0\le k<n$.
+\end{theorem}
+\begin{proof}
+We first verify the torsion bound in the actual containing field. By the accepted embedding $\iota$, $E$ embeds into $L=\mathbb Q(\xi)$ with $\xi$ primitive of order $N=nd$. This order is even. If $z\in L$ has finite positive order $m$, put $\ell=\operatorname{lcm}(N,m)$. After a complex embedding of $L$, the subgroup generated by $\xi$ and $z$ is a subgroup of the cyclic group of complex $\ell$-th roots of unity. Its order divides $\ell$ and is divisible by both $N$ and $m$, so its order is $\ell$ and it contains a primitive $\ell$-th root. Thus $L$ contains the field generated by a primitive $\ell$-th root, of rational degree $\varphi(\ell)$. It also has degree $\varphi(N)$ by the cyclotomic degree theorem over $\mathbb Q$ already used in Section~4.2.
+
+For a multiple $\ell$ of the even integer $N$, the ratio $\varphi(\ell)/\varphi(N)$ equals a product of factors $p^{e'-e}$ at primes already dividing $N$ (with exponents $e'\ge e$) and factors $p^{e'-1}(p-1)$ at new primes. This follows by counting units modulo each prime power and applying the Chinese remainder theorem. All new primes are odd because $N$ is even. Consequently every factor is at least 1, and the ratio is strictly greater than 1 if $\ell>N$. The degree inequality $\varphi(\ell)\le\varphi(N)$ therefore forces $\ell=N$, so $m\mid N$. Applied to $\iota(y)$ and using injectivity, this proves $y^{nd}=1$.
+
+If $y^n\ne1$, then $y^n$ has order $d$ since its $d$-th power is 1 and $d$ is prime. The field $E$ would contain primitive roots of coprime orders $n$ and $d$. Their product has order $nd$ by the coprime-order calculation in the irreducibility proof. Thus $[E:\mathbb Q]\ge\varphi(nd)=\varphi(n)(d-1)$. But the accepted degree theorem gives $[E:\mathbb Q]=2\varphi(n)$. Since $\varphi(n)>0$ and $d>64$, this is impossible. Therefore $y^n=1$. The $n$ distinct powers of $\zeta$ exhaust all roots of $X^n-1$, proving the required representation.
+\end{proof}
+
+\begin{theorem}[Norm of the primitive generator]\label{a2:F507}
+The relative norm satisfies $\operatorname{N}_{E/K}(\zeta)=1$.
+\end{theorem}
+\begin{proof}
+Here $n\ge18480>2$, and $\zeta$ has minimal polynomial $\Phi_n$ of degree $[E:K]$ by irreducibility. The multiplication-by-$\zeta$ operator in the power basis has characteristic polynomial $\Phi_n$ (its matrix is the companion matrix). The determinant, which is the norm, is therefore the product of the roots of $\Phi_n$. Those roots are the primitive $n$-th roots, paired with their inverses. No primitive root is fixed by inversion when $n>2$, since otherwise its order would divide 2. Each pair has product 1, giving the result.
+\end{proof}
+
+\begin{theorem}[Norm as product over the specified embeddings]\label{a2:F514}
+For every $y\in E$, including zero,
+\[
+ \prod_{v\in G}\phi_v(y)=\operatorname{N}_{E/K}(y)
+\]
+in $\mathbb C$ via the fixed inclusion of $K$.
+\end{theorem}
+\begin{proof}
+The norm is the determinant of multiplication by $y$ on the $K$-vector space $E$. Extend scalars to $\mathbb C$ using the fixed inclusion. By the power-basis identification $E=K[X]/(\Phi_n)$ and the distinct-root factorization of $\Phi_n$ in $\mathbb C[X]$, the Chinese remainder theorem identifies $E\otimes_K\mathbb C$ with the product of copies of $\mathbb C$ indexed by the $K$-embeddings. The coordinate indexed by $\phi_v$ sends $y\otimes1$ to $\phi_v(y)$. The indexing is bijective by the unique-representative theorem, not by a choice of unrelated embeddings. Multiplication by $y$ acts diagonally in the product with entries $\phi_v(y)$. Determinants commute with scalar extension, so its determinant is the indicated product. This proves the same norm identity as the product over the relative Galois automorphisms followed by $\phi_1$, and also covers $y=0$.
+\end{proof}
+
+\begin{theorem}[Translation of places by complex automorphisms]\label{a2:P47}
+For any field automorphism $\sigma$ of $\mathbb C$ fixing $K$ pointwise, put $v_\sigma=[\sigma\circ\phi_1]$, the infinite place of that embedding. Left multiplication by $v_\sigma$ is a permutation $\pi_\sigma$ of $G$.
+\end{theorem}
+\begin{proof}
+The composition is an embedding of $E$ over $K$ since $\phi_1$ extends the specified inclusion and $\sigma$ fixes it. It defines an infinite place and thus a group element. Left multiplication by that group element is bijective with inverse left multiplication by the inverse group element $(v_\sigma)^{-1}$. No continuity assumption on the field automorphism is used.
+\end{proof}
+
+\begin{theorem}[Value of the place permutation]\label{a2:P51}
+For every $v\in G$, $\pi_\sigma(v)=v_\sigma v$.
+\end{theorem}
+\begin{proof}
+This is the definition of the permutation in the preceding result, with the same place of $\sigma\circ\phi_1$ for every $v$.
+\end{proof}
+
+\begin{theorem}[Simultaneous transport of the CM embeddings]\label{a2:P56}
+For every $\sigma\in\operatorname{Aut}(\mathbb C/K)$, $v\in G$ and $x\in E$,
+\[
+ \sigma(\phi_v(x))=\phi_{\pi_\sigma(v)}(x).
+\]
+\end{theorem}
+\begin{proof}
+Both $\sigma\circ\phi_1$ and $\phi_{v_\sigma}$ are embeddings over the fixed $K$ that induce the same place $v_\sigma$. By uniqueness they are equal. Consequently
+\begin{align*}
+ \sigma(\phi_v(x))
+ &= (\sigma\circ\phi_1)(\sigma_v(x))\\
+ &= \phi_{v_\sigma}(\sigma_v(x))
+  = \phi_{v_\sigma v}(x)
+  = \phi_{\pi_\sigma(v)}(x).
+\end{align*}
+The third equality is the composition formula, and the last uses the defining permutation value. In particular the permutation works simultaneously for all elements of $E$; there is no element-dependent selection or assumption that $\sigma$ commutes with ordinary complex conjugation.
+\end{proof}
+
+The group, its reductions and its conjugate embeddings are now available for the integral and local calculations. The norm formula uses ordinary field norms; the square in the absolute norm at a complex place will be treated separately when the different is computed.
+
+\subsection{The integral basis and relative different}\label{a2:u4}
+Retain $n=q_1$, $D=i\sqrt d$, $K=\mathbb Q(D)$, $E=K(\zeta)$, and the specified CM conjugation. We distinguish divisibility of elements in $\mathcal O_E$ from divisibility of integral ideals: for nonzero integral ideals $I,J$ in a Dedekind domain, $I\mid J$ means $J\subseteq I$. For an extension of number fields $L/F$, the relative different $\mathfrak D_{L/F}$ is the inverse of the fractional ideal
+\[
+ \{x\in L:\operatorname{Tr}_{L/F}(x\mathcal O_L)\subseteq\mathcal O_F\}.
+\]
+When an ideal in a subfield is multiplied by an ideal upstairs, it is first extended to the upper ring of integers. The goal is an integral power basis over $\mathcal O_K$, with the different computed for every primitive root of the prescribed order, not just the chosen $\zeta$.
+
+\begin{theorem}[The integral root of unity]\label{a2:P87}
+The chosen primitive root $\zeta$ has an integral representative in $\mathcal O_E$ whose image in $E$ is $\zeta$.
+\end{theorem}
+\begin{proof}
+By Theorem~\ref{a2:F371}, $\zeta^n=1$. It is a root of the monic polynomial $X^n-1\in\mathbb Z[X]$, so it belongs to the ring of integers. Its representative is this very element under the inclusion $\mathcal O_E\hookrightarrow E$. We use the same notation for both.
+\end{proof}
+
+\begin{theorem}[Exact order in the integral ring]\label{a2:P89}
+The integral representative of $\zeta$ is a primitive $n$-th root in $\mathcal O_E$.
+\end{theorem}
+\begin{proof}
+The inclusion preserves multiplication and is injective. Hence a positive power of the integral representative is $1$ if and only if the corresponding power in $E$ is $1$. Its least positive such exponent is $n$, by Theorem~\ref{a2:F371}.
+\end{proof}
+
+\begin{theorem}[The quadratic integral generators]\label{a2:P102}
+The element $\beta=(1+D)/2$ lies in $\mathcal O_K$, and $2\beta-1\in\mathcal O_K$ maps to the specified radical $D=i\sqrt d$ under the inclusion into $E$. Denote their images in $\mathcal O_E$ again by $\beta,D$.
+\end{theorem}
+\begin{proof}
+The parameter assumptions give $d\equiv7\pmod8$, so $4\mid d+1$. Since the specified radical in $K$ satisfies $D^2=-d$, the element $(1+D)/2$ is a root of the monic polynomial
+\[
+ g(X)=X^2-X+(d+1)/4\in\mathbb Z[X].
+\]
+Thus it is integral. The equality $2\beta-1=D$ holds in $K$, and the inclusion of $K$ into $E$ sends algebraic integers to algebraic integers. This also identifies the integral representative with the fixed, not an independently chosen, square root.
+\end{proof}
+
+\begin{theorem}[Conjugation of the radical]\label{a2:P107}
+In $\mathcal O_E$, $\bar D=-D$.
+\end{theorem}
+\begin{proof}
+The common conjugation of $E$ restricts under every specified embedding to ordinary complex conjugation, as established in the CM-field construction. On the given image of $K$ it sends $i\sqrt d$ to $-i\sqrt d$. Injectivity of an embedding of $E$ gives the equality there, and injectivity of the integral inclusion gives it in $\mathcal O_E$.
+\end{proof}
+
+\begin{theorem}[Integral conjugate powers]\label{a2:P111}
+For every integer $h\ge0$, $\bar\zeta^{\,h}\zeta^h=1$ in $\mathcal O_E$.
+\end{theorem}
+\begin{proof}
+By Theorem~\ref{a2:F381}, conjugation sends $\zeta$ to its inverse in $E$. Both $\zeta$ and its conjugate are integral by Theorem~\ref{a2:P87}. Taking powers gives the equality in $E$, and hence in the integral ring. This includes $h=0$.
+\end{proof}
+
+\begin{theorem}[Quadratic relation in the ring of integers]\label{a2:P115}
+In $\mathcal O_E$, $D^2=-d$.
+\end{theorem}
+\begin{proof}
+This is the relation for $i\sqrt d$ in $K$, transported by the inclusions of Theorem~\ref{a2:P102}. All terms are integral, so equality in $E$ implies equality in $\mathcal O_E$.
+\end{proof}
+
+\begin{theorem}[Divisibility of the rational prime]\label{a2:P118}
+$D\mid d$ in $\mathcal O_E$.
+\end{theorem}
+\begin{proof}
+The previous relation gives $d=D(-D)$, with $-D\in\mathcal O_E$.
+\end{proof}
+
+\begin{theorem}[The quadratic different]\label{a2:P122}
+The ring of integers of $K$ is $\mathbb Z[\beta]$ and its different over $\mathbb Q$ is $(D)$ in $\mathcal O_K$. Consequently
+\[
+ \mathfrak D_{K/\mathbb Q}\mathcal O_E=D\mathcal O_E.
+\]
+\end{theorem}
+\begin{proof}
+Here $-d$ is a squarefree integer congruent to $1$ modulo $4$. Thus the quadratic integral-basis and different formulas apply, as in Conrad, \emph{The Different Ideal}, Example~4.4, p.~9. For clarity the two calculations are as follows. If $x=u+vD\in\mathcal O_K$ with $u,v\in\mathbb Q$, its trace $a=2u$ and norm $u^2+dv^2$ are integers. Therefore $d(2v)^2=4\operatorname{N}_{K/\mathbb Q}(x)-a^2$ is integral. Write $2v=b/c$ in lowest terms, $c>0$. Then $c^2\mid d$, so $c=1$ because $d$ is squarefree. We have $a^2+db^2\equiv0\pmod4$, and $d\equiv3\pmod4$ forces $a,b$ to have the same parity. Hence $x=(a-b)/2+b\beta\in\mathbb Z[\beta]$. The reverse inclusion follows from the monic polynomial for $\beta$.
+
+The minimal polynomial of $\beta$ is $g$ from Theorem~\ref{a2:P102}, since $\beta$ is nonreal and $[K:\mathbb Q]=2$. Its derivative is $2\beta-1=D$. The integral basis $1,\beta$ therefore satisfies the hypotheses of the monogenic different formula (Conrad, Theorem~4.3, p.~9). Equivalently, the trace-dual basis is $(\beta-1)/D,1/D$, since the pairings with $1,\beta$ are respectively $(1,0)$ and $(0,1)$. Its span is $D^{-1}\mathcal O_K$, whose inverse ideal is $(D)$. Extending the principal ideal along $\mathcal O_K\hookrightarrow\mathcal O_E$ gives the asserted ideal.
+\end{proof}
+
+\begin{theorem}[The product of the complementary quadratic integers]\label{a2:P127}
+In $\mathcal O_E$, $\beta(1-\beta)=(d+1)/4$, with the quotient interpreted as an integer.
+\end{theorem}
+\begin{proof}
+The product equals $(1-D^2)/4=(d+1)/4$ in $E$. The division is exact in $\mathbb Z$ since $d\equiv7\pmod8$. The two elements are integral, so the equality also holds in $\mathcal O_E$.
+\end{proof}
+
+\begin{theorem}[Trace-one generator]\label{a2:P132}
+In $\mathcal O_E$, $\bar\beta=1-\beta$.
+\end{theorem}
+\begin{proof}
+Apply Theorem~\ref{a2:P107} to $2\beta=1+D$. In the characteristic-zero field $E$ this gives $2\bar\beta=1-D=2(1-\beta)$. Cancel $2$ and use injectivity of $\mathcal O_E\hookrightarrow E$. In particular $\beta+\bar\beta=1$.
+\end{proof}
+
+\begin{theorem}[A primitive root of order $5040$]\label{a2:P138}
+$E$ contains a primitive $5040$-th root of unity, which is an algebraic integer.
+\end{theorem}
+\begin{proof}
+$5040\mid 3\cdot18480$ (the quotient is $11$), and $3\mid T_s$ for every $s\ge0$ because $T_s=3^{L(s)+5}2^s$ with $L(0)=0$. Hence $5040\mid n=q_0T_s$. The element $\zeta^{n/5040}$ has order $5040$: for any positive integer $k$, its $k$-th power equals $1$ precisely when $n\mid (n/5040)k$, equivalently $5040\mid k$. It is integral as a power of $\zeta$.
+\end{proof}
+
+\begin{theorem}[The derivative divides the cyclotomic level]\label{a2:P149}
+For every primitive $n$-th root of unity $z\in\mathcal O_E$,
+\[
+ R_z:=\Phi_n'(z)\mid n\quad\text{in }\mathcal O_E.
+\]
+\end{theorem}
+\begin{proof}
+The cyclotomic polynomial $\Phi_n$ belongs to $\mathbb Z[X]$, and $X^n-1=\Phi_n(X)Q(X)$ with $Q\in\mathbb Z[X]$, by the cyclotomic factorization. Since $\Phi_n(z)=0$, differentiating gives $nz^{n-1}=\Phi_n'(z)Q(z)$. Multiply by $z$ and use $z^n=1$ to obtain $n=R_z\,zQ(z)$. This exhibits the quotient in $\mathcal O_E$ and also shows $R_z\ne0$.
+\end{proof}
+
+\begin{theorem}[The extended cyclotomic different]\label{a2:P165}
+For every primitive $n$-th root $z\in\mathcal O_E$, put $C_z=\mathbb Q(z)\subseteq E$. Then
+\[
+ \mathfrak D_{C_z/\mathbb Q}\mathcal O_E=R_z\mathcal O_E.
+\]
+\end{theorem}
+\begin{proof}
+The field $C_z$ is a cyclotomic number field of order $n>0$. Milne, \emph{Algebraic Number Theory} (v3.08), Theorem~6.4(a)--(b), p.~99, applies to any primitive $n$-th root and gives degree $\varphi(n)$ and $\mathcal O_{C_z}=\mathbb Z[z]$. In particular $\Phi_n$ is its minimal polynomial over $\mathbb Q$. The monogenic different formula of Conrad, Theorem~4.3, p.~9, applies to this actual integral power basis. It gives $\mathfrak D_{C_z/\mathbb Q}=\Phi_n'(z)\mathcal O_{C_z}$. The derivative and evaluation are preserved by the inclusion of coefficient rings, and extension of a principal ideal gives the same generator upstairs. This proves the identity without assuming a relative integral basis for $E/K$.
+\end{proof}
+
+\begin{theorem}[Divisibility in the relative different]\label{a2:P188}
+For every primitive $n$-th root $z\in\mathcal O_E$,
+\[
+ (R_z)\mid\mathfrak D_{E/K}.
+\]
+\end{theorem}
+\begin{proof}
+By Theorems~\ref{a2:P118} and \ref{a2:P149}, $D\mid d$ and $R_z\mid n$. The parameter arithmetic gives $\gcd(d,n)=1$. A prime ideal containing both $D$ and $R_z$ would contain both $d$ and $n$, hence $1$ by a Bezout identity. Therefore the two nonzero ideals $(D),(R_z)$ in $\mathcal O_E$ are comaximal.
+
+Apply the transitivity of the different to the two towers through $K$ and $C_z$. All fields are number fields and hence the extensions are finite separable; their rings of integers are Dedekind domains, finite and torsion-free over the lower rings. By the computed extended differents,
+\begin{align*}
+ \mathfrak D_{E/\mathbb Q}
+ &=\mathfrak D_{E/K}(D)\\
+ &=\mathfrak D_{E/C_z}(R_z).
+\end{align*}
+Here we use Cohen, \emph{Advanced Topics in Computational Number Theory}, Proposition~2.3.17, p.~97, with the lower different extended to $\mathcal O_E$. In particular $(R_z)$ divides the product $\mathfrak D_{E/K}(D)$. At any prime of $\mathcal O_E$ dividing $(R_z)$, the exponent in $(D)$ is zero. Comparing exponents shows that the full exponent in $(R_z)$ is at most the exponent in $\mathfrak D_{E/K}$. This is exactly the asserted divisibility, or $\mathfrak D_{E/K}\subseteq R_z\mathcal O_E$.
+\end{proof}
+
+\begin{theorem}[The relative power basis and different]\label{a2:P206}
+For every primitive $n$-th root $z\in\mathcal O_E$, simultaneously
+\[
+ \mathfrak D_{E/K}=R_z\mathcal O_E,
+ \qquad \mathcal O_E=\mathcal O_K[z].
+\]
+\end{theorem}
+\begin{proof}
+First, $K(z)=E$ since every primitive $n$-th root generates the same cyclotomic extension of $K$. By Theorem~\ref{a2:F211}, $P(X)=\Phi_n(X)$ is irreducible over $K$, so it is the minimal polynomial of $z$ there. Set $m=\deg P$, $A=\mathcal O_K$, $B=A[z]$, $O=\mathcal O_E$. The monic relation and minimal degree make $1,z,\ldots,z^{m-1}$ an $A$-basis of $B$. This is a basis of the order, not yet of $O$.
+
+For a full $A$-lattice $M$ in $E$, write $M^\vee=\{x:\operatorname{Tr}_{E/K}(xM)\subseteq A\}$. We prove directly the relative power-basis formula
+\[
+ B^\vee=P'(z)^{-1}B=R_z^{-1}B.
+\]
+Since $P$ is separable, its roots $z_1,\ldots,z_m$ in a splitting field are distinct. For any $g\in K[X]$ of degree at most $m-1$, Lagrange interpolation and comparison of the coefficient of $X^{m-1}$ give
+\[
+ \operatorname{Tr}_{E/K}\!\left(\frac{g(z)}{P'(z)}\right)
+ =\sum_{i=1}^m\frac{g(z_i)}{P'(z_i)}
+ =[X^{m-1}]g(X).
+\]
+Indeed the polynomials $P(X)/((X-z_i)P'(z_i))$ interpolate the individual root values and have leading coefficient $1/P'(z_i)$. For products of two elements of $B$, reduce the product polynomial modulo the monic $P$; the remainder still lies in $A[X]$. Hence the bilinear form $(b,c)\mapsto\operatorname{Tr}_{E/K}(bc/R_z)$ is $A$-valued on $B\times B$. In the power basis its matrix has entries zero for indices $i+j<m-1$, entries one for $i+j=m-1$, and integral entries elsewhere (indices start at zero). Reversing the columns gives a triangular matrix with diagonal $1$, so this pairing is unimodular over $A$, even when $A$ is not a principal ideal domain. Thus a vector of $E$ pairing integrally against all of $B$ for this form belongs to $B$. This is the displayed trace-dual formula. It is the relative version of the calculation in Conrad, Theorem~3.7, pp.~6--7; we have proved the extension to the present base ring rather than assumed a relative power basis for the maximal order.
+
+Since $B\subseteq O$, taking trace duals reverses containment. Theorem~\ref{a2:P188} and inversion of nonzero fractional ideals give the opposite inclusion from the different. Combining them yields
+\[
+ R_z^{-1}O\ \subseteq\ \mathfrak D_{E/K}^{-1}
+ =O^\vee\ \subseteq\ B^\vee=R_z^{-1}B
+ \ \subseteq\ R_z^{-1}O.
+\]
+Every inclusion must be equality. Since $R_z\ne0$ by Theorem~\ref{a2:P149}, multiplication by $R_z$ gives $O=B$. Inverting the equality of fractional ideals gives $\mathfrak D_{E/K}=R_zO$. This supplies both conclusions, at the same $z$. There is no remaining conductor or maximality assumption.
+\end{proof}
+
+\begin{theorem}[Relative different for an arbitrary primitive root]\label{a2:P222}
+For every primitive $n$-th root $z\in\mathcal O_E$, $\mathfrak D_{E/K}=\Phi_n'(z)\mathcal O_E$.
+\end{theorem}
+\begin{proof}
+This is the first conclusion of Theorem~\ref{a2:P206}, under exactly the same primitive-root hypothesis.
+\end{proof}
+
+\begin{theorem}[Relative monogenicity]\label{a2:P227}
+For every primitive $n$-th root $z\in\mathcal O_E$, $\mathcal O_E=\mathcal O_K[z]$.
+\end{theorem}
+\begin{proof}
+This is the second conclusion of Theorem~\ref{a2:P206}. It does not assume that $z$ is the chosen $\zeta$.
+\end{proof}
+
+\begin{theorem}[The absolute integral basis]\label{a2:P232}
+The ring of integers of $E$ is $\mathcal O_E=\mathbb Z[\beta,\zeta]$.
+\end{theorem}
+\begin{proof}
+Theorem~\ref{a2:P89} gives the primitive integral root $\zeta$, so Theorem~\ref{a2:P227} gives $\mathcal O_E=\mathcal O_K[\zeta]$. By Theorem~\ref{a2:P122}, $\mathcal O_K=\mathbb Z[\beta]$. Substituting that equality into the first one gives the assertion, with exactly the two selected integral generators. In particular a ring homomorphism out of $\mathcal O_E$ is determined by its values on $\beta,\zeta$.
+\end{proof}
+
+\begin{theorem}[The simultaneous derivative specification]\label{a2:P243}
+For every primitive $n$-th root $z\in\mathcal O_E$, the three statements
+\[
+ \Phi_n'(z)\mid n,\qquad
+ (\Phi_n'(z))=\mathfrak D_{E/K},\qquad
+ \mathcal O_K[z]=\mathcal O_E
+\]
+hold together.
+\end{theorem}
+\begin{proof}
+Apply Theorems~\ref{a2:P149}, \ref{a2:P222} and \ref{a2:P227} to the same $z$. The equality of ideals may be read in either direction. All three proofs have the identical primitive-root hypothesis, so their conjunction requires no new choice.
+\end{proof}
+
+Set $R=R_\zeta=\Phi_n'(\zeta)$, using the integral representative of the chosen root.
+
+\begin{theorem}[Denominator of the selected derivative]\label{a2:P258}
+$R\mid n$ in $\mathcal O_E$.
+\end{theorem}
+\begin{proof}
+Apply Theorem~\ref{a2:P149} to the primitive integral root of Theorem~\ref{a2:P89}.
+\end{proof}
+
+\begin{theorem}[The selected relative different generator]\label{a2:P261}
+$\mathfrak D_{E/K}=R\mathcal O_E$.
+\end{theorem}
+\begin{proof}
+Apply Theorem~\ref{a2:P222} to the same root. This gives an equality with the specifically chosen $R$, not merely a principality statement.
+\end{proof}
+
+\begin{theorem}[Nonvanishing of the derivative]\label{a2:P266}
+$R\ne0$ in $E$.
+\end{theorem}
+\begin{proof}
+By Theorem~\ref{a2:P258}, there is $b\in\mathcal O_E$ with $Rb=n$. The natural integer $n$ is positive by the parameter construction and remains nonzero in the characteristic-zero field $E$. Thus $R$ is nonzero in $E$.
+\end{proof}
+
+\begin{theorem}[The absolute different]\label{a2:P271}
+$\mathfrak D_{E/\mathbb Q}=RD\mathcal O_E$.
+\end{theorem}
+\begin{proof}
+The different in the tower $\mathbb Q\subset K\subset E$ is the product of the relative different and the extended quadratic different, by the transitivity formula used in Theorem~\ref{a2:P188}. Substitute Theorems~\ref{a2:P261} and \ref{a2:P122} to obtain $(R)(D)=(RD)$.
+\end{proof}
+
+\begin{theorem}[An integer contained in the absolute different]\label{a2:P278}
+The rational integer $nd$ belongs to $\mathfrak D_{E/\mathbb Q}$.
+\end{theorem}
+\begin{proof}
+Write $n=Rb$ by Theorem~\ref{a2:P258}, and $d=D(-D)$ by Theorem~\ref{a2:P118}. Multiplying gives $nd=(RD)(-bD)$. The quotient is integral, and Theorem~\ref{a2:P271} identifies the ideal generated by $RD$ with the absolute different. This proves the membership.
+\end{proof}
+
+Thus the possible prime support of the different is confined to the divisors of $nd$, and the relative different has the explicit generator needed for the prescribed idele. The next calculation changes the absolute generator by a unit, without changing its ideal.
+
+\subsection{An imaginary generator of the absolute different}\label{a2:u5}
+The absolute different has already been computed, but the factor $R$ need not be real. Its individual cyclotomic factors allow a choice of unit whose multiplication makes $R$ real, while preserving the ideal and all absolute values.
+
+\begin{theorem}[Factorization of the selected derivative]\label{a2:P288}
+Let $S$ be the set of primitive $n$-th roots in $\mathcal O_E$ other than $\zeta$. Then
+\[
+ R=\prod_{a\in S}(\zeta-a).
+\]
+\end{theorem}
+\begin{proof}
+All primitive roots of order $n$ are integral and lie in $E$, since they are powers of the primitive root $\zeta$. They are distinct in characteristic zero. Thus $\Phi_n(X)=(X-\zeta)\prod_{a\in S}(X-a)$ in $\mathcal O_E[X]$. Differentiating and evaluating at $\zeta$ gives exactly the displayed product, with no extra sign or factor.
+\end{proof}
+
+\begin{theorem}[Realizing a difference by a phase unit]\label{a2:P298}
+For every primitive $n$-th root $a\in\mathcal O_E$ there is $u\in\mathcal O_E$ with
+\[
+ \bar u u=1,\qquad \overline{u(\zeta-a)}=u(\zeta-a).
+\]
+\end{theorem}
+\begin{proof}
+Write $a=\zeta^l$ with $0\le l<n$ and $\gcd(l,n)=1$. Since $2\mid n$, $l$ is odd, say $l=2e+1$ with $e\ge0$. By Theorem~\ref{a2:P138} there is a primitive $5040$-th root $\xi\in E$. Then $\iota=\xi^{1260}$ is an integral primitive fourth root, so $\iota^2=-1$ and $\bar\iota=-\iota$ (conjugation inverts a root of unity in a CM field). Choose
+\[
+ u=\iota\bar\zeta^{\,e+1}\in\mathcal O_E.
+\]
+Using Theorem~\ref{a2:P111}, one obtains
+\[
+ \bar u u=(-\iota)\iota(\zeta\bar\zeta)^{e+1}=1.
+\]
+The second condition follows from the explicit identity
+\[
+ u(\zeta-a)=\iota(\bar\zeta^{\,e}-\zeta^e).
+\]
+Both factors on the right change sign under conjugation, so their product is fixed. This proves the assertion also for $a=\zeta$, where $e=0$ and the difference is zero. No division by that difference has occurred.
+\end{proof}
+
+\begin{theorem}[A common phase for the derivative]\label{a2:P319}
+There exists $c\in\mathcal O_E$ such that $\bar c c=1$ and $\overline{cR}=cR$.
+\end{theorem}
+\begin{proof}
+For each element $a$ of the finite set $S$ from Theorem~\ref{a2:P288}, choose the element $u_a$ supplied by Theorem~\ref{a2:P298}. Set $c=\prod_{a\in S}u_a$. Then $\bar c c=\prod_{a\in S}\bar u_a u_a=1$. By Theorem~\ref{a2:P288}, $cR=\prod_{a\in S}u_a(\zeta-a)$. Each factor is fixed by conjugation; hence so is the product. Empty products, if encountered, have value one. The two conclusions are obtained with the same $c$.
+\end{proof}
+
+Fix one $c$ satisfying both conditions of the preceding theorem, once for the given parameters and level. Every subsequent occurrence of $c$ in this construction refers to that witness.
+
+\begin{theorem}[The norm-one phase identity]\label{a2:P337}
+The chosen phase satisfies $\bar c c=1$.
+\end{theorem}
+\begin{proof}
+This is the first condition in the simultaneous existence theorem, applied to its fixed witness.
+\end{proof}
+
+\begin{theorem}[Reality of the phase-adjusted derivative]\label{a2:P342}
+For the same phase, $\overline{cR}=cR$.
+\end{theorem}
+\begin{proof}
+This is the second condition of Theorem~\ref{a2:P319}, for exactly the witness fixed above. We do not replace the witness used in Theorem~\ref{a2:P337}.
+\end{proof}
+
+\begin{theorem}[The phase is an integral unit]\label{a2:P347}
+$c\in\mathcal O_E^\times$.
+\end{theorem}
+\begin{proof}
+Theorem~\ref{a2:P337} gives the inverse $\bar c$, which lies in $\mathcal O_E$ because conjugation preserves integrality. Thus the inverse is integral, as required.
+\end{proof}
+
+\begin{theorem}[Definition of the adjusted generator]\label{a2:P356}
+For the chosen phase and relative derivative, define $\Delta=c(RD)\in\mathcal O_E$.
+\end{theorem}
+\begin{proof}
+The factors are the integral elements fixed in Theorems~\ref{a2:P319}, \ref{a2:P261} and \ref{a2:P102}. Their product is therefore an integral element, with the indicated normalization. This is a single choice of $\Delta$ at the level in question.
+\end{proof}
+
+\begin{theorem}[Purely imaginary generator]\label{a2:P361}
+$\bar\Delta=-\Delta$.
+\end{theorem}
+\begin{proof}
+By Theorem~\ref{a2:P342}, $cR$ is fixed by conjugation. By Theorem~\ref{a2:P107}, $D$ changes sign. Thus $\bar\Delta=\overline{cR}\,\bar D=(cR)(-D)=-\Delta$.
+\end{proof}
+
+\begin{theorem}[The adjusted generator generates the same ideal]\label{a2:P366}
+$\mathfrak D_{E/\mathbb Q}=\Delta\mathcal O_E$.
+\end{theorem}
+\begin{proof}
+By Theorem~\ref{a2:P347}, multiplication by $c$ is a unit operation on $\mathcal O_E$. Therefore $(cRD)=(RD)$. The latter is the absolute different by Theorem~\ref{a2:P271}. It is a nonzero ideal, and consequently $\Delta\ne0$.
+\end{proof}
+
+\begin{theorem}[Archimedean product of the different generator]\label{a2:P372}
+Writing $f=\#G$ for the number of infinite places of $E$ and $\operatorname{rd}(E)=|\operatorname{disc}(E)|^{1/[E:\mathbb Q]}$, one has
+\[
+ \prod_{v\in G}|\phi_v(\Delta)|=\operatorname{rd}(E)^f.
+\]
+\end{theorem}
+\begin{proof}
+The field $E$ is totally complex; the chosen embeddings and their conjugates comprise all $[E:\mathbb Q]=2f$ embeddings. Thus the norm formula gives
+\[
+ |\operatorname{N}_{E/\mathbb Q}(\Delta)|
+ =\prod_{v\in G}|\phi_v(\Delta)|^2.
+\]
+The absolute norm of the principal ideal $(\Delta)$ is the absolute value of this field norm: multiplication by $\Delta$ on an integral basis has determinant equal to the norm, and its image has index the absolute determinant. By Theorem~\ref{a2:P366}, the ideal is the absolute different. The norm-discriminant theorem (Conrad, \emph{The Different Ideal}, Theorem~4.8, p.~11) states that its ideal norm equals $|\operatorname{disc}(E)|$. The number field is separable, so its discriminant is nonzero. Therefore
+\[
+ \left(\prod_{v\in G}|\phi_v(\Delta)|\right)^2
+ = |\operatorname{disc}(E)|
+ =\left(\operatorname{rd}(E)^f\right)^2.
+\]
+Both sides before squaring are positive, by $\Delta\ne0$ and the nonzero discriminant. Taking positive square roots gives the required equality. This uses the ordinary complex absolute value at a chosen place, not its square; the latter was used only in the absolute norm product.
+\end{proof}
+
+\begin{theorem}[The phase is unimodular at every infinite place]\label{a2:P387}
+For every $v\in G$, $|\phi_v(c)|=1$.
+\end{theorem}
+\begin{proof}
+In the CM-field structure, $\phi_v(\bar c)=\overline{\phi_v(c)}$. Apply $\phi_v$ to $\bar c c=1$ from Theorem~\ref{a2:P337}. The resulting equality is $|\phi_v(c)|^2=1$, so its nonnegative square root is one. This is independent of $v$.
+\end{proof}
+
+\begin{theorem}[Pointwise absolute value of the adjusted generator]\label{a2:P394}
+For every $v\in G$,
+\[
+ |\phi_v(\Delta)|=|\phi_v(R)|\sqrt d.
+\]
+\end{theorem}
+\begin{proof}
+The specified embedding fixes the inclusion of $K$ by Theorem~\ref{a2:F307}. Thus $\phi_v(D)=i\sqrt d$, with ordinary complex absolute value $\sqrt d$. Use multiplicativity of absolute value on $\Delta=cRD$ and the equality $|\phi_v(c)|=1$ from Theorem~\ref{a2:P387}. This yields the formula at every place for the same phase-adjusted generator.
+\end{proof}
+
+Combining the last identity with Theorem~\ref{a2:P372} gives, for later use,
+\[
+ \prod_{v\in G}|\phi_v(R)|=
+ \left(\frac{\operatorname{rd}(E)}{\sqrt d}\right)^f.
+\]
+The local calculation will use the ideal of $R$, whereas the final normalization will use this ordinary archimedean product. These are now linked with no undetermined unit magnitude.
+
+\subsection{Arithmetic Frobenius and finite-place actions}\label{a2:u6}
+Keep the field $E$, its integral generators $\zeta,\beta$, and $D=2\beta-1=i\sqrt d$ in the specified copy of $K$. Write $n=q_1$, $G$ for the group of infinite places of Section~4.2, $[a]$ for the place named by an integer as in Section~4.3, and $\chi(p)=\chi_K(p)=(p/d)$. An integral finite place is written $w$ and identified with its nonzero prime ideal in $\mathcal O_E$. Write $Nw=\#(\mathcal O_E/w)$ and $\operatorname{ord}_w(x)$ for the exponent of $w$ in $(x)$ for $x\ne0$. Use $\bar w=\{x:\bar x\in w\}$ for conjugation of an ideal. This convention will be used for the idele calculation below.
+
+\begin{theorem}[Integral action and pullback of primes]\label{a2:P427}
+For each $v\in G$, the automorphism $\sigma_v$ restricts to an automorphism of $\mathcal O_E$. For every finite place $w$, define
+\[
+ v\cdot w=\sigma_v^{-1}(w).
+\]
+This is again a finite place. The resulting action is a left action of $G$.
+\end{theorem}
+\begin{proof}
+A rational automorphism takes a root of a monic integral polynomial to another root of the same polynomial, hence preserves integrality. Applying this also to its inverse proves the first assertion. Pullback by a ring automorphism preserves nonzero prime ideals. The identity acts trivially; the pullbacks along $\sigma_u$ and $\sigma_v$ compose to pullback along $\sigma_v\sigma_u=\sigma_{uv}$ by the abelian group law of Theorem~\ref{a2:F264}. Thus this is a left action. In particular $p\in w$ implies $p\in v\cdot w$ for any rational integer $p$, since $\sigma_v$ fixes the integers.
+\end{proof}
+
+\begin{theorem}[Agreement with the field automorphism]\label{a2:P431}
+For $x\in\mathcal O_E$, the image in $E$ of its integral transform is exactly $\sigma_v(x)$.
+\end{theorem}
+\begin{proof}
+The integral transform is the restriction in Theorem~\ref{a2:P427}; its inclusion in $E$ is therefore the stated image.
+\end{proof}
+
+\begin{theorem}[Membership in a translated ideal]\label{a2:P441}
+For $x\in\mathcal O_E$ and $v\in G$, $x\in v\cdot w$ if and only if $\sigma_v(x)\in w$.
+\end{theorem}
+\begin{proof}
+This is the definition of the inverse image ideal in Theorem~\ref{a2:P427}.
+\end{proof}
+
+Define a signed automorphism $(C,e)$ of $\mathcal O_E$ to mean either $(\mathrm{id},1)$ or $(\mathrm{conj},-1)$, where $\mathrm{conj}(x)=\bar x$. Define the pair
+\[
+ g_p=([\chi(p)p],\chi(p))\in G\times\mathbb Z
+\]
+for every natural number $p$, using the multiplicative law in both coordinates. For a rational prime $p\nmid nd$, its second coordinate is a sign and its first coordinate is the unit class named by $\chi(p)p$; in that case it belongs to the group $G\times\{1,-1\}$. The following statements determine its Frobenius interpretation, not merely its formal definition.
+
+\begin{theorem}[Identity, conjugation and their signs]\label{a2:P457}\label{a2:P459}\label{a2:P462}
+The identity with sign $1$ and conjugation with sign $-1$ are signed automorphisms. Every signed automorphism has $e=1$ or $e=-1$.
+\end{theorem}
+\begin{proof}
+The first and second conclusions are the two cases of the definition, respectively. In either case its displayed integer sign belongs to $\{1,-1\}$, giving the third conclusion. These are integer signs, not signs identified in a field of characteristic two.
+\end{proof}
+
+\begin{theorem}[The two integral generators determine a ring map]\label{a2:P468}
+For any commutative ring $A$ with identity, two unital ring maps $\mathcal O_E\to A$ agreeing on $\zeta$ and $\beta$ are equal.
+\end{theorem}
+\begin{proof}
+They agree on the integers because they are unital. By Theorem~\ref{a2:P232}, $\mathcal O_E=\mathbb Z[\beta,\zeta]$. Every element is an integral polynomial expression in those two generators, so the maps agree on every element. No injectivity or domain hypothesis on $A$ is needed.
+\end{proof}
+
+\begin{theorem}[Exclusion of characteristic two]\label{a2:P477}
+For any natural number $p$ such that $p\nmid n$, one has $p\ne2$.
+\end{theorem}
+\begin{proof}
+Theorem~\ref{a2:F393} gives $2^{s+1}\mid n$, hence $2\mid n$ even at $s=0$. The value $p=2$ contradicts the hypothesis.
+\end{proof}
+
+\begin{theorem}[Coprimality with the base modulus]\label{a2:P484}
+If $p$ is a rational prime and $p\nmid n$, then $\gcd(p,q_0)=1$ (equivalently these integers are coprime in $\mathbb Z$).
+\end{theorem}
+\begin{proof}
+Any common prime divisor of $p$ and $q_0$ would be $p$, and $q_0\mid n$ would give $p\mid n$. This is impossible.
+\end{proof}
+
+\begin{theorem}[Residue comparison on the two generators]\label{a2:P495}
+Let $p$ be prime with $p\nmid n$. Let $A$ be any commutative ring of characteristic $p$, $\rho:\mathcal O_E\to A$ a unital ring map, $h\ge0$ an integer, $v\in G$, and $(C,e)$ a signed automorphism. Then
+\begin{align*}
+ &\rho(\sigma_v x)=\rho(Cx)^{p^h}\quad\text{for all }x\in\mathcal O_E\\
+ &\quad\Longleftrightarrow\quad
+ \begin{cases}
+ \rho(\sigma_v\zeta)=\rho(\sigma_{[ep^h]}\zeta),\\
+ \chi(p)^h e\rho(D)=\rho(D).
+ \end{cases}
+\end{align*}
+The coefficients on the right are mapped from the integers to $A$. The assertion includes $p=d$ and $h=0$.
+\end{theorem}
+\begin{proof}
+In characteristic $p$, the binomial theorem shows that $F(x)=x^p$ is a ring endomorphism fixing the image of $\mathbb F_p$. Its $h$-fold iterate is $x\mapsto x^{p^h}$, with the identity at $h=0$. Therefore both sides of the equality in $x$ define ring maps. Theorem~\ref{a2:P468} reduces the equality to the two integral generators.
+
+For the first generator, $C(\zeta)=\zeta^e$ by Theorem~\ref{a2:F381}, including the integral inverse when $e=-1$. By Theorem~\ref{a2:P484}, $ep^h$ is prime to $q_0$. Theorem~\ref{a2:F424} gives $\sigma_{[ep^h]}(\zeta)=\zeta^{ep^h}$. Thus $(C\zeta)^{p^h}=\sigma_{[ep^h]}(\zeta)$, and the first displayed condition is exactly the comparison at $\zeta$.
+
+For the second generator, $p$ is odd by Theorem~\ref{a2:P477}, so 2 has inverse in the prime field of $A$. Set $t=\rho(D)$; by Theorem~\ref{a2:P115}, $t^2=-d$ in $A$. Euler's criterion and quadratic reciprocity for the odd primes $p,d$ give in the prime field
+\[
+ t^{p-1}=(-d)^{(p-1)/2}=\left(\frac{-d}{p}\right)=\left(\frac p d\right)=\chi(p).
+\]
+For $p\ne d$ the last equality is reciprocity with $d\equiv3\pmod4$, as in Section~4.1. When $p=d$, both middle residue-symbol values and the power of $-d$ are zero (the exponent is positive), so the formula is still true. Consequently $t^p=\chi(p)t$. Iterating, since the integer coefficient is fixed by Frobenius, yields $t^{p^h}=\chi(p)^h t$. This induction begins at $h=0$ with $\chi(p)^0=1$ also when $\chi(p)=0$. The same calculation holds after composition of $\rho$ with $C$, because $C(D)^2=-d$.
+
+Now $2\beta-1=D$, and the relation remains true under $\sigma_v$ and $C$. Since $\sigma_v$ fixes $K$, the image of $\sigma_v D$ is $t$; the image of $CD$ is $et$ by Theorem~\ref{a2:P107}. Thus the equality at $\beta$ is equivalent, by subtracting 1 after multiplication by the invertible scalar 2, to
+\[
+ t=2\rho(C\beta)^{p^h}-1
+   =\rho(CD)^{p^h}=\chi(p)^h et.
+\]
+This gives the second condition. The calculation did not cancel $t$, and is valid even if $A$ has zero divisors or $p=d$. Together the two conditions are necessary and sufficient by the generator result.
+\end{proof}
+
+\begin{theorem}[Powers of a nonzero quadratic character value]\label{a2:P529}
+For prime $p\nmid d$ and every integer $h\ge0$, $\chi(p)^h\in\{1,-1\}$.
+\end{theorem}
+\begin{proof}
+The quadratic character modulo the prime $d$ is zero only on multiples of $d$ and otherwise has value $1$ or $-1$. Every nonnegative integral power of either sign is again a sign.
+\end{proof}
+
+\begin{theorem}[Injectivity on the named primitive roots after reduction]\label{a2:P541}
+Let $A$ be an integral domain of characteristic $p\ge0$ with $p\nmid n$ and let $\rho:\mathcal O_E\to A$ be a unital ring map. For $u,v\in G$,
+\[
+ \rho(\sigma_v\zeta)=\rho(\sigma_u\zeta)\quad\Longleftrightarrow\quad v=u.
+\]
+There is no primality hypothesis on $p$ in this statement; in particular it includes characteristic zero.
+\end{theorem}
+\begin{proof}
+The integer $n$ is nonzero in $A$ by the characteristic assumption. In $\mathcal O_E[X]$, $X^n-1=\prod_{k=0}^{n-1}(X-\zeta^k)$ because $\zeta$ has exact order $n$. Apply $\rho$ to the coefficients and view the identity in the fraction field of $A$. The polynomial there has no repeated root: its derivative is $nX^{n-1}$, nonzero at each root of $X^n-1$. Consequently the $n$ values $\rho(\zeta)^k$, $0\le k<n$, are distinct, so $\rho(\zeta)$ still has exact order $n$. By Theorem~\ref{a2:F389}, the two transformed roots are the powers named by the least nonnegative representatives of $a_v,a_u$. Their images are equal precisely when these representatives are equal, hence $a_v=a_u$ and $v=u$. The converse is immediate. This is the prime-to-characteristic case of the cyclotomic reduction argument; it applies to any domain, not just a residue field.
+\end{proof}
+
+\begin{theorem}[Exact signed Frobenius criterion]\label{a2:P562}
+For a prime $p\nmid nd$, an integral domain $A$ of characteristic $p$, a unital ring map $\rho:\mathcal O_E\to A$, an integer $h\ge0$, and a signed automorphism $(C,e)$,
+\[
+ \bigl(\rho(\sigma_vx)=\rho(Cx)^{p^h}\ \forall x\in\mathcal O_E\bigr)
+ \quad\Longleftrightarrow\quad (v,e)=g_p^h.
+\]
+\end{theorem}
+\begin{proof}
+Theorem~\ref{a2:P495} reduces the assertion to the two generator conditions. The first, by Theorem~\ref{a2:P541}, is equivalent to $v=[ep^h]$. For the second, $\rho(D)^2=-d\ne0$ since $p\nmid d$. Thus $\rho(D)\ne0$ and cancellation is legitimate in the domain $A$. The condition is exactly $\chi(p)^h e=1$ in $A$. Both factors are signs by Theorems~\ref{a2:P529} and \ref{a2:P462}, and the images of $1$ and $-1$ are distinct because $p$ is odd. Hence this is equivalent to the integer identity $e=\chi(p)^h$. The power rule of Section~4.3 gives
+\[
+ g_p^h=([\chi(p)^h p^h],\chi(p)^h).
+\]
+The two conditions are therefore equivalent to equality with this pair. This proves both directions, including $h=0$.
+\end{proof}
+
+For use with finite primes, if $w\mid p$, its residue ring $k_w=\mathcal O_E/w$ is a finite field of characteristic $p$. Indeed $w$ is maximal, $w\cap\mathbb Z=p\mathbb Z$, and the ring is a quotient of the finite ring $\mathcal O_E/p\mathcal O_E$; the latter is finite since the integers of a number field form a finite free abelian group. Thus $Nw=p^{f_w}$ with $f_w=[k_w:\mathbb F_p]\ge1$. The finite-field theorem gives $\operatorname{Gal}(k_w/\mathbb F_p)=\langle F\rangle$ for $F(x)=x^p$, of order $f_w$ (Milne, \emph{Fields and Galois Theory}, Proposition~4.20, p.~53). The characteristic and finiteness hypotheses have just been established. In particular $F^h=1$ precisely when $f_w\mid h$, also at $h=0$. This use of finite-field Frobenius does not require $p$ to be unramified in $E$.
+
+\begin{theorem}[Equality of two pullbacks implies a residue Frobenius power]\label{a2:P594}
+Let $p$ be prime, $w\mid p$, $v\in G$, and $C$ any ring automorphism of $\mathcal O_E$. If $v\cdot w=C^{-1}(w)$, then some integer $h\ge0$ satisfies
+\[
+ \rho_w(\sigma_v x)=\rho_w(Cx)^{p^h}
+ \qquad(x\in\mathcal O_E),
+\]
+where $\rho_w:\mathcal O_E\to k_w$ is the quotient map.
+\end{theorem}
+\begin{proof}
+Both maps $a=\rho_w\circ\sigma_v$ and $b=\rho_w\circ C$ are surjective because the constituent automorphisms and the quotient map are surjective. Their kernels are the two stated pullbacks and are equal. Hence the prescription $T(b(x))=a(x)$ defines a well-defined ring map $k_w\to k_w$. It is surjective, and if $T(b(x))=0$ then $x\in\ker a=\ker b$, so it is injective. It fixes the prime field since it is unital. By the finite-field theorem just recalled, $T=F^h$ for some nonnegative $h$. Substitution gives the result. In particular this argument applies to $C=\mathrm{conj}$ even at a ramified prime.
+\end{proof}
+
+\begin{theorem}[Equality of pullbacks and the cyclic decomposition condition]\label{a2:P618}
+Let $p$ be prime with $p\nmid nd$, $w\mid p$, $v\in G$ and $(C,e)$ signed. Then
+\[
+ v\cdot w=C^{-1}(w)\quad\Longleftrightarrow\quad
+ \exists h\ge0\ :\ (v,e)=g_p^h.
+\]
+\end{theorem}
+\begin{proof}
+If the pullbacks agree, Theorem~\ref{a2:P594} supplies a Frobenius power on $k_w$. Its ring-map identity implies the indicated pair equality by Theorem~\ref{a2:P562}, since $k_w$ is a domain of characteristic $p$. Conversely, the pair equality implies the same residue identity by that theorem. Since raising to the positive power $p^h$ is injective in the residue field and sends zero to zero, the two ring maps vanish on exactly the same elements. Equality of their kernels is the required equality of ideals.
+\end{proof}
+
+\begin{theorem}[Stabilizers and conjugate places]\label{a2:P635}\label{a2:P642}
+For prime $p\nmid nd$ and $w\mid p$,
+\begin{align*}
+ v\cdot w=w&\quad\Longleftrightarrow\quad (v,1)=g_p^h\text{ for some }h\ge0,\\
+ v\cdot w=\bar w&\quad\Longleftrightarrow\quad (v,-1)=g_p^h\text{ for some }h\ge0.
+\end{align*}
+\end{theorem}
+\begin{proof}
+For the first equivalence choose the identity with sign $1$ in Theorem~\ref{a2:P618}. For the second choose conjugation with sign $-1$; its inverse is itself, so its pullback is precisely $\bar w$. Both specializations retain all hypotheses on $p$ and $w$.
+\end{proof}
+
+\begin{theorem}[Residue cardinality from the Frobenius order]\label{a2:P649}
+For prime $p\nmid nd$ and $w\mid p$, $Nw=p^{\operatorname{ord}(g_p)}$, where $\operatorname{ord}$ denotes multiplicative order in $G\times\{1,-1\}$.
+\end{theorem}
+\begin{proof}
+Write $Nw=p^{f_w}$ as above. In Theorem~\ref{a2:P562} take $v=1$, $C=\mathrm{id}$ and $\rho=\rho_w$. It gives
+\[
+ g_p^h=1\quad\Longleftrightarrow\quad
+ \rho_w(x)^{p^h}=\rho_w(x)\quad(x\in\mathcal O_E).
+\]
+Since the quotient map is onto, the right condition is $F^h=1$ on $k_w$, or $f_w\mid h$. Thus the smallest positive exponent annihilating $g_p$ is $f_w$. This proves the formula without presupposing any decomposition-degree formula for the particular cyclotomic host.
+\end{proof}
+
+\begin{theorem}[Unramifiedness away from the conductor]\label{a2:P667}
+For prime $p\nmid nd$ and $w\mid p$, one has $p\notin w^2$.
+\end{theorem}
+\begin{proof}
+If $p\in w^2$, the exponent of $w$ in the factorization of $(p)$ is at least 2. Dedekind's different theorem (Conrad, \emph{The Different Ideal}, Theorem~4.13, p.~12) implies $w\mid\mathfrak D_{E/\mathbb Q}$, since the exponent of $w$ in the different is at least the ramification index minus one. Its hypotheses are a number field, a prime over a rational prime, and the ramification index; all hold here. But Theorem~\ref{a2:P278} puts $nd$ in the different. The ideal divisibility implies $\mathfrak D_{E/\mathbb Q}\subseteq w$, so $nd\in w\cap\mathbb Z=p\mathbb Z$, contradicting $p\nmid nd$.
+\end{proof}
+
+\begin{theorem}[The exact valuation of an unramified rational prime]\label{a2:P675}
+For prime $p\nmid nd$ and $w\mid p$, $\operatorname{ord}_w(p)=1$.
+\end{theorem}
+\begin{proof}
+Membership in $w$ means the exponent is at least one; nonmembership in $w^2$ from Theorem~\ref{a2:P667} means it is less than two. The exponent is integral. Equivalently the discrete multiplicative valuation with value group the ordered multiplicative copy of $\mathbb Z$ takes the value corresponding to $-1$ (not a place-dependent real normalization).
+\end{proof}
+
+\begin{theorem}[Transitivity of the rational Galois action]\label{a2:P685}
+For every rational prime $p$ and any two places $w,w'\mid p$, some $\tau\in\operatorname{Gal}(E/\mathbb Q)$ satisfies $\tau(x)\in w$ if and only if $x\in w'$ for all $x\in\mathcal O_E$.
+\end{theorem}
+\begin{proof}
+By Theorem~\ref{a2:F244}, the number field extension $E/\mathbb Q$ is finite Galois. Both prime ideals contract to $(p)$ in $\mathbb Z$. The transitivity theorem for primes over a fixed prime in a finite Galois extension applies (Milne, \emph{Algebraic Number Theory}, Theorem~3.34 and its proof, pp.~59--60). Thus an automorphism $\tau$ carries $w'$ onto $w$, so $\tau^{-1}(w)=w'$. By restriction to the integral ring this is exactly the stated equivalence. No exclusion of ramified primes occurs in the transitivity theorem.
+\end{proof}
+
+\begin{theorem}[Transitivity up to conjugation]\label{a2:P698}
+For $w,w'\mid p$, with $p$ any rational prime, there is a $v\in G$ with $v\cdot w=w'$ or $\overline{v\cdot w}=w'$.
+\end{theorem}
+\begin{proof}
+Take $\tau$ from Theorem~\ref{a2:P685}. Its restriction to the structural quadratic field $K$ is either the identity or its nontrivial automorphism, because it sends $D$ to one of $D,-D$. In the first case $\tau=\sigma_v$ for some $v$ by Theorem~\ref{a2:F264}; the pullback formula proves the first conclusion. In the second case $\tau\circ\mathrm{conj}$ fixes $K$, so equals $\sigma_v$ for some $v$ and $\tau=\sigma_v\circ\mathrm{conj}$. Then
+\[
+ w'=\tau^{-1}(w)=\mathrm{conj}^{-1}(\sigma_v^{-1}(w))
+   =\overline{v\cdot w}.
+\]
+This keeps the pullback convention of the action, including its order of composition.
+\end{proof}
+
+\subsection{Inert, self-conjugate and completely split places}\label{a2:u7}
+\begin{theorem}[Inert rational primes avoid the conductor]\label{a2:P727}
+If $p$ is prime with $\chi(p)=-1$, then $p\nmid nd$.
+\end{theorem}
+\begin{proof}
+Every prime dividing $n$ has character 1 by Theorem~\ref{a2:F144}. If $p\mid d$, primality of $d$ gives $p=d$, whose character value is zero. Both alternatives contradict $\chi(p)=-1$.
+\end{proof}
+
+\begin{theorem}[Inert stabilizers and conjugate stabilizers]\label{a2:P737}\label{a2:P746}
+For prime $p$ with $\chi(p)=-1$ and any $w\mid p$,
+\begin{align*}
+ v\cdot w=w&\quad\Longleftrightarrow\quad v=[-p]^h\text{ for some even }h\ge0,\\
+ v\cdot w=\bar w&\quad\Longleftrightarrow\quad v=[-p]^h\text{ for some odd }h\ge0.
+\end{align*}
+\end{theorem}
+\begin{proof}
+By the preceding theorem $p\nmid nd$, so the two equivalences in Theorems~\ref{a2:P635} and \ref{a2:P642} apply. Now $g_p=([-p],-1)$, whose $h$-th power has coordinates $[-p]^h$ and $(-1)^h$. The integer equality of the latter sign to $1$ is equivalent to evenness, and to $-1$ is equivalent to oddness. This proves each equivalence separately.
+\end{proof}
+
+\begin{theorem}[The inert congruence modulo the rational prime]\label{a2:P755}
+Suppose $p$ is prime with $\chi(p)=-1$, and let $h\ge0$ be odd. Then for all $y\in\mathcal O_E$,
+\[
+ p\mid y^{p^h}-\sigma_{[-p^h]}(\bar y)\quad\text{in }\mathcal O_E.
+\]
+\end{theorem}
+\begin{proof}
+Use the quotient $A=\mathcal O_E/p\mathcal O_E$ and its quotient map $\rho$, not a quotient by just one prime over $p$. This ring has characteristic $p$: the characteristic divides the prime $p$, and the ring is nonzero since a rational prime cannot be a unit in the integral ring (its inverse is rational and not an integer). It is not assumed to be a domain. By Theorem~\ref{a2:P727}, $p\nmid n$. Take $v=[-p^h]$ and $(C,e)=(\mathrm{conj},-1)$ in Theorem~\ref{a2:P495}. The first generator condition is tautological because $ep^h=-p^h$. For the second, $\chi(p)^h e=(-1)^h(-1)=1$ by the assumed oddness. The generator comparison gives $\rho(\sigma_v x)=\rho(\bar x)^{p^h}$ for every integral $x$. Evaluate at $x=\bar y$ and use the involution property to obtain $\rho(\sigma_v\bar y)=\rho(y)^{p^h}$. Their difference is in the principal ideal $(p)$, as asserted. This establishes divisibility by $p$ itself, with no unproved passage from congruences at individual places.
+\end{proof}
+
+\begin{theorem}[A self-conjugate prime avoids the product of complementary generators]\label{a2:P778}
+If $\bar w=w$, then $\beta\bar\beta\notin w$.
+\end{theorem}
+\begin{proof}
+If the product belonged to the prime ideal $w$, primality would put at least one factor in $w$. Since $w=\bar w$, conjugation would put the other factor in $w$ as well. Theorem~\ref{a2:P132} gives $\beta+\bar\beta=1$, impossible in a proper ideal.
+\end{proof}
+
+\begin{theorem}[The level is prime to self-conjugate places]\label{a2:P789}
+If $p$ is prime, $w\mid p$ and $\bar w=w$, then $p\nmid n$.
+\end{theorem}
+\begin{proof}
+If $p\mid n$, Theorem~\ref{a2:F119} gives $p\mid(d+1)/4$. By Theorems~\ref{a2:P127} and \ref{a2:P132}, $(d+1)/4=\beta\bar\beta$ in the integral ring. This product would lie in $w$, contrary to Theorem~\ref{a2:P778}.
+\end{proof}
+
+\begin{theorem}[The two-adic condition at a self-conjugate prime]\label{a2:P798}
+For every rational prime $p$ and every $w\mid p$ with $\bar w=w$,
+\[
+ p\equiv-1\pmod{2^{s+1}}.
+\]
+\end{theorem}
+\begin{proof}
+By Theorem~\ref{a2:P789}, $p\nmid n$. Separate all three possibilities for the quadratic character.
+
+\textit{The ramified quadratic prime $p=d$.} Here the prime-to-$nd$ criterion cannot be used. Since the identity and conjugation give the same pullback of $w$, Theorem~\ref{a2:P594} with $v=1$ and $C=\mathrm{conj}$ supplies an integer $h\ge0$ with $\rho_w(x)=\rho_w(\bar x)^{d^h}$ for all $x$. Apply this to $\zeta$. Equivalently by the first generator condition of Theorem~\ref{a2:P495}, $\rho_w(\zeta)=\rho_w(\sigma_{[-d^h]}\zeta)$. Theorem~\ref{a2:P541} applies because $d\nmid n$ and the residue field is a domain. Hence $[-d^h]=1$ in $G$. Since $d$ is coprime to $q_0$ by Theorem~\ref{a2:F188}, Theorem~\ref{a2:F418} gives $-d^h\equiv1\pmod{q_0}$. This contradicts the exclusion of powers of $d$ congruent to $-1$ (Theorem~\ref{a2:F436}). Thus this case cannot occur.
+
+\textit{The split case $\chi(p)=1$.} Here $p\ne d$, so $p\nmid nd$. The equality $1\cdot w=\bar w$ in Theorem~\ref{a2:P642} would imply $(1,-1)=g_p^h$ for some $h\ge0$. But $g_p=([p],1)$ has second coordinate 1 in every power. This is impossible.
+
+\textit{The inert case $\chi(p)=-1$.} By Theorem~\ref{a2:P746}, $[-p]^h=1$ for some odd $h\ge0$. Reduce the unit class $[-p]$ to $(\mathbb Z/2^{s+1}\mathbb Z)^\times$, which is allowed by Theorem~\ref{a2:F393}; denote its reduction by $u$. Theorem~\ref{a2:F418} identifies $u$ with the residue of $-p$. It satisfies $u^h=1$. This unit group has order $\varphi(2^{s+1})=2^s$, so $u^{2^s}=1$ by Lagrange's theorem. As $h$ is odd, the two exponents are coprime; the order of $u$ divides both and is therefore one. Thus $-p\equiv1\pmod{2^{s+1}}$. At $s=0$ the same argument uses a group of order 1. All possible character values have now been considered.
+\end{proof}
+
+\begin{theorem}[Residue norm at an inert prime]\label{a2:P844}
+For prime $p$ with $\chi(p)=-1$ and $w\mid p$,
+\[
+ Nw=p^{\operatorname{lcm}(\operatorname{ord}([-p]),2)}.
+\]
+\end{theorem}
+\begin{proof}
+By Theorem~\ref{a2:P727} the hypotheses of Theorem~\ref{a2:P649} hold. The pair $g_p=([-p],-1)$ has a power equal to the identity precisely when the exponent is divisible by both $\operatorname{ord}([-p])$ and 2. Its order is their least common multiple. Substitution in the norm formula gives the claimed identity.
+\end{proof}
+
+\begin{theorem}[Quadratic character on the class one]\label{a2:P852}
+For any natural number $p$ with $p\equiv1\pmod{nd}$, $\chi(p)=1$.
+\end{theorem}
+\begin{proof}
+The congruence implies $p\equiv1\pmod d$. The character is the Legendre symbol modulo $d$ and takes value one at 1. This does not require $p$ to be prime.
+\end{proof}
+
+\begin{theorem}[Primes in the class one avoid the conductor]\label{a2:P857}
+For prime $p\equiv1\pmod{nd}$, $p\nmid nd$.
+\end{theorem}
+\begin{proof}
+If $p\mid nd$, then $nd\mid p-1$ would imply $p\mid p-1$, contradicting the primality of $p$ (in particular $p>1$).
+\end{proof}
+
+\begin{theorem}[The identity Frobenius pair]\label{a2:P861}
+For any natural number $p\equiv1\pmod{nd}$, $g_p=(1,1)$.
+\end{theorem}
+\begin{proof}
+The preceding character result gives $\chi(p)=1$. Also $p\equiv1\pmod n$, so $p$ is a unit modulo $n$ and its named place is the identity by the definition of $[p]$. These are exactly the two coordinates of $g_p$. No prime hypothesis is used.
+\end{proof}
+
+For the rest of this section fix a rational prime $p\equiv1\pmod{nd}$ and a finite place $w$ over $p$.
+
+\begin{theorem}[No relative translate is the conjugate prime]\label{a2:P867}
+For every $v\in G$, $v\cdot w\ne\bar w$.
+\end{theorem}
+\begin{proof}
+Theorems~\ref{a2:P857} and \ref{a2:P861} give $p\nmid nd$ and $g_p=(1,1)$. If the equality of places held, Theorem~\ref{a2:P642} would give $(v,-1)=g_p^h=(1,1)$ for some $h\ge0$. Its second coordinates are unequal integers, a contradiction.
+\end{proof}
+
+\begin{theorem}[Free relative action at a completely split prime]\label{a2:W57}
+For every $v\in G$, $v\cdot w=w$ if and only if $v=1$.
+\end{theorem}
+\begin{proof}
+The stabilizer equivalence of Theorem~\ref{a2:P635} applies by Theorem~\ref{a2:P857}. All powers of $g_p$ are the identity by Theorem~\ref{a2:P861}, so its right-hand side is precisely $v=1$. Conversely $v=1$ is realized with exponent zero.
+\end{proof}
+
+\begin{theorem}[Residue cardinality at a completely split prime]\label{a2:W66}
+$Nw=p$.
+\end{theorem}
+\begin{proof}
+In Theorem~\ref{a2:P649} use Theorem~\ref{a2:P857} and the identity pair of Theorem~\ref{a2:P861}, whose order is one. Hence $Nw=p^1$. In addition, Theorem~\ref{a2:P675} gives $\operatorname{ord}_w(p)=1$; thus the prime is completely split in the usual residue-degree and ramification sense at all places over $p$.
+\end{proof}
+
+\begin{theorem}[Exactly one complementary factor vanishes at a prime]\label{a2:W76}
+Let $a\in\mathcal O_E$, $c\in\mathbb N$ satisfy $a\bar a=pc$ and $\gcd(p,c)=1$. Then $\bar a\in w$ if and only if $a\notin w$.
+\end{theorem}
+\begin{proof}
+The product $a\bar a=pc$ belongs to $w$, so primality implies at least one factor belongs to $w$. Since $w\cap\mathbb Z=p\mathbb Z$, the coprimality hypothesis implies $c\notin w$. In the local discrete valuation ring at $w$, $c$ is consequently a unit. Theorem~\ref{a2:P667}, applicable by Theorem~\ref{a2:P857}, gives $p\notin w^2$. If both factors were in $w$, their product $pc$ would belong to $w^2$ and local cancellation of the unit $c$ would put $p$ in $w^2$ locally and hence globally (equivalently, compare the exponent of $w$). This is impossible. Thus exactly one factor belongs to the prime. The assumptions also imply $c>0$ and $a\ne0$, so no zero factor is exceptional.
+\end{proof}
+
+\begin{theorem}[Valuation one of the selected factor]\label{a2:W93}
+Under the hypotheses of Theorem~\ref{a2:W76}, if $a\in w$, then $\operatorname{ord}_w(a)=1$.
+\end{theorem}
+\begin{proof}
+The preceding equivalence gives $\bar a\notin w$, so $\operatorname{ord}_w(\bar a)=0$. Also $\operatorname{ord}_w(c)=0$ by coprimality. The exponent of $w$ is additive on products, so $a\bar a=pc$ yields $\operatorname{ord}_w(a)=\operatorname{ord}_w(p)=1$, using Theorem~\ref{a2:P675} and Theorem~\ref{a2:P857}. In the multiplicative integral valuation this is the value corresponding to $-1$.
+\end{proof}
+
+\begin{theorem}[Distinct translates modulo conjugation]\label{a2:W111}
+If $u,v\in G$ and $v\cdot w=u\cdot w$ or $v\cdot w=\overline{u\cdot w}$, then $u=v$.
+\end{theorem}
+\begin{proof}
+The prime $w_1=u\cdot w$ still lies over $p$ by Theorem~\ref{a2:P427}. Put $t=u^{-1}v$. Commutativity and the action law give $t\cdot w_1=v\cdot w$. In the first case $t\cdot w_1=w_1$, so $t=1$ by Theorem~\ref{a2:W57}. In the second case $t\cdot w_1=\bar w_1$, which Theorem~\ref{a2:P867} excludes. Thus necessarily $t=1$ and $u=v$.
+\end{proof}
+
+\begin{theorem}[Bijection with the finite places selected by an integral element]\label{a2:W126}
+Let $p$ be prime with $p\equiv1\pmod{nd}$, and let $a\in\mathcal O_E$, $c\in\mathbb N$ satisfy $a\bar a=pc$, $\gcd(p,c)=1$. There exists a bijection
+\[
+ G\ \simeq\ \{w':\ w'\mid p,\ a\in w'\}.
+\]
+\end{theorem}
+\begin{proof}
+Choose a prime $w\mid p$, which exists since $p\mathcal O_E$ is a proper nonzero ideal and hence is contained in a maximal ideal. The contraction of this ideal is $(p)$ by primality of $p$. For each $v$, set $w_v=v\cdot w$. Both $w_v$ and $\bar w_v$ lie over $p$ since rational integers are fixed by the automorphisms. They are distinct by Theorem~\ref{a2:P867}, used at $w_v$ with the identity place. Moreover,
+\[
+ a\in\bar w_v\quad\Longleftrightarrow\quad
+ \bar a\in w_v\quad\Longleftrightarrow\quad a\notin w_v,
+\]
+where the first equivalence is the definition of conjugating a prime and the second is Theorem~\ref{a2:W76}. Define $T(v)$ to be $w_v$ if it contains $a$, and $\bar w_v$ otherwise. This is a well-defined member of the target set.
+
+If $T(u)=T(v)$, then, according to whether the two selected primes were conjugated, either $w_u=w_v$ or $w_v=\bar w_u$. In the case where both were conjugated, apply conjugation to the equality to obtain the first alternative. Theorem~\ref{a2:W111} then gives $u=v$, proving injectivity. For surjectivity take any $w'\mid p$ with $a\in w'$. Theorem~\ref{a2:P698} gives a $v$ with $w'=w_v$ or $w'=\bar w_v$. Exactly one of that pair contains $a$, so the definition of $T(v)$ forces $T(v)=w'$. This proves surjectivity and hence the asserted bijection. In particular the choice of a prime above $p$ provides the required bijection without asserting that this choice is canonical. The number of selected places is $\#G$; at each one the valuation of $a$ is one by Theorem~\ref{a2:W93}.
+\end{proof}
+
+The last result supplies the exact set of finite places used for the completely split auxiliary primes. The Frobenius congruence of Theorem~\ref{a2:P755}, in contrast, is an integral congruence for inert primes and is available before any choice of a finite prime. These two interfaces will be used separately in the subsequent arithmetic constructions.
+
+\subsection{The prescribed finite idele}\label{a2:u8}
+
+We now pass from algebraic integers to finite ideles. The previous calculation of the different is the starting point, not merely a background fact. Throughout the rest of the manuscript let
+\[
+ n=q_1,\qquad R=\Phi_n'(\zeta),\qquad D=i\sqrt d\in K,
+ \qquad \beta=\frac{1+D}{2}\in\mathcal O_E.
+\]
+Here $D$ and $\beta$ denote their structural images in $E$. Recall that $R$ is nonzero, $R\mid n$ in $\mathcal O_E$, and the absolute different is $(RD)$. The special choice of $\beta$ provides two disjoint sets of finite places: those containing $\beta$ and those containing $\bar\beta=1-\beta$. We will prove that every finite place at which $R$ is a nonunit belongs to exactly one of these sets. This is what allows us to distribute the inverse of the relative different between an idele and its conjugate, without taking local square roots of a fractional ideal.
+
+\paragraph{Conventions for finite adeles and ideles.}
+For any number field $L$, let $L_w$ be its completion at a finite place $w$ and $\mathcal O_w$ the local valuation ring. The finite adele ring $\mathbb A_{L,f}$ consists of tuples $(x_w)_w$ with $x_w\in L_w$ and $x_w\in\mathcal O_w$ at all but finitely many places. Its group of units, the finite ideles, is the restricted product of $L_w^\times$ with respect to $\mathcal O_w^\times$. Write $\widehat{\mathcal O}_L=\prod_w\mathcal O_w$. The integer order $\operatorname{ord}_w$ is normalized by $\operatorname{ord}_w(\varpi_w)=1$ for a uniformizer $\varpi_w$, and is extended by $\operatorname{ord}_w(0)=+\infty$ when necessary. For an idele, the order at $w$ is the order of its $w$-component. The assertion that an idele is integral means that these orders are nonnegative; membership in $\widehat{\mathcal O}_L^\times$ means they are all zero. This distinguishes integral ideles from units of the integral finite adele ring.
+
+\Needspace{6\baselineskip}
+\begin{theorem}[Partial diagonal map]\label{a2:W184}
+Let $L$ be any number field and $S$ any set of its finite places. There is a multiplicative map $\iota_S:L\to\mathbb A_{L,f}$ taking $x$ to the tuple whose $w$-component is the image of $x$ in $L_w$ on $S$, and 1 off $S$. In particular $\iota_S(1)=1$ and $\iota_S(xy)=\iota_S(x)\iota_S(y)$ for all $x,y\in L$.
+\end{theorem}
+\begin{proof}
+Every element of a number field is integral at all but finitely many finite places: choose a nonzero rational integer $m$ with $mx\in\mathcal O_L$; outside the primes dividing $m$, the local image of $m$ is a unit. This includes $x=0$, which is integral everywhere. Consequently the proposed tuple is a finite adele even when $S$ is infinite. Both multiplicative identities hold component by component. For $x\ne0$, the identity $\iota_S(x)\iota_S(x^{-1})=1$ shows that the tuple is a finite idele. The map need not preserve addition or send zero to zero, and neither of those assertions is required.
+\end{proof}
+
+\Needspace{6\baselineskip}
+\begin{theorem}[Idempotent formula]\label{a2:W194}
+Let $e_S$ be the finite adele with component 1 on $S$ and 0 off $S$. For every $x\in L$,
+\[
+ \iota_S(x)=e_S x+(1-e_S),
+\]
+where $x$ on the right denotes its diagonal image.
+\end{theorem}
+\begin{proof}
+The tuple $e_S$ is integral at every place, and $e_S^2=e_S$. At a place of $S$ the right-hand side is $x$, and at a place outside $S$ it is 1. This is the definition of the left-hand side, so equality follows in the restricted product.
+\end{proof}
+
+\Needspace{6\baselineskip}
+\begin{theorem}[Components of the partial diagonal map]\label{a2:W199}
+For every finite place $w$ and every $x\in L$,
+\[
+ (\iota_S(x))_w=\begin{cases}x& w\in S,\\1&w\notin S,\end{cases}
+\]
+with the structural inclusion $L\hookrightarrow L_w$ understood.
+\end{theorem}
+\begin{proof}
+Evaluate the preceding idempotent formula at $w$. Its two cases follow from the defining values of $e_S$.
+\end{proof}
+
+\Needspace{6\baselineskip}
+\begin{theorem}[Invariance of the local order of the different generator]\label{a2:W213}
+For every injective unital ring endomorphism $h:\mathcal O_E\to\mathcal O_E$ and every finite place $w$ of $E$,
+\[
+ \operatorname{ord}_w(h(R))=\operatorname{ord}_w(R).
+\]
+\end{theorem}
+\begin{proof}
+The element $h(\zeta)$ is a primitive $n$-th root of unity: its $n$-th power is one, and injectivity makes any power equal to one only if the same power of $\zeta$ is one. Because $h$ is unital, it fixes every rational integer and commutes with the evaluation of the integer-coefficient polynomial $\Phi_n'$. Hence
+\[
+ h(R)=\Phi_n'(h(\zeta)).
+\]
+The relative different calculation for an arbitrary primitive $n$-th root, Theorem~\ref{a2:P222}, shows that $(h(R))=(R)=\mathfrak D_{E/K}$. Equality of nonzero principal ideals implies equality of their prime exponents, proving the formula. It is essential that the different formula was proved for every primitive root, not merely for the chosen $\zeta$. In particular no premise that $h$ fixes $K$ is needed.
+\end{proof}
+
+\Needspace{6\baselineskip}
+\begin{theorem}[Conjugate orders]\label{a2:W231}
+For every finite place $w$ of $E$,
+\[
+ \operatorname{ord}_{\bar w}(R)=\operatorname{ord}_w(R).
+\]
+\end{theorem}
+\begin{proof}
+Conjugation carries powers of $w$ to the same powers of $\bar w$. Consequently $\operatorname{ord}_{\bar w}(x)=\operatorname{ord}_w(\bar x)$ for $x\in E^\times$. Apply Theorem~\ref{a2:W213} to the conjugation automorphism. It gives $\operatorname{ord}_w(\bar R)=\operatorname{ord}_w(R)$, which is the claimed equality.
+\end{proof}
+
+\Needspace{6\baselineskip}
+\begin{theorem}[Support of the relative different]\label{a2:W239}
+If $w$ is a finite place with $R\in w$, then $\beta\in w$ or $\bar\beta\in w$. These two alternatives are mutually exclusive.
+\end{theorem}
+\begin{proof}
+By Theorem~\ref{a2:P258}, $R\mid n$, so $n\in w$. Let $p$ be the rational prime below $w$. Contraction gives $p\mid n$, and the prime-support calculation in Theorem~\ref{a2:F119} gives $p\mid(d+1)/4$. By Theorems~\ref{a2:P127} and \ref{a2:P132},
+\[
+ \beta\bar\beta=(d+1)/4\in w.
+\]
+Primality implies that one of the factors is in $w$. Both cannot be in $w$ because their sum is 1. Notice that a prime can contain $\beta$ without containing $R$; we have proved containment of supports in the needed direction, not equality of supports.
+\end{proof}
+
+\Needspace{6\baselineskip}
+\begin{theorem}[Construction of the prescribed finite idele]\label{a2:W255}
+Set $S=\{w:\beta\in w\}$. The element
+\[
+ \alpha=\iota_S(R^{-1})\in\mathbb A_{E,f}^\times
+\]
+is a finite idele, with inverse $\iota_S(R)$.
+\end{theorem}
+\begin{proof}
+The generator $R$ is nonzero by Theorem~\ref{a2:P266}. Apply the partial diagonal map of Theorem~\ref{a2:W184} to $R^{-1}\in E^\times$. Multiplicativity gives the displayed inverse. In particular this proves existence in the restricted product, and not only in the unrestricted product of local fields.
+\end{proof}
+
+\Needspace{6\baselineskip}
+\begin{theorem}[Local components of the prescribed idele]\label{a2:W262}
+For every finite place $w$,
+\[
+ \alpha_w=\begin{cases}R^{-1}&\beta\in w,\\1&\beta\notin w.\end{cases}
+\]
+\end{theorem}
+\begin{proof}
+Use Theorem~\ref{a2:W199} in the defining construction, with $x=R^{-1}$.
+\end{proof}
+
+\Needspace{6\baselineskip}
+\begin{theorem}[Local components of the inverse]\label{a2:W270}
+For every finite place $w$,
+\[
+ (\alpha^{-1})_w=\begin{cases}R&\beta\in w,\\1&\beta\notin w.\end{cases}
+\]
+\end{theorem}
+\begin{proof}
+Use Theorem~\ref{a2:W199} on $\iota_S(R)$, the inverse established by Theorem~\ref{a2:W255}.
+\end{proof}
+
+\Needspace{6\baselineskip}
+\begin{theorem}[Integrality of the inverse]\label{a2:W276}
+$\alpha^{-1}\in\widehat{\mathcal O}_E$.
+\end{theorem}
+\begin{proof}
+Each component in Theorem~\ref{a2:W270} is integral, since $R\in\mathcal O_E$ and $1\in\mathcal O_E$. Thus the inverse belongs to the product of the local integral rings. This does not assert that $\alpha$ itself is integral.
+\end{proof}
+
+\Needspace{6\baselineskip}
+\begin{theorem}[Order of the finite idele]\label{a2:W284}
+For every finite place $w$,
+\[
+ \operatorname{ord}_w(\alpha)=
+ \begin{cases}-\operatorname{ord}_w(R)&\beta\in w,\\0&\beta\notin w.\end{cases}
+\]
+\end{theorem}
+\begin{proof}
+Apply the local order to the two components of Theorem~\ref{a2:W262}. Both are nonzero; the order of the inverse is the negative of the original order, and the order of 1 is zero.
+\end{proof}
+
+\Needspace{6\baselineskip}
+\begin{theorem}[Order of the conjugate finite idele]\label{a2:W294}
+For every finite place $w$,
+\[
+ \operatorname{ord}_w(\bar\alpha)=
+ \begin{cases}-\operatorname{ord}_w(R)&\bar\beta\in w,\\0&\bar\beta\notin w.\end{cases}
+\]
+\end{theorem}
+\begin{proof}
+Conjugation induces an isomorphism $E_{\bar w}\to E_w$ carrying the local valuation rings and their maximal ideals to each other. Thus $\operatorname{ord}_w(\bar\alpha)=\operatorname{ord}_{\bar w}(\alpha)$. In Theorem~\ref{a2:W284}, applied at $\bar w$, the first case occurs exactly when $\beta\in\bar w$, or equivalently $\bar\beta\in w$. Its value is $-\operatorname{ord}_{\bar w}(R)=-\operatorname{ord}_w(R)$ by Theorem~\ref{a2:W231}.
+\end{proof}
+
+\Needspace{6\baselineskip}
+\begin{theorem}[Cancellation of the relative different]\label{a2:W304}
+For every finite place $w$,
+\[
+ \operatorname{ord}_w(\alpha\bar\alpha R)=0.
+\]
+Equivalently $\alpha\bar\alpha R\in\widehat{\mathcal O}_E^\times$.
+\end{theorem}
+\begin{proof}
+Put $r=\operatorname{ord}_w(R)\ge0$. There are three possible cases, because $\beta+\bar\beta=1$ excludes simultaneous membership in $w$. Their contributions to the order of the product are
+\[
+\begin{array}{c|rrr|r}
+ &\alpha&\bar\alpha&R&\text{sum}\\\hline
+ \beta\in w&-r&0&r&0\\
+ \bar\beta\in w&0&-r&r&0\\
+ \beta,\bar\beta\notin w&0&0&0&0
+\end{array}
+\]
+The first two rows use Theorems~\ref{a2:W284} and \ref{a2:W294}. In the last row, Theorem~\ref{a2:W239} implies that $R\notin w$, hence $r=0$. All entries are exact local orders, so the sum is the order of the product. Each component is a local unit. This also identifies the fractional ideals of the finite ideles: if $\mathfrak a(\alpha)=\prod_w w^{\operatorname{ord}_w(\alpha)}$, then $\mathfrak a(\alpha)\overline{\mathfrak a(\alpha)}=(R)^{-1}$.
+\end{proof}
+
+\Needspace{6\baselineskip}
+\begin{theorem}[A rational denominator]\label{a2:W326}
+$n\alpha=q_1\alpha\in\widehat{\mathcal O}_E$.
+\end{theorem}
+\begin{proof}
+Since $R\mid n$ in $\mathcal O_E$ by Theorem~\ref{a2:P258}, the quotient $n/R$ belongs to $\mathcal O_E$. The components of $n\alpha$ are $n/R$ on $S$ and $n$ outside $S$, by Theorem~\ref{a2:W262}. Both are integral at every place, proving the assertion.
+\end{proof}
+
+The cancellation result is the finite-place part of the normalization. The remaining quadratic factor $D$ in the absolute different will be canceled by the imaginary scalar $j=-D^{-1}$. Before making that choice into a Weil datum, however, we must construct a Hecke character with all the prescribed properties. It is not enough to choose an arbitrary unitary character with the correct behavior at infinity.
+
+\subsection{Splitting character and Weil datum}\label{a2:u9}
+
+\Needspace{6\baselineskip}
+\begin{theorem}[Divisibility by twelve]\label{a2:W341}
+$12\mid n$.
+\end{theorem}
+\begin{proof}
+$12\mid18480$, $18480\mid q_0$, and $q_0\mid n$.
+\end{proof}
+
+\Needspace{6\baselineskip}
+\begin{theorem}[Relative norm of a root power]\label{a2:W346}
+For every $k\in\mathbb N$, $N_{E/K}(\zeta^k)=1$.
+\end{theorem}
+\begin{proof}
+Theorem~\ref{a2:F507} gives $N_{E/K}(\zeta)=1$. Norms are multiplicative, and raising to the nonnegative integer power $k$ gives the result, including $k=0$.
+\end{proof}
+
+\Needspace{6\baselineskip}
+\begin{theorem}[Relative norm of the cyclotomic unit]\label{a2:W352}
+$N_{E/K}(\zeta-1)=1$.
+\end{theorem}
+\begin{proof}
+The minimal polynomial of $\zeta$ over $K$ is $\Phi_n$ by Theorem~\ref{a2:F211}. Since $n\ge12$, its degree $\varphi(n)$ is even: the involution $a\mapsto-a$ pairs the unit classes modulo $n$ without fixed points. The product of the conjugates therefore gives
+\[
+ N_{E/K}(\zeta-1)=(-1)^{\varphi(n)}\Phi_n(1)=\Phi_n(1).
+\]
+For completeness, the value of the cyclotomic polynomial at 1 follows directly from the factorization of $X^m-1$. For each $m>1$, divide that factorization by $X-1$ and evaluate at 1, obtaining
+\[
+ m=\prod_{e\mid m,\ e>1}\Phi_e(1).
+\]
+For $m=p^j$ this gives $\Phi_{p^j}(1)=p$ by induction on $j$, starting at $p$. For an $m$ having at least two distinct prime divisors, induction on $m$ shows that the product of the proper factors on the right is exactly $m$: each prime power $p^i\mid m$ contributes $p$, and every proper divisor having two or more prime factors contributes 1. Hence $\Phi_m(1)=1$ for such $m$. Since $2$ and $3$ both divide $n$, this applies to $n$. All of these evaluations concern integral polynomials, so there is no reliance on an approximation to the chosen complex root.
+\end{proof}
+
+\Needspace{6\baselineskip}
+\begin{theorem}[Every root of unity is a quotient of norm-one units]\label{a2:W370}
+For every root of unity $y\in E$ there exists $\delta\in\mathcal O_E^\times$ such that
+\[
+ \prod_{v\in G}\phi_v(\delta)=1,\qquad y\bar\delta=\delta.
+\]
+\end{theorem}
+\begin{proof}
+By Theorem~\ref{a2:F482}, write $y=\zeta^k$ with $0\le k<n$. Since $4\mid n$, put $I=\zeta^{n/4}$ and
+\[
+ \varepsilon=I(\zeta-1).
+\]
+The element $I$ has order four, so $I^2=-1$ and $\bar I=I^{-1}=-I$. Both $I$ and $\zeta$ are algebraic integers. By Theorems~\ref{a2:W346} and \ref{a2:W352}, $N_{E/K}(\varepsilon)=1$. This implies that $\varepsilon$ is a unit of $\mathcal O_E$: the product of its other $K$-conjugates is an algebraic integer and is its inverse. Moreover,
+\[
+ \zeta\bar\varepsilon=\zeta(-I)(\zeta^{-1}-1)
+ =I(\zeta-1)=\varepsilon.
+\]
+Take $\delta=\varepsilon^k$, a unit also when $k=0$. Then
+$y\bar\delta=(\zeta\bar\varepsilon)^k=\delta$.
+Its relative norm is $N_{E/K}(\delta)=1$, and Theorem~\ref{a2:F514} identifies this norm with the product over the chosen embeddings, proving the first equality.
+\end{proof}
+
+The norm-one condition is crucial. A representation of a root of unity merely as a quotient of conjugate units would not control the product of their archimedean phases. The single explicit unit $\varepsilon$ removes that ambiguity simultaneously for every root of unity.
+
+\Needspace{6\baselineskip}
+\begin{theorem}[Inverse absolute different at every finite place]\label{a2:W399}
+Put $j=-D^{-1}$. For every finite place $w$,
+\[
+ \operatorname{ord}_w(j\alpha\bar\alpha)
+   =-\operatorname{ord}_w(\mathfrak D_{E/\mathbb Q}).
+\]
+Here $j$ acts by diagonal inclusion at the finite places.
+\end{theorem}
+\begin{proof}
+Since $D^2=-d$ and $d>0$, the scalar $j$ is defined and nonzero. Theorem~\ref{a2:W304} gives $\operatorname{ord}_w(\alpha\bar\alpha)=-\operatorname{ord}_w(R)$. Also $\operatorname{ord}_w(-D^{-1})=-\operatorname{ord}_w(D)$. Thus the sum of the two orders is $-\operatorname{ord}_w(RD)$. Theorem~\ref{a2:P271} identifies $(RD)$ with the absolute different, so this is exactly the desired order.
+
+This is the self-duality condition for the finite trace pairing. In the usual trace-dual notation, the lattice dual to $\mathcal O_w$ for the local trace pairing is $\mathfrak D_w^{-1}$. Multiplication by a nonzero coefficient $t$ gives the dual $t^{-1}\mathfrak D_w^{-1}$. Taking $t=(j\alpha\bar\alpha)_w$ makes this lattice equal to $\mathcal O_w$, since $t$ generates the inverse different locally. The equality of orders, rather than a chosen generator of each local ideal, is exactly the invariant needed for this conclusion.
+\end{proof}
+
+\subsubsection*{Why the required splitting character exists}
+The global construction below is included in detail because the existence of an unramified character of precisely this infinity type is not automatic for a general CM field. Its proof uses the unit property established above and the reciprocity theorem of class field theory.
+
+\paragraph{The real subfield and its relative different.}
+Let $F=E^+$ be the fixed field of conjugation. By Theorem~\ref{a2:F248}, $F$ is totally real and $E/F$ is quadratic. The embeddings $\phi_v$ restrict to all the real embeddings of $F$ exactly once: each real embedding extends to two conjugate embeddings of $E$, and the CM type chooses one of them.
+
+In fact $E/F$ is unramified at every finite place. Here is a proof using the precise integral data already available. With $I=\zeta^{n/4}$ as above, let $t=I\beta\in\mathcal O_E$. As $\bar I=-I$ and $\beta+\bar\beta=1$, we obtain
+\[
+ t-\bar t=I(\beta+\bar\beta)=I\in\mathcal O_E^\times.
+\]
+In particular $t\notin F$ and $F(t)=E$. The polynomial $(X-t)(X-\bar t)$ belongs to $\mathcal O_F[X]$, since its coefficients are conjugation-invariant algebraic integers. Its derivative at $t$ is the unit $I$. For clarity, compute the trace dual directly in this quadratic case. For the $\mathcal O_F$-basis $1,t$ of the order $B=\mathcal O_F[t]$, the dual basis is $-\bar t/I,1/I$: the traces of their products with $1,t$ are respectively $(1,0)$ and $(0,1)$. For instance, $\operatorname{Tr}_{E/F}(-\bar t/I)=(t-\bar t)/I=1$, and $\operatorname{Tr}_{E/F}(t/I)=(t-\bar t)/I=1$. The other two traces vanish by conjugation. Because $-\bar t=t-\operatorname{Tr}_{E/F}(t)$, the dual spans $I^{-1}B$. Now $I=t-\bar t=2t-\operatorname{Tr}_{E/F}(t)$ lies in $B$ and $I^{-1}=-I$ also lies in $B$. Thus the trace dual is exactly $B$. Since $\mathcal O_F[t]\subseteq\mathcal O_E$ and traces of products of integers are integral, $\mathcal O_E$ lies in the trace dual of $\mathcal O_F[t]$, hence in $\mathcal O_F[t]$. We deduce that $\mathcal O_E=\mathcal O_F[t]$ and the relative different is the unit ideal. The ramification criterion (Conrad, \emph{The Different Ideal}, Theorem~4.13, pp.~12--13) then gives unramifiedness. This argument uses the relative extension $E/F$, not the potentially ramified extension $E/\mathbb Q$.
+
+\paragraph{The quadratic idele character.}
+Write $I_L=\mathbb A_L^\times$ for the full idele group of a number field $L$. The inclusion $I_F\to I_E$ is understood when we regard a real-subfield idele as an idele of $E$. Under this inclusion the norm $N_{E/F}(b)$ of $b\in I_E$ maps to $b\bar b$. Indeed at a split finite place it is the product of the two components after the two local inclusions; at a nonsplit place it is the local quadratic norm. At infinity it is $|b_v|^2$.
+
+We use the following standard consequence of class field theory: for this finite quadratic extension, there is a quadratic idele character $\eta:I_F\to\{1,-1\}$ such that
+\[
+ \ker\eta=F^\times N_{E/F}(I_E),\qquad
+ I_F/\ker\eta\simeq\operatorname{Gal}(E/F).
+\]
+This is the idelic reciprocity law of J. S. Milne, \emph{Class Field Theory}, v4.03 (2020), Chapter V, Proposition~5.2 and Theorem~5.3, pp.~178--179, summarized in \href{https://www.jmilne.org/math/CourseNotes/CFT.pdf#page=190}{Summary~5.10, p.~181}. The homomorphism is the product of the local reciprocity maps. Since $E/F$ is unramified at every finite place, $\eta$ is trivial on the finite local units, with value $-1$ on a uniformizer at every nonsplit finite place. At each real place its local factor is the sign: the local extension is $\mathbb C/\mathbb R$, whose norm subgroup is the positive reals (loc.\ cit., Proposition~4.12(a), p.~177). The sign of a Frobenius convention makes no difference for a quadratic character. These are the only class-field-theoretic inputs needed here; in particular we do not assume the desired splitting character on $E$.
+
+\Needspace{6\baselineskip}
+\begin{theorem}[Existence of the required splitting character and Weil datum]\label{a2:W420}
+There exists a continuous unitary character $\upsilon:I_E\to\{z\in\mathbb C:|z|=1\}$, trivial on principal ideles, with the following properties:
+\begin{enumerate}
+\item $\upsilon(\bar x)=\upsilon(x)^{-1}$ for every $x\in I_E$;
+\item whenever the finite part of $x$ belongs to $\widehat{\mathcal O}_E^\times$,
+\[
+ \upsilon(x)=\prod_{v\in G}\frac{x_v}{|x_v|};
+\]
+\item at every finite place $w=\bar w$, $\upsilon$ is $-1$ on an idele with a local uniformizer at $w$ and 1 at every other place.
+\end{enumerate}
+With a choice of this character, $j=-D^{-1}$ and the prescribed finite idele $\alpha$, the Weil datum exists: $E$ contains a primitive $5040$-th root of unity, $\bar j=-j$, $\Im\phi_v(j)>0$ at every chosen embedding, the local self-duality identity of Theorem~\ref{a2:W399} holds, and $(1-j^{-1})/2$ is an algebraic integer.
+\end{theorem}
+\begin{proof}
+\textbf{Step 1: identify the character to be extended.}
+Let $U$ be the open subgroup of $I_E$ whose finite components are all local units. Define the continuous homomorphism
+\[
+ S:U\longrightarrow\mathbb T,\qquad
+ S(x)=\prod_{v\in G}x_v/|x_v|,
+ \qquad \mathbb T=\{z\in\mathbb C:|z|=1\}.
+\]
+The phase of a nonzero complex number is multiplicative and continuous, so the finite product has these properties. Let
+\[
+ H=\{y b\bar b:y\in E^\times,\ b\in I_E\}\subset I_E.
+\]
+We wish to extend $S$ to a character of $I_E$ which is trivial on $H$. Triviality on the principal ideles and the conjugation-inverse law will then follow at once. Since $I_E$ is abelian, $H$ is a subgroup. The key consistency condition is $S=1$ on $U\cap H$.
+
+\textbf{Step 2: make the principal factor real.}
+Take $x=y b\bar b\in U\cap H$. At each finite place, integrality as a unit gives
+\[
+ \operatorname{ord}_w(y)+\operatorname{ord}_w(b)
+        +\operatorname{ord}_{\bar w}(b)=0.
+\]
+The same equation at the conjugate place gives $\operatorname{ord}_w(y)=\operatorname{ord}_{\bar w}(y)$. Hence the ratio $r=\bar y/y$ has zero order at every finite place. It is an algebraic unit. Moreover, for every complex embedding $\phi$ of $E$, conjugation acts as complex conjugation by Theorem~\ref{a2:F248}. It follows that
+\[
+ |\phi(r)|=|\overline{\phi(y)}/\phi(y)|=1.
+\]
+Such an algebraic integer is a root of unity. One may see this directly: for each $m\ge1$, the polynomial $\prod_{\phi:E\hookrightarrow\mathbb C}(X-\phi(r)^m)$ is monic with integer coefficients (it is the characteristic polynomial of multiplication by $r^m$ on the number field). The coefficient of degree $[E:\mathbb Q]-j$ is bounded in absolute value by $\binom{[E:\mathbb Q]}{j}$. Thus only finitely many such polynomials occur. Their roots form a finite set containing every power of $r$, so two positive powers coincide and $r$ has finite multiplicative order.
+
+By Theorem~\ref{a2:W370}, choose an integral unit $\delta$ such that $\delta/\bar\delta=r$ and $\prod_v\phi_v(\delta)=1$. Then $a=y\delta$ satisfies
+\[
+ \bar a=\bar y\bar\delta=y r\bar\delta=y\delta=a.
+\]
+Thus $a\in F^\times$. Multiplying $y b\bar b$ by the principal unit $\delta$ leaves every finite component a local unit. The resulting idele is $a b\bar b$. It comes from the idele $a N_{E/F}(b)$ of $F$.
+
+\textbf{Step 3: the product of real signs is positive.}
+At a finite place of $F$, the components of $a N_{E/F}(b)$ are units, because their inclusions in the completions of $E$ are units. Therefore every finite local factor of $\eta$ on this idele equals 1. The idele itself lies in $F^\times N_{E/F}(I_E)$, so its global character value is 1 by reciprocity. The infinite local factors are the signs of the real embeddings of $a$, since the archimedean norms of $b$ are positive. It follows that
+\[
+ \prod_{v\in G}\operatorname{sgn}\phi_v(a)=1.
+\]
+This is the precise use of global reciprocity in the construction. Equivalently, one can use local norm surjectivity on units in an unramified extension (Milne, Chapter V, Proposition~4.12(c), p.~177) to cancel the finite components by norms first; the same sign conclusion then follows from reciprocity at infinity.
+
+At each complex place the factor $b_v\bar b_v$ is positive, so $S(x)=\prod_v\phi_v(y)/|\phi_v(y)|$. The condition $\prod_v\phi_v(\delta)=1$ implies $\prod_v\phi_v(a)=\prod_v\phi_v(y)$, and taking the complex absolute value of this equality also equates their products of absolute values. Consequently
+\[
+ S(x)=\frac{\prod_v\phi_v(a)}{\big|\prod_v\phi_v(a)\big|}
+     =\prod_v\operatorname{sgn}\phi_v(a)=1.
+\]
+We have proved the required consistency condition, for every $x\in U\cap H$.
+
+\textbf{Step 4: extend the character.}
+The rule $u h\mapsto S(u)$ on $UH$ is well defined: two decompositions of the same element have their $U$-factors differing by an element of $U\cap H$, on which $S$ is 1. It is a group homomorphism because the ambient group is abelian. It extends to $I_E$ because the circle group is divisible. Here the extension assertion can be proved directly. Consider all extensions to intermediate subgroups and order them by restriction. Every chain has an upper bound by taking the union, so there is a maximal extension. If its subgroup $M$ is proper, take $g\notin M$. If there is a least positive $m$ with $g^m\in M$, choose $z\in\mathbb T$ with $z^m$ equal to the existing character value at $g^m$. Then the rule $h g^k\mapsto\upsilon_M(h)z^k$ on $\langle M,g\rangle$ is well defined: the possible changes in $k$ are multiples of $m$, and the defining root equation exactly compensates the change in $h$. If no positive power of $g$ lies in $M$, take $z=1$; the decomposition is unique. In both cases we obtain a strict extension, contradicting maximality. This proves the extension property.
+
+Choose one extension $\upsilon:I_E\to\mathbb T$. It is continuous at the identity, since it agrees with the continuous phase homomorphism on the open subgroup $U$. A group homomorphism continuous at the identity is continuous everywhere. As it is trivial on $H$, it is trivial on the principal ideles $E^\times$, and $\upsilon(x\bar x)=1$ for every idele $x$. Thus $\upsilon(\bar x)=\upsilon(x)^{-1}$. It has the specified phase on $U$ by construction. These establish the first two required properties with the same character.
+
+\textbf{Step 5: the inert uniformizer sign.}
+Restrict $\upsilon$ to $I_F\subset I_E$. This restriction is trivial on $F^\times N_{E/F}(I_E)$, because the inclusion carries norms to $b\bar b$. It is not the trivial character: take an idele of $F$ with finite components 1 and a single real component $-1$, all the other real components being 1. There is at least one real embedding of $F$, and this idele belongs to $U$ after inclusion. The prescribed phase is $-1$. By the index-two quotient of reciprocity, the restriction is therefore exactly $\eta$.
+
+Let $w=\bar w$ lie above the finite place $u$ of $F$. The place $u$ is nonsplit in the quadratic extension, and, since the extension is unramified, $E_w/F_u$ is the unramified quadratic field extension. A uniformizer of $F_u$ is also a uniformizer of $E_w$ because the ramification index is one. The idele supported at $u$ with this uniformizer maps to an idele supported only at $w$, and its character value is $\eta(\varpi_u)=-1$. Any other local uniformizer of $E_w$ differs from this one by a unit. The idele supported on that unit has finite part in $\widehat{\mathcal O}_E^\times$ and infinite components 1, so $\upsilon$ is 1 on it. Thus the same value $-1$ holds for the chosen uniformizer at $w$. This proves the third property, rather than imposing it as an extra assumption on the character.
+
+\textbf{Step 6: check the arithmetic data.}
+The primitive $5040$-th root has already been constructed in Theorem~\ref{a2:P138}. We now take $j=-D^{-1}$ and the very same idele $\alpha$ of Theorem~\ref{a2:W255}. Since $\bar D=-D$ and every $\phi_v$ fixes the specified $K$, we have
+\[
+ \bar j=-j,\qquad \phi_v(j)=-\frac{1}{i\sqrt d}=\frac{i}{\sqrt d}.
+\]
+The imaginary parts are positive because $d>0$. Theorem~\ref{a2:W399} proves the self-duality condition at every finite place. Finally
+\[
+ \frac{1-j^{-1}}2=\frac{1+D}{2}=\beta\in\mathcal O_E.
+\]
+All the properties of the required Weil datum are now verified. Its character may involve a choice in Step 4; the subsequent results hold for that same choice, without an assertion of uniqueness.
+\end{proof}
+
+\paragraph{Interpretation.} The existence argument has two distinct inputs. The explicit cyclotomic unit makes the principal factor real without changing its total phase; the quadratic reciprocity character on $F$ then controls the sign of that real factor. The second input alone would not suffice if the unit quotient lacked relative norm one. Conversely the unit calculation alone would not justify a global continuous extension with the inert uniformizer sign. The proof uses both, in precisely this order.
+
+\Needspace{6\baselineskip}
+\begin{theorem}[The imaginary parameter]\label{a2:W432}
+The imaginary parameter of the constructed Weil datum is $j=-D^{-1}$.
+\end{theorem}
+\begin{proof}
+This is the specified choice in the last step of Theorem~\ref{a2:W420}. No change of the datum is made.
+\end{proof}
+
+\Needspace{6\baselineskip}
+\begin{theorem}[The same imaginary scale at every chosen embedding]\label{a2:W435}
+For every $v\in G$, $\phi_v(j)=i/\sqrt d$.
+\end{theorem}
+\begin{proof}
+By Theorem~\ref{a2:F307}, $\phi_v(D)=i\sqrt d$, since $D$ belongs to the fixed copy of $K$. Theorem~\ref{a2:W432} and preservation of inverses by the embedding give $\phi_v(j)=-(i\sqrt d)^{-1}=i/\sqrt d$. The same positive real square root $\sqrt d$ is used for all places.
+\end{proof}
+
+\Needspace{6\baselineskip}
+\begin{theorem}[The trace-one parameter]\label{a2:W442}
+The trace-one element of the Weil datum, defined as $(1-j^{-1})/2$, is exactly $\beta$.
+\end{theorem}
+\begin{proof}
+Theorem~\ref{a2:W432} gives $j^{-1}=-D$, since $D\ne0$. Substitution yields $(1-j^{-1})/2=(1+D)/2=\beta$. In particular the element has trace 1 to $F$, by $\beta+\bar\beta=1$, and is integral by the integral-basis calculation.
+\end{proof}
+
+\Needspace{6\baselineskip}
+\begin{theorem}[Self-duality for the actual Weil datum]\label{a2:W447}
+For every finite place $w$, the actual chosen parameters satisfy
+\[
+ \operatorname{ord}_w(j\alpha\bar\alpha)
+ =-\operatorname{ord}_w(\mathfrak D_{E/\mathbb Q}).
+\]
+\end{theorem}
+\begin{proof}
+By Theorems~\ref{a2:W420} and \ref{a2:W432}, the datum uses $j=-D^{-1}$ and exactly the prescribed idele of Theorem~\ref{a2:W255}. Applying Theorem~\ref{a2:W399} to those two elements proves the identity. This check identifies the constructed parameters, not just a different choice with the same ideals.
+\end{proof}
+
+\subsection{A single normalization for all conjugates}\label{a2:u10}
+
+We have obtained the arithmetic Weil datum, with its finite lattice normalization and common imaginary scale. The last step is to construct a complex number which supplies the scalar used in the vacuum normalization and whose absolute value is unchanged by \emph{every} automorphism of $\mathbb C$ fixing $K$. Such automorphisms need not preserve the usual complex absolute value on arbitrary numbers. Therefore simply computing the absolute value at the original embedding will not be enough. The missing ingredient is a positive power of the scalar lying in the fixed field $K$.
+
+\paragraph{Absolute values and the finite character.}
+Let $f=\#G>0$, and for a finite idele $x$ denote its extension with infinite components 1 also by $x$. Use the usual normalized idele absolute value, written $\|x\|_{\mathbb A_E}$:
+\[
+ \|x\|_{\mathbb A_E}=
+ \prod_{v\in G}|x_v|^2
+ \prod_{w\text{ finite}}(Nw)^{-\operatorname{ord}_w(x)}.
+\]
+The exponent 2 at complex places is required by the product formula. At a finite place $Nw=\#(\mathcal O_E/w)$. The normalized absolute value is positive on every idele, multiplicative, and trivial on diagonal principal ideles. To see the last claim, the norm of the fractional ideal of a nonzero principal element $y$ equals $|N_{E/\mathbb Q}(y)|$, which is the product of the squares $|\phi_v(y)|^2$. Hence its finite product is the reciprocal of its infinite product. For integral $y$, the principal ideal norm equality is the determinant calculation used in Theorem~\ref{a2:P372}; for arbitrary nonzero $y$, it follows by writing $y$ as a quotient of nonzero algebraic integers. This establishes the normalized product formula used here. Define
+\[
+ \chi_{\mathrm{fin}}(x)=\upsilon(x)\|x\|_{\mathbb A_E}^{-1/2}.
+\]
+This is a multiplicative nonzero-valued character of the finite ideles. It is trivial on $\widehat{\mathcal O}_E^\times$, because $\upsilon$ is trivial there with infinite part 1 and the finite absolute value is 1.
+
+\Needspace{6\baselineskip}
+\begin{theorem}[The prescribed root and its exact power]\label{a2:W475}
+Define $s_0$ to be the principal complex $f$-th root of $\chi_{\mathrm{fin}}(\alpha)^{-1}$. Then
+\[
+ s_0^f=\chi_{\mathrm{fin}}(\alpha)^{-1}.
+\]
+\end{theorem}
+\begin{proof}
+The integer $f$ is positive by the existence of a $K$-embedding and Theorem~\ref{a2:F353}. Write the nonzero complex number $z=\chi_{\mathrm{fin}}(\alpha)^{-1}$ in polar form $z=r e^{i\theta}$ with $r>0$ and $-\pi<\theta\le\pi$. Its principal $f$-th root is $r^{1/f}e^{i\theta/f}$. Taking its $f$-th power gives $z$ exactly. In particular $s_0\ne0$. This specifies the choice of the root; none of the later absolute-value identities depends on changing that choice by an $f$-th root of unity.
+\end{proof}
+
+\Needspace{6\baselineskip}
+\begin{theorem}[A power of the finite character value lies in the fixed quadratic field]\label{a2:W480}
+There exists an integer $k>0$ such that $\chi_{\mathrm{fin}}(\alpha)^k\in K$.
+\end{theorem}
+\begin{proof}
+We give the precise Hecke-character argument in this special situation rather than invoking a general rationality-field statement. For a finite idele $x$, its fractional ideal is
+\[
+ \mathfrak a(x)=\prod_{w\text{ finite}} w^{\operatorname{ord}_w(x)}.
+\]
+Only finitely many exponents are nonzero. This assignment is multiplicative and takes a finite principal idele to the corresponding principal fractional ideal. Its kernel is $\widehat{\mathcal O}_E^\times$. The ideal class group of $E$ is finite (Milne, \emph{Algebraic Number Theory}, v3.08, \href{https://www.jmilne.org/math/CourseNotes/ANT.pdf#page=72}{Theorem~4.4, p.~70}). Therefore, for $x=\alpha$, there exist $k>0$ and $y\in E^\times$ such that $\mathfrak a(\alpha)^k=(y)$. The finite idele $\alpha^k/y_f$, where $y_f$ is the finite diagonal idele of $y$, is a unit at every finite place. The finite character is trivial on that subgroup, so
+\[
+ \chi_{\mathrm{fin}}(\alpha)^k=\chi_{\mathrm{fin}}(y_f).
+\]
+The right-hand side can be evaluated exactly. The full principal idele of $y$ is the product of $y_f$ (with infinite components 1) and the idele with components $\phi_v(y)$ at infinity and 1 at every finite place. Since $\upsilon$ is trivial on principal ideles and is the phase product on the latter idele,
+\[
+ \upsilon(y_f)=\prod_{v\in G}\frac{|\phi_v(y)|}{\phi_v(y)}.
+\]
+The product formula gives $\|y_f\|_{\mathbb A_E}=\prod_v |\phi_v(y)|^{-2}$. Combining the two equalities yields
+\begin{align*}
+ \chi_{\mathrm{fin}}(y_f)
+ &=\left(\prod_{v\in G}\frac{|\phi_v(y)|}{\phi_v(y)}\right)
+       \prod_{v\in G}|\phi_v(y)|\\
+ &=\prod_{v\in G}\overline{\phi_v(y)}
+   =\prod_{v\in G}\phi_v(\bar y)
+   =N_{E/K}(\bar y)\in K.
+\end{align*}
+The last step is Theorem~\ref{a2:F514}, with precisely the original CM type over $K$. This calculation also explains the exponent $-1/2$ in the definition of the finite character: it turns the inverse phase of the principal element into the value of its conjugate embedding, without any square-root ambiguity. The power identity is valid for any finite idele, in particular the prescribed $\alpha$.
+\end{proof}
+
+\Needspace{6\baselineskip}
+\begin{theorem}[A positive power of the vacuum root lies in $K$]\label{a2:W488}
+There exists an integer $h>0$ such that $s_0^h\in K$.
+\end{theorem}
+\begin{proof}
+Choose $k>0$ as in Theorem~\ref{a2:W480}. Take $h=fk>0$. Theorem~\ref{a2:W475} gives
+\[
+ s_0^{fk}=\chi_{\mathrm{fin}}(\alpha)^{-k}\in K,
+\]
+since the nonzero element $\chi_{\mathrm{fin}}(\alpha)^k$ lies in the field $K$. In particular $s_0$ is algebraic over $K$. This proof uses the same character and the same root throughout.
+\end{proof}
+
+\Needspace{6\baselineskip}
+\begin{theorem}[The exact idele norm of the prescribed finite idele]\label{a2:W498}
+With infinite components 1, $\alpha$ has normalized idele absolute value
+\[
+ \|\alpha\|_{\mathbb A_E}=\prod_{v\in G}|\phi_v(R)|.
+\]
+\end{theorem}
+\begin{proof}
+The finite idele absolute value is invariant under conjugation: conjugation permutes the places, sends $\operatorname{ord}_w(\bar\alpha)$ to $\operatorname{ord}_{\bar w}(\alpha)$ and preserves the residue cardinalities. Theorem~\ref{a2:W304} says that every finite component of $\alpha\bar\alpha R$ is a unit. Its infinite components, with $R$ interpreted as a full principal idele, are $\phi_v(R)$. Consequently
+\[
+ \|\alpha\bar\alpha R\|_{\mathbb A_E}
+ =\prod_{v\in G}|\phi_v(R)|^2.
+\]
+The principal idele $R$ has absolute value 1 by the product formula just established. By multiplicativity and conjugation invariance, the left-hand side is $\|\alpha\|_{\mathbb A_E}^2$. All factors are positive since $R\ne0$, so taking the positive square root proves the equality.
+\end{proof}
+
+\Needspace{6\baselineskip}
+\begin{theorem}[Vacuum-root normalization at every conjugate]\label{a2:W518}
+For every field automorphism $\sigma\in\operatorname{Aut}(\mathbb C/K)$, the prescribed root satisfies
+\[
+ \boxed{\ |\sigma(s_0)|^2=\frac{\operatorname{rd}(E)}{\sqrt d}\ }. 
+\]
+\end{theorem}
+\begin{proof}
+First establish invariance of the absolute value. By Theorem~\ref{a2:W488}, $s_0^h\in K$ for some positive integer $h$. Thus
+\[
+ (\sigma(s_0))^h=\sigma(s_0^h)=s_0^h.
+\]
+Taking ordinary complex absolute values now gives $|\sigma(s_0)|^h=|s_0|^h$. Both sides are positive, so $|\sigma(s_0)|=|s_0|$. This argument does not require $\sigma$ to be continuous and does not assume that an arbitrary field automorphism preserves the complex absolute value.
+
+We calculate this common value by taking the $f$-th power of its square. Theorem~\ref{a2:W475} and the unitarity of $\upsilon$ give
+\begin{align*}
+ (|s_0|^2)^f&=|\chi_{\mathrm{fin}}(\alpha)^{-1}|^2\\
+ &=\|\alpha\|_{\mathbb A_E}.
+\end{align*}
+By Theorem~\ref{a2:W498}, this equals $\prod_{v\in G}|\phi_v(R)|$. On the other hand, the imaginary generator $\Delta$ of the absolute different satisfies
+\[
+ |\phi_v(\Delta)|=\sqrt d\,|\phi_v(R)|
+\]
+by Theorem~\ref{a2:P394}. Theorem~\ref{a2:P372} identifies the product over $v$ of these absolute values with $\operatorname{rd}(E)^f$. Therefore
+\[
+ (|s_0|^2)^f
+ =\frac{\operatorname{rd}(E)^f}{(\sqrt d)^f}
+ =\left(\frac{\operatorname{rd}(E)}{\sqrt d}\right)^f.
+\]
+Since $f>0$, $\sqrt d>0$ and the root discriminant is positive, equality of the positive $f$-th roots gives the claimed identity, including the invariance under every automorphism fixing $K$.
+\end{proof}
+
+\paragraph{What the normalization achieves.}
+There are two different facts in this last theorem. The exact magnitude is determined by the different and the product formula. Its invariance under conjugation over the prescribed quadratic field is determined by the Hecke-character power identity. The latter cannot be deduced just by applying a field automorphism to a real absolute-value equation. Together these facts allow the later theta construction to use a single vacuum normalization in all its conjugate integrality and norm estimates. This completes the arithmetic construction for every admissible fixed parameter and every nonnegative level.
+
+\section{Organization and prerequisites}
+
+\textbf{Mathematical prerequisites.} A1 only for common notation; field theory references.
+
+\begin{enumerate}
+
+\item Fixed parameters and the field tower.
+
+\item Prime decomposition, the different and paired primes.
+
+\item Splitting characters and the finite idele.
+
+\item Vacuum-root algebraicity and all conjugate norms.
+
+\end{enumerate}
+
+\section{Literature and mathematical context}
+
+The reciprocity law and Euler criterion used in Section 4.1 are given in A. V. Sutherland, \href{https://math.mit.edu/classes/18.782/2013fa/LectureNotes3.pdf}{18.782, Lecture 3, \S3.1, p. 1}, MIT, 2013. The precise mathematical references used in the proofs are listed below, together with further background. Each non-elementary input is specialized at its point of use.
+
+\begin{readinglist}
+
+\item J. S. Milne, \emph{Fields and Galois Theory}, v5.10 (2022), Proposition 2.12, pp.~29--30; Corollary 2.13, p.~30; Corollary 3.13, p.~38; Theorem 3.17, p.~39; Proposition 4.20, p.~53; Proposition 5.8, pp.~64--65; Lemma 5.9 and Theorem 5.10, pp.~65--66. \href{https://www.jmilne.org/math/CourseNotes/FT.pdf}{Course notes}.
+
+\item K. Conrad, \emph{Background on Quadratic Reciprocity (CTNT 2024)}, Lemma 4.3, pp.~7--8. \href{https://ctnt-summer-math.media.uconn.edu/wp-content/uploads/sites/1632/2024/06/CTNT-background-on-QR.pdf}{Course notes}.
+
+\item J. S. Milne, \emph{Algebraic Number Theory}, v3.08 (2020), Theorem 3.34 and proof, pp.~59--60; Theorem 4.4, p.~70; Theorem 6.4, p.~99; Theorem 7.14, p.~111. \href{https://www.jmilne.org/math/CourseNotes/ANT.pdf}{Course notes}.
+
+\item K. Conrad, \emph{The Different Ideal}, Theorems 3.7, 4.3, 4.8, 4.13 and Example 4.4, pp.~6--7, 9, 11--13. \href{https://kconrad.math.uconn.edu/blurbs/gradnumthy/different.pdf}{Notes}.
+
+\item J. S. Milne, \emph{Class Field Theory}, v4.03 (2020), Chapter V, Proposition 4.12(a,c), p.~177; Proposition 5.2 and Theorem 5.3, pp.~178--179; Summary 5.10, p.~181. \href{https://www.jmilne.org/math/CourseNotes/CFT.pdf}{Course notes}.
+
+\item H. Cohen, \emph{Advanced Topics in Computational Number Theory}, Proposition 2.3.17, p.~97 (consulted version of 11 July 2001).
+
+\item L. C. Washington, \emph{Introduction to Cyclotomic Fields}. 2nd ed., Springer, 1997.
+
+\item J. Neukirch, \emph{Algebraic Number Theory}. Springer, 1999.
+
+\item A. Weil, \emph{Sur certains groupes d'opérateurs unitaires}. Acta Mathematica 111 (1964), 143--211.
+
+\end{readinglist}

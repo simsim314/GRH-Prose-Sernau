@@ -1,0 +1,563 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,booktabs,tabularx,array,enumitem,microtype}
+\usepackage[margin=24mm,headheight=15pt]{geometry}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{fancyhdr,hyperref,needspace,tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\definecolor{ink}{HTML}{203748}
+\definecolor{link}{HTML}{245A78}
+\hypersetup{colorlinks=true,linkcolor=link,urlcolor=link,citecolor=link,pdftitle={A Full Pedagogical Prosification of the Lean Proof of the Generalized Riemann Hypothesis for Dirichlet L-functions},pdfauthor={Michael Simkin},pdfsubject={Introductory roadmap to the five-tome prose exposition, v480-rc3}}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\textsc{A0 \enspace The architecture of the GRH argument}}\fancyhead[R]{\small Reader's companion}\fancyfoot[C]{\thepage}\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\raggedbottom
+\setlist{leftmargin=*,itemsep=2pt,topsep=3pt}
+\setcounter{tocdepth}{1}
+\newcommand{\R}{\mathcal R}
+\newcommand{\RR}{R_{\rm tot}}
+\newcommand{\MM}{M_0}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\EE}{\mathcal E}
+\newcommand{\DD}{\mathcal D}
+\newcommand{\entry}[3]{\par\medskip\Needspace{4\baselineskip}\noindent\textbf{#1. #2}\par #3\par}
+\newcommand{\where}[1]{\par\smallskip\noindent\textit{Read:} #1\par}
+\newcommand{\bridge}[1]{\par\smallskip\noindent\textbf{What this makes possible.} #1\par}
+\newcommand{\anchorref}[3]{#1, #2 (p.~#3)}
+\newcommand{\aZeroPages}{25}
+\newcommand{\aOneRange}{26--44}
+\newcommand{\aTwoRange}{45--81}
+\newcommand{\aThreeRange}{82--143}
+\newcommand{\aFourRange}{144--189}
+\newcommand{\aFiveRange}{190--264}
+\newcommand{\aSixRange}{265--278}
+\begin{document}
+\thispagestyle{empty}
+{\small\color{ink}\textsc{A0 \quad Introduction and grand roadmap}}\par\vspace{0.6em}
+{\LARGE\bfseries\raggedright A Full Pedagogical Prosification of the Lean Proof\\of the Generalized Riemann Hypothesis\\for Dirichlet L-functions\par}\vspace{0.6em}
+{\normalsize\textbf{Michael Simkin}\\
+Independent Researcher, Tbilisi, Georgia\\
+\href{mailto:simsim314@gmail.com}{simsim314@gmail.com}\par}
+{\small 2 December 2026 \enspace\textbullet\enspace Public-review candidate v480-rc3\par}
+\vspace{0.45em}\hrule\vspace{0.45em}
+\begingroup
+\setlength{\parskip}{4pt}
+This week-long project presents a full mathematical prose exposition of the public Lean 4 proof of the Riemann Hypothesis and the Generalized Riemann Hypothesis for Dirichlet $L$-functions in \href{https://github.com/lsernau/grh-lean}{\texttt{lsernau/grh-lean}}, at revision \href{https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207/grh}{\texttt{72fead102f663d5c7a407964a13dc0cf9d977207}} (readable edition). The work comprises thirty manuscripts in five tomes, totaling 2,692 bound pages, including this 25-page introductory roadmap. The Lean development was released and independently machine-checked before this prose edition.
+
+The exposition closely follows the formal development's definitions, hypotheses, statements, dependencies and mathematical arguments. Particular emphasis is placed on slowing the presentation, explaining intermediate steps and making the overall route intelligible to human readers. The prose has been drafted with AI assistance. Given the difficulty of the material, the aim is to make it as pedagogical and readable as possible, while inviting mathematicians to identify passages that need further explanation, correction or revision.
+
+The argument draws together classical analytic and algebraic number theory with modern arithmetic geometry, automorphic representation theory, theta lifting and $p$-adic methods. It begins with prime-power remainders, constructs arithmetic families and local-to-global comparisons, controls spanning and denominators, and uses determinant bounds to return to the analytic zero-exclusion argument. This roadmap explains why each subject enters, what each manuscript contributes and how the parts combine. The five tomes give the detailed prose account for readers who wish to inspect the mathematics and comment on the translation from the formal source.
+
+\textbf{Attribution.} The underlying proof is Levent Alp\"oge's, with Claude. The shortened formal development is by Luke Sernau, colleagues at Anthropic, and Claude, building on Mathlib. See the \href{https://math.mit.edu/~drew/shortgrh/}{independent formal verification record}. The present work is an exposition, not a new proof announcement.
+
+\textbf{Scope and review.} Here ``full'' describes the thirty-manuscript registered scope, not a certified account of every reachable formal declaration. All assigned analytic, arithmetic, representation-theoretic and period-comparison inputs remain at their stated conditional scopes. Independent mathematical review, literature applicability, local Lean replay, complete source-byte verification, transitive axiom and final-root/dependency audits of the prose reconstruction remain pending. The machine checks of the underlying formal proof do not certify this prose edition; no independent unconditional RH or GRH proof is claimed.
+
+\textbf{How to read.} Sections 1--3 explain the analytic objective and comparison theorems; Sections 4--8 guide the reader through Tomes A--E; Sections 9--11 give the analytic conclusion, alternative reading paths and comparisons with other expositions. Manuscript references use the original manuscript pagination; the bound-page locator is at the end.
+\endgroup
+\clearpage
+\tableofcontents
+\vspace{1em}
+\section*{Notation at a glance}
+\begin{tabularx}{\textwidth}{@{}lX@{}}
+\toprule Symbol & Meaning in this guide \\\midrule
+$q_0,d$ & fixed positive modulus and auxiliary quadratic prime; $K=\mathbb Q(\sqrt{-d})$ \\
+$x,x_1,b$ & small cutoff, large cutoff, weight scale; $B=\log b$, $a=xb$ \\
+$E,f$ & cyclotomic CM field and number of its infinite places \\
+$m,r,k,t$ & number of lifts, row rank, initial rank $k=r+1-m$, rank gap $t=5r$ \\
+$V,T,S$ & good target space, $T=\dim_{\mathbb C}V$, ramified source space $S$ \\
+$P_g,\Theta_\vartheta$ & normalized Poincar\'e map and full chain of lifts for the $m$-fold twist $\vartheta$ \\
+$\MM,\RR$ & common main amount and total prime-sum remainder \\
+$\EE,\LL$ & error unit $faB^3$ and comparison allowance $faB^4$ \\
+$\ell,\iota$ & rational prime and a coefficient-field identification with the algebraic closure of $\mathbb Q_\ell$ \\
+$c,\delta$ & logarithmic squared-Gram covolume bound and logarithmic index bound \\
+\bottomrule
+\end{tabularx}
+
+The manuscripts reuse letters locally. In particular, the quadratic prime $d$ is not the dimension denoted by $d$ in E5; here that dimension is always $T$. The symbol $B$ for $\log b$ is not Theorem B. The field $E$ is not the real error unit $\EE$. These changes are only notational.
+\clearpage
+\section*{The argument at a glance}
+\addcontentsline{toc}{section}{The argument at a glance}
+\small
+Read from the mathematical construction at the top to the analytic conclusion at the bottom. The three columns supply complementary bounds on one and the same target space. Arrows indicate principal uses, not a complete list of hypotheses.
+\begin{center}
+\begin{tikzpicture}[>=Latex, every node/.style={font=\small},
+  stage/.style={draw=ink!75,rounded corners=2pt,fill=ink!4,align=center,inner sep=7pt,text width=41.5mm,minimum height=17mm},
+  full/.style={stage,text width=143mm},arr/.style={->,line width=.65pt,draw=ink!85}]
+\node[full] (data) {\textbf{Common arithmetic and geometric setting}\par A2--A5: CM fields, periods, divisibility, admissible scales \quad B1--B3: actual lifts and determinant identities};
+\node[stage,below=8mm of data.south west,anchor=north west] (short) {\textbf{Shortness}\par A5, B4--B6\par Integral lifts and prime gains};
+\node[stage,below=8mm of data] (many) {\textbf{Abundance}\par C1--C5\par Bessel periods, main and off-main estimates};
+\node[stage,below=8mm of data.south east,anchor=north east] (long) {\textbf{Lower bound}\par A6, D1--D6, E1--E4\par Completion, volume ratios, denominators};
+\node[stage,below=9mm of short] (A) {\textbf{Theorem A (C6)}\par Short vectors and index\par $c\le n(M_0-mR_{\rm tot}+\LL)$};
+\node[stage,below=9mm of many] (B) {\textbf{Theorem B (C6)}\par Enough translates\par $n\ge(1-4/b^2)T$};
+\node[stage,below=9mm of long] (C) {\textbf{Theorem C (E5)}\par Long integral families\par $c+2\delta\ge T(M_0-3\LL)$};
+\node[full,below=10mm of B] (main) {\textbf{Main inequality (E5)}\quad $mR_{\rm tot}\le fa(\log b)^5$\par Compare the bounds on a common independent family; eliminate $M_0$.};
+\node[full,below=7mm of main] (real) {\textbf{One-sided bound (A4, E6)}\quad $R_{d,q_0}(y)\le y^{-1/2+\varepsilon}$\par Use the exact two-cutoff identity, $m\asymp\sqrt{x}$, and the fixed-modulus prime number theorem.};
+\node[full,below=7mm of real] (zeros) {\textbf{Zero exclusion (A1, E6)}\par Signed criterion for all allowed quadratic primes; enlarge the modulus; reflect the zeros.\par RH and Dirichlet GRH follow under the inherited mathematical inputs.};
+\foreach \v in {short,many,long} {\draw[arr] (data.south -| \v.north) -- (\v.north);}
+\draw[arr] (short) -- (A); \draw[arr] (many) -- (B); \draw[arr] (long) -- (C);
+\foreach \v in {A,B,C} {\draw[arr] (\v.south) -- (main.north -| \v.south);}
+\draw[arr] (main) -- (real); \draw[arr] (real) -- (zeros);
+\end{tikzpicture}
+\end{center}
+\textbf{Reading key.} A1 states the analytic destination before the geometric construction begins. C6 is the meeting point of arithmetic size and dimension. E4 supplies the family of twists used in D4--D5's conditional estimates; E5 puts all sides together. The common term $M_0$ and the remainder $R_{\rm tot}$ are defined in A4, not estimated by assuming the final prime bound. All the stated input hypotheses travel along these arrows.
+\normalsize
+\clearpage
+\section{Why the argument begins with a prime sum}
+\subsection*{The zero problem and a real inequality}
+For a Dirichlet character $\chi$ modulo $q$, the logarithmic derivative of its $L$-function has the absolutely convergent expansion
+\[
+ -\frac{L'}{L}(s,\chi)=\sum_{n\ge1}\Lambda(n)\chi(n)n^{-s},\qquad \Re s>1.
+\]
+Here $\Lambda(p^j)=\log p$, and $\Lambda(n)=0$ otherwise. A zero of the continued function gives a pole of the logarithmic derivative. Consequently a restriction on the prime-power coefficients, when transferred through an integral transform, can exclude zeros. The desired restriction in A1 and E6 is not a pointwise estimate on the complex coefficients and not the classical two-sided estimate for the unsmoothed Chebyshev function.
+
+For odd prime $d$ and a positive modulus $q$, let $\chi_d(n)=(n/d)$ and define
+\begin{align*}
+ \lambda_{d,q}(n)&=\mathbf 1_{n\equiv1\;(q)}\Lambda(n)(1-\chi_d(n)),\\
+ R_{d,q}(y)&=\sum_{1\le n\le y}\lambda_{d,q}(n)\left(\frac1n-\frac1y\right)
+ -\frac{\log y}{\varphi(q)}-c_{d,q}.
+\end{align*}
+The constant $c_{d,q}$ is the exact normalization of A1 and E6, chosen from the logarithmic derivatives with the principal pole removed. It is important that it is not replaced by an arbitrary constant: a constant error would overwhelm the desired decaying bound. For fixed coprime $q,d$ with $d$ odd, the prime number theorem yields $R_{d,q}(y)\to0$. The stronger goal is
+\begin{equation}\label{eq:goal}
+ R_{d,q_0}(y)\le y^{-1/2+\varepsilon}\quad\text{eventually, for every }\varepsilon>0,
+\end{equation}
+where $18480\mid q_0$ and $d\equiv q_0/2-1\pmod{q_0}$.
+
+\textbf{Why this arithmetic weight?} In the admissible residue class, $d\equiv7\pmod8$, so $K=\mathbb Q(\sqrt{-d})$ has discriminant $-d$ and its quadratic character is $\chi_d$. If $p\ne d$ is inert in $K$, $\chi_d(p)=-1$ and $1-\chi_d(p^j)$ is $2$ for odd $j$ and $0$ for even $j$. Split primes contribute zero. For example, an inert prime contributes at $p$ and $p^3$ if the congruence permits, but not at $p^2$. At $p=d$ the Legendre symbol is zero, so the factor is $1$, not $2$. This distinguishes the weight from a sum over primes alone, and explains why arithmetic divisibility at nonsplit places can carry the requisite information.
+
+\subsection*{Why only an upper bound suffices}
+Expanding the progression indicator by character orthogonality brings in both the characters modulo $q$ and their quadratic twists. The residues in the smoothed transform have opposite contributions from their zeros. One cannot simply say that every off-line zero forces a positive real pole: the twisted zeros could cancel the untwisted contribution. A1 first obtains a quadratic prime in the chosen class for which all of the relevant twists are zero-free in the required fixed rectangle. The signed Landau argument can then detect an untwisted zero. This choice uses the specified quadratic-twist density and detection results, not the eventual GRH conclusion.
+
+Thus the analytic objective is a \emph{family} of upper estimates, one for each permitted $d$ with its own eventual threshold. The freedom to select $d$ after the zero rectangle is fixed is essential. Once (\ref{eq:goal}) is established for each such pair, A1's criterion and the modulus enlargement of E6 yield the all-character right-half-plane assertion. Reflection by the functional equations gives RH and Dirichlet GRH. Section 9 gives the precise argument.
+\where{A1, Theorems A1.2.1--2 (p.~1), A1.4.1--3 (pp.~3--5), A1.4.7 (p.~8), and the signed criterion proof (pp.~8--9); E6, Results 3.8 and 4.1 (pp.~4--5).}
+
+\section{The invention: compare size with divisibility}
+\subsection*{A small model of the mechanism}
+If $z$ is a nonzero integer divisible by $\prod_p p^{e_p}$, then
+\[
+ \sum_p e_p\log p\le \log|z|.
+\]
+This observation becomes useful only when the divisibility records the prime statistic of interest and the size is independently bounded. For example, $v_p(n!)=\sum_{j\ge1}\lfloor n/p^j\rfloor$ records prime powers, but its rounding losses and dependence on one integer are not the precision mechanism required here. In the present argument, normalized theta derivatives on CM lattices replace the single integer. Frobenius and the formal-group coordinate constrain their coefficients at nonsplit primes. Integral changes of directions and products of minors preserve or quantify these gains. Archimedean Gaussian norms bound the size of the same differentiated data under all conjugations. A3, A5 and B4 build these comparisons; the simple integer analogy is not a proof of the derivative bounds.
+
+The derivatives are then used in kernels of linear maps. A theta lift is, schematically, an integral or class sum of the form
+\[
+ (\Theta_\phi F)(h)=\int_{[U(W)]}F(g)K_\phi(g,h)\,dg.
+\]
+The choice of Weil kernel, level, character, Haar measure and coefficient coordinates matters. On a definite quotient the algebraic formula is a finite weighted class sum; an indefinite quotient uses analytic integration. The proof constructs both and identifies appropriate composites by a seesaw identity. This is why one can apply local arithmetic estimates to a globally defined automorphic map. It is not enough to choose a convenient unrelated theta series.
+
+\subsection*{The gain comes from a chain, not just a large derivative}
+The data prescribe $\sqrt x\le m\le2\sqrt x$, many rows and a hierarchy of weight scales. An iterated chain contributes a common direction amount at each stage. The particular arrangement of its weights and sparse places leaves the same prime remainder multiplied by $m$. The permitted error is controlled for the full chain, rather than multiplied by $m$ without restriction. This is the essential amplification. Its viability is a quantitative result about A4's data, B5--B6's composite maps and C6's bounds, not a free consequence of composing linear maps. The square-root choice of $m$ is built into the admissible-data construction. Taking arbitrarily many lifts would invalidate its cost inequalities.
+
+\subsection*{The invariant that replaces the integer}
+For independent vectors $v_1,\ldots,v_n$ in an inner-product space, write
+\[
+ G(v)=(\langle v_i,v_j\rangle)_{i,j},\qquad \det G(v)>0.
+\]
+Hadamard's inequality gives $\det G(v)\le\prod_i\|v_i\|^2$. A change of the vectors by a matrix $U$ replaces their Gram matrix by $U^*G(v)U$, so the determinant acquires two determinant factors. This explains the factor $2$ on the logarithmic carrying index in Theorem C. The global lower bound concerns a completed basis in a twisted lattice, not merely the original $n\times n$ Gram matrix viewed as a nonzero integer. A6 develops the appropriate product-formula comparison at all coefficient identifications and all complex conjugations.
+
+Two difficulties arise immediately. First, a small number of very short vectors says almost nothing about the volume of a large target space. Second, comparing determinants after twisting may introduce denominators that cancel the arithmetic gain. Tome C solves the first problem quantitatively; Tomes D and E develop the second comparison. The following section makes the exact relationship visible before the reader enters the technical manuscripts.
+\where{A3, A5, B4 (derivatives); B1--B3 and B5 (lifts); A6, Theorem A6.8.13 (pp.~13--14); C6, E5 (comparison).}
+
+\section{The three estimates and the main cancellation}\label{sec:three}
+Fix admissible data. Use $T=\dim_{\mathbb C} V$, $S$ for the ramified source, $\MM$ for the common main amount, and $\RR$ for the total remainder. Put $\EE=faB^3$ and $\LL=faB^4=B\EE$. All three estimates below use the \emph{same} target space, twists, normalization and scales. Their hypotheses are those of the cited manuscripts.
+\subsection*{A: shortness and a controlled carrying index}
+C6, Result 5.1, asserts that the integral vectors $\phi\in S$ satisfying
+\begin{equation}\label{eq:short}
+ \|\Theta_1 P_g\phi\|_\sigma^2\le \exp(\MM-m\RR+\LL)
+\end{equation}
+for every permitted translate $g$ and every complex automorphism $\sigma$, span $S$ over $\mathbb C$. The phrase short forms refers to this normalized squared norm, not the length of the original vector $\phi$. Result 5.5 bounds the index of an independent family $y$ of images of integral source vectors under translates in a finite set $\mathcal T$ by
+\begin{equation}\label{eq:index}
+ \delta\le 2|\mathcal T|\,\dim S\,\EE.
+\end{equation}
+The index is a logarithmic finite-place carrying allowance. It is not a count of vectors, and it is not assumed to be the index in one fixed rational lattice.
+\subsection*{B: enough independent images at the same cost}
+C6, Result 5.10, supplies $T>0$ and a finite set of translates such that
+\begin{equation}\label{eq:enough}
+ |\mathcal T|\,\dim S\le5T\log(1+2b^2),\qquad
+ \dim\sum_{g\in\mathcal T}\operatorname{im}P_g\ge(1-4/b^2)T.
+\end{equation}
+The first inequality is as important as the second. Taking all translates might fill the space but make (\ref{eq:index}) unusable. The second-moment and finite-dimensional spread estimates supply the joint result.
+\subsection*{C: integral forms cannot be too short in bulk}
+E5, Result 5.1, asserts that any independent family of size $n\ge(1-4/b^2)T$ with logarithmic squared-Gram covolume at most $c$ and index at most $\delta$ satisfies
+\begin{equation}\label{eq:long}
+ T(\MM-3\LL)\le c+2\delta.
+\end{equation}
+This is a genuine lower bound on the combination $c+2\delta$, not an upper bound on an error and not an immediate consequence of Hadamard. Its proof uses a supply of auxiliary completion vectors, the inverse determinant heights and regular twists. The input allows $c$ to be real of either sign. See Section 8 below for its construction.
+
+\where{C6, Results 5.1 (p.~17), 5.5 (p.~19), 5.10 (p.~21); E5, Result 5.1 (p.~6). The letters A, B, C here name the comparison theorems, not Tomes A, B, C.}
+\subsection*{Putting the three on the same family}
+Choose a basis $y=(y_1,\ldots,y_n)$ of the sum of images in (\ref{eq:enough}) from translates of the spanning set in A. By (\ref{eq:short}) and Hadamard,
+\[
+ (1-4/b^2)T\le n\le T,\qquad c=n(\MM-m\RR+\LL).
+\]
+The index bound is $\delta\le TI$, where $I=10\log(1+2b^2)\EE$. Apply C with the indicated upper bounds:
+\[
+ T(\MM-3\LL)\le n(\MM-m\RR+\LL)+2TI.
+\]
+The common main amount need not be evaluated. A4 proves $\MM\ge0$; since $n\le T$,
+\begin{align*}
+ nm\RR&\le n(\MM+\LL)-T\MM+3T\LL+2TI\\
+       &\le T(4\LL+2I).
+\end{align*}
+For $b\ge3$, $T\le2n$ and $n>0$. Both $\LL$ and $I$ are nonnegative, so division gives
+\[
+ m\RR\le8\LL+4I\le128\LL\le faB^5,
+\]
+using $\log(1+2b^2)\le3B$, $B\EE=\LL$, and $B\ge128$. Thus the pivotal bound is
+\begin{equation}\label{eq:main}
+ \boxed{m\RR\le fa(\log b)^5.}
+\end{equation}
+No sign assumption on $\RR$ is made. Notice exactly where the upper bound's $-m\RR$ is used, and why the unmatched dimensions cost only a controlled amount. The immense $\MM$ cancels in the favorable direction because of its sign, not because the two dimensions are identical. This argument is E5, Result 6.1 (p.~7). In the following tour, every technical manuscript can be read as supplying a missing hypothesis of one of these estimates or of the final analytic passage.
+
+\Needspace{9\baselineskip}
+\section{Tome A: establish the arithmetic language and the scales}
+\textbf{Main question.} How can a prime-power statistic be realized as the arithmetic gain in a family of algebraic vectors, with a uniform comparison at all places? The six manuscripts construct the required setting and the abstract comparison principle. They do not yet establish either abundance of short vectors or the global determinant lower bound.
+
+\entry{A1}{Weighted prime remainders and the zero criterion}{This manuscript fixes the exact analytic statistic and proves the route back to zeros. The Mellin/Laplace transform of the smoothing, the pole corrections at the principal characters, and the sign of the residues are all needed. The simultaneous choice of a quadratic prime removes the potentially cancelling twisted zeros. The fixed-modulus prime number theorem also gives arbitrarily strong inverse-logarithmic decay of the remainder at a much larger cutoff.\where{Theorems A1.2.1--2 (p.~1); A1.4.7 (p.~8); A1.4.10 (p.~12).} It is useful to read these endpoints first and return after E5.}
+\entry{A2}{Cyclotomic CM fields, places and Weil data}{The auxiliary imaginary quadratic field distinguishes split and inert primes; adjoining the prescribed roots of unity provides a controlled family of embeddings and residue classes. This manuscript proves the field and different identities, constructs the finite idele and the Weil datum, and tracks the normalizing vacuum root. The choice of places and conjugation convention is part of the arithmetic, not a matter of taste: it governs the Frobenius directions and the norm factors in later lifts.\where{A2.1 and the detailed field constructions; Theorems A2.4.106--107 (p.~27), A2.4.131 (p.~36).}}
+\entry{A3}{Integral vacua and Galois-conjugate theta jets}{A common algebraic normalization of the theta function is required. Rank-one CM factors are assembled along tight frames; the integral vacuum and the period comparison make the Taylor data compatible with finite integral structures and every conjugate. The same normalization must survive translations and admissible combinations. A period that worked only at the chosen complex embedding could not be inserted into the product formula.\where{Theorems A3.5.15--16 (p.~38), A3.6.3 (p.~39), A3.9.1 (p.~56).}}
+\entry{A4}{Admissible data, sparse places and prime sums}{Here one chooses the entire family of ranks, weights, places and levels. The sparse set of infinite places prevents unwanted overlaps in the prime chains; its cardinality comparison with the larger place set will later cost one power of $\log b$. The existence argument arranges the required primes and congruences jointly, using its own uniform prime-window inputs rather than assuming the desired prime bound. It also proves the identity recovering $\RR$ from $R_{d,q_0}(x)$ and two remainders at $x_1$, and the nonnegativity of $\MM$.\where{Theorem A4.6.29 (pp.~16--17), A4.13.11 (p.~44), A4.13.19 (p.~45).}}
+\entry{A5}{Formal groups and divisibility of theta derivatives}{Local normal forms compare derivatives in different CM directions. Frobenius relations at nonsplit primes, integral linear substitutions, Taylor coefficients and Schur minors yield quantitative divisibility. Separate conjugate-norm estimates keep the archimedean cost visible. This is the point where the arithmetic of inert primes is transferred to the objects later evaluated by theta kernels. A lower bound on valuation and an upper bound on conjugate size must not be confused, nor can the former be obtained by ignoring correlated directions.\where{A5, the normal-form and charged-minor sections, especially Section A5.14; Theorem A5.16.28 (p.~74).}}
+\entry{A6}{Twisted lattices, heights and the product formula}{This is the reusable linear and arithmetic comparison theorem. It distinguishes finite-place integrality, the cost of carrying independent vectors into integral modules, archimedean squared norms and the height of a family of scalars. A completion to a basis produces a nonzero Gram determinant. Under the stated compatibility conditions the product formula bounds its logarithmic size after the finite corrections. The abstract theorem is deliberately proved before the actual lattice and auxiliary vectors are supplied.\where{Theorem A6.8.13 (pp.~13--14) and the preceding height and determinant lemmas.}}
+\bridge{A1 supplies the destination; A2--A5 supply the concrete arithmetic data for the upper comparison; A6 is the general principle later applied in Theorem C. Nothing requires the reader to compute the full determinant or the exact main amount.}
+
+\subsection*{The precise bridge from prime powers to derivative orders}
+At an infinite place $\tau$, A4 assigns an integer weight $\kappa(\tau)$, equal to $a/x$ or $a/x_1$ according to membership in the sparse set. For a derivative order $h$, its finite-prime contribution is
+\[
+ P(h,\tau)=\sum_{1\le n\le a}\lambda_{d,1}(n)\bigl(h/n-\kappa([-n]\tau)\bigr)_+,
+\]
+where $u_+=\max(u,0)$ and $[-n]\tau$ is the cyclotomic place label of A4. In particular the positive part at $h=a$ cuts off the prime powers at $x$ or $x_1$. The sparse-set counting identity in A4.13.6 is what changes the sum over places into the exact progression weight. The sum over all designated long-order places decomposes into the prescribed main term and $R_{\rm tot}$; the full identity is given in Section 9.
+
+There is also a reason for using CM periods rather than arbitrary transcendental scale factors. A4 sets $c_d=\gamma-\Re(L'/L)(1,\chi_K)$ and $\Omega=2\pi e^{c_d}/\operatorname{rd}(E)$, using the normalization of A3. The archimedean row-size function used in C6 is $s_\infty(j)=j\log(M/\Omega)+\log(j!)$, with $M$ the prescribed level norm. The period term supplies a constant related to the centering of the inert-prime sum. Gaussian factorial growth alone would not provide that constant. The use of the normalized CM period is a mathematical input and cannot be replaced by matching leading powers asymptotically.
+\where{A4, Section 2 (pp.~1--4), Theorems A4.13.6--11 (pp.~42--44); C6, Section 3 (pp.~6--8).}
+
+\subsection*{Why the hierarchy of scales is not decoration}
+A4 chooses data at every sufficiently large integer $x$ for a fixed $(q_0,d)$ and sufficiently small $\eta>0$. In addition to $m\asymp\sqrt x$, the construction arranges $x_1\ge x^{10^6}$, $b\ge x_1^{10^6}$ and $B^{100}\le x$, with the stated large absolute bounds. The refined choice gives $B\le2x^\eta$ and $\log x_1\ge x^{\eta/12}$. These statements are compatible: powers of $x$ are far below exponentials of small positive powers of $x$. The large scale makes polynomial rank and conductor costs negligible relative to the budget; the refined upper bound on $B$ makes the final analytic error small relative to $m$. Simply choosing $b$ indefinitely larger without the latter restriction would destroy the conclusion.
+\where{A4.6.29 (pp.~16--17); E6, Result 3.2 (p.~3); the inherited inequalities are collected in E4, Section 2 (pp.~1--2).}
+
+\clearpage
+\section{Tome B: turn the local arithmetic into a chain of operators}
+\textbf{Main question.} How do the arithmetic jets enter the same linear maps for which one can calculate Gram forms and estimate all conjugate sizes? This tome creates the automorphic spaces, their kernels and comparison identities. It separates the upper-bound arithmetic of a definite composite from the norm and height computations of the lower chain. In particular, the positive determinant formula is not the assertion that all lifts commute.
+
+\entry{B1}{Hermitian grids, source forms and row lifts}{The arithmetic data of A4 are realized as actual Hermitian spaces, level subgroups, coefficient modules and lift maps. A Poincar\'e pairing connects the source form to the good target. The row and column ranks, character and finite idempotent conditions fix precisely which maps will be used. Later arguments require the same maps, not merely isomorphic vector spaces with unspecified arithmetic structures. The final ramification vanishing results isolate the source subspace suitable for the seesaw.\where{Theorems B1.15.12--14 (p.~135), B1.16.9 (p.~138); read the opening setting to fix the grids.}}
+\entry{B2}{Adjoint theta lifts, rank-one norms and equal multiplicities}{A single lift comes with an inner product and adjoint; its squared norm is expressed through the corresponding norm operator. The rank-one calculation relates a trivial lift to special values of Hecke $L$-functions. Equality of multiplicities for the good Hecke eigenspaces ensures that later determinants refer to spaces with the correct dimensions. This is a comparison at a specified level and with the specified measures, not a general equality for arbitrary theta lifts.\where{Theorems B2.9.13 (p.~65), B2.9.15--17 (p.~66).}}
+\entry{B3}{Matched theta exchange and the determinant of a chain}{For a long composition, $(AB)^*(AB)=B^*A^*AB$; it cannot be split into independent factors without extra identities. Matched complementary frames, local Fourier transformation and the two triangle exchanges let the relevant adjoints pass through the prescribed lifts. Taking determinants yields positivity and the ratio factorization of the chain into single-lift ratios and scalar products of critical Hecke-value ratios. The existence of a family making these ratios small is not proved in B3.\where{Lemma 23.16 (p.~274); Lemma 23.17 (p.~274) gives the associated conditional height estimate.}}
+\entry{B4}{Sharp derivative bounds, definite kernels and quantitative costs}{A5's local divisibility is supplemented by sharp coefficient witnesses and upper bounds on conjugate kernel norms. This manuscript also provides arithmetic estimates for local losses and definite class counts, together with frame and abstract sieve geometry used in the spanning argument. Its endpoint is quantitative control of the ingredients; it does not yet supply the actual analytic Bessel system and complete covolume identity.\where{B4.15.10 (p.~123), B4.15.17 (p.~125), B4.15.20 (p.~126).}}
+\entry{B5}{Seesaw unfolding and integral composite data}{There are two ways to evaluate the relevant composite: lift along the indefinite chain, or pass to class sums on definite groups with explicitly glued theta data. The seesaw relates them by a common nonzero normalization. Its arithmetic content is stronger than a complex identity: the definite data are admissible combinations with integrality away from the twist modulus and uniform conjugate estimates at the untwisted point. The identity alone does not assert the image of a particular source vector is nonzero.\where{Results 1.1 (p.~3) and 10.72 (p.~122).}}
+\entry{B6}{Elementary divisors and local integrality of composite lifts}{Local elementary divisors and scaled Hecke operators control what happens to the definite composite at each prime. Small exceptional nonsplit primes need compensation when congruence directions overlap. Crucially, the local ramified source module and colength allowance are chosen uniformly before the permitted twists and chain data, rather than fitted after observing an image. This uniformity makes it possible to construct a single global carrying index.\where{Results 23.14--16 (pp.~150--151).}}
+\bridge{B1--B3 give the operator and determinant infrastructure used on both sides. B4--B6 furnish the arithmetic and analytic estimates needed to derive shortness and index in C6. B3's ratio identity will be used again in E5, now with the regular family produced in E4.}
+
+\subsection*{Keep the two comparisons distinct}
+In the upper comparison one starts with a source form and its translates and asks how short the untwisted image becomes after division by guaranteed local factors. In the lower comparison one starts with an independent family in the target space and asks how expensive it is to carry, complete and twist it. The first uses the seesaw to access definite derivatives; the second uses the determinant of the actual lower chain and its ratios to other twists. These two comparisons meet because they are computed on the same target twisted lattice. The identity of the lattice norm and chain volume is checked in C6, Section 2, not assumed from the analogy.
+
+\subsection*{Where the arithmetic gain becomes shortness}
+This is a useful calculation to keep beside C6. Write $g_p$ for B4's real local gain, $e_p\ge0$ for B6's common local error, and $\mathcal P$ for the finite set of small nonsplit primes together with the auxiliary level prime. The exact prime-power identity is
+\[
+ 2\sum_{p\in\mathcal P}g_p\log p
+ =m\sum_{\tau\in\Phi_a}P(a,\tau)+mk\sum_{\tau\in\Phi}P(\kappa(\tau),\tau).
+\]
+Here the gain at the auxiliary level prime is zero. In the upper archimedean estimate, before the final rational normalization, this produces an exponent of the form
+\[
+ M_0-mR_{\rm tot}+2\sum_{p\in\mathcal P}g_p\log p+\text{controlled allowances}.
+\]
+B6 ensures a simultaneous local integral carrying module with cost bounded by $e_p$. On it the composite has local norm bounded by $p^{e_p-g_p}$. To remove the positive gain term in the complex squared norm, C6 chooses the one rational scalar
+\[
+ c_B=\prod_{p\in\mathcal P}p^{-\lfloor g_p-e_p\rfloor}.
+\]
+Its $p$-adic norm is $p^{\lfloor g_p-e_p\rfloor}$, which cancels the permitted local excess. At the archimedean place it satisfies
+\[
+ \log c_B\le -\sum_{p\in\mathcal P}g_p\log p+\EE+b.
+\]
+Squaring the norm adds $2\log c_B$ and removes the large positive prime-gain sum. The $\EE+b$ bound follows from the uniform error and rounding budgets. The other costs, including the initial integral source bound, good projection and seesaw normalization, fit inside $\LL$. This is the concrete reason that the arithmetic local gains leave the term $-mR_{\rm tot}$ in Theorem A. Rounding occurs at the final prime exponent, rather than at every prime power. Choosing gain scalars separately for each twist would require a new compatibility argument; the common scalar avoids that problem.
+\where{B4.15.10 (p.~123); B6, Result 23.16 (p.~151); C6, Results 3.4--5 (pp.~7--8), 4.3--9 (pp.~14--15) and 5.1 (p.~17).}
+
+\Needspace{8\baselineskip}
+\section{Tome C: explain why there are enough short forms}
+The upper estimate needs a family that is almost a basis. This is not guaranteed by the existence of many short source forms: a Poincar\'e map might have a tiny image or all translates might land in the same subspace. Tome C is the quantitative remedy. In the external fifteen-step outline this is one major step. In the collection it occupies six manuscripts because one must derive the spread property for the \emph{actual} arithmetic map, not for a model random matrix.
+
+\entry{C1}{Large-gap discrete series and archimedean Bessel estimates}{The large gaps in the weights localize matrix coefficients of the relevant discrete series. Stationary-position and Laplace estimates, normalized Bessel averages and local frame estimates control the real integrals and their tails. A separate deep-level comparison bounds the approximation of periods. These results provide real Bessel systems and estimates that can be combined with finite-place data. Without localization, off-main configurations in the unfolding could make a second-moment calculation divergent or too large.\where{C1.300 (p.~81), C1.310 (p.~89), C1.783 (p.~219); follow the section on the actual Bessel system and the final period comparison.}}
+\entry{C2}{Bessel unfolding and finite amplitude blocks}{An integral over an automorphic quotient is rewritten as a Poincar\'e series, then as finite blocks of arithmetic amplitudes with prescribed local gauges. Absolute convergence and character cancellation justify the change of sums and integrals; the mass and formal-degree normalizations identify the resulting series map with the period map of B1. This identification prevents the second moment of a convenient auxiliary kernel from being mistaken for a moment of the desired map.\where{Results 17.29--31 (pp.~175--176).}}
+\entry{C3}{Off-main terms, lattice counts and Schur bounds}{The second moment includes pairs of frames which do not belong to the desired main contribution. Separate those with a common nondegenerate link from those with different links. Schur bounds, lattice counts, congruence gains and weighted sums bound these contributions. The point is an inequality with a small quantitative error, not the assertion that every off-diagonal coefficient vanishes.\where{Results 23.22--23 (pp.~164--165).}}
+\entry{C4}{Finite frame densities, local correlations and the global sieve}{The main contribution is also delicate. One constructs compatible finite-place orbital forms, identifies the top density by disintegrating the last-vector quadric, and bounds the bottom density under a fixed-vector congruence condition. A one-sided adelic Poisson argument combines local data with the real system; the global sieve and density comparison control the main-cell contribution. The sieve here is for configurations of arithmetic frames, not a direct sieve proving GRH by counting ordinary primes.\where{Results 16.8--9 (p.~135).}}
+\entry{C5}{Second moments and near-spanning projections}{The main and off-main estimates become Hilbert--Schmidt bounds for normalized Poincar\'e maps. Positive-type inequalities control singular minors and the finite representation-type exclusion identifies the actual good target. The finite-dimensional spread theorem then produces a controlled increase in dimension under translates. Its proof tracks the full source and the good target; passing to the ramified source in C6 incurs an additional small codimension loss.\where{Results 9.13--17 (pp.~59--60).}}
+\entry{C6}{Theorems A and B: short forms, small index and enough translates}{This is the culmination of the upper side. A common rational normalization absorbs guaranteed prime-power divisibility, and the resulting twisted lattice has the prescribed chain volume. The normalized images of integral ramified source forms have the uniform upper bound (\ref{eq:short}). The same maps admit the index bound (\ref{eq:index}). The spread estimate plus the loss on restriction to the ramified source gives (\ref{eq:enough}).\where{Results 2.5--7 (pp.~4--5), 5.1 (p.~17), 5.5 (p.~19), 5.10 (p.~21).}}
+\bridge{C6 is the precise point at which the upper comparison is ready. The family has enough independent members, the desired logarithmic squared-norm bound and a manageable finite-place index. E5 will use these three facts together.}
+
+\subsection*{A linear-algebra way to understand the second moment}
+Suppose, only for illustration, that $P_g$ are isometries from an $s$-dimensional space into a $T$-dimensional space, and the average of the image projections is $(s/T)\,1$. If $W$ is the span selected so far, then
+\[
+ \operatorname{Avg}_g\operatorname{tr}(P_{W^\perp}P_gP_g^*)
+ =s\frac{T-\dim W}{T}.
+\]
+The trace on the left is bounded above by the rank of the newly visible image, so some translate reduces the missing dimension by at least that proportion. Iterating yields exponential decay of the missing dimension in the number of translates, hence a logarithmic factor in the cost of nearly filling the target. An actual family need not be a family of isometries or exactly uniform. C1--C5 supply estimates that replace these ideal assumptions; C6 gives the explicit count and the $4/b^2$ loss. This model explains the desired mechanism without assuming the actual spread theorem.
+
+\textbf{The actual estimate.} C5 uses the scaled full-source period map $L$ and a unitary finite-group action $\pi$ on its codomain. Write $D_X$ for the full source dimension. Results 9.13--14 bound the dimension-weighted overlap sum by
+\[
+ T\sum_{g\in G}\|L^*\pi(g)L\|_{\rm HS}^2
+ \le |G|(1+9b^{-4})D_X^2.
+\]
+The Hilbert--Schmidt norm is the square root of the sum of squared matrix entries in orthonormal coordinates; it measures all overlaps rather than just the largest one. Together with the near-isometry and the good-type projection this yields Result 9.17: for any subspace $F\subset V$ of relative dimension $\alpha=\dim F/T$ there is a translate $B_g$ on the full source $X_D$ for which
+\[
+ \dim B_g^{-1}(F)\le\frac{1+\alpha+3/(8b^2)}2\dim X_D.
+\]
+By rank--nullity applied to the map into $V/F$, this gives a lower bound on the new directions outside $F$. C6 restricts to the ramified subspace, accounts for the codimension lost, and iterates this estimate. The actual result is weaker than the ideal trace model above but has the quantitative strength needed for Theorem B. The identity and error estimates for the actual $L$ are the reason for the length of C1--C5.
+\where{C5, Results 9.13--14 (p.~59), 9.17 (p.~60); C6, Results 5.6--10 (pp.~19--21).}
+
+\Needspace{8\baselineskip}
+\section{Tome D: prepare the lower bound on a completed determinant}
+\textbf{Main question.} Why is the product formula strong enough to return the specific large main amount in (\ref{eq:long})? Nonvanishing of a determinant is insufficient. One needs the ratio of its twisted and untwisted norms, a supply of integral completion vectors, and a denominator estimate for the actual projection onto the good lifts. D1--D6 build these objects. A central point is that the lower bound can be proved for nearly full independent families without controlling every original Gram entry.
+
+\entry{D1}{First factors, gluing lattices and the three exchanges}{Construct factors with a common arithmetic normalization and control their products under descent. The divided splittings, gluing lattices and determinant-coordinate formulas yield integral maps at allowed finite places and conjugate-size estimates. The three exchanges and sparse approximation show that the product period pairings detect the relevant good forms; the final Hecke calculation inserts prescribed Euler factors.\where{Results 11.10 (p.~78), 12.8 (p.~90); Sections 6--10 for first-factor normalization and exchanges.}}
+\entry{D2}{False lifts and vanishing of periods}{The prescribed Hecke relations and type conditions can hold on more than the desired lift range. These extra directions, called false lifts, must be eliminated from the comparison pairings. Hyperplane sums, normalized descent and propagation through hyperbolic planes prove that the corresponding periods vanish in the required strict rank range. This is why later projection estimates can impose orthogonality to a precisely defined false-lift subspace instead of assuming all eigenforms of the type are true lifts.\where{Section 4, in particular Results 4.10--14 (pp.~40--42).}}
+\entry{D3}{Deep-level periods and auxiliary completion forms}{A nearly full independent family still lacks up to $4T/b^2$ directions. D3 supplies auxiliary vectors that can fill them. Deep-level restriction produces a surjective source; grid-square exchanges and finite class sums transport the periods. Uniform scalar normalization gives integrality for every allowed twist and finite identification, and bounded conjugate norms at the trivial twist. A spanning set suffices: select a basis of the quotient by the existing family.\where{Result 8.22 (p.~77).}}
+\entry{D4}{Rank-one arithmetic values and heights of twist ratios}{Critical rank-one periods are compared with the prescribed partial Hecke $L$-values. The flat comparison and central-action estimates, class averaging and false-lift orthogonality give height and denominator statements for the normalized quantities. These estimates specify which ratio products enter the determinant and which hypotheses are needed for a family of twists to control them. The regular family is still an input at this stage, not obtained by calling arbitrary twists small.\where{Results 7.19--21 (pp.~51--52); read the sections on projection denominators, crystalline cocycles and the regular-family conditions.}}
+\entry{D5}{The comparison operator and the height of one lift}{Gluing and adjoint period maps construct the comparison operator for a single lift. Compress to the actual lift range; integrality and conjugate bounds on its determinants yield an inverse-ratio height estimate with the appropriate share of the main amount. This is the bridge between the arithmetic of critical values and the geometric volume of a lift. It is conditional on the regular-family and prescribed projection inputs.\where{Result 3.25 (p.~33).}}
+\entry{D6}{Attached Galois representations and main summands}{The denominators are controlled through representations attached to good Hecke eigensystems, not by an arbitrary cohomology group. The normalized lift representation has the trace of a suitably twisted main summand plus a prescribed string of cyclotomic characters. In rank $r$ the main summand has rank $r$, while the lift has rank $r+t$; main-pair rank-one lifts have a different target rank. Inertia labels and Hodge--Tate jumps identify the correct class for the Selmer estimate. The Galois attachment and local--global compatibility results are explicit inputs.\where{Results 5.12 and 5.15 (pp.~37,39).}}
+\bridge{D3 supplies the missing basis vectors. D4--D5 give conditional height estimates which become applicable when E4 constructs the required twists. D6 identifies the Galois representations to which the local and global denominator arguments of E1--E3 apply. This is a logical dependence, not a circular assumption of the final theorem.}
+
+\subsection*{Why projections create an arithmetic problem}
+As a simple model take the rational line spanned by $(1,2)$ in $\mathbb R^2$ with integral lattice $\mathbb Z^2$. Orthogonal projection is
+\[
+ P=\frac{1}{5}\begin{pmatrix}1&2\\2&4\end{pmatrix}.
+\]
+Although the line has an integral generator, projection of an integral vector need not be integral. Multiplication by $5$ clears the denominator on the line. In the actual setting a scalar bound alone may be too costly, so one seeks an endomorphism of the lift range whose determinant valuation is small and whose action makes every permitted projected input integral. The required condition also controls pairings with integral forms. Denominators measure congruences between true and unwanted eigenspaces. More precisely, E2, Result 13.38, constructs a linear endomorphism $\Lambda_Z$ on the actual lift subspace $Z$ of source rank $r'$, with
+\[
+ |\iota(\det\Lambda_Z)|_\ell\ge
+ \ell^{-\dim Z\,r'\beta_\ell}.
+\]
+It makes the prescribed projected integral input $\Lambda_Z\operatorname{pr}_Z y'$ integral at $\iota$ and bounds the pairing against every form integral at all the coefficient places above $\ell$. These requirements are on the same endomorphism. A determinant bound alone would not prove the integral comparison, while mere integrality could have an arbitrarily large determinant cost. The estimate requires the lift-generator and Selmer hypotheses; E4 supplies the needed instances under its stated inputs. The role of false-lift orthogonality is to remove the contributions for which the comparison period vanishes; the remaining denominators still require quantitative arithmetic control.
+
+\clearpage
+\section{Tome E: control denominators, construct twists, close the argument}
+Tome E is not merely a final analytic deduction. Its first four manuscripts supply the Galois-theoretic and arithmetic estimates needed to make Theorem C work. Here the auxiliary quadratic prime $d$ from A1 must be distinguished from the variable coefficient prime $\ell$ at which denominators are measured, and from the auxiliary primes where an anticyclotomic character is allowed to ramify. These three uses of primes have different mathematical purposes.
+
+\entry{E1}{Crystalline extension classes and local defect bounds}{A congruence of representations gives extensions with local conditions. At $\ell$, integral crystalline relations may have a defect: imposing them is not the same as imposing an unrestricted local cohomology condition. Period-ring expansions, local charts, cup-product and duality estimates, and bounds for cokernels control the lost length in terms of the prescribed Hodge--Tate jumps. The large gaps and the few small jumps from D6 are essential. The crystalline comparison, local duality and other foundational assertions enter at their explicit hypotheses.\where{Results 14.19 (p.~125) and 16.13 (p.~130); Sections 12--14 for the defect bound and its global use.}}
+\entry{E2}{First-order congruences and projection denominators}{Quantitative versions of the Ribet-type construction turn trace congruences and polynomial relations into extension classes. Characteristic coefficients, Fitting blocks and common relation matrices measure their lengths. The Selmer allowance and crystalline/local losses then produce a clearing endomorphism of the actual lift space. Its determinant lower bound is per dimension and per source rank, and its integrality and pairing clauses apply uniformly to the prescribed input forms. This is stronger than proving that each individual rational projection has some denominator.\where{Section 5 for the common quantitative Ribet argument, Results 13.38--39 (pp.~123--124).}}
+\entry{E3}{Anticyclotomic twisting and small Selmer groups}{Instead of bounding all untwisted Selmer groups, one selects a twist whose ramification is auxiliary. A sequence of controlled choices of Frobenius elements reduces the relevant Selmer lengths; simultaneous polynomial interpolation and norm/reciprocity relations also control the critical-value ratios. The same roots of unity must work for every member of the finite family and for the first $m$ powers. The specialization is crucial: selecting independent characters for each representation or ratio would not suffice.\where{Sections 4--8 (length descent and ties), 9--13 (polynomials and simultaneous choice), Result 17.11 (p.~102).}}
+\entry{E4}{Regular families of twists and all required denominator bounds}{For each coefficient prime $\ell$ and identification $\iota$, assemble both the rank-$r$ good-eigensystem representations and the rank-one main-pair representations, and apply E3 simultaneously. E4 verifies the actual lift generators, transfers E2's bounds to the good-lift spaces and rank-one lines, and sums the prime allowances. It constructs the regular family required earlier by D4--D5, relative to the assigned Galois, analytic and crystalline inputs.\where{Results 3.11 (pp.~5--6), 5.1--4 (pp.~8--10), 6.1 (pp.~11--12).}}
+\entry{E5}{Theorem C and cancellation of the main amount}{Use the regular family to compare one lift at a time (D5), factor the full-chain ratio (B3), complete an almost-basis by auxiliary vectors (D3), and apply the abstract twisted-lattice comparison (A6). The resulting lower bound is (\ref{eq:long}). Combined with C6, it yields (\ref{eq:main}) by the calculation in Section \ref{sec:three}.\where{Results 3.1 (p.~3), 4.1--3 (pp.~4--5), 5.1 (p.~6), 6.1 (p.~7).}}
+\entry{E6}{One-sided prime bound and the Riemann hypotheses}{Convert the total remainder estimate to the normalized fixed-modulus remainder using A4, use the larger cutoff and the refined scales to absorb all remaining errors, extend from integers to real cutoffs, then apply A1's signed criterion. The functional equations give the five final zero assertions. The deductions explicitly inherit the hypotheses of the preceding manuscripts.\where{Results 3.1--8 (pp.~2--4), 4.1 and 5.1--2 (p.~5), 6.1--5 (p.~6).}}
+
+\subsection*{Why a regular family is the right quantifier}
+E3, Result 17.11, gives a local twisting error of the form
+\[
+ e'_\ell=(4f+3)r\,v_\ell(H_D)+2^{-\ell},
+\]
+where $H_D$ is the chosen finite group order. The estimate is for one $m$-fold character and all of its specified powers, the relevant Selmer lengths, and critical-value ratios. The error is prime-summable: the weighted sum of the group-order valuations is $\log H_D$, and $\sum_\ell 2^{-\ell}\log\ell\le2$. Other defect and class-count terms are explicitly budgeted in E4. In particular E4, Result 3.11, gives for every finite prime set $F$
+\[
+ \sum_{\ell\in F}(\beta_\ell+v_\ell(C_D))\log\ell
+ \le \frac{faB^3}{mk}=:\mathcal B_D,
+\]
+where $\beta_\ell$ is the clearing allowance per rank and $C_D$ the chosen-level rank-one class count. This is a statement about rational primes, not a sum that counts every coefficient embedding separately.
+
+For each $(\ell,\iota)$ one chooses a twist $\theta_{\ell,\iota}$ with modulus prime to $\ell$. It may differ from the one chosen at another identification. All powers and critical pairs at the chosen identification must work together, and the bounds on the whole family must be uniform in the identification. E4 proves the existence of this family with both projection denominator bounds and inverse critical-value height at most $x_1$. Only then may D5's conditional one-lift comparison be applied. A single twist serving every rational prime simultaneously is neither asserted nor needed.
+
+\subsection*{How the large main amount is recovered}
+Write $Z(\vartheta)=\det(\Theta_\vartheta^*\Theta_\vartheta)>0$ and $Z_j(\vartheta)$ for the corresponding prescribed single-lift determinant. B3's factorization, inverted in E5, Result 4.2, has the form
+\[
+ \frac{Z(1)}{Z(\vartheta)}=S(\vartheta)^{-T}\prod_{j=1}^m\frac{Z_j(1)}{Z_j(\vartheta)},
+\]
+where $S$ is the stated product of quotient-character ratios and a fixed norm power. It is not the determinant of a product of arbitrary Gram matrices. The regular family makes the norm powers free at their permitted finite places and bounds the ratio heights. D5 returns the single-lift allowance $T(\LL/m-kA)$ where $A$ is the direction amount, $mkA=\MM$. Adding all $m$ such estimates and the scalar cost at most $Tb$ yields
+\[
+ \operatorname{height}\left(\frac{Z(1)}{Z(\theta_\iota)}\right)\le T(b+\LL-\MM).
+\]
+Here a height bound $C$ for a family $z_{\ell,\iota}$ means that there is one $H\ne0$, a real $\alpha$ and nonnegative allowances $h_\ell$ such that $|\sigma H|\le e^\alpha$ for every complex automorphism $\sigma$, $|\iota(Hz_{\ell,\iota})|_\ell\le\ell^{h_\ell}$ for every coefficient identification, and
+\[
+ \alpha+\sum_{\ell\in F}h_\ell\log\ell\le C
+\]
+for every finite prime set $F$. This is the precise common-multiplier inequality of E5, Section 2. The bound can be negative; it is not the nonnegative absolute Weil height of one algebraic number.
+
+D3 and E5, Result 3.1, give an auxiliary spanning set and a common nowhere-zero scalar $\gamma(\vartheta)$ for its images. Each auxiliary vector has untwisted squared norm bounded by $\exp(2x_1^2b^2)$ at every conjugate, and the squared inverse scalar has height at most $b$. If $n\ge(1-4/b^2)T$, complete the independent family with $n'=T-n$ vectors from that set. By E5, Result 3.3,
+\[
+ n'(2x_1^2b^2+b)\le Tb.
+\]
+This is where the small missing fraction pays for potentially very expensive auxiliary forms. The product-formula theorem A6.8.13 then gives
+\[
+ 0\le c+2\delta+n'(2x_1^2b^2+b)+T(b+\LL-\MM).
+\]
+Since $b\le\LL$, rearrangement yields exactly Theorem C. The calculation is conditional on the common multiplier, nonzero determinant, integrality, conjugate norms and all the prior comparison hypotheses. The numerical budget alone cannot replace these mathematical assertions.
+
+\Needspace{7\baselineskip}
+\section{Return to the primes and to the critical line}
+The conclusion (\ref{eq:main}) is not yet the desired bound on $R_{d,q_0}$. The total remainder is a weighted combination of three remainders. Put $u=|\Phi_a|$ and $v=|\Phi_b|$ for A4's designated sets of infinite places. A4.13.11 gives the exact identity
+\[
+ \RR=a\{v[R_{d,q_0}(x)-R_{d,q_0}(x_1)]+uR_{d,1}(x_1)\}.
+\]
+A4 also gives $f=\varphi(q_0)u$, $u>0$, $0<u/v\le B$. In particular $v>0$. Divide by $av$, apply (\ref{eq:main}), and bound the two remainders at the large cutoff by their absolute values. The result is E6, Result 3.1:
+\begin{equation}\label{eq:ret}
+ R_{d,q_0}(x)\le \frac{\varphi(q_0)B^6}{m}
+       +|R_{d,q_0}(x_1)|+B|R_{d,1}(x_1)|.
+\end{equation}
+Notice the sixth logarithmic power: the fifth comes from the comparison, and the extra power from the cardinality ratio. It is wrong to read (\ref{eq:main}) as a bound on the fixed-modulus remainder without this step.
+
+Fix $0<\eta<1/100$. For each sufficiently large integer $X$, the refined admissible data have $x=X$, $B\le2X^\eta$, $m\ge\sqrt X$ and $\log x_1\ge X^{\eta/12}$. The fixed-modulus PNT in A1 gives the two absolute-value terms at $x_1$ at most $X^{-2}$ individually: choose the inverse-logarithmic power $J\ge24/\eta$. These estimates only concern the two fixed moduli $q_0$ and $1$ for the fixed quadratic prime, not the growing auxiliary cyclotomic conductor. Hence (\ref{eq:ret}) implies
+\[
+ R_{d,q_0}(X)\le (64\varphi(q_0)+3)X^{-1/2+6\eta}
+\]
+for every sufficiently large integer $X$. This is the precise source of the square-root exponent. The cost $B^6$ can be made $X^{6\eta}$, while the gain is $1/m\le X^{-1/2}$.
+
+The final estimate must hold on real cutoffs. For $y\ge2$, A1's variation estimate gives
+\[
+ R_{d,q_0}(y)-R_{d,q_0}(\lfloor y\rfloor)\le26/y.
+\]
+For $-1\le t\le0$, $\lfloor y\rfloor^t\le2y^t$. Taking $\eta\le\varepsilon/7$ and increasing the threshold absorbs the fixed constant and the $26/y$ term into an extra factor $y^\eta$. This proves (\ref{eq:goal}), with leading coefficient one and no assertion of an absolute-value bound. These steps explain why the existence result for every sufficiently large integer, not just some very large values of $x$, matters.
+
+\subsection*{Zero exclusion for every modulus}
+Let $\chi$ be a character modulo $q>0$ and suppose $\Re\rho>1/2$, with the usual principal pole exception. The point $\rho=1$ for a nonprincipal character is covered by classical Dirichlet nonvanishing. Otherwise choose $1/2<\beta<\Re\rho$. Set
+\[
+ Q=18480q,\qquad d_0=9240q-1=Q/2-1.
+\]
+Then $8\mid Q$, $d_0\equiv7\pmod8$ and $\gcd(d_0,Q)=1$. For every prime $d\equiv d_0\pmod Q$, (\ref{eq:goal}) with $\varepsilon=\beta-1/2$ gives the precise estimate required by A1.2.1. Applying the signed criterion to the character induced to modulus $Q$ gives nonvanishing there. The finite Euler-factor relation
+\[
+ L(\rho,\widetilde\chi)=L(\rho,\chi)\prod_{p\mid Q}(1-\chi(p)p^{-\rho})
+\]
+then implies $L(\rho,\chi)\ne0$. Thus one obtains the right-half-plane assertion for all Dirichlet characters, not just the trivial character. Within the open strip, the functional equation of the inducing primitive character reflects a zero at $s$ to a zero of the dual at $1-s$; the omitted Euler factors do not introduce zeros there. Half-plane exclusion gives both $\Re s\le1/2$ and $1-\Re s\le1/2$. For the zeta statement E6 also treats the excluded negative even integers, $s=0$ and the pole, rather than silently assuming the open-strip assertion gives every formulation of RH. These are the five final statements in E6, Section 6.
+
+\textbf{The logical conclusion.} The analytic passage uses (\ref{eq:main}), data existence and the signed criterion with their exact hypotheses. It inherits all conditions necessary to prove those assertions. It adds no independent claim of the truth of the arithmetic and Galois-theoretic inputs.
+\where{A4.13.11 and A4.13.19 (pp.~44--45); E5 6.1 (p.~7); E6 3.1--8 (pp.~2--4), 4.1 (p.~5) and 6.1--5 (p.~6).}
+
+\Needspace{7\baselineskip}
+\section{How to read the five tomes without losing the thread}
+\subsection*{A first pass: thirty selected pages}
+The following route deliberately starts with endpoints, not with the chronological construction of the field. Read the statements and their introductory explanations, even where the proof cites a later or earlier manuscript. This is a way of learning the structure; it is not a substitute for checking the hypotheses.
+\begin{center}
+\begin{tabularx}{\textwidth}{@{}p{2.25cm}>{\raggedright\arraybackslash}p{2.7cm}>{\raggedright\arraybackslash}X@{}}
+\toprule
+Manuscript & Standalone pages & Question to answer before proceeding \\\midrule
+A1 & 1--2, 8--9 & What is the signed criterion, and why must the quadratic prime be selectable? \\
+A4 & 16--17, 42--45 & How are data obtained at every large integer? What is the total remainder? \\
+C6 & 2, 17--21 & What exactly do shortness, the index and near-spanning mean? \\
+E4 & 11--12 & Which simultaneous bounds define the regular family? \\
+E5 & 1--2, 6--8 & Which determinant comparison gives the main amount, and how is it eliminated? \\
+E6 & 1--7 & How is the prime-power estimate converted into nonvanishing and reflection? \\
+\bottomrule
+\end{tabularx}
+\end{center}
+After this pass, the reader should be able to reproduce the inequalities of Section \ref{sec:three} and the two-scale reduction of Section 9 without knowing the detailed representation theory. If any of the quantities in them is unfamiliar, revisit the relevant introductory page, rather than attempting to read every cited proof at once.
+
+\subsection*{Three deeper routes}
+\textbf{The arithmetic gain and Theorem A.} Read A2--A5, then B1, B4, B5 and B6, with C6 open beside them. Track the normalized CM coefficient from the one-dimensional formal group through Frobenius-linked minor derivatives to a local gain of the actual composite. On reaching C6, identify the common scalar, the source lattice and the precise loss budget. Read B2--B3 as needed to identify the other lift chain and its volume.
+
+\textbf{The quantitative abundance of forms and Theorem B.} Start with the conclusion of C5 and C6; return to C1 and B4 for the analytic and geometric hypotheses of the period map. Read C2's final identification before C3 and C4, since their amplitude sums must belong to the actual map. Compare C3's remaining-term estimate with C4's main-cell sieve. Finally return to C5's positive-type and spread estimates and C6's ramified-source restriction. The output is the simultaneous count and dimension inequalities, not a general nonvanishing theorem for every theta lift.
+
+\textbf{The lower determinant bound and Theorem C.} Read A6 and B2--B3; then D1--D3 for the comparison periods and completion vectors. Read D4--D5 as conditional theorems: they state which regularity and denominator hypotheses suffice. D6 explains the main summands, E1 the local losses, E2 the denominator estimate, and E3 the simultaneous choice. Verify these hypotheses in E4 before returning to D5's conclusion and E5. This order resolves the apparent forward references: D5 does not assert the existence of regular twists, and E4 does not rely on the final determinant inequality.
+
+\subsection*{A map of the principal mathematical implications}
+The arrows below are the major consumer--supplier relationships described by the manuscripts. Several intermediate theorems have additional inputs; this is a navigation map, not a complete transitive proof-dependency graph.
+\begin{center}\small
+\renewcommand{\arraystretch}{1.35}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{5.05cm}X@{}}
+\toprule
+Supplier or construction & Later use \\\midrule
+A2--A4: fields, vacua, admissible data & $\longrightarrow$ B1: actual spaces, levels, characters and lift maps \\
+A5, B4--B6: normalized gains, definite kernels, seesaw, colength & $\longrightarrow$ C6: short forms and carrying index (A) \\
+B1, B4, C1--C2: frame geometry, Bessel map, unfolding & $\longrightarrow$ C3--C4: remaining-term and main-cell estimates \\
+C3--C4 $\longrightarrow$ C5: moment and spread & $\longrightarrow$ C6: almost-spanning with few translates (B) \\
+B2--B3, D1--D3: norm and period identities, auxiliary vectors & $\longrightarrow$ D4--D5 and E5: determinant comparison and completion \\
+D4's required denominator conditions; D6: main summands & $\longrightarrow$ E1--E3: local defects, congruences and common twists \\
+E1--E3 $\longrightarrow$ E4: regular family & $\longrightarrow$ D5's conditional estimate and E5's inverse-chain height \\
+A6, B3, D3, D5, E4 & $\longrightarrow$ E5: Theorem C \\
+C6 (A, B) and E5 (C) & $\longrightarrow$ E5: $m\RR\le faB^5$ \\
+A4: data and exact remainder identity; A1: signed criterion & $\longrightarrow$ E6: one-sided bound, half-plane nonvanishing and zero reflection \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\subsection*{The questions to carry into technical reading}
+When reading a proof of an estimate in the middle of the argument, ask what object is being bounded (coefficient, operator norm, projection, index, height, or dimension); at which place and with which normalization; which choices precede the bound; and whether the conclusion is uniform in all the parameters needed by its next application. Many inequalities are true in several superficially similar settings; the relevant one must be on the actual spaces and with the actual chosen data.
+
+The following six checks are especially useful when switching between manuscripts.
+\begin{enumerate}
+\item \textbf{Arithmetic statistic:} retain $\lambda_{d,q}$, its prime-power weights, the smoothing, and the pole correction. Do not replace the one-sided bound by a two-sided error estimate or assume the conclusion for the quadratic twists.
+\item \textbf{Normalizations:} the same CM period, finite measures, characters and conjugate norms must be transported through the seesaw, theta exchange, norm and integral formulas. Do not substitute a different lattice with an unbudgeted denominator.
+\item \textbf{Independence:} short source forms span the source, not automatically the target. The full-source spread, the ramified restriction, and the number of translates are separate assertions.
+\item \textbf{Completion:} compare the full completed determinant through the product formula; retain the cost of the missing vectors and the factor two for the carrying index. Do not treat the incomplete Gram matrix as a full determinant with a known volume ratio.
+\item \textbf{Twists:} distinguish auxiliary quadratic prime selection from anticyclotomic twists at a coefficient prime. The latter must be simultaneous over powers, main summands and critical pairs; their prime-summed allowances must be uniform across coefficient embeddings.
+\item \textbf{Inputs:} at each invocation check the actual conditions of the supplier, not merely its theorem title. In particular, do not assume that the construction of a regular family proves the foundational representation attachment or crystalline comparisons used to construct it.
+\end{enumerate}
+
+\Needspace{7\baselineskip}
+\section{Other expositions and what this guide adds}
+The mathematical argument is due to the Alp\"oge development and its shortened reconstruction by Sernau and collaborators. Several public expositions provide helpful routes into it. The purpose of comparing them here is to give readers complementary perspectives and identify the additional navigation required by the five tomes, not to judge or re-certify the correctness of those texts. The following comparison is based on their available versions and stated scope on 2 December 2026.
+
+\entry{1}{Michael O. Rubinstein, \emph{An outline of the shortened proof of the Riemann Hypothesis} \cite{rubinstein}}{The PDF available at review was version 1.5.7, dated 29 November 2026 (49 pages); the author's landing page still described an earlier 45-page version. Its fifteen steps give a particularly useful account of the signed prime bound, the CM divisibility mechanism, and the reduction through the three comparison theorems. The detailed proofs of A, B and C are not its objective. Read its Sections 12--14 alongside our A5/B4--B6/C6, C1--C6 and A6/D1--E5, respectively. In this collection the internal estimates for each comparison occupy many manuscripts; the present guide names the outputs and their exact locations.}
+\entry{2}{Tokuhiro Eto, \emph{The Shortened Lean Proof of the Riemann Hypothesis: An Introduction for Non-specialists} \cite{eto}}{This illustrated introduction prioritizes mathematical motivation, including the size--divisibility principle, amplification and cost control. It is well suited to an initial conceptual reading. Here we complement that picture with the actual remainder and its two-scale identity, exact budgets, the near-spanning condition, and the dependencies needed when reading the long proofs. Eto follows the same pinned readable edition and emphasizes the balance between the linear gain and the quadratic growth of costs. Here the square-root scaling is tied to the specific existence theorem and estimates of A4 and E6, not assumed as an abstract iteration principle.}
+\entry{3}{Robin Zhang, \emph{A Preliminary Note on Alp\"oge's Proposed Proof of the Generalized Riemann Hypothesis} \cite{zhang}}{This report emphasizes provenance, mathematical history and the automorphic and Galois-cohomological ideas behind the original development. Its sections on period divisibility, denominator control and parameter selection are useful for placing the corresponding tomes in the literature. We supply manuscript-specific navigation through the shortened argument; we do not replace Zhang's historical discussion or claim to have completed the specialist applicability checks it motivates.}
+\entry{4}{Yan Ru Pei and the original-archive roadmap project \cite{pei,roadmap,reading,book}}{Pei's preliminary roadmap singles out the key reductions and review priorities; its initial verification-status statement dates from before independent checks were reported. The original-archive roadmap project provides both concise and extended accounts, including an index and a substantial mathematical book. Its notation, source locations and three major inputs belong to the original large archive. They must not be imported as exact theorem references into the shortened collection. The present roadmap follows the released A1--E6 manuscripts instead.}
+\entry{5}{Chenxin Huang, \emph{An Arakelov-theoretic perspective on the Alp\"oge--Claude argument on RH} \cite{arakelov}}{This account organizes the argument around an arithmetic slope comparison and an evaluation map; it states other global requirements as hypotheses. That conceptual approach is helpful when reading A6 and E5. Our account gives the precise finite-dimensional covolume/index inequalities used in this collection, the actual source of near-spanning, and the route to the volume-ratio bound through D4--E4.}
+\entry{6}{Longteng Wang, \emph{From Theta Lifts to the Proof of the Generalized Riemann Hypothesis} \cite{blueprint}}{This substantial monograph based on the shortened development already covers both the main theorems and technical components. It is an important parallel exposition rather than merely an abstract overview. The present guide does not compete with it in length or claim that its treatments are absent. Our specific contribution is the reading order, exact cross-references and stated-input boundaries of the thirty manuscripts actually in this collection.}
+
+\subsection*{Where a high-level outline needs further mathematical navigation}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{4.2cm}X@{}}
+\toprule
+Common overview step & What to open in this collection \\\midrule
+CM divisibility and controlled size & A3/A5: common vacuum, Frobenius directions and minor calculus; B4: sharp witnesses and costs; B5/B6: uniform transfer to the actual composite. \\
+A second moment gives enough forms & C1--C2: real system and actual unfolding; C3 and C4: distinct bounds for remaining and main terms; C5: spread; C6: restriction and explicit count. \\
+Automorphic periods and the lower bound & D1--D3: first factors, vanishing, deep-level completion; B3: determinant factorization; D4/D5: normalized single-lift height. \\
+Control denominators by cohomology & D6: main summand and inertia/jumps; E1: local crystalline defect; E2: quantitative congruence and clearing; E3: simultaneous twists and critical values; E4: prime-summed budget. \\
+Square-root estimate gives GRH & A4: exact two-scale remainder and cardinality; E5: cancellation; E6: integer and real cutoff, modulus enlargement, sign criterion and functional equation. \\
+\bottomrule
+\end{tabularx}
+
+These are points that a short conceptual introduction compresses. Some longer expositions discuss them at considerable length. The difference here is the attachment to the precise mathematical statements a reader will encounter in the five tomes, including cases in which their foundational hypotheses have not been independently justified by the present reconstruction.
+
+\subsection*{The boundary of the mathematical conclusion}
+The structure can be understood without resolving every foundational input, but the truth of the conclusion cannot be certified merely by understanding that structure. In particular, the following input families must be checked at the exact normalizations and ranges stated in the manuscripts:
+\begin{itemize}
+\item A1--A4: zero-density and analytic selection, fixed and growing-modulus estimates, CM period and Weil data, and compatible prime windows. The two prime-number-theoretic uses must not depend on the theorem being sought.
+\item A3--B6: normalized theta kernels, analytic integration, local Weil and integral branching identities, and the uniform arithmetic gains and seesaw identities. Agreement at the complex place alone does not establish integral transport at the finite places.
+\item C1--C6: the actual analytic Bessel system, normalization of covolumes and periods, convergence and unfolding, local orbital density identities and global second-moment estimates. Check that the estimates are for the same normalized map.
+\item D1--D6: period identities, false-lift orthogonality, determinant and Hecke-value identities, Galois realization and local--global compatibility, and the exact rank and jump predicates for main summands.
+\item E1--E4: foundational crystalline and local-duality comparisons, class-field, Selmer and reciprocity inputs, simultaneous critical-value estimates and projection-denominator hypotheses. E4 supplies a regular family within these conditions; it does not eliminate the conditions themselves.
+\end{itemize}
+This is an orientation to the hypotheses, not an exhaustive inventory of independent external assumptions. Many of the named conclusions are themselves developed within the manuscripts; the issue is whether every required hypothesis and external supplier is valid and matched at each use. Earlier conditional results should be revisited after their later suppliers are available. A complete proof of all needed input compatibilities, or an explicit final list of residual assumptions, is still required. The intended conclusion of E6 is the classical critical-line assertion for Dirichlet $L$-functions, and hence for $\zeta$, \emph{conditional on the input chain stated throughout the collection}.
+
+\Needspace{6\baselineskip}
+\begin{thebibliography}{99}
+\bibitem{rubinstein} M.~O. Rubinstein, \emph{An outline of the shortened proof of the Riemann Hypothesis}, version 1.5.7, 29 November 2026. \href{https://math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/rh-outline.pdf}{PDF}; \href{https://math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/}{author's expository page} (also contains the longer account specialized to $\zeta$).
+\bibitem{eto} T.~Eto, \emph{The Shortened Lean Proof of the Riemann Hypothesis: An Introduction for Non-specialists}, Hexagon 2612.00107v1, December 2026. \url{https://hexagonmath.org/pdf/2612.00107v1}.
+\bibitem{zhang} R.~Zhang, \emph{A preliminary note on Alp\"oge's proposed proof of the generalized Riemann hypothesis}, November 2026. \href{https://hexagonmath.org/2611.00809v2}{Version 2}; \href{https://www.ihes.fr/~rzhang/files/GRH%20note.pdf}{author's PDF}.
+\bibitem{pei} Y.~R.~Pei, \emph{A roadmap of the claimed Lean proof of the Riemann hypothesis and GRH for Dirichlet $L$-functions}, November 2026, DOI 10.5281/zenodo.24405360; \href{https://peabrane.github.io/post/riemann-hypothesis-lean-roadmap/}{author's page}.
+\bibitem{roadmap} rh-lean-roadmap, \emph{A Roadmap to the Alp\"oge--Claude Lean Proof of the Riemann Hypothesis}, 21 November 2026. \href{https://rh-lean-roadmap.github.io/rh-lean-roadmap/paper/roadmap.pdf}{PDF}.
+\bibitem{reading} rh-lean-roadmap, \emph{Reading the Lean Proof of the Riemann Hypothesis}, November 2026. \href{https://rh-lean-roadmap.github.io/rh-lean-roadmap/docs/reading-guide-en.pdf}{PDF}.
+\bibitem{book} rh-lean-roadmap, \emph{The Riemann hypothesis and GRH for Dirichlet $L$-functions: a readable account of the Lean proof in Alp\"oge's archive}, \href{https://zenodo.org/records/24623004}{DOI 10.5281/zenodo.24623004}; \href{https://rh-lean-roadmap.github.io/rh-lean-roadmap/}{current reading index}.
+\bibitem{arakelov} C.~Huang, \emph{An Arakelov-theoretic perspective on the Alp\"oge--Claude argument on RH, after Calegari--Dimitrov--Tang}, Hexagon 2611.00833v1, 23 November 2026. \href{https://hexagonmath.org/pdf/2611.00833v1}{PDF consulted}.
+\bibitem{blueprint} L.~Wang, \emph{From Theta Lifts to the Proof of the Generalized Riemann Hypothesis}, Hexagon 2611.01479v1, 1 December 2026. \href{https://hexagonmath.org/pdf/2611.01479v1}{PDF}; \href{https://github.com/Euler2023/grh-blueprint}{companion blueprint}.
+\bibitem{collection} \emph{GRH manuscript collection}, v479, Tomes A--E (A1--E6), 2 December 2026. All manuscript references in this guide are to the standalone reading editions of this collection. The references above are complementary expositions; the precise mathematical hypotheses and proof passages are those in the cited manuscripts.
+\end{thebibliography}
+\vfill
+\hrule\smallskip
+\textbf{Suggested next reading:} A1, p.~1; C6, p.~2; E5, pp.~6--7; then E6. Return to the five-tome reading route once the purpose of each of the three comparison theorems is clear.
+\clearpage
+\section*{Finding the manuscripts in the bound tomes}
+\addcontentsline{toc}{section}{Finding the manuscripts in the bound tomes}
+The references in this introduction are to the original manuscript page numbers, retained in each bound tome. Use the table below to locate any manuscript in the five PDFs. The bound ranges count physical PDF pages from one, including covers; the individual manuscript page numbering restarts in each manuscript.
+\begin{center}
+\small
+\begin{tabular}{@{}lrr@{\qquad}lrr@{}}
+\toprule
+Manuscript & Pages & Bound range & Manuscript & Pages & Bound range\\
+\midrule
+A0 & \aZeroPages & 1--\aZeroPages & C4 & 137 & 576--712\\
+A1 & 19 & \aOneRange & C5 & 61 & 713--773\\
+A2 & 37 & \aTwoRange & C6 & 21 & 774--794\\
+A3 & 62 & \aThreeRange & D1 & 92 & 2--93\\
+A4 & 46 & \aFourRange & D2 & 43 & 94--136\\
+A5 & 75 & \aFiveRange & D3 & 78 & 137--214\\
+A6 & 14 & \aSixRange & D4 & 53 & 215--267\\
+\midrule
+B1 & 142 & 2--143 & D5 & 34 & 268--301\\
+B2 & 68 & 144--211 & D6 & 40 & 302--341\\
+B3 & 276 & 212--487 & E1 & 131 & 2--132\\
+B4 & 128 & 488--615 & E2 & 124 & 133--256\\
+B5 & 124 & 616--739 & E3 & 104 & 257--360\\
+B6 & 153 & 740--892 & E4 & 12 & 361--372\\
+C1 & 232 & 2--233 & E5 & 8 & 373--380\\
+C2 & 177 & 234--410 & E6 & 7 & 381--387\\
+C3 & 165 & 411--575 & & & \\
+\bottomrule
+\end{tabular}
+\end{center}
+\textbf{Example.} C6, Result 5.10, is on standalone page 21, hence bound Tome C page $774+21-1=794$. E5, Result 6.1, is on standalone page 7, hence bound Tome E page $373+7-1=379$. In general add the standalone page number minus one to the first page of the manuscript's bound range.
+
+Tome A begins with this introduction and the six current mathematical manuscripts. The other four tomes retain their original pagination. The binding does not change any mathematical proof.
+\end{document}

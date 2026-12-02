@@ -1,0 +1,688 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,microtype,booktabs,needspace,xcolor,hyperref,fancyhdr}
+\hypersetup{colorlinks=true,linkcolor=blue!45!black}
+\pagestyle{fancy}\fancyhf{}\lhead{\small C6 --- Short forms and spanning}\rhead{\small Short forms and spanning}\cfoot{\thepage}
+\newtheorem{result}{Result}[section]
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}\emergencystretch=2em
+\title{Theorems A and B: short forms, small index and enough translates\\\large Tome C, manuscript C6}
+\author{}\date{1 December 2026}
+\begin{document}\maketitle
+\begin{abstract}
+Short integral source forms must remain short after a composite lift, and their images under a small family of translates must nearly span the good target space. We construct the target twisted lattice using the free final level, bound the conjugate squared norms of the lifted forms, and normalize the map by a rational product of prime powers. A simultaneous finite-place colength estimate then controls the logarithmic carrying index. Finally the spread estimate of C5 yields the required almost-spanning family, with an explicit loss for the restriction to ramified source forms. Theorems A(a), A(b) and B give the upper comparison inputs under the arithmetic and analytic hypotheses stated in the preceding manuscripts.
+\end{abstract}
+\setcounter{tocdepth}{1}\tableofcontents\clearpage
+\section{Setting, endpoint targets and dependencies}
+Fix the admissible arithmetic data of the earlier manuscripts, with CM field $E$, imaginary quadratic field $K$, final row space $Y_m$, chosen places $W$, and good target space $V_T$ on $Y_0$. Let $V_X$ be the full source space, and $V_{\mathrm{ram}}\subseteq V_X$ the ramified source space. Write $T=\dim_{\mathbb C}V_T$, $b$ for the large scale, $a$ for the derivative scale, $f$ for the number of infinite places, and $\mathcal E=fa(\log b)^3$ for the loss unit. Write $M_0$ for the main amount and $R_{\mathrm{tot}}$ for the total prime-sum remainder. Use the chosen finite group of translates $\mathcal G$ and the normalized maps $\mathcal P_s:V_{\mathrm{ram}}\to V_T$ with their normalization specified in Section 4.
+
+The short-form assertion is that the integral ramified vectors satisfying
+\[
+ \|\Theta_1\mathcal P_s\phi\|_{1,\sigma}^2\leq
+ \exp\bigl(M_0-mR_{\mathrm{tot}}+fa(\log b)^4\bigr)
+\]
+for all $s$ and $\sigma$ span $V_{\mathrm{ram}}$. The index assertion for any finite family of vectors chosen from the images of the integral ramified source under a finite set $t$ of maps is
+\[
+ \operatorname{Index}(y)\leq 2|t|\dim V_{\mathrm{ram}}\,\mathcal E.
+\]
+Here the index denotes the logarithmic carrying budget of A6, not the cardinality of a quotient of a single integral lattice. The spanning assertion is $T>0$ and existence of a finite $t\subseteq\mathcal G$ with
+\[
+ |t|\dim V_{\mathrm{ram}}\leq5T\log(1+2b^2),\qquad
+ \dim\sum_{s\in t}\operatorname{im}\mathcal P_s\geq(1-4/b^2)T.
+\]
+The full source, not the ramified subspace, is the source in the preceding spread theorem of C5. Its dimension and the codimension lost on restriction will both be charged in the last stage. The exact statements and proofs of these endpoints are given in Section 5.
+
+A4 supplies the scales, period and prime sums; A5 the norm estimate for the Schur jet; B4 the local gain identities, row estimates and class count. A6 supplies the abstract twisted-lattice framework and carrying index. B1 supplies the final row space, residue level and freeness, B3 the lower-chain injectivity and determinant normalization. B6 supplies the finite-place divisibility and colength estimates. B5 supplies the composite-lift and seesaw comparison. C5 supplies the full-source spread theorem with the same good target and normalization. The earlier C2--C4 arithmetic and finite-place inputs enter through these dependencies. 
+
+\paragraph{Guide to the proof.} There are three distinct obstacles. First, finite class sums must be compatible with integrality at the coefficient embeddings: freeness removes the stabilizer denominators. Second, an archimedean estimate for the unnormalized composite contains positive prime gains. Multiplication by the rational gain factor removes them, while the finite-place divisibility theorem ensures that the same multiplication does not introduce uncontrolled denominators. Third, near-spanning is first obtained for the full source; the dimension lost when passing to the ramified source must be subtracted, rather than silently ignored. The three resulting bounds are respectively on squared norms, logarithmic carrying index, and dimension. None can replace the other.
+\section{The integral target twisted lattice}
+The reason for using a twisted lattice rather than a single module is that local integrality is tested against every allowed twist. Pairing vectors at conjugate coefficient places is essential: integrality of both vectors at only one place need not control a Hermitian pairing. The coordinate description at the trivial twist makes the archimedean size and the finite-place integrality part of the same structure.
+Let $\Gamma=U(Y_m)(E^+)$, using the rational unitary group of B1, and let $G_f(Y_m)$ be the finite adelic group. The notation $K_W$ means the subgroup of integral elements with identity reduction at every chosen place. For a tame character $\vartheta$, the level $K_\vartheta$ is cut out by the final residue subgroup: identity at chosen places, block upper triangular at the additional places of its modulus. Write $q_\vartheta$ for the norm of that modulus. An $m$-fold twist is a tame character satisfying the prescribed nontriviality of each of its first $m$ powers at the modulus places. Let $H_\vartheta$ be the algebraic forms on $Y_m$ with this final level, character, column counts and final weight of B1. Let $\Theta_\vartheta:V_T\to H_\vartheta$ be the normalized lower row chain restricted to the good target space. At each isomorphism $\iota:\mathbb C\simeq\overline{\mathbb Q}_\ell$, write $L_{\vartheta,\iota}$ for the local integral-form module defined by the Weyl gauge at its associated place, and $|\iota(z)|_\ell$ for its normalized absolute value. Inner products are conjugate-linear in the first variable.
+\needspace{5\baselineskip}
+\begin{result}[Inclusion in the chosen principal level]\label{res:f01-38}
+For every tame character $\vartheta$, let $K_\vartheta$ be the integral finite-adelic level at the final row space determined by its prescribed residue subgroup. Then $K_\vartheta\subseteq K_W$, where $K_W$ is the full chosen principal level on that same space.
+\end{result}
+\begin{proof}
+Let $K^{\rm int}$ be the integral subgroup of the final finite adelic group, and let $r_W$ be its simultaneous reduction at the places of $W$. By definition $K_W=r_W^{-1}(1)$. The residue subgroup defining $K_\vartheta$ projects to the identity in the chosen components, by B1, Result B1.11.7. If $g\in K_\vartheta$, then $g\in K^{\rm int}$ and $r_W(g)=1$. Thus $g\in K_W$. The extra conditions at the modulus places merely restrict the preimage further.
+\end{proof}
+\needspace{5\baselineskip}
+\begin{result}[Trivial stabilizers at the last level]\label{res:f01-50}
+For every tame character $\vartheta$ and every $g\in G_f(Y_m)$, one has $\Gamma\cap gK_\vartheta g^{-1}=\{1\}$, where $\Gamma$ is the rational unitary group of the final row space.
+\end{result}
+\begin{proof}
+B1, Result B1.10.23, gives $|Y_m|\le n_m$. In particular the rank is at most $2n_m$, as required in the principal-level freeness theorem B1.7.27. That theorem applies to any subgroup of the chosen principal level on this space. Result~\ref{res:f01-38} supplies the subgroup inclusion, so the theorem gives $\Gamma\cap gK_\vartheta g^{-1}=\{1\}$ for each finite adelic $g$. This argument uses the final rank, rather than a bound for the number of ideal classes.
+\end{proof}
+\needspace{5\baselineskip}
+\begin{result}[Construction of the target twisted lattice]\label{res:f01-64}
+There is a twisted-lattice structure $\mathcal L_T$ on $V_T$ with twists the $m$-fold characters $\vartheta$ and with trivial twist $1$. Its space at $\vartheta$ is $H_\vartheta$, its lift is $\Theta_\vartheta$, its allowed twists at a prime $\ell$ satisfy $\gcd(\ell,q_\vartheta)=1$, and its local module is $L_{\vartheta,\iota}$, the integral forms in $H_\vartheta$ at the place of $\iota$. For $\iota$ above $\ell$ put $\bar\iota(z)=\iota(\bar z)$. For every allowed twist,
+\[
+ |\iota(\langle u,v\rangle)|_\ell\leq1
+ \quad(u\in L_{\vartheta,\bar\iota},\ v\in L_{\vartheta,\iota}).
+\]
+At the trivial twist its finite coordinate set is the product of the class set $C_1=\Gamma\backslash G_f(Y_m)/K_1$ and the standard Weyl-coordinate set $I$. Its coordinate map is $c(u)=(u(g_x)_i)_{(x,i)\in C_1\times I}$ and the rational Gram matrix is $G=I_{C_1}\otimes G_W$, where $G_W$ is the Weyl Gram matrix. This matrix is positive definite over $\mathbb C$, and for all $u,v\in H_1$, $\langle u,v\rangle=c(u)^*G c(v)$.
+\end{result}
+\begin{proof}
+Use the finite-level Hermitian spaces and the linear lower-chain restrictions specified above. Take the integral-form modules with the prescribed place gauges, and the allowed set of twists at $\ell$ to be those with modulus norm prime to $\ell$. These data give the spaces, linear maps, modules and allowed predicate of the twisted-lattice structure of A6.
+
+We verify the pairing condition. Fix an allowed twist and write $C_\vartheta$ for its finite class set, with representatives $g_x$. In the finite-place class-pairing formula the weight for class $x$ is the reciprocal of $|\Gamma\cap g_x K_\vartheta g_x^{-1}|$. Result~\ref{res:f01-50} identifies this order with $1$. In the integral-pairing formula for the given Weyl gauges (the assigned integral-gauge input), take the common stabilizer-order multiple to be $1$. For $u$ integral at $\bar\iota$ and $v$ integral at $\iota$, each Weyl pairing of their values, evaluated at $\iota$, belongs to the valuation ring: conjugation of the first coefficient changes its place from $\bar\iota$ to $\iota$. The pairing formula with weights $1$ is a finite sum of these terms. The valuation ring is closed under addition, and its elements have absolute value at most one. This gives the required inequality, using the same normalized absolute value as the place gauge.
+
+At the trivial twist use the fixed representatives and Weyl basis. Let $c_x(u)$ be the coordinate column of the value at $g_x$. The free class-sum formula is
+\[
+ \langle u,v\rangle=\sum_{x\in C_1}c_x(u)^*G_Wc_x(v)
+                    =c(u)^*(I_{C_1}\otimes G_W)c(v).
+\]
+The prescribed Weyl Gram matrix is rational and positive definite. For any nonzero vector of the direct sum, some block is nonzero, so the sum of the quadratic forms of its blocks is strictly positive. In dimension zero the assertion is vacuous. Hence the specified rational block Gram is positive definite. Evaluation in the fixed class representatives is linear, and all these properties furnish the twisted-lattice structure with the required data. Injectivity of the individual lower-chain maps has not been used in the construction.
+\end{proof}
+\needspace{5\baselineskip}
+\begin{result}[Characterization of integral target vectors]\label{res:f01-90}
+For each isomorphism $\iota$ above $\ell$ and $y\in V_T$, one has \[ y\in I_\iota(\mathcal L_T)\quad\Longleftrightarrow\quad \Theta_\vartheta y\in L_{\vartheta,\iota}\ \text{for every $m$-fold $\vartheta$ with }\gcd(\ell,q_\vartheta)=1.\]
+\end{result}
+\begin{proof}
+For a twisted lattice the integral-vector set at $\iota$ is, by A6, Result A6.7.5, the intersection of the preimages of the local integral modules under the allowed lift maps. Substitute the data of Result~\ref{res:f01-64} to obtain
+\[
+ I_\iota(\mathcal L_T)=\bigcap_{\substack{\vartheta\text{ $m$-fold}\\\gcd(\ell,q_\vartheta)=1}}\Theta_\vartheta^{-1}(L_{\vartheta,\iota}).
+\]
+Membership in an intersection gives exactly the stated condition, including the empty-intersection convention.
+\end{proof}
+\needspace{5\baselineskip}
+\begin{result}[Conjugate squared norm]\label{res:f01-102}
+For every $y\in V_T$ and every field automorphism $\sigma$ of $\mathbb C$, \[\|y\|_{\mathcal L_T,\sigma}^{2}=\|\Theta_1 y\|_{1,\sigma}^{2}.\] The left-hand quantity is defined with the rational Gram matrix and the coordinatewise $\sigma$-images; the right is the conjugate squared norm of the algebraic form in $H_1$.
+\end{result}
+\begin{proof}
+Put $u=\Theta_1 y$ and let $z_x=\sigma(c_x(u))$, with $\sigma$ applied entry by entry. A6 defines the squared conjugate norm through the rational block Gram, which by Result~\ref{res:f01-64} gives
+\[
+ \|y\|_{\mathcal L_T,\sigma}^2
+   =\operatorname{Re}\sum_{x\in C_1} z_x^*G_Wz_x.
+\]
+The conjugate squared norm of the form $u$ is the sum of these same Weyl squared norms with class weights $|\Gamma\cap g_xK_1g_x^{-1}|^{-1}$. Each weight equals one by Result~\ref{res:f01-50}; the summands are already real. This proves equality. In this calculation one conjugates the coordinates after applying $\sigma$; no commutation of $\sigma$ with complex conjugation is asserted.
+\end{proof}
+\needspace{5\baselineskip}
+\begin{result}[Volume of the target lattice]\label{res:f01-108}
+For each $m$-fold twist $\vartheta$, the twisted-lattice volume equals the chain determinant, $Z_{\mathcal L_T}(\vartheta)=Z_{\rm chain}(\vartheta)$. Equivalently, for these finite-dimensional spaces both equal $\det(\Theta_\vartheta^*\Theta_\vartheta)$.
+\end{result}
+\begin{proof}
+By the construction in Result~\ref{res:f01-64}, the lift in the definition of the twisted-lattice volume is exactly the normalized lower-chain restriction appearing in the chain determinant. Both definitions take the square of the norm determinant of this map, with the same domain and codomain metrics. By A6, Result A6.8.7, this square equals $\det(\Theta_\vartheta^*\Theta_\vartheta)$: in an orthonormal basis of the source the matrix inside the determinant is the Gram matrix of the image columns. The identity also holds when the columns are dependent, in which case both quantities vanish, and in dimension zero by the empty-determinant convention. No extra level factor occurs.
+\end{proof}
+\needspace{5\baselineskip}
+\begin{result}[Injectivity of the lifts]\label{res:f01-113}
+For every $m$-fold twist $\vartheta$, the lift $\Theta_\vartheta:V_T\to H_\vartheta$ of the target twisted lattice is injective.
+\end{result}
+\begin{proof}
+Let $J$ denote the inclusion of $V_T$ in the principal-level forms on $Y_0$, and let $A_\vartheta$ denote the lower chain on that full space with the normalization and final level of B3, Lemma 22.23. The lift of Result~\ref{res:f01-64} is $\Theta_\vartheta=A_\vartheta J$. The cited lemma gives injectivity of $A_\vartheta$ for every $m$-fold twist at exactly these levels. Thus if $\Theta_\vartheta y=0$, then $Jy=0$, and the subspace inclusion gives $y=0$.
+\end{proof}
+
+\clearpage
+\section{Archimedean size of the composite lift}
+\subsection{Notation and quantitative scale checks}
+Use $Y=\log x$, $L=\log b$, $a=xb$, $A=|\Phi_a|$, $R=\operatorname{rd}(E)$ and the same constant $C_P$ as in A4 and A5. Let $P(y,\tau)$ and $s_p(y,\tau)$ be respectively the prime sum and its local terms of B4, and $g_p=m(\sum_{\Phi_a}s_p(a,\tau)+k\sum_\Phi s_p(\kappa(\tau),\tau))$. The derivative size is $s_\infty(n)=\log(n!)+n\log(M/\Omega)$. In the notation of A4, $h=r^8$, $b_{\rm off}=\lfloor a/x_1\rfloor$, and $n_j=k+j(5r+1)$. For the lift from $X_j$ to $X_{j+1}$, let $l_{j,\tau i}$ be the length of row $i$ in the diagram determined by the columns of height strictly below $n_{j+1}$. For every nonnegative $j$ define the row sum, and the chain main size, by
+\begin{align*}
+ S_j&=\sum_{\tau\in\Phi}\sum_{0\le i<n_j}s_\infty(l_{j,\tau i}),\\
+ S_{\rm chain}&=m\left(A s_\infty(a)+k\sum_\tau s_\infty(\kappa(\tau))\right).
+\end{align*}
+ For a Weyl vector $v$, $\|\sigma_*v\|_j$ is the square root of the Weyl squared norm using its specified rational Gram matrix, with $\sigma$ applied to the coordinates, not to the real norm. We use the analogous notation at $Y_m$. The level-valued lower chain on all principal-level forms on $Y_0$ is denoted $\iota_\vartheta^{\rm lev}$, and its underlying algebraic-form map by $\iota_\vartheta$.
+
+For clarity we check the numerical comparisons used by the size estimates. The five scale inequalities of A4 give $Y\ge100$, $L\le x^{1/100}$, $L\ge10^{12}Y$, $L^2\ge150$, $C_P\le Y$, $q_0\le C_P$. In particular $b\ge x^{100}$, $x_1\ge x$, and $C_P,q_0\le x^{1/10}$. The rank and place bounds in A4 give $m\le x$, $n_m\le x^6$, $f\le x^{12}$ and $h^2\le e^{50}x^{80}\le x^{81}$. Since $T_s=m^{22}$ and $m\le2\sqrt{x}$, $T_s\le2^{22}x^{11}\le x^{11.5}$ and $q_0T_s\le x^{12}$. For $j<m$, use $n_j,n_{j+1}\le n_m$, so
+\begin{align*}
+ C_P(q_0T_s n_jn_{j+1}+1)^2&\le4x^{48.1}\le x^{49},\\
+ f n_jn_{j+1}\log(2a+4)&\le3x^{24}L,
+\end{align*}
+using $2a+4\le b^3$. As $L\le x^{1/100}$ and $x\ge e^{100}$, $x^{49}+3x^{24}L+x^{18}\le x^{50}$. Also $2a+1\le b^2$. These comparisons use only previously established scales. They do not require a new estimate on the number of columns or an approximation to the factorial.
+\subsection{Level compensation and row estimates}
+The factorial term is kept exact in the local derivative size. The level savings will compensate the accumulation of row lengths along the chain; bounding individual rows without this cancellation would lose the main term in the shortness bound.
+\needspace{5\baselineskip}
+\begin{result}[Excess for one lift]\label{res:f02-74}
+Put $L=\log b$, $w=f^{-1}\sum_{\tau\in\Phi}\log\kappa(\tau)$ and $G=\log(MR/(2\pi))$, with $R=\operatorname{rd}(E)$. Then
+\[s_\infty(a)-s_{\rm main}\le a(w+G)+1+\tfrac12\log a.\]
+\end{result}
+\begin{proof}
+The modulus-one identity for the centering constant (A1, Section on the period constant, and the assigned prime-error identity) gives $c_1=-1-c_d$. Here the quadratic character of discriminant $-d$ is precisely $\chi_K$. Consequently the positive period $\Omega=e^{c_d}2\pi/R$ satisfies
+\[
+ \log(M/\Omega)=\log(MR/(2\pi))-c_d=G+1+c_1.
+\]
+For the positive integer $a$, concavity of the logarithm on each interval $[i,i+1]$ gives
+\[
+ \int_i^{i+1}\log t\,dt\ge\tfrac12(\log i+\log(i+1)).
+\]
+Summing for $1\le i<a$ gives $a\log a-a+1\ge\log(a!)-\tfrac12\log a$, including $a=1$ by the empty-sum convention. Using the definitions of the two sizes, we obtain
+\begin{align*}
+ s_\infty(a)-s_{\rm main}
+ &=\log(a!)+a(G+1+w-\log a)\\
+ &\le a(w+G)+1+\tfrac12\log a.
+\end{align*}
+In particular the centering constant cancels before estimating the remainder.
+\end{proof}
+\needspace{5\baselineskip}
+\begin{result}[Level compensation for all lifts]\label{res:f02-105}
+\[m(s_\infty(a)-s_{\rm main})-a\log N\le32aL.\]
+\end{result}
+\begin{proof}
+The definition of the selected level target and the exact prime window of A4 (Results A4.11.18 and its preceding level-target identity) give
+\[
+ \log N\ge m(w+G)-G-\tfrac{15}{2}L.
+\]
+A4.12.20 bounds $G$ above by $23L$. The scale assumptions imply $m\le x$, $x\le b$, $L\ge1$ and $a=xb$, hence $\log a\le2L$ and $m(1+\log a/2)\le2xL\le aL$. Multiply Result~\ref{res:f02-74} by $m\ge0$, and subtract $a\log N$. Since $a>0$, the lower bound on the logarithm gives
+\begin{align*}
+ m(s_\infty(a)-s_{\rm main})-a\log N
+ &\le m(1+\tfrac12\log a)+a(G+\tfrac{15}{2}L)\\
+ &\le (1+23+\tfrac{15}{2})aL\le32aL.
+\end{align*}
+The cancellation uses the very prime $N$ selected with the same $M$ and weights.
+\end{proof}
+\needspace{5\baselineskip}
+\begin{result}[Total level compensation]\label{res:f02-130}
+Writing $A=|\Phi_a|$, one has
+\[A\bigl(m(s_\infty(a)-s_{\rm main})-a\log N\bigr)\le32faL.\]
+\end{result}
+\begin{proof}
+Because $\Phi_a\subseteq\Phi$, we have $0\le A\le f$. Multiplying Result~\ref{res:f02-105} by $A$ preserves the order. Its right side is $32AaL\le32faL$ because $a,L$ are positive. This does not require the excess on the left to be nonnegative.
+\end{proof}
+\needspace{5\baselineskip}
+\begin{result}[Exact sum of local gains]\label{res:f02-146}
+Let $\mathcal S=\{p\text{ prime}:p<x_1,\ \chi_K(p)\ne1\}$ and $g_p$ be the prescribed gain of B4. Then
+\[2\sum_{p\in\mathcal S}g_p\log p=m\sum_{\tau\in\Phi_a}P(a,\tau)+mk\sum_{\tau\in\Phi}P(\kappa(\tau),\tau).\]
+\end{result}
+\begin{proof}
+Take $U=\lceil x_1\rceil$. For integral primes the inequalities $p<x_1$ and $p<U$ are equivalent. The local gain vanishes at split primes by B4.15.9 (also at primes $p\ge x_1$). We may therefore sum over all primes $p<U$. B4.15.10 identifies $P(y,\tau)$ with the sum of $2s_p(y,\tau)\log p$ on this prime set for every $y\le a$. This applies to $y=a$ and to $y=\kappa(\tau)$ by the weight bounds of A4. Substituting the gain definition and interchanging only finite sums gives
+\begin{align*}
+ 2\sum_{p\in\mathcal S}g_p\log p
+ &=m\sum_{\tau\in\Phi_a}\sum_{\substack{p<U\\p\,\mathrm{prime}}}2s_p(a,\tau)\log p\\
+ &\quad+mk\sum_{\tau\in\Phi}\sum_{\substack{p<U\\p\,\mathrm{prime}}}2s_p(\kappa(\tau),\tau)\log p\\
+ &=m\sum_{\tau\in\Phi_a}P(a,\tau)+mk\sum_{\tau\in\Phi}P(\kappa(\tau),\tau).
+\end{align*}
+The factor two is part of the prime-power identity, including the ramified local contribution with its half coefficient.
+\end{proof}
+\needspace{5\baselineskip}
+\begin{result}[Cancellation of the finite prime sums]\label{res:f02-178}
+With $M_0=mk\sum_\tau(s_\infty(\kappa(\tau))-P(\kappa(\tau),\tau))$ and $R_{\rm tot}=\sum_{\tau\in\Phi_a}(P(a,\tau)-s_{\rm main})$, one has
+\begin{align*}
+ M_0-mR_{\rm tot}+2\sum_{p\in\mathcal S}g_p\log p
+ &=mA s_{\rm main}+mk\sum_\tau s_\infty(\kappa(\tau)).
+\end{align*}
+\end{result}
+\begin{proof}
+By the definitions,
+\begin{align*}
+ M_0-mR_{\rm tot}
+ &=mk\sum_\tau s_\infty(\kappa(\tau))-mk\sum_\tau P(\kappa(\tau),\tau)\\
+ &\quad-m\sum_{\tau\in\Phi_a}P(a,\tau)+mAs_{\rm main}.
+\end{align*}
+Adding the right side of Result~\ref{res:f02-146} cancels the two negative prime sums, leaving exactly the asserted expression. No estimate or change in cutoff is involved.
+\end{proof}
+\needspace{5\baselineskip}
+\begin{result}[Uniform bound on main row length and slack]\label{res:f02-191}
+For every place $\tau$ and row index $i\ge0$, $u_{\tau i}+e_i\le2a$, where $u_{\tau0}=a_\tau$ ($a$ on $\Phi_a$, zero elsewhere), $u_{\tau i}=\kappa(\tau)$ for $0<i<k$ and zero otherwise; $e_i=h^2+\mathbf1_{i=0}(b+b_{\rm off})$, $h=r^8$ and $b_{\rm off}=\lfloor a/x_1\rfloor$.
+\end{result}
+\begin{proof}
+The scale comparisons give $a=xb$, $x_1\ge x$, so $0\le b_{\rm off}=\lfloor a/x_1\rfloor\le b$. The rank bound $r\le3x^5$ implies $h^2=r^{16}\le3^{16}x^{80}\le x^{81}$, since $\log x\ge100$. As $b\ge x^{100}$ and $x\ge3$, we have
+\[
+ b+b_{\rm off}+h^2\le3b\le a.
+\]
+For $i=0$ the main part is at most $a$ by the height-one column identity (B1.5.16). For $0<i<k$ it is $\kappa(\tau)\le b+b_{\rm off}\le a$ by A4, and for $i\ge k$ it vanishes. Every slack $e_i$ lies between zero and $b+b_{\rm off}+h^2\le a$. Adding the two bounds gives the claim for every index, not just indices below the source rank.
+\end{proof}
+\needspace{5\baselineskip}
+\begin{result}[Conjugate norm of a single kernel]\label{res:f02-226}
+For $j<m$, a vacuum translation $t$, points $g\in G_f(X_j)$ and $g'\in G_f(X_{j+1})$, and a Weyl vector $\xi$, let $J_{j,t}(g,g')$ be the trivial-twist theta jet operator with the translated vacuum datum at $j$. For every $\sigma\in\operatorname{Aut}\mathbb C$,
+\[\|\sigma_*(J_{j,t}(g,g')\xi)\|_{j+1}\le e^{x^{50}+S_j/2}\|\sigma_*\xi\|_j.\]
+\end{result}
+\begin{proof}
+The column ranks are $n_j,n_{j+1}$ by B1, and B1.9.42 identifies their actual column weights as lift weights, including the determinant exponent and rank-fit conditions. The trivial-twist characters and finite pair action are the weighted characters and action used in A5. For the translated vacuum at $t$, A5.16.22 gives a conjugate coefficient mass of at most one. The scale of the jet is the prescribed quadratic norm element $\pi_M$ times the common jet scale of A3; B4.15.14 gives $|\sigma(\pi_M)|^2=M$ for every $\sigma$. In particular the parameter $u$ of the operator estimate A5.16.28 is $\log(M/\Omega)$. Use its positive integer growth parameter $L_1=a+1$. With the standard Weyl Gram norms and the actual row lengths, its bound, with coefficient mass one, is
+\[
+ \|\sigma_*(J_{j,t}(g,g')\xi)\|_{j+1}
+ \le\exp(C+Q_j+\tfrac12 H_j+\tfrac12 S_j)\|\sigma_*\xi\|_j,
+\]
+where
+\begin{align*}
+ C&=C_P(q_0T_s n_j n_{j+1}+1)^2,\\
+ Q_j&=f n_j n_{j+1}\log(2a+4),\\
+ H_j&=\sum_{\tau\in\Phi}\sum_{i<n_j} l_{j,\tau i}/(a+1).
+\end{align*}
+This is the Schur growth exponent of A5, with $\log(l!)+l\log(M/\Omega)=s_\infty(l)$; it bounds the operator, not merely its entries. The size paragraph gives $C\le x^{49}$ and $Q_j\le3x^{24}L$. B4.15.13 and Result~\ref{res:f02-191} imply $l_{j,\tau i}\le2a$, so $H_j\le2fn_j\le2x^{18}$. Thus
+\[
+ C+Q_j+H_j/2\le x^{49}+3x^{24}L+x^{18}\le x^{50}.
+\]
+The last comparison follows from $L\le x^{1/100}$ and $x\ge e^{100}$, for example each of the last two terms is at most $x^{49}$ and $3x^{49}\le x^{50}$. Substitution proves the bound with no dimension-dependent factor.
+\end{proof}
+\needspace{5\baselineskip}
+\begin{result}[Zero derivative size]\label{res:f02-262}
+$s_\infty(0)=0$.
+\end{result}
+\begin{proof}
+The definition gives $s_\infty(0)=\log(0!)+0\log(M/\Omega)=\log1=0$. The period and principal level are positive.
+\end{proof}
+\needspace{5\baselineskip}
+\begin{result}[Exact row main-length and slack subtotal]\label{res:f02-270}
+For every $\tau\in\Phi$ and $j\ge0$,
+\begin{align*}
+\sum_{i<n_j}\bigl(s_\infty(u_{\tau i})+25L e_i\bigr)
+ &=s_\infty(a_\tau)+(k-1)s_\infty(\kappa(\tau))\\
+ &\quad+25L(b+b_{\rm off}+n_j h^2).
+\end{align*}
+\end{result}
+\begin{proof}
+For every nonnegative $j$, $n_j\ge k>1$ by the rank formula and B1's lower bound on $k$. Split the indices $0\le i<n_j$ into $i=0$, $1\le i<k$ and $k\le i<n_j$. The first two parts of the main contribution are respectively $s_\infty(a_\tau)$ and $(k-1)s_\infty(\kappa(\tau))$; the last vanishes by Result~\ref{res:f02-262}. Independently,
+\[
+ \sum_{i<n_j}e_i=n_jh^2+b+b_{\rm off},
+\]
+because index zero occurs exactly once. Add the two subtotals to prove the equality, also when the last index range is empty.
+\end{proof}
+\needspace{5\baselineskip}
+\begin{result}[Total row-size bound]\label{res:f02-290}
+\[\sum_{j<m}S_j\le S_{\rm chain}+\mathcal E/2.\]
+\end{result}
+\begin{proof}
+For $j<m$, B4.15.13 gives $l_{j,\tau i}\le u_{\tau i}+e_i$. Apply the increment inequality B4.15.15 to these nonnegative integers. Result~\ref{res:f02-191} bounds $u_{\tau i}+e_i+1\le2a+1\le b^2$, and A4.12.19 gives $\log(M/\Omega)\le23L$. Thus each row satisfies
+\[
+ s_\infty(l_{j,\tau i})\le s_\infty(u_{\tau i})+25Le_i.
+\]
+Sum and use Result~\ref{res:f02-270}. Since $a_\tau$ equals $a$ precisely on $\Phi_a$ and zero elsewhere, Result~\ref{res:f02-262} gives
+\begin{align*}
+ S_j&\le A s_\infty(a)+(k-1)\sum_\tau s_\infty(\kappa(\tau))\\
+ &\quad+25fL(b+b_{\rm off}+n_j h^2).
+\end{align*}
+Every $s_\infty(\kappa(\tau))\ge0$ because $\log(M/\Omega)\ge20L>0$ and factorials are at least one. Hence $k-1$ may be replaced by $k$. Moreover $n_jh^2\le n_mh^2\le x^{87}\le b$ and $b_{\rm off}\le b$. Summing this inequality over $j<m$ gives $\sum_{j<m}S_j\le S_{\rm chain}+75mfbL\le S_{\rm chain}+75faL$. Since $L^2\ge150$, the latter error is at most $faL^3/2=\mathcal E/2$.
+\end{proof}
+\needspace{5\baselineskip}
+\begin{result}[Chain-size bound after level saving]\label{res:f02-338}
+\[S_{\rm chain}-Aa\log N\le M_0-mR_{\rm tot}+2\sum_{p\in\mathcal S}g_p\log p+32faL.\]
+\end{result}
+\begin{proof}
+Subtract the expression in Result~\ref{res:f02-178} from $S_{\rm chain}-Aa\log N$. Expanding the definition of $S_{\rm chain}$, the difference is exactly
+\[
+ A\bigl(m(s_\infty(a)-s_{\rm main})-a\log N\bigr).
+\]
+Result~\ref{res:f02-130} bounds this by $32faL$. Add back the expression subtracted to obtain the required inequality.
+\end{proof}
+\subsection{The restricted and composite chains}
+\needspace{5\baselineskip}
+\begin{result}[Bound for the restricted chain]\label{res:f02-359}
+Let $\Psi$ be a weak chain datum for the trivial twist, including joint invariance and the prescribed coefficient bound $\sum_t|\sigma(\Psi(t))|\le e^{x^{60}}$ for every $\sigma$. Let $\phi\in V_X$ satisfy $\|\sigma_*\phi(g)\|_0^2\le e^B$ for every $g\in G_f(X_0)$ for a fixed $\sigma$. For the restricted combination $\mathcal R_\Psi\phi$ and every $y\in G_f(Y_m)$,
+\[\|\sigma_*((\mathcal R_\Psi\phi)(y))\|_{Y_m}^2\le e^{B+\beta_*},\qquad
+ \beta_*=M_0-mR_{\rm tot}+2\sum_{p\in\mathcal S}g_p\log p+\mathcal E.\]
+\end{result}
+\begin{proof}
+Fix the automorphism and the final point. Write $C_j$ for the column-level class set at $X_j$. The hypothesis on $\phi$ implies its conjugated value has norm at most $e^{B/2}$ at every initial point. For a term of the ordered kernel product, apply Result~\ref{res:f02-226} successively at each stage. Equivalently apply B1.7.10 with the real norm functions and positive factors $e^{x^{50}+S_j/2}$. Each product is bounded in unsquared norm by
+\[
+ R_* = \exp\left(B/2+mx^{50}+\tfrac12\sum_{j<m}S_j\right).
+\]
+The coefficient function is finitely supported and jointly invariant by hypothesis, so B6.15.5 applies to the weak chain before restriction: its value is the sum, over $\prod_{j<m}C_j$ and the coefficient support, of these ordered products multiplied by their coefficients. The freeness in that exact formula removes all stabilizer weights. By B1.9.31 the actual column level contains the mixed principal level $\pi_M\pi_N$; the rank $n_j\le n_m$ permits B4.15.17, giving $|C_j|\le e^{x^{30}}$. Taking the conjugated coefficients in the finite sum and using the triangle inequality gives a uniform unsquared norm bound
+\[
+ e^{mx^{30}}\left(\sum_t|\sigma(\Psi(t))|\right) R_*
+ \le e^{mx^{30}+x^{60}}R_*.
+\]
+This uses joint invariance for the full sum, not a level assertion for an individual translated kernel. The normalized restriction in B6.15.12 applies to that endpoint form and its exact weights. It multiplies the squared norm bound by at most $\exp(x^{70}-(\sum_\tau\beta_\tau)\log N)$. B1.5.49 gives $\sum_\tau\beta_\tau=Aa-fmh$ with $h=r^8$. Hence the restricted squared norm is bounded by the exponential of $B$ plus
+\begin{align*}
+ &\sum_{j<m}S_j-Aa\log N+x^{70}+fmh\log N\\
+ &\qquad+2(mx^{30}+x^{60}+mx^{50}).
+\end{align*}
+By Results~\ref{res:f02-290} and \ref{res:f02-338}, its first two terms are at most
+\[
+ M_0-mR_{\rm tot}+2\sum_{p\in\mathcal S}g_p\log p+\mathcal E/2+32faL.
+\]
+The numerical overhead fits the remaining half of $\mathcal E$. Indeed $m\le x$, so
+\[
+ x^{70}+2(mx^{30}+x^{60}+mx^{50})\le7x^{70}\le fa,
+\]
+where $a=xb\ge x^{101}$ and $f\ge1$. Also $h\le x^{40.5}$ and $\log N\le30mL$ (A4), whence
+\[
+ fmh\log N\le30fx^{42.5}L\le faL
+\]
+using $30x^{42.5}\le a$. Including $32faL$, the overhead is at most $34faL\le\mathcal E/2$, since $L\ge1$ and $L^2\ge150$. Thus the exponent is bounded by $B+\beta_*$. The final point was arbitrary, proving the pointwise assertion.
+\end{proof}
+\needspace{5\baselineskip}
+\begin{result}[Bound for the glued composite lift]\label{res:f02-436}
+Under the same input bound $\|\sigma_*\phi(g)\|_0^2\le e^B$ for all $g$, let $\Psi$ be an actual chain datum for the trivial twist. Then the composite lift $\mathcal C_\Psi\phi$ using its glued tensor satisfies, for every $y\in G_f(Y_m)$,
+\[\|\sigma_*((\mathcal C_\Psi\phi)(y))\|_{Y_m}^2\le e^{B+\beta_*}.\]
+\end{result}
+\begin{proof}
+For the given actual chain datum, B6.20.18 constructs a single weak datum $\Psi'$ with the same twist and the equality $\mathcal C_\Psi\phi=\mathcal R_{\Psi'}\phi$ for every source form. In the trivial-twist case its coefficient mass under each automorphism is at most $e^{x^{60}}$, and it satisfies joint invariance. Thus all datum hypotheses of Result~\ref{res:f02-359} hold with $\Psi'$. The given source bound is unchanged, so applying that result and the equality of the two forms gives the stated bound at every $y$. The weak datum is not chosen separately for each final point or source vector.
+\end{proof}
+\subsection{Passage to the good projection}
+\needspace{5\baselineskip}
+\begin{result}[Underlying lower-chain form]\label{res:f02-470}
+For any tame character $\vartheta$ and any principal-level form $z$ on $Y_0$, the underlying algebraic form of the level-valued lower chain $\iota^{\rm lev}_\vartheta z$ is $\iota_\vartheta z$.
+\end{result}
+\begin{proof}
+By the construction of the lower-chain form at its final level (B1, the level-valued lower-chain construction), the element $\iota^{\rm lev}_\vartheta z$ consists of the algebraic lower-chain form together with its verified level and character condition. The algebraic-form component is precisely $\iota_\vartheta z$. Forgetting the additional condition changes neither the coefficients nor any evaluation, proving the asserted equality.
+\end{proof}
+\needspace{5\baselineskip}
+\begin{result}[Expansion of the good projection after lifting]\label{res:f02-480}
+For $s\in\mathcal G$, let $Q_s z=|\mathcal G|e_0 s z$ denote the good projection of the translated principal-level form. For every tame character $\vartheta$ and $g\in G_f(Y_m)$,
+\[(\iota_\vartheta Q_s z)(g)=\sum_{u\in\mathcal G}|\mathcal G|e_0(u)\,(\iota_\vartheta z)(g\ell_\vartheta(us)),\]
+where $\ell_\vartheta(v)$ is the prescribed integral first-block lift of $v$ and $e_0(u)$ its group algebra coefficient.
+\end{result}
+\begin{proof}
+Write $\rho$ for the finite group representation on the principal-level source. In the group algebra $e_0=\sum_{u\in\mathcal G}e_0(u)u$, so by linearity and the representation law,
+\[
+ Q_s z=\sum_{u\in\mathcal G}|\mathcal G|e_0(u)\rho(us)z.
+\]
+The lower chain is complex-linear. By B1.11.15 its value on $\rho(us)z$ equals the right translate by the integral first-block lift $\ell_\vartheta(us)$ of its value on $z$; that result has no extra scalar from the other blocks. Applying the lower chain and evaluating at $g$ therefore gives precisely the stated finite sum, using Result~\ref{res:f02-470} for the underlying form convention. In particular the order in the argument is $us$, and the factor $|\mathcal G|$ occurs only once.
+\end{proof}
+\needspace{5\baselineskip}
+\begin{result}[Good projection preserves finite-place integrality]\label{res:f02-497}
+Fix a prime $\ell$, a place embedding $j:\mathbb C\to\mathbb C_\ell$, a tame character $\vartheta$, a scalar $c\in\mathbb C$ and a principal-level form $z$ on $Y_0$. If $c\,\iota^{\rm lev}_\vartheta z$ is integral at $j$, then $c\,\iota^{\rm lev}_\vartheta Q_s z$ is integral at $j$ for every $s\in\mathcal G$.
+\end{result}
+\begin{proof}
+First note the integrality of the projection coefficients. B1.3.15 supplies the central idempotent property of $e_0$. In the complex left regular representation on $\mathbb C[\mathcal G]$, left multiplication by $e_0$ is an idempotent commuting with the group action. The image $W_0$ is a representation and the kernel is invariant. If $\chi_0$ is the character of $W_0$, the trace of left multiplication by $u^{-1}e_0$ on the group algebra equals $\chi_0(u^{-1})$: it acts on the image as $u^{-1}$ and on the kernel as zero. Directly in the group basis, this trace is $|\mathcal G|e_0(u)$, since only the identity coefficient contributes to the trace of a left multiplication. Thus
+\[
+ |\mathcal G|e_0(u)=\chi_0(u^{-1}).
+\]
+Each eigenvalue of a finite-order group element is a root of unity, so this character value is an algebraic integer, even for the zero representation. Its image under $j$ lies in the valuation ring: a root of a monic integral polynomial cannot have absolute value greater than one, as otherwise its leading term strictly dominates every lower term. Consequently $|j(|\mathcal G|e_0(u))|_\ell\le1$.
+
+By linearity, Result~\ref{res:f02-480} also expands $c\,\iota_\vartheta Q_s z$ as the sum of these coefficients times the right translates of $c\,\iota_\vartheta z$. Each $\ell_\vartheta(us)$ is integral, as in B1.11.15. The assigned integral Weyl gauge has the right-integral equivariance of its base-one norm; equivalently, at a fixed point the gauge of this translated value is bounded by the integral-form bound at the translated point. The hypothesis gives that bound as one everywhere. Use scalar homogeneity and the ultrametric triangle inequality on this finite sum: its gauge at every $g$ is at most one. By the underlying-form equality in Result~\ref{res:f02-470} this is the required integrality of the level-valued form. No division by the group order is made and there is no added coprimality requirement.
+\end{proof}
+\needspace{5\baselineskip}
+\begin{result}[Conjugate size of the good projection]\label{res:f02-526}
+For the trivial twist, every $s\in\mathcal G$, principal-level $z$, $\sigma\in\operatorname{Aut}\mathbb C$, and $B\in\mathbb R$, assume $\|\sigma_*((\iota_1 z)(g))\|_{Y_m}^2\le e^B$ at every $g$. Then
+\[\|\iota^{\rm lev}_1 Q_s z\|_{1,\sigma}^2\le e^{x^{99}+B}.\]
+\end{result}
+\begin{proof}
+Apply $\sigma$ to the coefficients of $e_0$ in the group basis. The multiplication constants are integers, so $\sigma_*e_0$ is again a central idempotent. The regular-representation trace argument of Result~\ref{res:f02-497}, now for $\sigma_*e_0$, shows that $|\mathcal G|\sigma(e_0(u))$ is a character value of a representation of dimension at most $|\mathcal G|$. Its ordinary complex modulus is at most that dimension, by the eigenvalue root-of-unity bound. Hence $|\sigma(e_0(u))|\le1$, without assuming that $\sigma$ preserves the original absolute value. Apply the finite expansion in Result~\ref{res:f02-480} with the trivial twist, take the conjugated coordinate vector, and use the ordinary Gram-norm triangle inequality. Every summand has norm at most $|\mathcal G|e^{B/2}$ by the hypothesis at $g\ell_1(us)$. Thus the sum has norm at most $|\mathcal G|^2e^{B/2}$.
+
+For the trivial twist the residue conditions at additional modulus places are absent, and the final level is the chosen principal level. The product $\pi_M\pi_N$ reduces to zero at all chosen places by divisibility by $\pi_M$, so its principal level is contained in that final level. B1.10.23 bounds the actual final row rank by $n_m$, and B4.15.17 therefore gives at most $e^{x^{30}}$ classes at this level. Using the conjugate class norm formula in Section 2 (or its stabilizer weights, which are at most one), we find
+\[
+ \|\iota^{\rm lev}_1 Q_s z\|_{1,\sigma}^2
+ \le e^{x^{30}}|\mathcal G|^4e^B.
+\]
+By B1.7.22 and B1.7.32, $|\mathcal G|$ divides the positive integer $h_*$ and $\log h_*\le x^{32}$. Hence the logarithm of the factor outside $e^B$ is at most $x^{30}+4x^{32}\le5x^{32}\le x^{99}$ for $x\ge e^{100}$. This gives the claimed squared-norm estimate.
+\end{proof}
+\section{Divisibility errors and normalization}
+Write $\|v\|_{\mathrm{Weyl},\ell}$ for the prescribed base-one local Weyl gauge at the coefficient embedding under discussion. At a prime $p$, the finite-place gain $g_p$ offsets a divisibility error $e_p$. The integer floor is needed because the rational normalizing factor has integral prime exponents. The real size of this factor is computed by summing the logarithms of its prime powers; its local absolute value is computed with $|p|_p=p^{-1}$.
+\subsection{A common error function and rational gain factor}
+By the simultaneous local divisibility theorem of B6, fix once and for all a witness $e:\mathbb N\to\mathbb R$ to its four assertions, and write $e_p=e(p)$. Its local modules are chosen only after the coefficient embedding and prime are fixed, and not after a twist is selected. Let
+\[ k_p=\lfloor g_p-e_p\rfloor,\qquad
+ c_B=\prod_{p\in\mathcal U}p^{-k_p}\in\mathbb Q,
+ \qquad \mathcal U=\mathcal S\cup\{N\}.\]
+Here $g_p$ is the real gain used in Section 3, and $\mathcal S$ is its small nonsplit prime set. The common witness is essential: an error function chosen separately for each twist would not define a single rational normalization. The following results determine its size, support and valuation.
+\needspace{5\baselineskip}
+\begin{result}[Nonnegative divisibility error]\label{res:f03-43}
+For every $\ell\in\mathbb N$, $e_\ell\ge0$.
+\end{result}
+\begin{proof}
+By B6, Result B6.23.16, there is one function on all natural numbers satisfying the four stated conditions of simultaneous divisibility. The chosen $e$ is such a function. Its first condition is $e(p)\ge0$ for each $p\in\mathbb N$. Specializing at $p=\ell$ proves the assertion, including nonprime arguments.
+\end{proof}
+\needspace{5\baselineskip}
+\begin{result}[Vanishing away from the exceptional primes]\label{res:f03-49}
+For every $\ell\in\mathbb N$ with $\ell\ne N$ and either $\chi_K(\ell)=1$ or $x_1\le\ell$, one has $e_\ell=0$.
+\end{result}
+\begin{proof}
+Apply the second condition of the same witness from B6.23.16 to the given natural number $\ell$. The hypothesis $\ell\ne N$ excludes the level-prime exception and the alternative $\chi_K(\ell)=1$ or $x_1\le\ell$ excludes the small nonsplit contribution. Thus the condition gives $e(\ell)=0$. No primality assumption or change of witness is required; in particular no vanishing at $N$ has been inferred.
+\end{proof}
+\needspace{5\baselineskip}
+\begin{result}[Finite-sum divisibility budget]\label{res:f03-56}
+For every finite $U\subseteq\mathbb N$, \[\sum_{\ell\in U} e_\ell\log\ell\le\mathcal E.\] The convention is $\log 0=0$.
+\end{result}
+\begin{proof}
+The third condition of B6.23.16 for the chosen witness $e$ is an inequality for every finite set of natural numbers, with the same loss unit $fa(\log b)^3=\mathcal E$. Apply it to $U$. Its convention at zero is exactly $\log0=0$, so no exclusion of $0$ or $1$ is necessary. In particular, the empty sum is zero and the bound uses no limiting infinite sum.
+\end{proof}
+\needspace{5\baselineskip}
+\begin{result}[Simultaneous local carrying module]\label{res:f03-74}
+Fix a prime $\ell$ and a coefficient embedding $j:\mathbb C\to\mathbb C_\ell$. Write $O_j=\{z:|j(z)|_\ell\le1\}$, $M_{\mathrm{ram},j}$ for the intersection of the integral source module and the ramified source space, and $D_X=\dim_{\mathbb C}V_X$. There exist an integer $h\ge0$ and an $O_j$-submodule $S\subseteq V_X$ such that
+\[ h\le e_\ell D_X,\qquad \operatorname{Col}(M_{\mathrm{ram},j},S,\ell^h),\]
+and for every twist $\vartheta$, every chain datum $\Psi$ for it with $\gcd(\ell,q_\vartheta)=1$, and every $\phi\in S$,
+\[\| (\mathcal C_{\vartheta,\Psi}\phi)(g)\|_{\mathrm{Weyl},\ell}\le\ell^{e_\ell-g_\ell}\qquad(g\in G_f(Y_m)).\]
+Here the notation $\operatorname{Col}$ means that every finite input family can be carried into $S$ by an integral square matrix whose determinant divides $\ell^h$.
+\end{result}
+\begin{proof}
+Apply the fourth condition of B6.23.16 to the fixed prime $\ell$ and embedding $j$. Its coefficient ring is $O_j$ and its ramified integral module is $M_{\mathrm{ram},j}$. It yields a natural number $h$ and a submodule $S\subseteq M_{\mathrm{ram},j}\subseteq V_X$ with
+\[
+ h\le e_\ell D_X,\qquad \operatorname{Col}(M_{\mathrm{ram},j},S,\ell^h).
+\]
+For these same $h,S$, the fourth condition asserts the gauge inequality at every finite adelic point for every admissible $\Psi$, every twist with modulus prime to $\ell$, and every $\phi\in S$. The colength means exactly the carrying property of A6, so both the module and determinant divisor have the required meaning. Keeping these witnesses proves the assertion. In particular they are fixed before choosing a twist or an input family; the bound is in terms of $D_X$ rather than the ramified dimension.
+\end{proof}
+\needspace{5\baselineskip}
+\begin{result}[Primality of normalization factors]\label{res:f03-98}
+Let $\mathcal U=\mathcal S\cup\{N\}$, where $\mathcal S=\{p\in\mathbb N:p\text{ prime},\ p<x_1,\ \chi_K(p)\ne1\}$. Every element of $\mathcal U$ is prime.
+\end{result}
+\begin{proof}
+Fix $p\in\mathcal U$. If $p\in\mathcal S$, it is prime by the defining filter of $\mathcal S$. Otherwise $p\in\{N\}$, so $p=N$, which is prime by the admissible level datum of A4. These two cases exhaust the union, whether or not $N$ occurs in the first set.
+\end{proof}
+\needspace{5\baselineskip}
+\begin{result}[Positivity of the rational normalization]\label{res:f03-106}
+One has $c_B>0$ in $\mathbb Q$.
+\end{result}
+\begin{proof}
+By Result~\ref{res:f03-98}, every $p\in\mathcal U$ is at least two. For the integer $-k_p$, the rational power $p^{-k_p}$ is positive, since both positive powers and their reciprocals are positive. Multiplying these finitely many positive factors gives $c_B>0$ (with the empty product equal to one).
+\end{proof}
+\needspace{5\baselineskip}
+\begin{result}[Rounding budget for the prime union]\label{res:f03-112}
+\[\sum_{p\in\mathcal U}\log p\le b.\]
+\end{result}
+\begin{proof}
+By Result~\ref{res:f03-98}, all logarithms in the union are nonnegative. The set $\mathcal S$ is contained in the integers in $[0,\lceil x_1\rceil)$, and $\log p\le p<x_1$ on it. Hence
+\[
+ \sum_{p\in\mathcal U}\log p
+ \le \sum_{p\in\mathcal S}\log p+\log N
+ \le \lceil x_1\rceil x_1+\log N.
+\]
+Write $Z=\log x_1$, $Y=\log x$, $L=\log b$. By the joint scale inequalities A4, Result 7.2 and the admissible interval for $m$, we have $L\ge100$, $0<Z\le L/10^6$, $0<Y\le L/10^{12}$ and $1\le m\le x$. Since $x_1\ge1$, the first term is at most $2e^{2Z}$. Its logarithm is at most $\log2+2L/10^6\le L/2$. The upper level bound A4, Result 11.19 gives $\log N\le30mL\le30e^Y L$. For $L\ge100$, $\log30\le L/10$ and $\log L\le L/10$; the latter follows by evaluating at $100$ and differentiating $L/10-\log L$. Therefore
+\[
+ \log(30e^Y L)=\log30+Y+\log L\le L/2.
+\]
+The two summands are each at most $e^{L/2}$. As $L/2\ge\log2$, their sum is at most $2e^{L/2}\le e^L=b$, as claimed.
+\end{proof}
+\needspace{5\baselineskip}
+\begin{result}[Archimedean cost of the gain factor]\label{res:f03-127}
+\[\log c_B\le-\sum_{p\in\mathcal S}g_p\log p+\mathcal E+b.\]
+\end{result}
+\begin{proof}
+All factors are positive by Result~\ref{res:f03-106} and its proof, so the logarithm of the product is the sum of logarithms. For every real $u$, $u-1<\lfloor u\rfloor\le u$. With $u=g_p-e_p$, this yields $-k_p\le-g_p+e_p+1$. Multiplication by $\log p\ge0$ and summation give
+\[
+ \log c_B\le -\sum_{p\in\mathcal U}g_p\log p
+          +\sum_{p\in\mathcal U}e_p\log p
+          +\sum_{p\in\mathcal U}\log p.
+\]
+By A4, Results 11.19 and 7.2, $\log N\ge mL\ge L\ge Z$, so $N\ge x_1$. The vanishing-gain result B4.15.9 gives $g_N=0$. Adding $N$ to $\mathcal S$ consequently does not change the gain sum, although it can change the error sum. Apply Results~\ref{res:f03-56} and~\ref{res:f03-112} to the last two sums. This proves the bound without any assumption that the rounded exponents are nonnegative.
+\end{proof}
+\needspace{5\baselineskip}
+\begin{result}[Exact local absolute value of the normalization]\label{res:f03-153}
+For every prime $\ell$, under the natural inclusion of $\mathbb Q$ into $\mathbb C_\ell$, \[ |c_B|_\ell=|\ell|_\ell^{-k_\ell}=\ell^{k_\ell}.\]
+\end{result}
+\begin{proof}
+For a prime $\ell$ the absolute value on the rational numbers satisfies $|\ell|_\ell=\ell^{-1}$ and $|p|_\ell=1$ for every other prime $p$. The multiplicative norm of the finite product defining $c_B$ is therefore $\ell^{k_\ell}$ if $\ell\in\mathcal U$, by Result~\ref{res:f03-98}. If $\ell\notin\mathcal U$, every factor instead has absolute value one. In this case $\ell\ne N$ and, because $\ell$ is prime, failure of membership in $\mathcal S$ implies $\chi_K(\ell)=1$ or $x_1\le\ell$. B4.15.9 and Result~\ref{res:f03-49} give $g_\ell=e_\ell=0$, so $k_\ell=0$. Thus the same formula holds also outside the product. Finally $|\ell|_\ell^{-k_\ell}=\ell^{k_\ell}$, with this sign valid for negative as well as positive $k_\ell$.
+\end{proof}
+\subsection{The normalized Poincar\'e maps}
+Let $\mathcal P:V_X\to V_{Y_0}^{\mathrm{prin}}$ be the unscaled Poincar\'e map at the fixed Bessel point and functional of C5. Choose a single nonzero $c_{ss}\in\mathbb C^\times$ from the seesaw theorem in B5. The scaled inclusion is $\phi\mapsto c_{ss}^{-1}\phi$. Put
+\[\mathcal Q_s\phi=Q_s\mathcal P(c_{ss}^{-1}\phi),\qquad
+  \mathcal P_s\phi=c_B\mathcal Q_s\phi.\]
+The map $Q_s$ is the good projection of Section 3. These are complex-linear maps into $V_T$. Define the integral ramified set $I_{\mathrm{ram}}$ by requiring that $\phi\in V_{\mathrm{ram}}$ be integral in the source module for every prime and every isomorphism $\iota:\mathbb C\simeq\overline{\mathbb Q}_\ell$. Its local requirements use the associated place embedding. The spanning and simultaneous local-integrality properties are established in Section 5.
+\needspace{5\baselineskip}
+\begin{result}[The normalized maps are translates]\label{res:f03-191}
+For each $s\in\mathcal G$ and $\phi\in V_{\mathrm{ram}}$, as elements of the principal-level space on $Y_0$, \[\mathcal P_s\phi=\rho(s)\mathcal P_1\phi.\] Here $\rho$ is the principal-level representation.
+\end{result}
+\begin{proof}
+Let $z=\mathcal P(c_{ss}^{-1}\phi)$. The centrality of $e_0$ in the group algebra (B1) gives $\rho(e_0)\rho(s)=\rho(s)\rho(e_0)$ on the principal-level space, where the representation is extended linearly to the group algebra. Thus
+\[
+ Q_s z=|\mathcal G|\rho(e_0)\rho(s)z
+      =\rho(s)Q_1z.
+\]
+By complex linearity, multiplication by $c_B$ commutes with $\rho(s)$. Substituting the definitions of $\mathcal P_s,\mathcal P_1$ gives the equality in the asserted ambient space.
+\end{proof}
+\needspace{5\baselineskip}
+\begin{result}[Seesaw identity with the normalized source inclusion]\label{res:f03-217}
+For every twist $\vartheta$ there exists a chain datum $\Psi$ for it such that for every $\phi\in V_{\mathrm{ram}}$,
+\[\iota_{\vartheta}\mathcal P(c_{ss}^{-1}\phi)=\mathcal C_{\vartheta,\Psi}\phi.\]
+The same datum works for all $\phi$ at the specified twist; the same $c_{ss}$ works at every twist.
+\end{result}
+\begin{proof}
+Use B5.1.1 for the fixed Bessel point and functional which define $\mathcal P$. Its nonzero scalar is the chosen $c_{ss}$, independent of the twist and ramified vector. For the specified $\vartheta$, the theorem supplies a single admissible chain datum $\Psi$ with
+\[
+ \iota_\vartheta\mathcal P(\phi)
+    =c_{ss}\mathcal C_{\vartheta,\Psi}\phi
+ \quad(\phi\in V_{\mathrm{ram}}).
+\]
+The lower chain and $\mathcal P$ are complex-linear, and $c_{ss}^{-1}\phi$ is in the same ramified subspace. Therefore
+\[
+ \iota_\vartheta\mathcal P(c_{ss}^{-1}\phi)
+ =c_{ss}^{-1}\iota_\vartheta\mathcal P(\phi)
+ =\mathcal C_{\vartheta,\Psi}\phi.
+\]
+The support, integrality and invariance conditions on the datum are those of B5.1.1 and are unchanged. This gives the same datum for all $\phi$ at this twist and the same scalar for every twist.
+\end{proof}
+\needspace{5\baselineskip}
+\begin{result}[Exact scaling of conjugate squared norms]\label{res:f03-231}
+For $s\in\mathcal G$, $\phi\in V_{\mathrm{ram}}$ and every $\sigma\in\operatorname{Aut}\mathbb C$,
+\[\|\Theta_1\mathcal P_s\phi\|_{1,\sigma}^2=e^{2\log c_B}\|\Theta_1\mathcal Q_s\phi\|_{1,\sigma}^2.\]
+\end{result}
+\begin{proof}
+For $w=\Theta_1\mathcal Q_s\phi$ we have $\Theta_1\mathcal P_s\phi=c_Bw$ by linearity. Every automorphism $\sigma$ fixes $\mathbb Q$, so $\sigma(c_B)=c_B$. At each class representative the Hermitian Gram norm of the conjugated vector is multiplied by $|\sigma(c_B)|^2=c_B^2$. By the class-sum norm formula of Result~\ref{res:f01-102}, the stabilizer weights are unchanged and this common factor may be taken outside the sum. Hence
+\[
+ \|\Theta_1\mathcal P_s\phi\|_{1,\sigma}^2
+ =c_B^2\|\Theta_1\mathcal Q_s\phi\|_{1,\sigma}^2.
+\]
+Result~\ref{res:f03-106} gives $c_B>0$, so $c_B^2=\exp(2\log c_B)$. No assertion about the arithmetic nature of $c_{ss}$ is used.
+\end{proof}
+\paragraph{Illustration of the rounding.} Suppose at a single prime $p=3$ the gain minus the error is $7/2$. The floor is $3$, and the rational factor is $3^{-3}$. Its real squared norm is $3^{-6}$, but its $3$-adic absolute value is $3^3$. Multiplying a vector of local gauge at most $3^{-7/2}$ therefore gives gauge at most $3^{-1/2}\le1$. If instead the gain minus the error is $-1/2$, its floor is $-1$ and the factor is $3$; the same calculation gives $3^{-1/2}$. This example explains why the floor, rather than rounding toward zero, is necessary for both signs. The actual construction uses the same operation at every prime in the finite union.
+\section{Short forms, index and enough translates}
+The archimedean and local results can now be combined without changing the map. In Theorem A(a), short source forms are carried to short images by the cancellation of the two gain sums. In Theorem A(b), one carrying module must accommodate every selected vector, not merely one vector at a time. The finite cover argument combines these simultaneous local bounds. Theorem B then uses the spread of the full source and charges the codimension of the ramified restriction separately.
+Write $D_X=\dim V_X$, $D_R=\dim V_{\mathrm{ram}}$. The following results retain the full-source and ramified-source dimensions separately until the dimension comparison permits changing them. The index is the logarithmic carrying budget of A6, with the local integral module $I_\iota$ from Section 2.
+\subsection{Theorem A: shortness and index}
+\needspace{5\baselineskip}
+\begin{result}[Theorem A(a): short integral forms span]\label{res:f03-254}
+The complex span of the set of $\phi\in I_{\mathrm{ram}}$ satisfying, for all $s\in\mathcal G$ and $\sigma\in\operatorname{Aut}\mathbb C$,
+\[\|\Theta_1\mathcal P_s\phi\|_{1,\sigma}^2\le \exp(M_0-mR_{\mathrm{tot}}+faL^4)\]
+is $V_{\mathrm{ram}}$, where $L=\log b$.
+\end{result}
+\begin{proof}
+Let $H$ be the set of $e^{\mathcal E}$-short ramified source forms of B1.12.42, with its uniform pointwise conjugate squared-norm convention. That theorem gives $\operatorname{span}_{\mathbb C}H=V_{\mathrm{ram}}$; each member belongs to $I_{\mathrm{ram}}$ by the integral part of shortness. Fix $\phi\in H$, $s\in\mathcal G$ and $\sigma\in\operatorname{Aut}\mathbb C$. Write $z=\mathcal P(c_{ss}^{-1}\phi)$ and choose the actual trivial-twist datum from Result~\ref{res:f03-217}. The hypothesis of Result~\ref{res:f02-436} holds for $\phi$ with $B=\mathcal E$, and the seesaw identity gives
+\[
+ \|\sigma_*((\iota_1 z)(g))\|_{Y_m}^2\le e^{\mathcal E+\beta_*}
+ \quad\text{for every }g\in G_f(Y_m).
+\]
+Apply Result~\ref{res:f02-526} to $z$ with $B=\mathcal E+\beta_*$. Its level-valued good projection is $\Theta_1\mathcal Q_s\phi$, so
+\[
+ \|\Theta_1\mathcal Q_s\phi\|_{1,\sigma}^2
+ \le\exp(x^{99}+\mathcal E+\beta_*).
+\]
+By Result~\ref{res:f03-231} the normalized norm is bounded by the exponential with exponent $x^{99}+\mathcal E+\beta_*+2\log c_B$. Using the definition of $\beta_*$ in Result~\ref{res:f02-359} and the upper bound of Result~\ref{res:f03-127}, the two gain sums cancel exactly:
+\begin{align*}
+ x^{99}+\mathcal E+\beta_*+2\log c_B
+ &\le M_0-mR_{\mathrm{tot}}+x^{99}+4\mathcal E+2b.
+\end{align*}
+A4, Result 7.2 gives $99\log x\le L$ and $L\ge7$. By A4, Result 7.3, $a=xb\ge b$ and $f\ge1$, so $x^{99}\le b\le\mathcal E=faL^3$. It follows that
+\[
+ x^{99}+4\mathcal E+2b\le7\mathcal E\le L\mathcal E=faL^4.
+\]
+The required bound follows by monotonicity of the exponential, without any restriction on $s$ or $\sigma$. Thus every member of $H$ belongs to the set whose span is asserted. This set lies in $V_{\mathrm{ram}}$ and contains a spanning set, so its complex span is exactly $V_{\mathrm{ram}}$.
+\end{proof}
+\needspace{5\baselineskip}
+\begin{result}[Full source versus ramified source dimension]\label{res:f03-290}
+Write $D_X=\dim_{\mathbb C}V_X$ and $D_R=\dim_{\mathbb C}V_{\mathrm{ram}}$. Then $D_X\le2D_R$.
+\end{result}
+\begin{proof}
+B1.12.38 and B1.12.39 for the same ramified source give
+\[
+ D_R\ge\left(1-\frac f{N-1}\right)D_X,
+ \qquad \frac f{N-1}\le b^{-8}.
+\]
+By A4, Result 7.2, $b\ge2$ and therefore $b^{-8}\le2^{-8}\le1/2$. Since $D_X\ge0$, we obtain $D_R\ge D_X/2$, including the zero-dimensional case. Multiplication by two proves the assertion.
+\end{proof}
+\needspace{5\baselineskip}
+\begin{result}[Simultaneous integrality after normalization]\label{res:f03-304}
+Fix a prime-place pair $\iota$ above $\ell$, a translate $s$ and a ramified source form $\phi$. Suppose for every twist $\vartheta$ prime to $\ell$ and every admissible chain datum $\Psi$ at that twist,
+\[\| (\mathcal C_{\vartheta,\Psi}\phi)(g)\|_{\mathrm{Weyl},\ell}\le\ell^{e_\ell-g_\ell}\qquad(g\in G_f(Y_m))\]
+holds at the associated place embedding. Then $\mathcal P_s\phi\in I_\iota$, the module of integral vectors of $\mathcal L_T$.
+\end{result}
+\begin{proof}
+Fix an arbitrary allowed $m$-fold twist $\vartheta$ at $\ell$. The underlying twist has the same modulus, so Result~\ref{res:f03-217} provides an admissible datum $\Psi$ to which the given gauge hypothesis applies. Write $z=\mathcal P(c_{ss}^{-1}\phi)$; then $\iota_\vartheta z=\mathcal C_{\vartheta,\Psi}\phi$. The embedding fixes rationals, and Result~\ref{res:f03-153} gives the absolute value of $c_B$ at this place as $\ell^{k_\ell}$. Homogeneity of the prescribed Weyl gauge gives, at every evaluation point, a bound for $c_B\iota_\vartheta z$ of
+\[
+ \ell^{k_\ell}\ell^{e_\ell-g_\ell}
+ =\ell^{k_\ell+e_\ell-g_\ell}\le1,
+\]
+because $k_\ell=\lfloor g_\ell-e_\ell\rfloor\le g_\ell-e_\ell$ and $\ell>1$. Result~\ref{res:f02-470} identifies the underlying form of the corresponding level-valued lift, hence $c_B\iota^{\rm lev}_\vartheta z\in L_{\vartheta,\iota}$. Apply Result~\ref{res:f02-497} with this scalar and $z$. It gives $c_B\iota^{\rm lev}_\vartheta Q_s z\in L_{\vartheta,\iota}$. By the definition of the restricted lift and linearity this vector is exactly $\Theta_\vartheta\mathcal P_s\phi$. The argument applies to every allowed twist, so Result~\ref{res:f01-90} proves $\mathcal P_s\phi\in I_\iota$. No division by $|\mathcal G|$ is used at any prime.
+\end{proof}
+\needspace{5\baselineskip}
+\begin{result}[Index bound for one translate]\label{res:f03-342}
+Fix $s\in\mathcal G$. For every finite family $(y_i)_{i=1}^n$ in $\mathcal P_s(I_{\mathrm{ram}})$,
+\[\operatorname{Index}(y)\le 2D_R\mathcal E.\]
+Here the bound is the assertion of existence of the common prime budget and carrying matrices in A6, not a numerical assertion about a quotient.
+\end{result}
+\begin{proof}
+For every natural $p$ set $H_p=D_Xe_p$. These are nonnegative by Result~\ref{res:f03-43}. For every finite prime set $U$, Results~\ref{res:f03-56} and~\ref{res:f03-290} give
+\[
+ \sum_{p\in U}H_p\log p
+ \le D_X\mathcal E\le2D_R\mathcal E,
+\]
+where $\mathcal E\ge0$ by A4. Fix an embedding $\iota$ above $\ell$ and choose $\phi_i\in I_{\mathrm{ram}}$ with $y_i=\mathcal P_s\phi_i$. They belong to $M_{\mathrm{ram},j}$ for the associated completed embedding $j$; its valuation ring is $O_\iota$ because completion preserves the norm (A6, Passage to the completed field). Result~\ref{res:f03-74} supplies $h,S$ with $h\le H_\ell$. Apply the colength property to the whole family $(\phi_i)$ to obtain one square matrix $u$ over $O_\iota$ satisfying
+\[
+ \det u\mid\ell^h,\qquad \phi'_i=\sum_k u_{ik}\phi_k\in S.
+\]
+Each $\phi'_i$ is also ramified by linearity. The common gauge bound for $S$ holds at all allowed twists and their admissible data. Result~\ref{res:f03-304} thus gives $\mathcal P_s\phi'_i\in I_\iota$, which by linearity is $\sum_k u_{ik}y_k\in I_\iota$.
+
+Since $\det u\mid\ell^h$ in the valuation ring, there exists $v\in O_\iota$ with $(\det u)v=\ell^h$. Taking absolute values, $\ell^{-h}=|\det u|_\iota|v|_\iota\le|\det u|_\iota$. Thus $|\det u|_\iota\ge\ell^{-H_\ell}$. The same $H_p$ works for every embedding above $p$, and its finite-sum bound has already been established. These are the witnesses of the carrying-index definition in A6 (compare A6.7.8). For the empty family the empty identity matrix has determinant one and the same budget works. The argument does not require independence of the vectors or injectivity of $\mathcal P_s$.
+\end{proof}
+\needspace{5\baselineskip}
+\begin{result}[Theorem A(b): index bound for finitely many translates]\label{res:f03-373}
+For finite $t\subseteq\mathcal G$, suppose each member of a finite family $y$ belongs to $\mathcal P_s(I_{\mathrm{ram}})$ for some $s\in t$. Then
+\[\operatorname{Index}(y)\le 2|t|D_R\mathcal E.\]
+\end{result}
+\begin{proof}
+Set $A_s=\mathcal P_s(I_{\mathrm{ram}})$ for each $s\in t$ and $\delta=2D_R\mathcal E$. Result~\ref{res:f03-342} proves that every finite family in any one $A_s$ has index at most $\delta$, with the same target integral structure. The membership hypothesis is precisely the cover hypothesis of A6.7.10. That theorem partitions the index set of the given family by assigning each vector to one covering set; at every embedding the block-diagonal combination of the carrying matrices adds the prime-wise losses, hence adds the finite-sum budgets. Applying it with $J=t$ gives index at most $|t|\delta=2|t|D_R\mathcal E$. If $t$ is empty the membership hypothesis forces the family to be empty, and the empty identity and zero budget give index zero.
+\end{proof}
+\subsection{Theorem B: a finite family of translates}
+\needspace{5\baselineskip}
+\begin{result}[Image of the normalized map]\label{res:f03-386}
+Let $B_s:V_X\to V_T$ be the unnormalized good Poincar\'e map $Q_s\mathcal P$. For each $s\in\mathcal G$, $\operatorname{im}\mathcal P_s=B_s(V_{\mathrm{ram}})$.
+\end{result}
+\begin{proof}
+For every $\phi\in V_{\mathrm{ram}}$, linearity gives $\mathcal P_s\phi=c_Bc_{ss}^{-1}B_s\phi$. Put $\lambda=c_Bc_{ss}^{-1}\ne0$, by Result~\ref{res:f03-106} and the nonzero seesaw constant. The normalized image is contained in $B_s(V_{\mathrm{ram}})$ because $\lambda\phi$ remains ramified. Conversely $B_s\phi=\mathcal P_s(\lambda^{-1}\phi)$ and $\lambda^{-1}\phi$ is ramified. The two images therefore coincide.
+\end{proof}
+\needspace{5\baselineskip}
+\begin{result}[Logarithmic bound for the number of translates]\label{res:f03-393}
+With $\epsilon=(8b^2)^{-1}$,
+\[\frac52\bigl(1+\log((16\epsilon)^{-1})\bigr)\le5\log(1+2b^2).\]
+\end{result}
+\begin{proof}
+The admissible scales give $b\ge2$ by A4, Result 7.2. Thus $1+2b^2\ge9>e$ and $1\le\log(1+2b^2)$. Since $(16\epsilon)^{-1}=b^2/2>0$ and $b^2/2\le1+2b^2$, monotonicity of the logarithm yields $\log((16\epsilon)^{-1})\le\log(1+2b^2)$. Adding the two inequalities and multiplying by $5/2$ gives the asserted bound.
+\end{proof}
+\needspace{5\baselineskip}
+\begin{result}[Strictly positive target dimension]\label{res:f03-403}
+$T=\dim_{\mathbb C}V_T>0$.
+\end{result}
+\begin{proof}
+The good target in C5 is the range of the same central idempotent on the principal-level space, hence is $V_T$. C5, Result 9.15, proves that this range has nonzero dimension: the source coordinate space is nonzero and the projected fitted Poincar\'e map is a near-isometry with error strictly smaller than one. This is the very same admissible datum and projection used here. Its conclusion is $T\ne0$, which for a nonnegative integer dimension is $T>0$.
+\end{proof}
+\needspace{5\baselineskip}
+\begin{result}[Few translates of the ramified source suffice]\label{res:f03-410}
+There is a finite subset $t\subseteq\mathcal G$ satisfying
+\[
+\begin{aligned}
+ |t|D_R&\le5T\log(1+2b^2),\\
+ \dim\sum_{s\in t}\operatorname{im}\mathcal P_s&\ge (1-4/b^2)T.
+\end{aligned}
+\]
+\end{result}
+\begin{proof}
+The full source has positive dimension: its coordinate isomorphism identifies it with the class and Bessel-coordinate space of C5, whose class set contains the identity class and whose finite Bessel-coordinate set is nonempty, as checked in C5 Result 9.15. Result~\ref{res:f03-403} gives $T>0$. Put $\epsilon=(8b^2)^{-1}$. By A4, Result 7.2, $b\ge2$, hence $0<\epsilon<1/16$. The spread theorem C5.9.17 applies to the unnormalized family $B_s=Q_s\mathcal P:V_X\to V_T$ and gives spread with parameter $3\epsilon/2$.
+
+C5.3.26 therefore supplies one finite $t\subseteq\mathcal G$ for which
+\begin{align*}
+ |t|D_X&\le \tfrac52(1+\log((16\epsilon)^{-1}))T,\\
+ \dim\sum_{s\in t}B_s(V_X)&\ge (1-16\epsilon)T=(1-2/b^2)T.
+\end{align*}
+Result~\ref{res:f03-393} bounds the first right side by $5T\log(1+2b^2)$. The subspace inclusion gives $D_R\le D_X$, proving the required count for this $t$.
+
+For the dimension estimate, B1.12.38--39 imply $D_X-D_R\le b^{-8}D_X$. Apply C5.3.28 to this same finite set, with $U=V_{\mathrm{ram}}$. The dimension of the full-source span exceeds that of the restricted span by at most
+\begin{align*}
+ |t|(D_X-D_R)&\le b^{-8}|t|D_X\\
+ &\le 5b^{-8}T\log(1+2b^2)\\
+ &\le 10b^{-6}T\le 2T/b^2.
+\end{align*}
+Here $\log(1+u)\le u$ for $u\ge0$, and $b^4\ge16\ge5$ ensures the final inequality. Consequently the restricted span has dimension at least $(1-2/b^2)T-2T/b^2=(1-4/b^2)T$. By Result~\ref{res:f03-386}, every restricted image $B_s(V_{\mathrm{ram}})$ equals $\operatorname{im}\mathcal P_s$. Thus the same set $t$ satisfies both assertions. The two losses, from greedy selection and source restriction, are charged separately.
+\end{proof}
+\needspace{5\baselineskip}
+\begin{result}[Theorem B: enough forms]\label{res:f03-448}
+The target dimension satisfies $T>0$, and there is a finite $t\subseteq\mathcal G$ such that
+\[|t|D_R\le5T\log(1+2b^2),\qquad
+\dim\sum_{s\in t}\operatorname{im}\mathcal P_s\ge(1-4/b^2)T.\]
+\end{result}
+\begin{proof}
+Result~\ref{res:f03-403} gives the strict positivity of the target dimension. Result~\ref{res:f03-410} constructs one finite set with both the prescribed count and spanning bound. Their conjunction is the statement. No claim of spanning the remaining target codimension is needed.
+\end{proof}
+\section*{Mathematical inputs and references}
+\addcontentsline{toc}{section}{Mathematical inputs and references}
+Theorems A and B supply the upper comparison estimates for the subsequent analysis of individual lifts. They do not by themselves establish the lower comparison or the final zero-exclusion argument. The earlier mathematical manuscripts A4--A6, B1, B3--B6 contain the quantitative results reused in Sections 2--5. C5, Results 3.26, 3.28, 9.15 and 9.17, supplies the unscaled and good Poincar\'e maps, the spread estimate and the finite-translates dimension argument at its stated hypotheses. The algebraic modular-form inner product and integral Weyl gauges are taken with the specified foundational normalizations. The following publications provide mathematical background, not substitutes for the particular quantitative estimates.
+\renewcommand{\refname}{Background references}
+\begin{thebibliography}{9}
+\bibitem{Gross1999} B. H. Gross, \emph{Algebraic modular forms}, Israel J. Math. \textbf{113} (1999), 61--93.
+\bibitem{BombieriGubler2006} E. Bombieri and W. Gubler, \emph{Heights in Diophantine Geometry}, Cambridge University Press, 2006.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,1213 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,microtype,needspace}
+\usepackage[hidelinks,pdftitle={Attached Galois representations and main summands - D6 reading edition}]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{result}{Result}[section]
+\title{Attached Galois representations and main summands\\\large Tome D, manuscript D6 --- reading edition}
+\author{}\date{1 December 2026}
+\begin{document}\maketitle
+\setcounter{tocdepth}{1}
+\tableofcontents
+\clearpage
+\Needspace{12\baselineskip}\section{Mathematical role and architecture}
+Fix admissible data, including the CM field, the two level primes and their chosen places, source rank $r$, rank difference $t=5r$, number of lifts $m$, and fixed residue characters $\omega_w$. For any descent pair $O$, write $(\kappa_O,e_O)$ for the column counts and determinant exponent of its target algebraic weight. The representation-theoretic aim is to organize attached Galois representations of labelled automorphic forms, extract inertia information from their labels, transport through suitable twists and levels, and identify the main summand from the Hecke eigenvalues. The first unit checks the lift-setting predicates, elementary local bounds, lattice operations, conjugate self-duality, and attachment. The second studies inertia spectra and common root powers. The third connects type projections with base level and normalized representations. The fourth relates Hodge--Tate jumps and Hecke traces to the main summand. The seventy results in this article are proved at their stated hypotheses. The attachment of Galois representations, local--global compatibility, external crystalline and character-theoretic results remain explicit mathematical inputs; their independent verification is outside the scope of this article. In particular the final trace assertion concerns all prescribed tame lifts of the same nonzero good eigensystem, not an unrestricted automorphy statement.
+
+\paragraph{What is to be constructed?} The starting object is a nonzero good simultaneous Hecke eigensystem. For a fixed descent index the desired representation has rank $r$, whereas the lifted form has rank $r+t$. Normalizing the latter introduces a known rank-$t$ trace contribution. The endpoint is the identity of traces for every group element and every prescribed lift, with one and the same rank-$r$ representation fixed before the lift is chosen. It is not necessary to identify a complement as an invariant subspace, and the argument does not assert such a decomposition.
+
+\paragraph{Roadmap.} Section 2 translates the labels and arithmetic of the lift into conditions on an attached representation. Section 3 uses eigenvalues of tame inertia to bound determinants and obtain a full integral matrix span. Section 4 constructs the base-level datum by projecting onto the prescribed finite-group type. Section 5 controls the Hodge--Tate jumps and identifies the normalized traces by the Hecke identities on a dense Frobenius family. In each step the hypotheses of the attachment and compatibility results are retained. The implications are used in this order, not reversed.
+
+\paragraph{Conventions.} The cyclotomic character is denoted by $\chi_\ell$; at a geometric Frobenius of residue cardinality $q$, $\chi_\ell^{-1}$ has value $q$. Characteristic polynomials are monic, $P_R(X)=\det(XI-R)$, so the negative coefficient of $X^{n-1}$ is the trace in positive rank $n$. A jump multiset always counts multiplicity, even when the same number occurs in more than one block. Integral lattices are compared by a fixed basis change, not by a basis chosen separately for each group element.
+
+\Needspace{12\baselineskip}\section{Lift settings and attached representations}
+For a finite field $k_w$ use the fixed multiplicative character-name isomorphism between residue characters and units of $k_w$. A label of degree $d$ is monic, squarefree, of degree $d$, and has nonzero constant term. A good family has allowed labels (no roots among the $q_2$-th roots of unity in the base field) and contains a primitive label above each of the two level primes. The lift-setting predicate of D4 requires the specified level, tame part $\omega^j\vartheta_{\rm tame}$, odd bounded source rank and rank difference, correct labels, a primitive label in full rank or $X-1$ in rank one above each level prime, and exclusion of the root $1$ after inverse-character scaling. Twists are supported away from the chosen places. Type projection is the action of the tensor product of the associated label idempotents.
+\Needspace{8\baselineskip}\subsection{Checking the settings and the rank-one projector}
+The lift setting packages two logically distinct tests: the allowed local polynomials and the numerical rank restrictions. Root scaling removes the unwanted eigenvalue $1$ without altering the degree. The rank-one case instead uses the trivial label and a finite averaging projector.
+
+
+\Needspace{5\baselineskip}\begin{result}[Scaling away a root at one]\label{res:f01-67}
+Let $K$ be a field, $q\in K[X]$, and $y\in K^\times$ satisfy $q(y)\ne0$. The polynomial obtained by scaling the roots of $q$ by $y^{-1}$ does not vanish at $1$.
+\end{result}
+\begin{proof}
+Let $d=\deg q$. Since $q(y)\ne0$, the polynomial is not zero. For $q(X)=\sum_{a=0}^{d}q_aX^a$, the prescribed scaling of its roots by $y^{-1}$ is the polynomial
+\[
+ \widetilde q(X)=\sum_{a=0}^{d}q_a(y^{-1})^{d-a}X^a
+               =y^{-d}q(yX).
+\]
+This preserves the leading coefficient and is defined over $K$, whether or not $q$ splits there. Since $y$ is a unit, evaluation at $1$ gives $\widetilde q(1)=y^{-d}q(y)\ne0$. The same calculation holds in degree zero.
+\end{proof}
+
+\Needspace{5\baselineskip}\begin{result}[Lift settings for good descent labels]\label{res:f01-81}
+For each lift index $1\le j\le m$, each twist $\vartheta$, and each good label family $(c_w)$, the $j$-th descent pair $O$ with these labels is a lift setting for $\vartheta$.
+\end{result}
+\begin{proof}
+Use the lift-setting definition of D4, with the inverse of the residue-character name as its root-scaling factor. Let $W_i$ be the chosen places above $p_i$, and $W=W_0\sqcup W_1$. The good-family hypothesis gives a good tuple on each $W_i$ by B1.3.14; B1.3.8 gives allowed labels of degree $r$ at every member and a primitive polynomial of degree $r$ at some member of each $W_i$. In particular every required polynomial is monic, squarefree, of degree $r$ and nonzero at zero. The primitive witnesses are at the specified primes, so they satisfy the full-rank alternative in the lift-setting definition.
+
+The descent pair of B1.10.15 has exactly the prescribed level places and the tame family $\omega^j\vartheta_{\rm tame}$. Its source rank is $r$, target rank $r+t$, and rank difference $t$; admissibility gives odd $r$ and $t=5r$, so the rank and parity conditions hold with equality in the upper bounds. The index satisfies $1\le j\le m$.
+
+For each chosen $w$, the twist has trivial tame component there: its specified set $Q$ is disjoint from the chosen places, so the defining unramified-off-$Q$ clause applies. This is also D4, Result 6.11. Write $\psi_w=\omega_w^j\vartheta_{{\rm tame},w}$ and $y_w=\operatorname{name}(\psi_w)\in k_w^\times$. A4.10.15 gives $\psi_w^{q_2}=1$, hence $y_w^{q_2}=1$ since the fixed character-name map is a multiplicative isomorphism. This is a root-of-unity condition in $k_w$ itself, so the allowed-polynomial hypothesis gives $c_w(y_w)\ne0$. The name of $\psi_w^{-1}$ is $y_w^{-1}$; Result~\ref{res:f01-67} applied to $c_w$ proves that the scaled label does not have $1$ as root. These verifications exhaust the lift-setting clauses and use only the given good family, not a new existence assertion.
+\end{proof}
+
+\Needspace{5\baselineskip}\begin{result}[Lift settings for the rank-one main pair]\label{res:f01-123}
+Let $p=(\nu,z)$ be a main pair for $j$, and $\vartheta$ a twist. For the associated rank-one lift from the line to the definite rank-$2z$ space, the constant label family $c_w=X-1$ forms a lift setting for $\vartheta$.
+\end{result}
+\begin{proof}
+The rank-one lift data of D4 use exactly the prescribed chosen and twist places, the row lengths $c_\tau-z$, and the product character $\nu\vartheta$. The main-pair hypotheses give $1\le j\le m$, $m<z\le r$, $z\ge2$ and the tame family of $\nu$ equal to $\omega^j$. Thus the required product tame character is $\omega^j\vartheta_{\rm tame}$. The source rank is $1$, the target rank is $2z$, and the difference $2z-1$ is odd and positive. The rank bounds are $1\le r$ and $2z-1\le2r-1\le t$ because $t=5r$.
+
+At each chosen place the polynomial $X-1$ is monic and squarefree of degree one, with nonzero constant coefficient, in every characteristic. The chosen-place set above each $p_i$ is nonempty by B1.7.12 (there is at least one infinite place). Select one such place for each prime. The rank-one alternative of the lift-setting definition holds at these two witnesses.
+
+By B2.7.6 the tame character of the main pair is nontrivial at every chosen place. The twist is trivial there by its support condition, so the tame component $\psi_w$ of the rank-one lift is nontrivial there as well. Its name $y_w$ differs from $1$ by injectivity of the naming isomorphism. The inverse-scaled linear label is $X-y_w^{-1}$, and $1-y_w^{-1}\ne0$. Thus the required root exclusion holds at every chosen place. Together these are precisely the lift-setting conditions of D4; no main-pair existence or attachment theorem is used.
+\end{proof}
+
+\Needspace{5\baselineskip}\begin{result}[Rank-one lift in the trivial type]\label{res:f01-151}
+Under the main-pair hypotheses, the rank-one theta lift $\Phi_Y$ of the constant source form (with the prescribed normalization) lies in the range of the type projection on $Y$ associated with the labels $X-1$ at every chosen place.
+\end{result}
+\begin{proof}
+Fix the datum $Y$ in the statement. By Result~\ref{res:f01-123} the polynomials $X-1$ are the required rank-one labels. In the finite-field label convention, the rank-one label $X-\operatorname{name}(\chi)$ has character $g\mapsto\chi(\det g)$ on $GL_1(k_w)$. This is the rank-one Green character identity with the prescribed character-name isomorphism. For $\chi=1$ it gives $X-1$ and the constant character $1$. Thus the central idempotent for this label is
+\[
+ e_w=\frac{1}{|GL_1(k_w)|}\sum_{a\in GL_1(k_w)}[a].
+\]
+The product idempotent in the chosen residue-group algebra is $|H|^{-1}\sum_{a\in H}[a]$, with $H=\prod_{w\in W}GL_1(k_w)$; this follows by expanding the finite tensor product. The target representation of $H$ is the normalized residue action of the rank-one descent pair, not uncorrected right translation. The residue invariance in B2.8.19 applies to the lift of the constant source form. More precisely, the source constant is fixed by each integral residue lift and the equivariance of the rank-one theta lift shows that each normalized target residue action fixes the datum's lift itself. This proves the assertion for the multiple $Y$ uses in its definition of $\Phi_Y$, without replacing that multiple by the separately denominator-scaled form of D4. Hence the type projection sends $\Phi_Y$ to $|H|^{-1}\sum_{a\in H}\Phi_Y=\Phi_Y$. The form itself is a preimage under the projector, so it belongs to its range, including if it is zero.
+\end{proof}
+
+\Needspace{8\baselineskip}\subsection{Level-prime orders and lattice comparison}
+One common finite group order will clear denominators for every relevant rank. Lattice comparison then transports algebraic identities through an injective matrix-algebra homomorphism. For example, with a fixed invertible $Q$, the identity $\operatorname{tr}(QAQ^{-1})=\operatorname{tr}(A)$ does not require $Q$ to be integral; integrality of $A$ is a separate assertion.
+
+We distinguish the absolute Galois group $G=\operatorname{Gal}(\Omega/E)$ from the finite residue product $H_*$, and use $N$ for a varying representation rank. The chosen level primes are distinct; the normalized valuation on integral scalars is $v_\ell(\ell)=1$.
+\Needspace{5\baselineskip}\begin{result}[Level-prime divisibility of the common group order]\label{res:f01-200}
+Write $H_*$ for the product of $GL_{rt}(k_w)$ over the chosen places, and $h_*=|H_*|$. For each $i\in\{0,1\}$ and $1\le d\le rt$,
+\[p_i^d-1\mid h_* .\]
+\end{result}
+\begin{proof}
+Fix $i$ and $d$. Since $f=|\Phi|\ge1$, B1.7.12 and B1.7.13 give a chosen place $w\in W_i$. Its residue field has order $p_i$ by A4.10.7. An invertible $d$ by $d$ matrix over this field is an ordered basis: after $a$ independent columns have been chosen there are $p_i^d-p_i^a$ possibilities for the next column. Consequently
+\[
+ |GL_d(k_w)|=\prod_{a=0}^{d-1}(p_i^d-p_i^a).
+\]
+The factor $a=0$ is present because $d\ge1$ and is $p_i^d-1>0$. Therefore $p_i^d-1$ divides this local group order, which divides the order of the product $\prod_{v\in W}GL_d(k_v)$. Since $d\le rt$, B1.7.22 embeds the latter product as the coordinate-block subgroup of $H_*$. By Lagrange's theorem its order divides $h_*$.  Transitivity proves the stated assertion.
+\end{proof}
+
+\Needspace{5\baselineskip}\begin{result}[Finite valuation of the level-prime factor]\label{res:f01-217}
+For any prime $\ell$, each $i\in\{0,1\}$ and $1\le d\le rt$, the normalized nonnegative valuation of the integral number $p_i^d-1$ satisfies
+\[v_\ell(p_i^d-1)\le v_\ell(h_*).\]
+\end{result}
+\begin{proof}
+All group orders in the common product are positive integers, so $h_*>0$. Also $p_i\ge2$ and $d\ge1$, giving $p_i^d-1>0$. By Result~\ref{res:f01-200} write $h_*=(p_i^d-1)u$ with $u$ a positive integer. The normalized valuation in the algebraic $\ell$-adic closure restricts to the usual exponent valuation on a nonzero rational integer: $|n|_\ell=\ell^{-v_\ell(n)}$. Multiplicativity gives
+\[
+ v_\ell(h_*)=v_\ell(p_i^d-1)+v_\ell(u)\ge v_\ell(p_i^d-1),
+\]
+as $u$ is integral. This does not divide by a possibly zero integer and imposes no restriction on whether $\ell$ is a level prime. If $\ell=p_i$, the first valuation is zero.
+\end{proof}
+
+\Needspace{5\baselineskip}\begin{result}[Cardinality of level-prime place sets]\label{res:f01-225}
+Let $S_M$ denote all finite places of $E$ above either $p_0$ or $p_1$. Every finite subset $T\subseteq S_M$ satisfies $|T|\le4f$, where $f$ is the number of infinite places of $E$.
+\end{result}
+\begin{proof}
+For each $i$, let $W_i$ be the chosen places above $p_i$. B1.7.13 gives $|W_i|=f$. Define the map
+\[
+ \{0,1\}\times(W_0\sqcup W_1)\longrightarrow S_M,
+ \qquad (\epsilon,(i,w))\longmapsto
+ \begin{cases}w,&\epsilon=0,\\\bar w,&\epsilon=1.\end{cases}
+\]
+It takes values in $S_M$ because complex conjugation preserves the rational prime below a place. For any $v\in S_M$ choose $i$ with $v\mid p_i$. If $v$ is chosen it is the image of $(0,(i,v))$. Otherwise B1.7.21 gives that $\bar v$ is chosen, still above $p_i$, and $v$ is the image of $(1,(i,\bar v))$. The map is therefore onto. Its finite domain has $2(f+f)=4f$ elements. In particular every finite subset $T$ of its image has cardinality at most $4f$, as claimed. No injection or equality of cardinalities is needed.
+\end{proof}
+
+\Needspace{5\baselineskip}\begin{result}[A chosen place away from the coefficient prime]\label{res:f01-246}
+For every prime $\ell$ there exist $i\in\{0,1\}$ and a chosen place $w$ above $p_i$, with $w\nmid\ell$ and $|k_w|=p_i$.
+\end{result}
+\begin{proof}
+The two admissible level primes are distinct. At least one of them, say $p_i$, differs from $\ell$. The chosen places $W_i$ are nonempty by B1.7.12 and $f\ge1$; choose $w\in W_i$. It lies above $p_i$, and A4.10.7 gives $|k_w|=p_i$, so its residue field has characteristic $p_i$. If it also lay above $\ell$, the same residue field would have characteristic $\ell$, contradicting $p_i\ne\ell$. Hence $w\nmid\ell$, with all the required properties.
+\end{proof}
+
+\Needspace{5\baselineskip}\begin{result}[The algebra map attached to a lattice]\label{res:f01-264}
+Let $O\subset\overline{\mathbb Q}_\ell$ be a coefficient ring, $G=\operatorname{Gal}(\Omega/E)$, $R:G\to GL_n(\overline{\mathbb Q}_\ell)$, and $u:G\to M_n(O)$ a lattice in $R$. There exists an injective $O$-algebra homomorphism $F:M_n(O)\to M_n(\overline{\mathbb Q}_\ell)$ such that for every $g\in G$ and $A\in M_n(O)$,
+\[F(u(g))=R(g),\qquad \det F(A)=\det A,\quad\operatorname{tr}F(A)=\operatorname{tr}A,\]
+where scalars of $O$ on the right are read in the coefficient field.
+\end{result}
+\begin{proof}
+Write $K=\overline{\mathbb Q}_\ell$ and let $\iota:O\hookrightarrow K$ be the specified inclusion. Write $\iota_n$ for its entrywise extension. By the definition of a lattice there is a single $Q\in GL_n(K)$, independent of $g$, such that $\iota_n(u(g))=Q^{-1}R(g)Q$. Define
+\[
+ F(A)=Q\iota_n(A)Q^{-1}\qquad(A\in M_n(O)).
+\]
+The entrywise inclusion respects sums, products and the identity matrix; conjugation does also, since the two middle factors $Q^{-1}Q$ cancel in a product. For $a\in O$, $F(aI)=\iota(a)I$, so this is a unital $O$-algebra homomorphism. If $F(A)=F(B)$, multiplication by $Q^{-1}$ on the left and $Q$ on the right gives $\iota_n(A)=\iota_n(B)$, hence $A=B$ by entrywise injectivity. The lattice equality gives $F(u(g))=R(g)$ for every $g$.
+
+The permutation formula for the determinant and the sum of diagonal entries for the trace give $\det\iota_n(A)=\iota(\det A)$ and $\operatorname{tr}\iota_n(A)=\iota(\operatorname{tr}A)$. Multiplicativity of the determinant cancels $\det Q$ against $\det Q^{-1}$; cyclicity of trace cancels the same two matrices inside the trace. Thus the asserted determinant and trace identities hold for all $A$, not merely matrices in the representation image. In rank zero the unique empty matrix has determinant $1$ and trace $0$, so the identities and injectivity remain valid.
+\end{proof}
+
+\Needspace{5\baselineskip}\begin{result}[Continuity of lattice representations]\label{res:f01-282}
+If $u$ is a lattice in a continuous $R$, then $u:G\to M_n(O)$ is continuous for the coefficient-ring topology.
+\end{result}
+\begin{proof}
+Use the same fixed basis change $Q$ and entrywise inclusion $\iota_n$ as in the lattice condition. The map
+\[
+ g\longmapsto Q^{-1}R(g)Q=\iota_n(u(g))
+\]
+is continuous: the passage from invertible matrices to matrices and multiplication by each of the fixed matrices are continuous. With the prescribed coefficient-ring topology, $O$ has the subspace topology from $K=\overline{\mathbb Q}_\ell$. The finite product topology on matrix entries consequently makes $\iota_n:M_n(O)\hookrightarrow M_n(K)$ a topological embedding. An open subset of $M_n(O)$ is the inverse image of an open subset of $M_n(K)$, so its preimage under $u$ is open by the displayed continuity. This proves continuity of $u$ in its own topology without requiring any inverse to the algebra map on all of $M_n(K)$.
+\end{proof}
+
+\Needspace{5\baselineskip}\begin{result}[Triviality on a kernel]\label{res:f01-288}
+If $u$ is a lattice in $R$ and $R(g)=I$, then $u(g)=I$.
+\end{result}
+\begin{proof}
+Take the map $F$ from Result~\ref{res:f01-264}. The lattice identity and the hypothesis give $F(u(g))=R(g)=I$. As $F$ is unital, $F(I)=I$, and injectivity yields $u(g)=I$ in $M_n(O)$. This holds integrally, before taking any residue or semisimplification.
+\end{proof}
+
+\Needspace{5\baselineskip}\begin{result}[Trace of an integral lattice]\label{res:f01-294}
+If $u$ is a lattice in $R$, then for every $g\in G$, the image in $\overline{\mathbb Q}_\ell$ of $\operatorname{tr}u(g)$ equals $\operatorname{tr}R(g)$.
+\end{result}
+\begin{proof}
+Apply Result~\ref{res:f01-264} to the integral matrix $A=u(g)$. With $\iota:O\hookrightarrow\overline{\mathbb Q}_\ell$ the coefficient inclusion, its trace identity and representation identity give
+\[
+ \iota(\operatorname{tr}u(g))=\operatorname{tr}F(u(g))=\operatorname{tr}R(g).
+\]
+No reduction or change of lattice is required.
+\end{proof}
+
+\Needspace{8\baselineskip}\subsection{Hecke duality and conjugate self-duality}
+At a split place the conjugate Hecke operators are related by a scalar translation. In the characteristic-polynomial normalization, this relation connects the first and last coefficients. The proper Frobenius filter allows the coefficient identity to be passed to arbitrary Galois elements; this uses the assigned prime-norm density and attachment statements.
+
+
+\Needspace{5\baselineskip}\begin{result}[Conjugate-place Hecke coefficient relation]\label{res:f01-313}
+Let $f\ne0$ be a form in rank $N=k+1$ spherical at a split place $w$ and its conjugate $\bar w$, with Hecke polynomials $Q_w,Q_{\bar w}$ in the normalization
+\[Q_w(X)=\sum_{j=0}^{N}(-1)^j q_w^{\binom j2}s_j X^{N-j},\]
+where $s_j$ is the $j$-th Hecke eigenvalue. Then
+\[ [X^0]Q_w\,[X^k]Q_{\bar w}=q_w^k[X^1]Q_w .\]
+\end{result}
+\begin{proof}
+Let $u_j$ denote the Hecke eigenvalues at $\bar w$, and let $C$ be the translation at $w$ by the scalar uniformizer matrix. The split-place Hecke duality identity, in the unnormalized double-coset convention of the statement, gives $C T_{\bar w,i}f=T_{w,N-i}f$ for $0\le i\le N$. This supplier applies because the same $f$ is spherical at the two conjugate split places. For $i=0$, the degree-zero operator fixes $f$, so $Cf=s_N f$. For $i=1$ it gives $u_1 Cf=s_{N-1}f$. Since $f\ne0$ and $N=k+1$, we obtain $u_1s_N=s_k$.
+
+The residue cardinalities at $w$ and $\bar w$ coincide. In the given polynomial normalization, reading the three specified coefficients yields
+\begin{align*}
+ [X^0]Q_w&=(-1)^{k+1}q_w^{k+\binom k2}s_N,\\
+ [X^1]Q_w&=(-1)^k q_w^{\binom k2}s_k,\\
+ [X^k]Q_{\bar w}&=-u_1.
+\end{align*}
+Here $\binom{k+1}{2}=k+\binom k2$. Multiplying the first and third expressions and using $s_Nu_1=s_k$ gives $(-1)^k q_w^{k+\binom k2}s_k=q_w^k[X^1]Q_w$, as required. This calculation includes $k=0$, where the first and third are both constant coefficients and the second is the leading coefficient. No inverse-polynomial or normalized Satake convention is substituted.
+\end{proof}
+
+\Needspace{5\baselineskip}\begin{result}[Trace conjugate self-duality of an attached representation]\label{res:f01-347}
+Let $f$ be a nonzero eigenform of rank $N$ with Hecke system $Q_w$, and $R:G\to GL_N(\overline{\mathbb Q}_\ell)$ a representation attached to this system in the prescribed coefficient embedding $\iota_\ell$. Then $R$ is continuous, its trace form on the span of its image is nondegenerate, and
+\[\operatorname{tr}R(cgc)=\chi_\ell(g)^{-(N-1)_+}\operatorname{tr}R(g^{-1})\quad(g\in G).\]
+Here $c$ is the fixed complex conjugation on $\Omega$, $\chi_\ell$ is the cyclotomic character, and $(N-1)_+=\max(N-1,0)$.
+\end{result}
+\begin{proof}
+Continuity and nondegeneracy of the trace form are part of the given attachment. In rank zero the two traces are zero, so suppose $N=k+1$ with $k\ge0$. Put $K=\overline{\mathbb Q}_\ell$ and $j(g)=cgc$. This is an involutive homeomorphism. A geometric Frobenius datum $y=(w,A,s)$ (of prime residue norm) is carried by conjugation to $(\bar w,\bar A,j(s))$ with the same norm. The most-Frobenius filter is invariant under this operation: for each nonempty open set, conjugate the open set, choose the nonempty open subset and cofinite set of places furnished by the defining filter condition, then pull them back by the two involutions. Cofiniteness is preserved because $w\mapsto\bar w$ is bijective. In particular, the attachment error bound for $R$ and $Q$ gives the corresponding bound for $R$ read through $j$ and $w\mapsto Q_{\bar w}$: for $j(x)=s$, the original datum after conjugation has Frobenius $x=j(s)$. The same continuity and trace nondegeneracy hold and $j$ is open, so this is the prescribed transported attachment, not an assertion of a second independently existing representation.
+
+Fix $g\in G$ and let $\mathcal F_g$ be the most-Frobenius filter refined by $s\to g$. Its properness is the prime-norm Chebotarev supplier. Denote $P_h(X)=\det(XI-R(h))$. By the coefficient-limit theorem for attachment, for every $a$ the coefficient $\iota_\ell([X^a]Q_w)$ tends to $[X^a]P_g$ on $\mathcal F_g$. Applying that theorem to the transported attachment at $x=j(g)$, whose image under $j$ is $g$, gives the limit $\iota_\ell([X^a]Q_{\bar w})\to[X^a]P_{j(g)}$ on \emph{the same} filter. Thus the conjugate coefficients have been compared without identifying Hecke and characteristic polynomials pointwise at all places.
+
+By the eigenform hypothesis, outside finitely many places of prime residue norm $f$ has the specified spherical Hecke system. Remove both these exceptional places and their conjugates, and the finite set above $\ell$; such a restriction is eventual for $\mathcal F_g$. Result~\ref{res:f01-313} on those data, after applying the field identification $\iota_\ell$, gives
+\[
+ \iota_\ell([X^0]Q_w)\,\iota_\ell([X^k]Q_{\bar w})
+ =\chi_\ell(s)^{-k}\iota_\ell([X^1]Q_w).
+\]
+The factor is $q_w^k$ by D4, Result 6.7 (geometric Frobenius). The inverse character is continuous by D4, Result 6.6. Taking limits by continuity of field multiplication and uniqueness of limits in the Hausdorff field $K$ gives
+\[
+ [X^0]P_g\,[X^k]P_{j(g)}=\chi_\ell(g)^{-k}[X^1]P_g.
+\]
+Set $D_g=(-1)^N\det R(g)$, which is nonzero. The first two coefficients here are $D_g$ and $-\operatorname{tr}R(j(g))$. For the third, factor the characteristic polynomial as
+\[
+ P_g(X)=D_g\det(I-XR(g)^{-1}).
+\]
+The coefficient of $X$ in the last determinant is $-\operatorname{tr}R(g)^{-1}$, as is seen by selecting one diagonal entry of the linear term in the determinant expansion. Since $R$ is a representation, $R(g)^{-1}=R(g^{-1})$. Therefore $[X^1]P_g=-D_g\operatorname{tr}R(g^{-1})$. Substitution and cancellation of $-D_g$ give precisely $\operatorname{tr}R(cgc)=\chi_\ell(g)^{-k}\operatorname{tr}R(g^{-1})$. This is the trace assertion, with $k=(N-1)_+$; the attachment and its assigned external compatibility inputs have not been constructed here.
+\end{proof}
+
+\Needspace{8\baselineskip}\subsection{Duality, conjugate places and scalar twists}
+The duality relation alone is a trace assertion. Nondegeneracy of the trace form is needed to identify the dual representation with the conjugate one. The same conjugation reflects the Hodge--Tate weights; an avatar twist then translates every jump by its infinity type and scales the local roots.
+
+For local conditions write $S_\ell$ for the places above $\ell$ and $S_M$ for the places above either level prime. At a place away from $\ell$, finite type means triviality on an open neighborhood of the identity in inertia; above $\ell$, it means potential crystallinity for every prescribed local chart. Goodness strengthens these to triviality on all inertia and crystallinity, respectively. Prescribed jumps are multisets, with the embeddings fixed by the chosen coefficient identification. The level condition used here imposes these conditions outside $S\setminus(S_\ell\cup S_M)$, not simply outside $S$. At chosen places the label specifies polynomial annihilators for the elements with the stipulated tame exponent (level the factorial of the source rank).
+
+\Needspace{5\baselineskip}\begin{result}[Trace nondegeneracy for the contragredient]\label{res:f01-433}
+Suppose a representation $R$ over $\overline{\mathbb Q}_\ell$ has nondegenerate trace form on the linear span of its image. Then the contragredient representation $R^\vee(g)=R(g^{-1})^{\mathsf T}$ has the same property.
+\end{result}
+\begin{proof}
+Let $K=\overline{\mathbb Q}_\ell$, $V=\operatorname{span}_K R(G)$ and $V^\vee=\operatorname{span}_K R^\vee(G)$. Inversion permutes $G$, and transposition is a linear involution, so $A\mapsto A^{\mathsf T}$ maps $V^\vee$ bijectively to $V$. Suppose $A\in V^\vee$ is orthogonal to $V^\vee$ for the trace form. For any $h\in G$, transpose invariance and cyclicity give
+\[
+ \operatorname{tr}(A^{\mathsf T}R(h))
+ =\operatorname{tr}(R(h)^{\mathsf T}A)
+ =\operatorname{tr}(A R^\vee(h^{-1}))=0.
+\]
+By linearity this vanishes on all of $V$; as $A^{\mathsf T}\in V$, nondegeneracy gives $A^{\mathsf T}=0$, and therefore $A=0$. Neither span is required to be the full matrix algebra; the argument also applies to the zero-dimensional span.
+\end{proof}
+
+\Needspace{5\baselineskip}\begin{result}[Conjugation reflects Hodge--Tate jump multiplicities]\label{res:f01-445}
+For a weight $\kappa$ and integer rank $k\ge0$, write $J_\kappa(k,\sigma)$ for the multiset of jumps prescribed at an embedding $\sigma:E\hookrightarrow\mathbb C$. Let $a_k=(k-1)_+$. Then
+\[\operatorname{mult}_{J_\kappa(k,\bar\sigma)}(u)=\operatorname{mult}_{J_\kappa(k,\sigma)}(a_k-u)\]
+for every integer $u$, with $\bar\sigma=\sigma\circ c_E$.
+\end{result}
+\begin{proof}
+If $k=0$, both multisets are empty, and every multiplicity is zero. Assume $k\ge1$. The complex embeddings $\sigma,\bar\sigma$ define the same infinite place $v$, and exactly one of the two is the chosen CM-type embedding at $v$. In the prescribed jump convention, for each $0\le i<k$ write
+\[
+ b_i=\kappa_2(v)+\sum_{i<h<k}\kappa_1(v,h)+(k-1-i).
+\]
+The jump at the chosen embedding for this index is $k-1-b_i$; at its conjugate it is $b_i$. The two integers sum to $k-1=a_k$. Thus for each index the jump at $\bar\sigma$ equals $u$ exactly when the jump at $\sigma$ equals $a_k-u$. Counting such indices on the two sides, including repeated jump values, gives the claimed multiset multiplicity relation.
+\end{proof}
+
+\Needspace{5\baselineskip}\begin{result}[Local conditions across conjugate places]\label{res:f01-461}
+Let $R$ satisfy trace conjugate self-duality with exponent $-(k-1)_+$, including continuity and trace nondegeneracy. Let $A$ be a place of $\Omega$ and assume $R$ is of finite type at its conjugate $\bar A$. Then $R$ is of finite type at $A$. If it has the prescribed jumps $J_\kappa(k,\sigma)$ at $\bar A$ for a weight $\kappa$, it has the same prescribed family at $A$. Moreover, for any $s\in I_{\bar A}$ and polynomial $Q\in\overline{\mathbb Q}_\ell[X]$ that kills $s$ locally for $R$ at $\bar A$, the identical polynomial kills $cs^{-1}c$ locally for $R$ at $A$. Here local killing means matrix evaluation away from $\ell$ and the stipulated potentially crystalline Weil-action condition above $\ell$.
+\end{result}
+\begin{proof}
+Put $a=(k-1)_+$, $C(g)=cgc$, and let
+\[
+ R'(g)=\chi_\ell(g)^{-a}R(g^{-1})^{\mathsf T}.
+\]
+Both inversion and transposition reverse products, so $R'$ is a continuous representation. By Result~\ref{res:f01-433} the dual has nondegenerate trace form, and the scalar twist does not change the span of its image (each scalar is nonzero). The image of $R\circ C$ is the image of $R$ since $C$ is involutive. It too has nondegenerate trace form. The assumed trace identity gives $\operatorname{tr}R'(g)=\operatorname{tr}R(C(g))$ for every $g$. Apply the trace-intertwiner theorem for trace-nondegenerate representations over the coefficient field, using the semiprime-span implication for the second representation. These are the assigned semisimple-representation suppliers. There is an invertible matrix $P$ such that
+\[
+ R'(g)P=P R(C(g)) \qquad(g\in G_E).
+\]
+The assigned local transport theorem applies to this isomorphism and the open involution $C$ of the Galois group, which takes the decomposition and inertia groups at $\bar A$ to those at $A$. The inverse matrix is the required retraction. In particular finite type for $R'$ at $\bar A$ implies finite type for $R$ at $A$; jump multiplicities are transported with the field embedding composed with the CM involution, and killing $u$ by $Q$ for $R'$ at $\bar A$ implies killing $C(u)$ by the same $Q$ for $R$ at $A$.
+
+Away from $\ell$ the cyclotomic character is trivial on inertia. On the open inertia kernel of $R$ at $\bar A$, the representation $R'$ is therefore also trivial. Above $\ell$, in each stipulated local chart, the dot product is perfect and satisfies
+\[
+ (R'(g)x)^{\mathsf T}R(g)y=\chi_\ell(g)^{-a}x^{\mathsf T}y.
+\]
+The assigned crystalline duality theorem applies to this pairing because $R$ is potentially crystalline in that chart. It gives potential crystallinity of $R'$ and, for the same chart and embedding, the equality of multiplicities
+\[
+ m_{R',\sigma}(u)=m_{R,\sigma}(a-u).
+\]
+These two cases prove finite type at $\bar A$ for $R'$ and hence at $A$ for $R$. If the prescribed jump condition holds for $R$ at $\bar A$, Result~\ref{res:f01-445} gives
+\[
+ m_{R',\sigma}(u)=\operatorname{mult}_{J_\kappa(k,\sigma)}(a-u)
+                  =\operatorname{mult}_{J_\kappa(k,\sigma\circ c_E)}(u).
+\]
+The local transport theorem gives the desired multiplicities for $R$ at $A$. The jump condition is vacuous away from $\ell$; in rank zero all multiplicities are zero.
+
+Finally take $s\in I_{\bar A}$ with $Q$ killing $s$. Off $\ell$ we have $R'(s^{-1})=R(s)^{\mathsf T}$. For a polynomial $Q$, transpose commutes with scalar coefficients and with powers of one matrix, so $Q(R'(s^{-1}))=Q(R(s))^{\mathsf T}=0$. Above $\ell$, any compatible Weil pair for an inertia element has degree zero (the residue-field action is trivial). The assigned potentially crystalline pairing theorem gives the killing relation on $s^{-1}$ at degree zero for $R'$, with the identical polynomial $Q$. Transport by the isomorphism then gives the required relation at $A$ on $C(s^{-1})$. Neither the arbitrary-weight-family analogue of the jump assertion nor a general inverse-root relation for nonzero Weil degree has been used.
+\end{proof}
+
+
+\Needspace{5\baselineskip}\begin{result}[Root-scaling divisibility with multiplicative character values]\label{res:f01-534}
+Let $F\subseteq K$ be fields, $L$ a commutative ring, $\phi:K\to L$ a multiplicative unital map, $p\in F[X]$, and $u\in F^\times$. Write $p_u$ for the polynomial with its roots scaled by $u$, preserving its leading coefficient. For the multiset $Z_K(p)$ of roots in $K$, including multiplicity (empty for the zero polynomial under the specified convention), put $B_p(X)=\prod_{x\in Z_K(p)}(X-\phi(x))$. Then
+\[B_p(X)\mid B_{p_u}(\phi(u)X).\]
+\end{result}
+\begin{proof}
+If $p=0$, both products use the empty-root convention and equal $1$. Otherwise let $d=\deg p$. By definition $p_u(X)=u^dp(X/u)$ (also valid for a nonzero constant). Extending coefficients to $K$, substitution is an automorphism of the polynomial algebra and multiplication by $u^d$ is by a unit. Thus each root $x\in K$ of multiplicity $m_x$ corresponds to the root $ux$ of multiplicity $m_x$, and there are no other roots in $K$. Consequently
+\begin{align*}
+ B_{p_u}(\phi(u)X)
+ &=\prod_{x\in Z_K(p)}(\phi(u)X-\phi(ux))\\
+ &=\phi(u)^{|Z_K(p)|}\prod_{x\in Z_K(p)}(X-\phi(x))
+ =\phi(u)^{|Z_K(p)|} B_p(X).
+\end{align*}
+Here each occurrence of $x$ in the multiset is counted separately. The only property of $\phi$ needed in the second equality is multiplicativity; all additions and subtractions take place in $L[X]$. This explicitly exhibits a quotient and proves the divisibility even without assuming that $p$ splits over $K$.
+\end{proof}
+
+
+\Needspace{5\baselineskip}\begin{result}[Twisting representations of a type by avatars]\label{res:f01-562}
+Let $O$ with some labels $d_i$ be a lift setting for the twist $\vartheta$. Suppose $R$ is of type with conjugate-duality exponent $-(k-1)_+$, jump family $J$, labels $c_i$ at the chosen places and level set $S$. Let $a$ be a norm-one automorphic character of weight $e$ and tame part $\psi$, trivial at every place not chosen. For integers $k',j'$ let $\theta$ be the algebraic Hecke character with finite value prescribed by
+\[a(x/\bar x)\,\upsilon(x)^{-k'}|x|^{j'-k'/2},\]
+and $\mu$ its $\ell$-adic avatar. If $b\ge0$ is an integer with
+\[(b-1)_+ + 2j'-k'=(k-1)_+,\]
+then $\mu R$ is of type with the same level $S$, exponent $-(b-1)_+$, jumps $J(\sigma)-n_\theta(\sigma)$ and labels obtained from $c_i$ by scaling its roots by the unit naming $\psi(w_i)$. Here $n_\theta$ is the infinity type of $\theta$ and $w_i\text{ the }i\text{-th chosen place}$.
+\end{result}
+\begin{proof}
+Write $a_k=(k-1)_+$ and $a_b=(b-1)_+$. The avatar $\mu$ is continuous by its defining supplier, with values in the multiplicative group of the coefficient field. Thus the twist is continuous, and its image has exactly the same linear span as that of $R$, proving trace nondegeneracy. The accepted avatar relation (D4, Result 6.9) gives
+\[
+ \mu(cgc)=\chi_\ell(g)^{2j'-k'}\mu(g)^{-1}.
+\]
+For every $g$ the old trace relation now gives
+\begin{align*}
+ \operatorname{tr}((\mu R)(cgc))
+ &=\chi_\ell(g)^{2j'-k'-a_k}\mu(g)^{-1}\operatorname{tr}R(g^{-1})\\
+ &=\chi_\ell(g)^{-a_b}\operatorname{tr}((\mu R)(g^{-1})),
+\end{align*}
+where the exponent equality is in the integers, after forming the nonnegative predecessors $a_b,a_k$.
+
+Let $v\notin S\setminus(S_\ell\cup S_M)$ and let $A$ be any place above $v$. The old local conditions give finite type and jumps $J$, and goodness if $v\notin S_M$. The assigned avatar compatibility theorem, with the primitive $5040$-th root supplied by A2.4.41, gives the rank-one avatar finite type and singleton jumps $-n_\theta(\sigma)$. The local tensor-by-character rules therefore give finite type and jumps $[u-n_\theta(\sigma):u\in J(\sigma)]$, counted with multiplicity. If $v\notin S_M$, neither $v$ nor $\bar v$ is chosen (D4, Results 6.3--6.4), so $\psi(v)=\psi(\bar v)=1$. By the unramified base-change identity for the defining Hecke character, $\theta$ is unramified there. The spherical avatar clause gives goodness for the avatar at $A$, and the local tensor rule gives goodness for the twist. In particular, above $\ell$ this uses the crystalline clause, not an assertion that the $\ell$-adic character is unramified.
+
+For any chosen index $i$, the place $w_i$ is chosen (D4, Result 6.23), its conjugate is unchosen, and it is split. Put $F=k_{w_i}$, $K=\overline F$, and let $u\in F^\times$ be the name of $\psi(w_i)$. For any specified inertia datum at $A$ of tame exponent $y$ and factorial level $(\operatorname{rank}O_{\rm source})!$, write $\phi(x)=\iota_\ell(T^y(x))$ for $x\in K$, with $T$ the fixed faithful residue character. Its restriction to $K^\times$ is multiplicative and $\phi(u)$ is invertible. D4, Result 6.10, applies since $\psi(\bar w_i)=1$ and gives the local scalar relation $X-\phi(u)$ for $\mu$. Write $B_p$ for the product over the roots of $p$ as in Result~\ref{res:f01-534}. The original label condition gives killing by $B_{c_i}(X)$, which divides $B_{(c_i)_u}(\phi(u)X)$ by that result. Evaluation on a local action respects products of polynomials in that action. Hence the latter polynomial kills the old action. The assigned local twist rule for polynomial killing, with the scalar relation $X-\phi(u)$, gives killing by $B_{(c_i)_u}(X)$ for $\mu R$. The same rule applies to the stipulated Weil interpretation above $\ell$. Since the inertia datum was arbitrary, this proves the scaled-label condition. Together these are all the conditions of the new type; its level is unchanged.
+\end{proof}
+
+
+\Needspace{5\baselineskip}\begin{result}[Representations of a type from labelled eigenforms]\label{res:f01-641}
+Let $O$ with some labels $d_i$ be a lift setting for $\vartheta$. Suppose $f$ is an algebraic eigenform of weight $\kappa$ on a definite unitary group of positive rank $N$, with Hecke system $H$ and attached representation $R$. Let $S$ be the level set. At every $v\notin S\setminus(S_\ell\cup S_M)$ outside the conjugation closure of the chosen places of $O$, suppose $f$ is spherical. At each chosen place $w_i$, suppose $f$ has the product label induced from a degree-$d$ label $c_i$, where $d$ is the source rank of $O$, and trivial determinant characters on the other blocks of sizes $t_a$. The product-label hypothesis includes the prescribed separability, degree and group-action conditions, in particular $d+\sum_a t_a=N$. Then $R$ is of type with exponent $-(N-1)$, jumps $J_\kappa(N,\sigma)$, level $S$, and label family
+\[c_i(X)(X-1)^{N-d}.\]
+\end{result}
+\begin{proof}
+Set $k=N$. By Result~\ref{res:f01-347}, the attached representation has trace conjugate self-duality with exponent $-(N-1)$. We check the remaining clauses of the type definition.
+
+At a chosen index $i$, use the assigned labelled local-global compatibility theorem for the given eigenform and its already attached representation. Its product-label hypothesis is exactly the stipulated one, with primary block of degree $d$ and completing characters trivial. It gives finite type and the jumps $J_\kappa(N,\sigma)$ at every $A$ above $w_i$, and the labelled polynomial at factorial level $d!$. Since the name of the trivial character is $1$ and $\sum_a t_a=N-d$, that polynomial is obtained from the label
+\[
+ c_i(X)\prod_a(X-1)^{t_a}=c_i(X)(X-1)^{N-d}.
+\]
+This verifies the label clause for all its inertia data and retains the prescribed multiplicities.
+
+Now fix any $v\notin S\setminus(S_\ell\cup S_M)$ and $A$ above $v$. If $v=w_i$ for some $i$, the preceding finite type and jump assertions apply. The conditional goodness requirement is vacuous since $w_i\in S_M$ by D4, Results 6.23 and 6.3. If $\bar v=w_i$, the conjugate place $\bar A$ lies over $w_i$. Apply Result~\ref{res:f01-461} to $R$ using its established trace duality and finite type at $\bar A$, obtaining finite type and the same prescribed jump family at $A$. Here again $v\in S_M$ by conjugation stability (D4, Result 6.4). If neither place belongs to the chosen family, the spherical hypothesis applies at $v$. By positive rank and the assigned all-ranks spherical compatibility theorem, the given attached representation is good at $A$ and has the stipulated jump family there. Goodness implies finite type (trivial inertia off $\ell$ and crystallinity above $\ell$). This also proves the goodness implication when required. These three cases exhaust the required local conditions. No existence of a Galois attachment has been inferred from the label hypothesis: the argument concerns the specified $R$ and uses compatibility as an input.
+\end{proof}
+
+\Needspace{12\baselineskip}\section{Inertia spectra and main summands}
+\Needspace{8\baselineskip}\subsection{Root separation and local determinant estimates}
+The key local loss comes from the distance of a nontrivial root of unity to $1$. For a matrix with eigenvalues $x_i$ counted with multiplicity, $\det(Z-I)=\prod_i(x_i-1)$. Thus one needs a bound for every factor and, crucially, exclusion of $1$ before taking a finite valuation.
+
+Write $H$ for the fixed chosen group order, $r$ for the rank parameter of the data, and $r_0$ for the source rank of a specified descent pair. Write $v_\ell$ for the source's normalized nonnegative valuation (extended by $v_\ell(0)=+\infty$), equal to the usual valuation on nonzero integral elements. Denote the two level primes by $p_l$ and the inverse-character-scaled labels by $\widetilde c_i$. Conjugation on $\Omega$ is denoted by $c$.
+
+\Needspace{5\baselineskip}\begin{result}[Separation of powers of a root of unity]\label{res:f02-61}
+Let $x\in\overline{\mathbb Q}_\ell^\times$ have finite order. If $(x^a)^{\ell^u}\ne(x^b)^{\ell^u}$ for every natural number $u$, where $a,b$ are natural numbers, then $|x^a-x^b|_\ell=1$.
+\end{result}
+\begin{proof}
+Let $\operatorname{ord}(x)=\ell^v h$ with $v\ge0$ and $\ell\nmid h$. Put $A=x^a$, $B=x^b$, and $L=\ell^v$. The two elements $A^L,B^L$ are distinct by hypothesis and have $h$-th power $1$. D4, Result 6.5, implies
+\[
+ 1=|h|_\ell\le |A^L-B^L|_\ell.
+\]
+Since $A$ and $B$ are units, each term of $\sum_{j=0}^{L-1}A^{L-1-j}B^j$ is integral, and its sum has norm at most $1$. Factoring the difference of powers gives
+\[
+ 1\le |A^L-B^L|_\ell\le |A-B|_\ell\le 1,
+\]
+where the final inequality is the ultrametric inequality. This proves equality, including $v=0$.
+\end{proof}
+
+
+\Needspace{5\baselineskip}\begin{result}[Determinant bound from a nontrivial inertia spectrum]\label{res:f02-81}
+Write $r_0$ for the source coordinate rank of $O$, and $r$ for the fixed data rank. Let $H$ be the fixed chosen group order and $p_i$ either level prime. Suppose $Z$ is an $r_0$-square matrix over $\overline{\mathbb Q}_\ell$, killed by $\prod_{y\in\mu}(X-y)$ for a multiset $\mu$. Assume that every $y\in\mu$ differs from $1$ and satisfies $y^{p_i^d-1}=1$ for some $1\le d\le r$. Then
+\[v_\ell(\det(Z-I))\le r_0v_\ell(H).\]
+\end{result}
+\begin{proof}
+Let $x_1,\ldots,x_{r_0}$ be the characteristic roots of $Z$ with multiplicities, over the algebraically closed coefficient field. For any such $x_j$, an eigenvector for $x_j$ exists; evaluating the given annihilator on that vector shows $\prod_{y\in\mu}(x_j-y)=0$. Thus $x_j\in\mu$, so $x_j\ne1$ and $x_j^{n_j}=1$ with $n_j=p_i^{d_j}-1$ for some $1\le d_j\le r$. Since $n_j>0$, D4, Result 6.5, gives
+\[
+ |n_j|_\ell\le |x_j-1|_\ell\le 1.
+\]
+The normalized nonnegative valuation is antitone in this norm. Result~\ref{res:f01-217} applies because $d_j\le r\le rt$ and gives
+\[
+ 0\le v_\ell(x_j-1)\le v_\ell(n_j)\le v_\ell(H)<\infty.
+\]
+The identity $\det(Z-I)=\prod_{j=1}^{r_0}(x_j-1)$ follows by triangularizing $Z$ over the algebraic closure, or by evaluation of its characteristic polynomial with the correct sign. All factors are nonzero and integral, so their usual normalized valuations add and agree with the nonnegative convention. Therefore
+\[
+ v_\ell(\det(Z-I))=\sum_{j=1}^{r_0}v_\ell(x_j-1)\le r_0v_\ell(H).
+\]
+For $r_0=0$ the determinant is $1$ and the bound is $0$. The proof uses characteristic roots with their own multiplicities, not the multiplicities in the annihilator, and needs no semisimplicity.
+\end{proof}
+
+
+\Needspace{5\baselineskip}\begin{result}[A residue-character order cannot divide the small product]\label{res:f02-110}
+Let $s$ be the tower exponent, $q_0$ and $q_2=(q_0d_E)^{s+6}$ the fixed moduli of the data (with $d_E$ the parameter of the underlying imaginary quadratic field). If $1\le j\le m$, $1\le h\le4r+2$, and $b\ge0$ is an integer, then $q_2\nmid j\ell^b h$.
+\end{result}
+\begin{proof}
+The parameter condition $18480\mid q_0$ implies $2,5\mid q_0$. Choose a prime $p\ne\ell$ among these two, taking $p=5$ when $\ell=2$ and $p=2$ otherwise. The definition of $q_2$ gives $p^s\mid q_2$ since $s+6\ge s$. The admissible-scale bound $m(4r+2)<2^s$ is part of the fixed data used here; A4.12.9 also identifies $2^s=m^{22}$. Hence
+\[
+ 0<jh\le m(4r+2)<2^s\le p^s.
+\]
+If $q_2\mid j\ell^bh$, then $p^s\mid\ell^b jh$. Coprimality of $p^s$ and $\ell^b$ forces $p^s\mid jh$, impossible for a positive integer strictly smaller than $p^s$. This proves the assertion uniformly for all $b\ge0$, without a bound on $b$.
+\end{proof}
+
+\Needspace{8\baselineskip}\subsection{Common annihilating spectra}
+An annihilating polynomial restricts the possible eigenvalues but does not by itself rule out Jordan blocks. The uniform power argument also uses finite-order inertia over a characteristic-zero field. This distinction matters when the root powers are later used to control integral lattices.
+
+A uniform inertia spectrum is a multiset of size $r_0+h$ whose members satisfy both the factorial-level power condition $y^{p_l^{r_0!}-1}=1$ and the individual degree condition $y^{p_l^d-1}=1$ for some $1\le d\le r$. The product polynomial $\prod_{y\in\mu}(X-y)$ must kill $s$ at $A$ and $cs^{-1}c$ at $\bar A$ in every representation of the specified coordinate rank of type with labels $\widetilde c_i(X)(X-1)^h$, allowing arbitrary duality weight, jumps and level. This is a definition of a common annihilator, not a claim about exact characteristic-polynomial multiplicities. The local killing condition has its usual matrix meaning away from $\ell$ and the potentially crystalline Weil-pair meaning above $\ell$.
+
+\Needspace{5\baselineskip}\begin{result}[Conjugate-place symmetry of the uniform inertia spectrum]\label{res:f02-168}
+If the multiset $\mu$ is an inertia spectrum at $\bar A$ for $cs^{-1}c$, with the same level-prime index and completing multiplicity, then it is an inertia spectrum at $A$ for $s$.
+\end{result}
+\begin{proof}
+Let $C(s)=csc$. We have $\bar{\bar A}=A$ and $C(C(s^{-1})^{-1})=s$. The cardinality and the two power conditions in the spectrum definition do not depend on $A$ or $s$. Put $Q_\mu(X)=\prod_{y\in\mu}(X-y)$. For any representation of the specified family, the first killing clause at $(\bar A,C(s^{-1}))$ is the second clause at $(A,s)$, and the second clause is the first clause at $(A,s)$ by the two involution identities. Thus both clauses hold for the identical polynomial, and no change to the multiset $\mu$ is necessary.
+\end{proof}
+
+
+\Needspace{5\baselineskip}\begin{result}[A common inertia spectrum at a chosen place]\label{res:f02-183}
+Let $O,c_i$ form a lift setting for a twist, $w_i$ a chosen place above $p_l$, and $A$ a place of $\Omega$ over $w_i$. For every $s\in I_A$ and completing multiplicity $h\ge0$, there is a uniform inertia spectrum $\mu$ of size $r_0+h$ for the family of representations specified below. If $h=0$ and $s$ is the fixed tame generator at $A$, then $1\notin\mu$.
+\end{result}
+\begin{proof}
+The inverse-character scaling factor is a nonzero residue-field element. It preserves monicity, separability, degree and nonzero constant term of $c_i$, as in the defining label conditions. Put $F=k_{w_i}$ and $q=|F|=p_l$ by A4.10.7. Let $K=\overline F$, and fix the prescribed faithful character $T$ on $K$ and the coefficient-field isomorphism $\iota_\ell$. By the assigned tame-exponent theorem, choose an exponent $a$ for the given $s$ at factorial level $r_0!$; when $s$ is the fixed generator this exponent can be chosen coprime to $q^{r_0!}-1$. Define the multiset
+\[
+ \mu=[\iota_\ell(T(x)^a):x\in Z_K(\widetilde c_i(X)(X-1)^h)].
+\]
+This product polynomial over $F$ is monic of degree $r_0+h$, so $\mu$ has exactly $r_0+h$ entries, including coincident images. Each nonzero root $x$ of $\widetilde c_i$ has minimal-polynomial degree $d$ satisfying $1\le d\le r_0\le r$ (the last inequality is a lift-setting condition). Then $F(x)$ has $q^d$ elements and $x^{q^d-1}=1$. Because $d\mid r_0!$, also $q^d-1\mid q^{r_0!}-1$. Completing roots equal to $1$ satisfy both power conditions, using $d=1$ and the positive fixed rank $r$. The multiplicative character and coefficient-field map preserve these identities. Thus every entry of $\mu$ obeys the two required root-order conditions.
+
+For any representation of the specified family the tame label clause gives exactly the local killing polynomial $Q_\mu(X)=\prod_{y\in\mu}(X-y)$ at $(A,s)$. This holds regardless of its level $S$: since $w_i\in S_M$, the finite-type condition at $A$ is imposed by the type definition. Apply Result~\ref{res:f01-461} with its target place $\bar A$ and source place $A$, using the representation's trace duality. The same polynomial then kills $cs^{-1}c$ at $\bar A$. This proves the uniformity of both clauses; the construction of $\mu$ did not depend on the representation.
+
+If $h=0$ and $s$ is the fixed generator, let $N=q^{r_0!}-1$. Suppose an entry equals $1$. For the corresponding $x\in K^\times$, injectivity of $\iota_\ell$ and faithfulness of $T$ on $K^\times$ imply $x^a=1$, while $x^N=1$ by the preceding argument. The coprimality $\gcd(a,N)=1$ and B\'ezout's identity imply $x=1$. This contradicts the lift-setting root exclusion for $\widetilde c_i$. No exclusion of $1$ is required for arbitrary inertia elements or for $h>0$.
+\end{proof}
+
+
+\Needspace{5\baselineskip}\begin{result}[Inertia spectra at every place above either level prime]\label{res:f02-253}
+Suppose $O,c_i$ form a lift setting and $v\mid p_l$. Let $A$ lie above $v$ and fix $h\ge0$. There is an element $\gamma\in I_A$, equal to the chosen tame generator when $v$ is chosen, such that every $s\in I_A$ admits a common inertia spectrum as above, excluding $1$ if $h=0$ and $s=\gamma$.
+\end{result}
+\begin{proof}
+If $v$ is chosen, the lift-setting level equality and B1.7.24 give an index $i$ with $w_i=v$. Take $\gamma$ to be the fixed tame generator at $A$ and apply Result~\ref{res:f02-183} to each $s\in I_A$, retaining its conditional exclusion of $1$.
+
+If $v$ is not chosen, B1.7.21 gives that $\bar v$ is chosen and still lies above $p_l$. The chosen case applied at $\bar A$ gives $\bar\gamma\in I_{\bar A}$. Put $\gamma=c\bar\gamma^{-1}c\in I_A$, using conjugation transport of inertia and closure under inversion. For every $s\in I_A$, the element $cs^{-1}c$ belongs to $I_{\bar A}$. The chosen case there provides a spectrum for that element at $\bar A$. Result~\ref{res:f02-168} gives a spectrum for $s$ at $A$ with exactly the same entries. When $h=0$ and $s=\gamma$, we have $cs^{-1}c=\bar\gamma$, so that spectrum excludes $1$. This proves all the required clauses, without specifying a different tame generator at the unchosen place.
+\end{proof}
+
+
+\Needspace{5\baselineskip}\begin{result}[Uniform tame power and determinant losses for a main representation]\label{res:f02-284}
+Let $R$ have rank $r_0$, be of the stated type with empty level and the scaled labels (no completing roots), and let $A$ lie above $v\mid M$ with $v\nmid\ell$. There are $\gamma\in I_A$ and an integer $N$ which is a unit at $A$, with $\gamma$ the fixed tame generator if $v$ is chosen, such that
+\[R(s^N)=I\quad(s\in I_A),\]
+\[v_\ell(\det(R(\gamma)-I)),\quad v_\ell(\det(R(c\gamma^{-1}c)-I))\ \le r_0v_\ell(H).\]
+\end{result}
+\begin{proof}
+Choose $l$ with $v\mid p_l$, and put $N=p_l^{r_0!}-1>0$. The reduction of $N$ in the residue field of $A$ is $-1$, so it is a unit. Apply Result~\ref{res:f02-253} with completing multiplicity $0$ and the stated type; the labels are exactly $\widetilde c_i$. It gives $\gamma$ and, for each $s\in I_A$, a polynomial $Q_s=\prod_{y\in\mu_s}(X-y)$ killing both specified local actions. Every entry $y$ has $y^N=1$.
+
+Since $v\nmid\ell$ and the level is empty, the finite-type condition gives an open subgroup of $I_A$ on which $R$ is trivial. The inertia group is profinite; an open subgroup has finite index, so the kernel on inertia has finite index and $R(s)$ has finite order for every $s\in I_A$. Over the characteristic-zero coefficient field, the minimal polynomial of such a matrix divides $X^d-1$ for some $d>0$, which has no repeated roots. Hence the matrix is diagonalizable. The annihilator $Q_s$ vanishes on every eigenvalue (apply it to an eigenvector), so every eigenvalue has $N$-th power $1$. Diagonalizing gives $R(s)^N=I$, equivalently $R(s^N)=I$. This step is why the finite-type assumption cannot be dropped: the annihilator may itself have repeated roots.
+
+For $s=\gamma$, the multiset $\mu_\gamma$ excludes $1$, and all its members satisfy $y^{p_l^d-1}=1$ for an allowed $d$. The place $\bar v$ is also away from $\ell$. Both local killing relations consequently have their ordinary matrix meaning, giving $Q_\gamma(R(\gamma))=0$ and $Q_\gamma(R(c\gamma^{-1}c))=0$. Apply Result~\ref{res:f02-81} separately to these two rank-$r_0$ matrices, with the same multiset and the same prime index $l$. The two determinant losses are at most $r_0 v_\ell(H)$, as asserted. If $v$ is chosen the choice of $\gamma$ is the prescribed one by Result~\ref{res:f02-253}.
+\end{proof}
+
+\Needspace{8\baselineskip}\subsection{Common powers and the main-summand criterion}
+At a primitive label, root powers distinguish the eigendirections. A compatible tame Frobenius element permutes these directions; the resulting diagonal and cyclic operators yield matrix units after integral coefficient control. Spanning over the fraction field alone would not give the lattice conclusion.
+
+For a fixed chosen index $i$, put $K=\overline{k_w}$, $q=|k_w|$, $n=r_0$, and $N=q_2$. For natural numbers $j,e$ and $y\in K$, the common-power predicate consists of four clauses: every root $\xi$ of $\widetilde c_i$ satisfies $\xi^e=y$ and $\xi^{q^n}=\xi$; for every such root and every $u\ge0$, the map $a\mapsto (\xi^{q^a})^{\ell^u}$ is injective on $0\le a<n$; and $N\mid jx$ whenever $x\ge0$ and $y^x=1$.
+
+\Needspace{5\baselineskip}\begin{result}[Common powers for a primitive label]\label{res:f02-356}
+Suppose $O,c_i$ form a lift setting for $\vartheta$, $n=r_0=r$, and $c_i$ is primitive of degree $n$ over the residue field $k_w$ of the chosen place $w$. For a natural number $j$, assume the tame-character identity $O_{\rm tame}=\omega^j\vartheta_{\rm tame}$. Then there exist a natural number $e$ and $y\in\overline{k_w}$ satisfying the common-power predicate above.
+\end{result}
+\begin{proof}
+Fix the chosen place $w$ and let $p_l$ be the level prime below it. The lift-setting chosen-place assertion of D4 and its Result 6.11 (trivial twist at a chosen place) give the appropriate local setting. By A4.10.7 and A4.7.13,
+\[
+ q=p_l,\qquad q_2^2\mid q-1.
+\]
+As $18480\mid q_0$ and $q_2=(q_0d_E)^{s+6}$, we have $3\mid q_2$ and therefore $9\mid q-1$. Write $a\in k_w^\times$ for the inverse-character name at $w$. Triviality of the twist at $w$ and A4.10.15 give $a^{q_2}=1$. Apply B1.3.2 with $M=q_2$ to the primitive polynomial $c_i$: its scaling $a^n c_i(X/a)=\widetilde c_i(X)$ is still primitive of degree $n$. Thus its roots form a full $q$-Frobenius orbit of an element $\eta$ of order $q^n-1$ in the field of size $q^n$. In particular $\xi^{q^n}=\xi$ for every root.
+
+By B1.3.3--B1.3.5, the root product $y$ satisfies
+\[
+ e=\sum_{d=0}^{n-1}q^d,\qquad \xi^e=y\quad\text{for every root }\xi,\qquad
+ \operatorname{ord}(y)=q-1.
+\]
+Consequently $y^x=1$ implies $q-1\mid x$ and hence $q_2\mid jx$ (indeed $q_2\mid x$). These verify three of the four clauses, including the case $j=0$.
+
+For the remaining clause use the admissible rank $n=3^{h+1}$, $h\ge0$. Set $Q=q^{3^h}=9b+1$ with $b\ge1$. Then
+\[
+ q^n-1=(Q-1)(Q^2+Q+1),\qquad
+ Q^2+Q+1=3(27b^2+9b+1).
+\]
+The second factor on the right is greater than one and prime to three. Thus $Q^2+Q+1$ is divisible by at least two distinct primes and cannot divide $\ell^u$ for any $u\ge0$. Each root $\xi$ is primitive of order $q^n-1$, so $\xi^{Q-1}$ has order exactly $Q^2+Q+1$. Hence
+\[
+ (\xi^{\ell^u})^Q\ne\xi^{\ell^u},\qquad
+ (\xi^{\ell^u})^{q^n}=\xi^{\ell^u}.
+\]
+The period under the bijective $q$-power map divides $n$. Every proper divisor of $n=3^{h+1}$ divides $3^h$; the first inequality excludes all such periods. The period is therefore $n$, proving injectivity of $a\mapsto(\xi^{q^a})^{\ell^u}$ for $0\le a<n$. This argument works for every coefficient prime $\ell$, including $3$, and is the required Frobenius separation. The same $e,y$ verify all four clauses.
+\end{proof}
+
+\Needspace{5\baselineskip}\begin{result}[Common powers for the rank-one label]\label{res:f02-410}
+Suppose $O,c_i$ form a lift setting for $\vartheta$, $n=r_0=1$, $c_i=X-1$ at the chosen index $i$, and $O_{\rm tame}=\omega^j\vartheta_{\rm tame}$ for a natural number $j$. Then there are $e\ge0$ and $y\in\overline{k_w}$ satisfying the common-power predicate.
+\end{result}
+\begin{proof}
+The place $w$ is chosen, so D4, Result 6.11, makes its twist component trivial. Thus $O_{\rm tame}(w)=\omega_w^j$. Let $z$ be the residue-field unit naming $\omega_w^{-j}$, and $y$ its image in the algebraic closure. Root scaling gives exactly $\widetilde c_i=X-z$. Its sole root is $y$. Take $e=1$. We have $y^e=y$ and $y^q=y$, the latter since $z\in k_w$. The index set in the injectivity clause is $\{0\}$, so it imposes no additional restriction for any $u$.
+
+If $y^x=1$, injectivity of the field inclusion yields $z^x=1$. The naming map is a multiplicative isomorphism, so $\omega_w^{-jx}=1$. Taking inverses, $\omega_w^{jx}=1$. Its exact order is $q_2$ by A4.10.12; thus $q_2\mid jx$. This is exactly the last clause. There is no need for $z$ itself to have order $q_2$; its order may be smaller if $j$ and $q_2$ are not coprime.
+\end{proof}
+
+\Needspace{5\baselineskip}\begin{result}[Common powers in the two allowed cases]\label{res:f02-450}
+In a lift setting with $O_{\rm tame}=\omega^j\vartheta_{\rm tame}$ for $j\ge0$, fix a chosen index $i$. If either $n=r$ and $c_i$ is primitive of degree $n$, or $n=1$ and $c_i=X-1$, then there exist $e\ge0$ and $y\in\overline{k_w}$ satisfying the common-power predicate.
+\end{result}
+\begin{proof}
+In the first alternative, apply Result~\ref{res:f02-356} using $n=r$ and the given primitive label. In the second, apply Result~\ref{res:f02-410} using $n=1$ and $c_i=X-1$. Both use the very same tame-character identity with the given $j$ and produce witnesses to all four clauses of the common-power predicate. The disjunction is exhausted, and no relation between exponents from different chosen places is required.
+\end{proof}
+
+\Needspace{5\baselineskip}\begin{result}[A tame inertia element and an actual eigenvalue]\label{res:f02-468}
+Let $O,c_i$ form a lift setting, and let $R:G\to GL_n(\overline{\mathbb Q}_\ell)$ be a rank-$n=r_0$ representation of type $(O,k,J,(\widetilde c_i),\varnothing)$, where $k$ is a natural duality weight and $J$ its specified jump family. Let $A$ lie over the chosen place $w=w_i$ away from $\ell$. There exist $s\in I_A$ and an injective multiplicative map $\tau:\overline{k_w}\to\overline{\mathbb Q}_\ell$ such that every $P\in\overline{\mathbb Q}_\ell[X]$ with $P(\tau\eta)=0$ for all roots $\eta$ of $\widetilde c_i$ satisfies $P(R(s))=0$. In addition some root $\xi$ of $\widetilde c_i$ has $\tau\xi$ a root of the characteristic polynomial of $R(s)$ and of finite multiplicative order.
+\end{result}
+\begin{proof}
+Set $K=\overline{k_w}$, $q=|k_w|$ and $Z$ equal to the multiset of roots of $\widetilde c_i$ in $K$. The prescribed faithful multiplicative character $T$ and field identification $\iota_\ell$ give the injective multiplicative map $\tau=\iota_\ell\circ T$; it preserves $1$ and products, not necessarily sums. Use the assigned tame-exponent existence theorem at factorial level $n!$ to choose $s\in I_A$ of exponent $1$. By the given type's labelling clause, at this place the polynomial
+\[
+ Q(X)=\prod_{\eta\in Z}(X-\tau\eta)
+\]
+kills $R(s)$: the ordinary matrix evaluation is valid because the place is away from $\ell$.
+
+The empty-level local conditions include finite type at $A$. As in Result~\ref{res:f02-284}, the inertia image is finite and every inertia matrix is diagonalizable over the characteristic-zero algebraically closed coefficient field. Each eigenvalue of $R(s)$ is a root of $Q$ (evaluate the equation on a nonzero eigenvector). If $P(\tau\eta)=0$ for all $\eta\in Z$, it vanishes on every eigenvalue of $R(s)$, so diagonalizing yields $P(R(s))=0$. The argument is valid even if a killing polynomial has repeated factors.
+
+Since the source rank $n$ is odd in a lift setting, $n\ge1$. The characteristic polynomial is monic of degree $n$ and has at least one root $\zeta$; the preceding containment gives $\zeta=\tau\xi$ for some $\xi\in Z$. Root scaling preserves the label's nonzero constant term, so $\xi\ne0$. Its degree over $k_w$ is some $d\le n$, $d\ge1$, and hence $\xi^{q^d-1}=1$. Since $d\mid n!$ this implies $\xi^{q^{n!}-1}=1$. Multiplicativity gives the same power identity for $\tau\xi$, with positive exponent. It is a finite-order scalar. The chosen $s,\tau$ and this root prove every asserted clause.
+\end{proof}
+
+\Needspace{5\baselineskip}\begin{result}[Full lattice matrix span from a tame Frobenius pair]\label{res:f02-510}
+Let $R$ have rank $n=r_0$, $w\mid p_l$, and $A$ lie above $w$ away from $\ell$. Write $q=|k_w|$. Assume finite type at $A$, an integer $N\ge0$ a unit at $A$ with $R(s^N)=I$ for every $s\in I_A$, and an element $s\in I_A$ and finite-order scalar $\zeta$ satisfying
+\[\det(\zeta I-R(s))=0,\quad R(s^{q^n})=R(s),\qquad |\zeta^{q^a}-\zeta^{q^b}|_\ell=1\quad(0\le a,b<n,\ a\ne b).\]
+For all sufficiently large coefficient rings $\mathcal O$ in the directed system and every lattice $u:G\to M_n(\mathcal O)$ in $R$,
+\[\operatorname{span}_{\mathcal O}\{u(g):g\in G\}=M_n(\mathcal O),\]
+and there exist $g\in G$, $m\in\{0,1\}$ and $\alpha\in\mathcal O$ with $\chi_\ell(g)=p_m^n$ and $u(g)=\alpha I$.
+\end{result}
+\begin{proof}
+The eigenvalue hypothesis rules out rank zero (the determinant of a zero-dimensional matrix is $1$). Choose an arithmetic Frobenius $\phi$ in the decomposition group at $A$. The assigned tame inertia theorem applies: finite type, the off-$\ell$ condition, and the fact that $N$ is a unit at $A$ with $R(v^N)=I$ for all $v\in I_A$ give
+\[
+ R(\phi s\phi^{-1})=R(s)^q.
+\]
+Finite-order scalars have norm one, so the coefficient-ring membership supplier gives $\zeta\in\mathcal O$ for all sufficiently large $\mathcal O$. Fix any such ring and any lattice $u$ of the statement. By the single lattice change of basis (Result~\ref{res:f01-264}), the integral matrices
+\[
+ S=u(s),\quad F=u(\phi),\qquad FSF^{-1}=S^q,
+ \quad S^{q^n}=S,\quad\det(\zeta I-S)=0
+\]
+obey these equations in $M_n(\mathcal O)$. Inverses of $S,F$ are integral because $u$ is a group homomorphism. Let $k=\mathcal O/\mathfrak m$ be its residue field and use a bar for reduction. The norm-one differences in the hypothesis are units of $\mathcal O$; hence the elements $\lambda_b=\overline\zeta^{\,q^b}$, $0\le b<n$, are pairwise distinct in $k$. Since the reduced characteristic equation holds, choose a nonzero $v_0$ with $\bar S v_0=\overline\zeta v_0$. Put $v_b=\bar F^{-b}v_0$. The relation $S F^{-1}=F^{-1}S^q$ gives
+\[
+ \bar S v_b=\lambda_b v_b.
+\]
+These $n$ vectors are nonzero and eigenvectors for distinct eigenvalues, so form a basis of $k^n$. Also $\bar F^n$ commutes with $\bar S$ since $F^n S F^{-n}=S^{q^n}=S$. It preserves each one-dimensional eigenspace and acts there invertibly.
+
+Consider the $n^2$ matrices $F^{-a}S^b=u(\phi^{-a}s^b)$ for $0\le a,b<n$. Suppose their reductions have a relation
+\[
+ \sum_{a,b=0}^{n-1}c_{ab}\bar F^{-a}\bar S^b=0,
+ \qquad c_{ab}\in k.
+\]
+Apply to $v_j$. For different $a$, the vectors $\bar F^{-a}v_j$ are nonzero eigenvectors in the distinct eigenspaces indexed by $a+j\pmod n$, by the commutation of $\bar F^n$ with $\bar S$. Their independence gives $\sum_b c_{ab}\lambda_j^b=0$ for every $a,j$. For each $a$, the polynomial $\sum_b c_{ab}X^b$ has degree less than $n$ and $n$ distinct roots. All $c_{ab}$ vanish. Hence the square coordinate matrix of the integral $F^{-a}S^b$ in the usual matrix-unit basis has nonzero determinant modulo $\mathfrak m$. Its determinant is a unit in the coefficient ring, and its adjugate supplies an inverse over $\mathcal O$. Thus these matrices span $M_n(\mathcal O)$ over $\mathcal O$, establishing the first claim without a fraction-field-only argument.
+
+Now $F^n$ commutes with both $F$ and $S$, hence with every element of this full matrix span. A matrix commuting with every matrix unit is scalar: commuting with the diagonal units makes it diagonal, and commuting with the off-diagonal units makes its diagonal entries equal (the rank-one case is immediate). Consequently $F^n=\alpha I$ for some $\alpha\in\mathcal O$. Take $g=\phi^n$, $m=l$. The arithmetic Frobenius formula for the cyclotomic character away from $\ell$, together with A4.10.7, gives $\chi_\ell(g)=q^n=p_l^n$. The coefficient-ring threshold was chosen using $\zeta$ only, before choosing the lattice, so the eventual quantifier and the assertion for every lattice are both preserved.
+\end{proof}
+
+\Needspace{5\baselineskip}\begin{result}[A labelled representation satisfying the main-summand criterion]\label{res:f02-548}
+Suppose $O,c_i$ form a lift setting for $\vartheta$, $R$ has rank $n=r_0$ and type $(O,k,J,(\widetilde c_i),\varnothing)$, and $(k,J)$ satisfy the main-summand weight predicate of D4. Then $R$ satisfies the main-summand-like predicate of D4: it has the prescribed conjugate self-duality, empty-level local and jump conditions and weights; at every place above $M$ away from $\ell$ it satisfies the tame power and two determinant estimates of Result~\ref{res:f02-284}; eventually every lattice has full matrix span and a scalar with cyclotomic character $p_m^n$ as in Result~\ref{res:f02-510}; and there exist an inertia element $\gamma$ at some place above $M$ away from $\ell$ and a scalar $Y\in\overline{\mathbb Q}_\ell$ such that
+\[R(\gamma)=YI,\qquad |Y^{\ell^a t}-1|_\ell=1\quad(a\ge0,\ 1\le t\le4n+2).\]
+\end{result}
+\begin{proof}
+Because the two level primes are distinct, choose $l$ with $p_l\ne\ell$. The lift-setting conditions supply a chosen $w=w_i$ above $p_l$ and either a primitive label in rank $r$ or the rank-one label $X-1$, as well as $j\in[1,m]$ with $O_{\rm tame}=\omega^j\vartheta_{\rm tame}$. The residue characteristic of $w$ is $p_l$, so $w\nmid\ell$. Choose $A$ above $w$. Apply Result~\ref{res:f02-450} to obtain $e,y$ with the four common-power properties, and Result~\ref{res:f02-468} to obtain $s,\tau,\xi$ with $\zeta=\tau\xi$ an actual eigenvalue of finite order and the stated polynomial-killing implication.
+
+For every root $\eta$ of the scaled label we have $(\tau\eta)^{q^n}=\tau\eta$, by multiplicativity and the second common-power clause. Therefore $X^{q^n}-X$ kills $R(s)$, giving $R(s^{q^n})=R(s)$. If $a\ne b$ with $0\le a,b<n$, then the third common-power clause and injectivity of $\tau$ imply
+\[
+ (\zeta^{q^a})^{\ell^u}\ne(\zeta^{q^b})^{\ell^u}\quad(u\ge0).
+\]
+Result~\ref{res:f02-61} now gives $|\zeta^{q^a}-\zeta^{q^b}|_\ell=1$. Empty level supplies finite type at $A$, and Result~\ref{res:f02-284} supplies the unit exponent killing inertia powers. All hypotheses of Result~\ref{res:f02-510} hold, yielding the full matrix span and scalar cyclotomic element eventually for every lattice.
+
+For the separate scalar inertia condition, $\gamma=s^e\in I_A$. Every root image $\tau\eta$ has $e$-th power $\tau y$; the killing implication applied to $X^e-\tau y$ gives $R(\gamma)=YI$ with $Y=\tau y=\zeta^e$. Fix $a\ge0$ and $1\le t\le4n+2$. Since $n\le r$, the same $t$ is allowed in Result~\ref{res:f02-110}. For any $u\ge0$, the equality $Y^{\ell^{a+u}t}=1$ would by injectivity and the fourth common-power clause force $q_2\mid j\ell^{a+u}t$. This contradicts that result. Hence the powers $Y^{\ell^a t}$ and $1$ remain distinct after all further $\ell$-power raisings. Since $Y$ has finite order, Result~\ref{res:f02-61} gives $|Y^{\ell^a t}-1|_\ell=1$. This holds uniformly for every required $a,t$ with the single $\gamma,Y$.
+
+The original type supplies the self-duality and empty-level local conditions with the specified jumps; the weight predicate is the hypothesis of the statement. Finally Result~\ref{res:f02-284} applies at each place above $M$ away from $\ell$ and every $A$ above it, supplying both determinant bounds and the tame power there. The witnesses for these local fields need not be the same at different places. These facts verify the main-summand-like predicate of D4 in full at the stated scope. No construction of $R$ or proof of the input weight predicate was needed.
+\end{proof}
+
+\Needspace{8\baselineskip}\subsection{Auxiliary-place inertia and the normalized quadratic relation}
+The twist places are away from the chosen level and coefficient primes under the stated avoidance hypotheses. Here the local product labels contain a trivial part and a single completing character. After normalization these give a quadratic annihilating polynomial, including the case when its two roots coincide.
+
+
+\Needspace{5\baselineskip}\begin{result}[Inverse avatar at a twist place]\label{res:f02-620}
+Let $\vartheta$ be the specified tame twist with support $Q_\vartheta$, and $a_\vartheta:G\to\overline{\mathbb Q}_\ell^\times$ the avatar of $\vartheta^{-1}$ with algebraic parameters $(0,0)$. Let $w\in Q_\vartheta$ be split, $A$ a place above $w$ away from $\ell$, and $T:\overline{k_w}\to\mathbb C$ the fixed faithful multiplicative character. Let $x\in k_w^\times$ name $\vartheta_{\rm tame}(w)$ under the character-name isomorphism. For any natural level $f$ and exponent $h$ such that $s\in G$ has tame exponent $h$ at $(w,A,T,f)$,
+\[a_\vartheta(s)=\iota_\ell\bigl((T^h)(x^{-1})\bigr),\]
+where $x^{-1}$ is read in $\overline{k_w}$.
+\end{result}
+\begin{proof}
+By the twist-support hypothesis, $\bar w\notin Q_\vartheta$, so the tame part of $\vartheta^{-1}$ at $\bar w$ is trivial. The inverse character has weight zero with algebraic parameters $(0,0)$. Its tame residue character at $w$ is the inverse of that of $\vartheta$. The character-name isomorphism therefore names it by $x^{-1}$. D4, Result 6.10, applied with this character, the stated split place and the given tame exponent $h$ of level $f$, gives the local killing polynomial
+\[
+ X-\iota_\ell\bigl((T^h)(x^{-1})\bigr).
+\]
+Its representation is the rank-one scalar $a_\vartheta(s)$. Because $A$ is away from $\ell$, the ordinary matrix clause says that this polynomial evaluated on the $1\times1$ matrix is zero. Its sole entry is $a_\vartheta(s)-\iota_\ell((T^h)(x^{-1}))$. This is exactly the required identity, including the case $h=0$. The local-global compatibility needed for the avatar labelling remains the assigned supplier of D4.
+\end{proof}
+
+\Needspace{5\baselineskip}\begin{result}[Twist places are split]\label{res:f02-639}
+For every descent pair $O$ and twist index $i$ of its level-place system, the $i$-th twist place $w_i$ satisfies $\bar w_i\ne w_i$.
+\end{result}
+\begin{proof}
+By the conjugation-apart condition in the definition of a descent pair, the conjugate of the place at any index of the combined family is different from the place at every index of that family. Apply this condition with the same twist index in both positions. It gives $\overline{O_{\rm twistPlace}(i)}\ne O_{\rm twistPlace}(i)$, as asserted. In the quadratic CM extension over the totally real subfield a place with a distinct conjugate is split; thus the stipulated local split-place constructions are available. This uses the property of the given pair and not an independent existence assertion for it.
+\end{proof}
+
+
+At a twist index $i$, write $w=w_i$ and let $J$ denote the image of the source-coordinate inclusion into the target-coordinate set. Use the block map $b$ with values $1$ on the complement of $J$, $2$ on $J$, and empty block $0$. A form $f$ of the target Weyl-coordinate weight has the parahoric twist type if every integral local matrix $g$ with block triangular reduction acts by right translation as
+\[g\cdot f=O_{\rm tame}(w)^{-1}\!\left(\det(\bar g|_{J,J})\right)f.\]
+The character on block $1$ is trivial. The empty block has trivial representation, character and polynomial label $1$.
+
+\Needspace{5\baselineskip}\begin{result}[Auxiliary twist places avoid the coefficient prime]\label{res:f02-659}
+Let $S_{\rm bad}$ be the finite set of places dividing $\ell MN$, and suppose $Q_\vartheta$ is auxiliary for $S_{\rm bad}$: every member has prime residue cardinality, it and its conjugate lie outside $S_{\rm bad}$, and its conjugate lies outside $Q_\vartheta$. Then for each $w\in Q_\vartheta\cup\overline{Q_\vartheta}$ one has $\ell\notin\mathfrak p_w$.
+\end{result}
+\begin{proof}
+By D4, Result 6.2, every place dividing $\ell$ is bad. Suppose $w\in Q_\vartheta\cup\overline{Q_\vartheta}$ and $\ell\in\mathfrak p_w$. If $w\in Q_\vartheta$, the avoidance assumption contradicts $w\in S_{\rm bad}$. Otherwise $\bar w\in Q_\vartheta$. Since conjugation fixes the rational integer $\ell$ and carries $\mathfrak p_w$ to $\mathfrak p_{\bar w}$, we have $\ell\in\mathfrak p_{\bar w}$. That place is bad, again contradicting the avoidance assumption. The two cases prove the assertion. No assertion about the existence of an auxiliary set is being used.
+\end{proof}
+
+\Needspace{5\baselineskip}\begin{result}[Finite type and the quadratic local annihilator]\label{res:f02-674}
+Let $O,c$ be a lift setting for $\vartheta$ with nonempty target-coordinate set of rank $N_0$, and assume $Q_\vartheta$ is auxiliary for $S_{\rm bad}$. Let $f$ be a form of the specified standard target weight $(\kappa_O,e_O)$, a Hecke eigenform with system $H$, and $R:G\to GL_{N_0}(\overline{\mathbb Q}_\ell)$ attached to $H$. Suppose that $f$ has the parahoric twist type at every twist index. For every $w\in Q_\vartheta\cup\overline{Q_\vartheta}$ and $A$ above $w$, $R$ is of finite type at $A$, and for every $s\in I_A$,
+\[(X-a_\vartheta(s))(X-1)\quad\text{kills $s$ locally for $R$ at $A$}.
+\]
+Local killing retains both the matrix and the compatible-Weil-pair clauses of the prescribed definition.
+\end{result}
+\begin{proof}
+First suppose $w\in Q_\vartheta$. The lift-setting equality of level-place systems supplies an index $i$ with $w=O_{\rm twistPlace}(i)$. Result~\ref{res:f02-659} gives $\ell\notin\mathfrak p_w$. By B1.10.3, $w$ is not chosen, so the prescribed residue character $\omega_w$ is trivial (A4's definition at unchosen places). Hence the tame-character identity of the lift setting reduces at $w$ to $O_{\rm tame}(w)=\vartheta_{\rm tame}(w)$. Result~\ref{res:f02-639} gives the required split-place hypothesis.
+
+Apply the assigned parahoric-to-product-label theorem to the given form and the empty block $0$. The source group of this block is $GL_0(k_w)=\{1\}$; its polynomial $1$ is monic, squarefree, of degree zero with nonzero constant term, and its central label idempotent is the identity. The empty-block form map sends the unique group element to $f$. The projection is nonzero because the eigenform is nonzero. The two completing characters are $1$ and $\vartheta_{\rm tame}(w)^{-1}$, distinct by the nontriviality of the twist on its support. Neither name is a root of the polynomial $1$, and scaling $1$ does not change it. Thus the hypotheses of the product-label supplier are met. It yields a product label with polynomial $1$ on the empty block and the two stated completing characters, with the supplied nonnegative multiplicities $t_1,t_2$. We need only the supplied multiplicities, not their identification with any particular eigenvalue multiplicities.
+
+Let $x\in k_w^\times$ name $\vartheta_{\rm tame}(w)$. The assigned local-global compatibility theorem for the given attached representation, the nonzero eigenform and this product label gives finite type at $A$ and the labelling relation with residue polynomial $(X-1)^{t_1}(X-x^{-1})^{t_2}$. For $s\in I_A$, use the assigned tame-exponent existence theorem at the empty-block factorial level $0!=1$, with the fixed faithful character $T$, to obtain $h$. The roots of the resulting annihilating polynomial in the coefficient field belong to
+\[
+ \{1,\iota_\ell((T^h)(x^{-1}))\}=\{1,a_\vartheta(s)\},
+\]
+where the equality is Result~\ref{res:f02-620}. Since $A$ is away from $\ell$, the polynomial kills the ordinary matrix $R(s)$. Finite type gives finite inertia image and hence semisimplicity of each inertia matrix in characteristic zero. Every eigenvalue is among the roots of the annihilator, so the quadratic $(X-a_\vartheta(s))(X-1)$ also kills $R(s)$, including when its two indicated scalars coincide. The compatible-Weil-pair clause is vacuous at $A$: a compatible embedding into the $\ell$-adic coefficient field would induce a place with multiplicative valuation of $\ell$ strictly less than one, whereas $A$ has valuation one on $\ell$. This uses the stated local chart/valuation supplier. We have proved finite type and both clauses of local killing at every place in the twist support.
+
+If $w\notin Q_\vartheta$ but $\bar w\in Q_\vartheta$, apply the preceding case at the conjugate place $\bar A$. Result~\ref{res:f01-347} gives trace conjugate self-duality for the given attachment; Result~\ref{res:f01-461} transports finite type and the killing relation from $\bar A$ at $cs^{-1}c$ to $A$ at $s$. D4, Result 6.9, applied to the inverse weight-zero character with parameters $(0,0)$, gives $a_\vartheta(csc)a_\vartheta(s)=1$. Thus
+\[
+ a_\vartheta(cs^{-1}c)=a_\vartheta(csc)^{-1}=a_\vartheta(s).
+\]
+The transported quadratic is exactly the desired one. This exhausts the conjugation closure of $Q_\vartheta$. Neither the attachment itself nor the local-global compatibility theorem has been deduced by this argument.
+\end{proof}
+
+\Needspace{5\baselineskip}\begin{result}[Quadratic inertia for the normalized representation]\label{res:f02-746}
+Under the hypotheses of Result~\ref{res:f02-674}, write $U(g)=\eta_O(g)R(g)$ for the normalized representation, where $\eta_O$ is the prescribed normalizing avatar of the inverse source-space character (algebraic parameters $-r_0,0$). For every $g$ belonging to an inertia group at a place above $Q_\vartheta\cup\overline{Q_\vartheta}$,
+\[\bigl(U(g)-a_\vartheta(g)I\bigr)\bigl(U(g)-I\bigr)=0.\]
+\end{result}
+\begin{proof}
+Choose a place $w\in Q_\vartheta\cup\overline{Q_\vartheta}$ and a place $A$ above $w$ witnessing the inertia membership of $g$. Result~\ref{res:f02-659} makes this place away from $\ell$. The matrix-evaluation clause of Result~\ref{res:f02-674} gives
+\[
+ (R(g)-a_\vartheta(g)I)(R(g)-I)=0.
+\]
+The normalization in the statement is by the avatar of the inverse source-space character with parameters $(-r_0,0)$. In D4, Result 6.21, take Frobenius exponent $d=0$: the inverse $g^{-1}$ is still in the same inertia group, so it acts trivially on the residue extension, i.e. is a Frobenius of residue exponent $q_w^0=1$. That result gives $\eta_O(g)=\iota_\ell(A_W(w))^0=1$. Consequently $U(g)=R(g)$, and substitution gives exactly the displayed quadratic for $U$. This depends on the particular normalizing avatar and need not hold for an arbitrary character twist.
+\end{proof}
+
+\Needspace{12\baselineskip}\section{Type projections and base levels}
+The chosen-place finite representation converts the local triangular residue action into a parahoric label. At the same time its central type idempotent is represented by an explicit sum of integral translations. The common residue-group order clears the denominator of that sum, which is needed for the integral congruence argument. We first check the action, integrality and place-exclusion formulas.
+\Needspace{8\baselineskip}\subsection{Parahoric action and the integral type projection}
+The type projector is the finite group algebra idempotent acting by weighted translations. The elementary model is $e_\xi=\frac{1}{|H|}\sum_{h\in H}\xi(h)^{-1}h$ for a one-dimensional character of a finite group $H$. This fixes the $\xi$-isotypic space, but only the denominator-cleared operator is asserted integral in general.
+
+
+\Needspace{5\baselineskip}\begin{result}[Chosen-place parahoric action]\label{res:f03-74}
+Let $O$ be a descent pair with source coordinate set $I$, target coordinate set $J$, and inclusion $e:I\hookrightarrow J$. Let $w=w_i$ be a split chosen place, $\pi$ a complex representation of the finite adelic unitary group $G_J(\mathbb A_f)$ on a subspace of functions with the prescribed Weyl coefficient space of $O$, and $u$ a vector of level $K_O$ and character $\chi_O$. Write $\psi_w=O_{\rm tame}(w)$, $\rho_\pi$ for the determinant-twisted chosen-place representation, and $\ell_w(k)$ for the embedding of $k\in GL_J(E_w)$ at $w$. Suppose that a function $f$ satisfies
+\[(\pi(\ell_w(k))u)(x)=f(x\ell_w(k))\qquad(k\in GL_J(E_w)).\]
+Then $f$ has the parahoric type with source block $e(I)$, complementary block $J\setminus e(I)$, character $\psi_w^{-1}$ on the source block and trivial character on the complement. Explicitly, for any integral $k$ preserving the included subspace on reduction, whose included block is $g\in GL_I(k_w)$,
+\[f(x\ell_w(k))=\psi_w(\det g)^{-1}(\rho_\pi(s_i(g))u)(x),\]
+where $s_i(g)$ is $g$ at $i$ and the identity at every other chosen place.
+\end{result}
+\begin{proof}
+Fix an integral $k$ as in the assertion. Its embedded element $h=\ell_w(k)$ belongs to $K_0$. The conjugation-apartness of the full level family ensures that the residue of $h$ at the chosen index $i$ is $\bar k$ and at every other chosen or twist index is the identity: the only possible nontrivial components of $h$ are at $w,\bar w$, and the latter is not a listed place. Let $E_e$ be the matrix of the coordinate inclusion. Preservation of the included subspace and the prescribed included block $g$ give $\bar k E_e=E_e g$. Form a residue-block family by taking $g$ at $i$ and the identity at every other chosen and twist index. At each chosen place it satisfies the upper triangular inclusion identity, and at each twist place both sides of the transposed inclusion identity are $E_e$.
+
+The actual triangular action formula D2, Result 2.65, applies to $u\in W(K_O,\chi_O)$ with this family. All inverse determinant factors other than the one at $i$ equal $1$. It gives
+\[
+ \pi(h)u=\psi_w(\det g)^{-1}\rho_\pi(s_i(g))u.
+\]
+Evaluate at $x$ and apply the assumed translation identity for $f$. This gives exactly the claimed parahoric action. The complement has trivial character, so contributes the factor $1$ for its invertible determinant. This proof requires the stated translation identity only at this embedded place and the given vector.
+\end{proof}
+
+\Needspace{5\baselineskip}\begin{result}[Group algebra action as a weighted sum]\label{res:f03-122}
+For any complex representation $\pi$ of $G_J(\mathbb A_f)$ on a complex vector space $W$, let $v\in W(K_O,\chi_O)$. Put $H_O=\prod_{i\ {\rm chosen}}GL_I(k_{w_i})$, $\psi_i=O_{\rm tame}(w_i)$, and $a=\sum_{g\in H_O}a_g[g]\in\mathbb C[H_O]$. For the induced group-algebra action of the determinant-twisted representation $\rho_\pi$,
+\[\rho_\pi(a)v=\sum_{g:a_g\ne0}a_g\left(\prod_i\psi_i(\det g_i)\right)\pi(\ell(g))v.\]
+Here $\ell(g)$ is the chosen integral adelic lift of the residue family with first blocks $g_i$ at the chosen places and identity complementary and twist blocks; the left side is viewed in $W$.
+\end{result}
+\begin{proof}
+By B1.8.9, the determinant-twisted action on the specified character space is well defined and, for each $g=(g_i)_i\in H_O$ and $v$ in that space, its value in $W$ is
+\[
+ \rho_\pi(g)v=\left(\prod_i\psi_i(\det g_i)\right)\pi(\ell(g))v.
+\]
+The chosen integral lift in the statement is one of the allowed lifts of the first-block residue family in that result. The group-algebra action is the unique linear extension of this representation: $\rho_\pi(a)=\sum_{g:a_g\ne0} a_g\rho_\pi(g)$. This finite sum can be evaluated in the character space and then included in $W$, since the inclusion is linear. Substitution term by term gives the displayed weighted sum. In particular the determinant-character factor here is the character itself, not its inverse; the inverse factor occurs when solving for the uncorrected translation in Result~\ref{res:f03-74}.
+\end{proof}
+
+\Needspace{5\baselineskip}\begin{result}[Truncation on its own support]\label{res:f03-134}
+Write $S_O$ for the finite set of places of $O$ and $C_{S_O}$ for the adelic endomorphism that retains components in $S_O\cup\bar S_O$ and sets every other component to the identity. For every $k\in G_J(\mathbb A_f)$ supported on $S_O\cup\bar S_O$, one has $C_{S_O}(k)=k$.
+\end{result}
+\begin{proof}
+Write $S=S_O\cup\bar S_O$. By definition the $w$-component of $C_{S_O}(k)$ equals $k_w$ for $w\in S$ and is the identity for $w\notin S$. The support hypothesis on $k$ says $k_w=1$ at every place outside $S$. Thus all components of the two finite adelic matrices agree. Since the adelic group is realized inside the product of the local matrix groups, equality of all components gives $C_{S_O}(k)=k$. This uses the full conjugation closure, so respects the unitary compatibility at each conjugate pair.
+\end{proof}
+
+\Needspace{5\baselineskip}\begin{result}[Character space under truncated translation]\label{res:f03-145}
+Let $F_O$ be the space of forms of the descent pair $O$ of weight $(\kappa_O,e_O)$, regarded inside the full smooth-form representation $(W,\pi)$ of that weight. For every $y\in F_O$, its smooth form $y^{\rm sm}$ lies in the $(K_O,\chi_O)$ character space of the representation $\pi\circ C_{S_O}$, i.e.
+\[\pi(C_{S_O}(k))y^{\rm sm}=\chi_O(k)y^{\rm sm}\qquad(k\in K_O).\]
+\end{result}
+\begin{proof}
+Let $k\in K_O$. By the level definition, $K_O$ is the preimage of the specified descent residue subgroup under the combined reduction map on $K_0$, and $\chi_O$ is pulled back from its residue character. Put $h=C_{S_O}(k)$. Truncation retains the integral components at all places of $S_O\cup\bar S_O$ and replaces the remaining ones by identity matrices. Hence $h\in K_0$ and its reduction at each indexed place of $O$ agrees with that of $k$. The two elements have exactly the same entire residue family; it follows that $h\in K_O$ and $\chi_O(h)=\chi_O(k)$.
+
+The defining level-character property of the descent form $y$ gives $\pi(h)y^{\rm sm}=\chi_O(h)y^{\rm sm}$. Replacing $h$ by the truncation and its character by $\chi_O(k)$ proves
+\[
+ \pi(C_{S_O}(k))y^{\rm sm}=\chi_O(k)y^{\rm sm}.
+\]
+As $k$ was arbitrary in $K_O$, this is the required membership under the truncated representation. It does not require invariance of the level-character space under all finite adelic translations.
+\end{proof}
+
+\Needspace{5\baselineskip}\begin{result}[Explicit formula for the type projector]\label{res:f03-165}
+For each tuple $c=(c_i)$ of residue polynomials at the chosen places of $O$, let $e_c\in\mathbb C[H_O]$ be its tuple label idempotent, and let $P_c$ denote the type projection on $F_O$. For $y\in F_O$, with smooth-form translation $\pi$ as above,
+\[(P_c y)^{\rm sm}=\sum_{g:(e_c)_g\ne0}(e_c)_g\left(\prod_i\psi_i(\det g_i)\right)\pi(C_{S_O}(\ell(g)))y^{\rm sm}.\]
+\end{result}
+\begin{proof}
+Write $j:F_O\hookrightarrow F$ for the linear inclusion into the smooth form space, and put $\alpha(g)=\prod_i\psi_i(\det g_i)$. The type projection is the group-algebra operator associated with $e_c$ for the normalized action on $F_O$. By the determinant-twisted action of B1.8.9 (and the finite-sum formula of Result~\ref{res:f03-122}),
+\[
+ j(P_cy)=\sum_{g:(e_c)_g\ne0}(e_c)_g\alpha(g)\pi(\ell(g))j(y).
+\]
+The chosen integral lift of the first-block residue family is supported on the union of the level places and their conjugates. Indeed one can lift the invertible residue matrices at the indexed split places, put the inverse conjugate transposes at their partners, and use identity elsewhere; this is the prescribed supported-lift supplier. Result~\ref{res:f03-134} gives $C_{S_O}(\ell(g))=\ell(g)$ for these lifts. Substituting that equality in each summand proves the formula. No condition on the primitivity of the individual polynomials is needed for the linear extension.
+\end{proof}
+
+\Needspace{5\baselineskip}\begin{result}[Integral type projection after clearing the group order]\label{res:f03-185}
+Assume that $O,c,\vartheta$ form a lift setting for the admissible data $D$. Let $h_*$ be the fixed common residue-group order and $\iota_\ell:\mathbb C\simeq\overline{\mathbb Q}_\ell$ the given field isomorphism. A smooth form is called integral above $\ell$ if every Weyl coordinate at every finite adelic point integral at all places above $\ell$ has image under $\iota_\ell$ of norm at most one. If $y\in F_O$ has integral smooth form, then $h_*(P_cy)^{\rm sm}$ is also integral above $\ell$.
+\end{result}
+\begin{proof}
+Let $H=H_O$, $h=|H|$, and $\mathcal O_\ell=\{x\in\overline{\mathbb Q}_\ell:|x|_\ell\le1\}$. The lift setting identifies the chosen residue fields with the fixed family for $D$ and gives $d\le r_D\le r_Dt_D$. The subgroup embedding in B1.7.22 therefore gives $h\mid h_*$. Write $h_*=bh$ with $b$ a nonnegative integer.
+
+By the finite character-theoretic supplier for the label element, $e_c$ is central and idempotent in $\mathbb C[H]$. For completeness, the integrality assertion for its coefficients follows from the ordinary primitive central idempotent formula: a central idempotent is the sum of the primitive idempotents corresponding to a subset $\mathcal A$ of irreducible characters of $H$, since its scalar on each simple factor is either zero or one. The character formula (with the inverse on the group element) gives
+\[
+ h(e_c)_g=\sum_{\chi\in\mathcal A}\chi(1)\chi(g^{-1}).
+\]
+Every $g^{-1}$ has finite order, so the trace of its action on the irreducible representation is a sum of roots of unity. The integer multiples and finite sum on the right are algebraic integers. Their images in $\overline{\mathbb Q}_\ell$ have norm at most one. To see the last implication, a root of a monic integral polynomial with absolute value greater than one would have leading term of strictly larger norm than every lower term, impossible by the ultrametric inequality.
+
+Fix an adelic point $x$ integral at all places above $\ell$ and a Weyl coordinate $a$. Put $z_g=C_{S_O}(\ell(g))$. Each $z_g$ lies in $K_0$, since truncation preserves integrality. Thus $xz_g$ is integral above $\ell$. The hypothesis gives $\iota_\ell(y^{\rm sm}(xz_g)_a)\in\mathcal O_\ell$. Also $\alpha(g)=\prod_i\psi_i(\det g_i)$ is a root of unity (all factors are values of characters on finite groups), so $\iota_\ell(\alpha(g))\in\mathcal O_\ell^\times$. Result~\ref{res:f03-165}, evaluated at $x,a$, now gives
+\[
+ \iota_\ell\big(h_*(P_cy)^{\rm sm}(x)_a\big)
+ =\sum_{g:(e_c)_g\ne0} b\,\iota_\ell(h(e_c)_g)\,
+ \iota_\ell(\alpha(g))\,\iota_\ell(y^{\rm sm}(xz_g)_a).
+\]
+Every factor is in $\mathcal O_\ell$, and a finite sum of such products is in that ring. Since the point and coordinate were arbitrary, this proves exactly the claimed integral-form membership. It does not assert that the unscaled projection is integral.
+\end{proof}
+
+\Needspace{5\baselineskip}\begin{result}[Avoidance of chosen and auxiliary places]\label{res:f03-224}
+Assume a lift setting $O,c,\vartheta$. Let $B$ be the bad set of places dividing $\ell M_DN_D$, $A=\{w:w\mid\ell\}\cup\{w:w\mid M_D\}$, $Q=Q_\vartheta$ auxiliary for $B$, and $U:K\to\{\text{finite places of }E\}$ a family with $U(k)\notin B$ for every $k\in K$. For a set $T$ write $T^{\pm}=T\cup\bar T$. If
+\[v\notin (Q^{\pm}\cup(\operatorname{range}U)^{\pm})\setminus A,\qquad v\notin(\operatorname{range}O_{\rm chosen})^{\pm},\]
+then both $v$ and $\bar v$ lie outside $\operatorname{range}U\cup S_O$.
+\end{result}
+\begin{proof}
+Set $W=\operatorname{range}O_{\rm chosen}$ and $V=\operatorname{range}U$. The lift-setting equality of level systems gives $S_O=W\cup Q$. By D4, Results 6.2 and 6.4, $A\subseteq B$ and $A$ is invariant under conjugation (divisibility by a rational prime is preserved by conjugation). The auxiliary condition and the hypothesis on $U$ give $(Q\cup V)\cap B=\varnothing$.
+
+Suppose $v\in Q^\pm\cup V^\pm$. The first exclusion in the statement then forces $v\in A$, hence also $\bar v\in A$. In particular both lie in $B$. But membership in $Q^\pm\cup V^\pm$ means that at least one of $v,\bar v$ belongs to $Q\cup V$, a contradiction. We conclude $v,\bar v\notin Q\cup V$. The second exclusion gives $v,\bar v\notin W$. Therefore both are outside $V\cup W\cup Q=V\cup S_O$. The proof does not use finiteness or injectivity of $U$.
+\end{proof}
+
+\Needspace{8\baselineskip}\subsection{Normalized Galois representations and their Hodge--Tate jumps}
+The normalizing avatar changes the rank-dependent duality exponent and shifts jumps by a signed infinity type. The theta block rule gives the relevant two blocks of the jump multiset; equality must be checked with the correct total cardinality and multiplicities.
+
+The normalizing avatar is the twist by the inverse source-space character with algebraic parameters $(-d,0)$. The normalized jumps are defined by subtracting its infinity type from the weight jumps, without discarding multiplicities. The next three results show how the type is preserved and calculate these jumps from the parameter of the descent pair.
+
+\Needspace{5\baselineskip}\begin{result}[Normalized representation of the prescribed type]\label{res:f03-269}
+Let $O,c,\vartheta$ be a lift setting with source coordinate set $I$ of size $d$ and nonempty target coordinate set $J$ of size $N$. Write $t=N-d$, and let $S$ be any set of finite places of $E$. Let $f$ be a form of weight $\kappa=(\kappa_O,e_O)$, a Hecke eigenform with system $H$, and let $R$ be attached to $H$. At every $v\notin S\setminus(S_\ell\cup S_M)$ outside the conjugation closure of the chosen places suppose $f$ is spherical. At each chosen place $w_i$ suppose it has the product label with degree-$d$ polynomial $\widetilde c_i$ (the inverse-tame-character root scaling of $c_i$), the trivial determinant characters on the completing blocks, and the given block sizes $t_a$. Let $\theta_O$ be the algebraic Hecke character formed from $O_{\rm charW}^{-1}$ with parameters $(-d,0)$, and $\eta_O$ its avatar. Define the normalized jumps by
+\[J_O(\sigma)=\{u-n_{\theta_O}(\sigma):u\in J_\kappa(N,\sigma)\}_{\rm multiset}.\]
+Then $U=\eta_O R$ is a representation of type with parameter $t$ (trace conjugate-duality exponent $-(t-1)$), jump family $J_O$, level $S$, and chosen-place labels $\widetilde c_i(X)(X-1)^t$.
+\end{result}
+\begin{proof}
+For the specified eigenform and its given attachment $R$, apply Result~\ref{res:f01-641} with labels $\widetilde c_i$. Its hypotheses are exactly the spherical condition and the product-label conditions in the statement, including the sum of the completing ranks $\sum_a t_a=N-d$. It gives the type with parameter $N$, jumps $J_\kappa(N,\sigma)$, level $S$ and polynomials $\widetilde c_i(X)(X-1)^t$.
+
+The descent construction has $d<N$, and therefore $t=N-d\ge1$. Its source-space character is a power of the fixed splitting character on the norm-one group, which has trivial tame part. The inverse source character thus also has trivial tame part at every place. For the twist by its algebraic character with parameters $k'=-d$, $j'=0$, compute
+\[
+ (t-1)_+ +2j'-k'=t-1+d=N-1=(N-1)_+.
+\]
+All hypotheses of Result~\ref{res:f01-562} are now satisfied with $b=t$ and $k=N$. Its character avatar is precisely $\eta_O$. The new exponent is $-(t-1)$ and the new jump family is obtained from each old jump by subtracting $n_{\theta_O}(\sigma)$. The trivial tame part has name $1$ at each chosen place, so no root is changed. The same twist result preserves the level $S$ and verifies the goodness and finite-type clauses at the required places, including those above $\ell$. This gives all parts of the asserted type of $U=\eta_O R$, with no new assertion of attachment.
+\end{proof}
+
+\Needspace{5\baselineskip}\begin{result}[Normalized jumps in Harish--Chandra coordinates]\label{res:f03-305}
+For a descent pair $O$ of ranks $d<N$, set $t=N-d$, let $d_-$ be the number of negative source signs, and let $v$ be the infinite place of a complex embedding $\sigma:E\hookrightarrow\mathbb C$. Set $\varepsilon_\sigma=1$ if $\sigma$ is the CM-type representative at $v$, and $-1$ otherwise. Let $a_p$ be entry $p$ of the doubled Harish--Chandra parameter of the target weight $(\kappa_O,e_O)$ at $v$, for $0\le p<N$. Then
+\[J_O(\sigma)=\left\{\frac{t-1-\varepsilon_\sigma(a_p-2d_-+d)}2:0\le p<N\right\}_{\rm multiset}.\]
+All these divisions are exact.
+\end{result}
+\begin{proof}
+For a fixed infinite place $v$, abbreviate
+\[
+ m_p=e_O(v)+\sum_{p<h<N}\kappa_O(v,h),\qquad b_p=m_p+N-1-p.
+\]
+The weight convention of B1.8.23 gives $a_p=2m_p+N-1-2p$, so $2b_p=a_p+N-1$. The weight-jump convention used in Result~\ref{res:f01-445} is $N-1-b_p$ at the CM-type embedding, and $b_p$ at its conjugate. It is thus $(N-1-\varepsilon_\sigma a_p)/2$ at either embedding. The algebraic base-change infinity-type formula for a norm-one character of weight $e$ with parameters $(k',j')$ is $j'-k'+e$ on the CM type and $j'-e$ at its conjugate. Here the inverse source character has weight $-d_-$ and $(k',j')=(-d,0)$, so the two values are $d-d_-$ and $d_-$.
+
+Subtracting gives, respectively,
+\[
+ \frac{N-1-a_p}{2}-(d-d_-)=\frac{t-1-(a_p-2d_-+d)}{2},
+\]
+\[
+ \frac{N-1+a_p}{2}-d_-=\frac{t-1+(a_p-2d_-+d)}{2}.
+\]
+Both sides are integers: $a_p\equiv N-1\pmod 2$, and the translations are by integers. These two expressions are exactly the formula with $\varepsilon_\sigma$ in the statement. The same index $p$ is used before and after translation, so the equality holds for the entire multiset, including multiplicity.
+\end{proof}
+
+\Needspace{5\baselineskip}\begin{result}[Normalized jumps from the theta block rule]\label{res:f03-337}
+In the situation of the preceding result suppose $N$ is even and the doubled source parameter $l_v(c)$, $c\in I$, fits the descent pair $O$ in the sense of its parameter-fit conditions (the block rule with weights $d_-$ and $N/2+O_{\rm weight}(v)$, together with its numbering and column conditions). Then
+\[J_O(\sigma)=\{0,1,\ldots,t-1\}_{\rm multiset}\;\uplus\;\left\{\frac{t-1-\varepsilon_\sigma(l_v(c)-2O_{\rm weight}(v))}{2}:c\in I\right\}_{\rm multiset}.\]
+Here $\uplus$ denotes multiset addition; all the displayed halves are integers. Equivalently for $l_v(c)=2\lambda_v(c)$ and $\kappa'_v=-O_{\rm weight}(v)$ the second entries are $(t-1)/2-\varepsilon_\sigma(\lambda_v(c)+\kappa'_v)$.
+\end{result}
+\begin{proof}
+Fix $v$ and $\sigma$. Let $s_p=a_p-2d_-+d$. Under the block rule in the parameter-fit hypothesis each $s_p$ belongs to the union of the set of shifted source entries and the doubled consecutive block. Because $N$ is even, the shift of a source entry is
+\[
+ l_v(c)-2\big(N/2+O_{\rm weight}(v)\big)+N
+ =l_v(c)-2O_{\rm weight}(v).
+\]
+The other entries have the form $t-1-2b$, $0\le b<t$. Apply the affine function $s\mapsto(t-1-\varepsilon_\sigma s)/2$ of Result~\ref{res:f03-305}. A shifted source entry yields exactly the stated second term. A block entry yields $b$ if $\varepsilon_\sigma=1$ and $t-1-b$ if $\varepsilon_\sigma=-1$. Both belong to the first block. We have proved inclusion of the underlying sets in the direction from $J_O(\sigma)$ to the proposed right-hand multiset.
+
+This inclusion also holds as a multiset inequality. Indeed the integers $b_p$ in the preceding proof strictly decrease as $p$ increases, because
+\[
+ b_p-b_{p+1}=\kappa_O(v,p+1)+1>0 \qquad(0\le p<N-1).
+\]
+Both the change to the conjugate-embedding jumps and the subsequent normalization preserve distinctness. Thus the left side has every multiplicity at most one, and each of its members occurs on the right. The left has $N$ members counted with multiplicity; the right has $t+d=N$. The multiset inequality is therefore equality. This argument does not assume that the two blocks on the right are disjoint; that follows from the equality. For the source entries, the parameter-fit parity $l_v(c)\equiv d-1\pmod2$ and evenness of $N$ give $t-1\equiv d-1\pmod2$, hence the numerators of the halves are even. Finally inserting $l_v(c)=2\lambda_v(c)$ and $\kappa'_v=-O_{\rm weight}(v)$ proves the alternative expression.
+\end{proof}
+
+\Needspace{5\baselineskip}\begin{result}[Local translation from agreement on the full level support]\label{res:f03-379}
+Let $\pi$ be a representation on the standard target form space of weight $(\kappa_O,e_O)$ agreeing with the natural translation representation $\pi_{\rm tr}$ on every adelic element supported on $S_O\cup\overline{S_O}$. For every chosen or twist index $j$, at its split place $w=O_{\rm placeAt}(j)$ and for every $k\in GL_J(E_w)$,
+\[\pi(\ell_w(k))=\pi_{\rm tr}(\ell_w(k)).\]
+\end{result}
+\begin{proof}
+For the split local embedding $\ell_w(k)$ the component at $w$ is $k$, the component at $\bar w$ is prescribed by the unitary relation, and all other components are the identity. Since $w$ is one of the indexed chosen or twist places, $\{w,\bar w\}\subseteq S_O\cup\overline{S_O}$. The embedded element is therefore in the support subgroup on which the two representations agree. Apply that hypothesis to $\ell_w(k)$ itself. This proves equality of the operators on the whole target form space, without requiring $k$ to lie in the local integral group.
+\end{proof}
+
+\Needspace{5\baselineskip}\begin{result}[Product label from a nonzero tuple projector]\label{res:f03-399}
+Assume a lift setting $O,c,\vartheta$ and a representation $\pi$ on the given target form space agreeing with translation on the level-place support as in Result~\ref{res:f03-379}. Let $u$ belong to its $(K_O,\chi_O)$ character space. Suppose that the action of the tensor label idempotent $e_c$ under $\rho_\pi$ on $u$ is nonzero. For every chosen place $w_i$, the underlying form of $u$ has the product label with the degree-$d$ scaled polynomial $\widetilde c_i$, one complementary block carrying the trivial character, and size equal to the number of target coordinates outside the included source coordinates, i.e. $N-d$. The faithful character is the fixed one on the algebraic closure of $k_{w_i}$.
+\end{result}
+\begin{proof}
+Fix a chosen index $i$ and let $H_i=GL_I(k_{w_i})$. By Result~\ref{res:f03-379} the action at $w_i$ is the ordinary local translation. Result~\ref{res:f03-74} applies to $u$ in the level-character space: for the parabolic preserving the included source coordinates, the source block $g_i$ acts through the $i$-th factor of $\rho_\pi$, multiplied by $\psi_i^{-1}(\det g_i)$; the complementary block carries the trivial character.
+
+Embed the individual label elements $e_{c_h}$ in the group algebra of the product $H_O$. These embedded elements commute and their product is the tuple label element $e_c$. If $\rho_\pi(e_{c_i})u=0$, then
+\[
+ \rho_\pi(e_c)u=\Big(\prod_{h\ne i}\rho_\pi(e_{c_h})\Big)\rho_\pi(e_{c_i})u=0,
+\]
+contrary to the hypothesis. The inclusion of the level-character space into the space of functions is injective, so the corresponding single-factor projection is nonzero also in that space.
+
+Apply the assigned parahoric-to-product-label theorem used in Result~\ref{res:f02-674}, this time to the source block of rank $d$, its label $c_i$, the determinant twist $\psi_i^{-1}$ and the single complementary character $1$. The lift setting makes $c_i$ a label of degree $d$ and ensures that the inverse-scaled label $\widetilde c_i$ does not have $1$ as a root. The singleton family of complementary characters is injective and its name is exactly $1$; the faithful character is the stipulated one. These, the injective inclusion and the nonzero single-factor projection verify the supplier's hypotheses. Its conclusion is the product label with the polynomial $\widetilde c_i$ and trivial complementary character; the complementary coordinate count is $N-d$ because the source inclusion is injective. Apply this to each $i$. Only the nonvanishing implication is needed, not a converse or an eigenvalue-multiplicity assertion.
+\end{proof}
+
+\Needspace{5\baselineskip}\begin{result}[Twist-place parahoric type of a level vector]\label{res:f03-431}
+Let $\pi$ be a representation on the prescribed target form space agreeing with translation on the support of the level places. For every $u$ of $(K_O,\chi_O)$ level and character under $\pi$, and every twist index $i$, its underlying form has the twist parahoric type at $w=O_{\rm twistPlace}(i)$: block $0$ is empty, block $1$ is the complement of the included source coordinates, and block $2$ consists of those source coordinates. For every integral local matrix $k$ at $w$ whose reduction is parabolic for these blocks, the right translation is multiplication by
+\[O_{\rm tame}(w)^{-1}(\det(\bar k_{22})),\]
+where $\bar k_{22}$ is the induced invertible block on the included source coordinates (after identifying the corresponding coordinate sets).
+\end{result}
+\begin{proof}
+Fix the twist index $i$ and write $w=O_{\rm twistPlace}(i)$. In the stated three-block ordering, the first block is empty and the second block is the complement of the source. If $k$ is integral and $\bar k$ is parabolic for this ordering, its reduction preserves that complementary subspace. This is the twist-place parabolic condition of the residue-level subgroup (B1.8.3). Embed $k$ by the split-place map. The resulting adelic element is in $K_0$ and reduces to $\bar k$ at $w$ and to the identity at every other indexed place; this uses conjugation-apartness, so the component at the conjugate of $w$ does not affect another index. All chosen-place residues are identities and all other twist residues satisfy their parabolic condition. Consequently the embedded element belongs to $K_O$.
+
+By B1.8.7 its level-character value is the product of the inverse determinant-character factors at twist places. All except the factor at $w$ are one, so this value equals $\psi_w^{-1}(\det(\bar k|_{I,I}))$, where $\psi_w=O_{\rm tame}(w)$ and $I$ denotes the included source coordinates in their prescribed order. The character-space condition gives
+\[
+ \pi(\ell_w(k))u=\psi_w^{-1}(\det(\bar k|_{I,I}))\,u.
+\]
+By Result~\ref{res:f03-379}, the left side is the ordinary local translate. The bijection from the included coordinates to block $2$ changes both row and column numbering simultaneously, hence leaves this determinant unchanged. The parabolic condition ensures the induced block is invertible. The empty block has determinant one, and the complementary block contributes only its trivial character. This establishes the stated parahoric type and no condition on nonparabolic matrices.
+\end{proof}
+
+\Needspace{5\baselineskip}\begin{result}[Maximal off-place level fixes descent forms]\label{res:f03-472}
+Let $B$ be any base-level datum of the standard target form space of weight $(\kappa_O,e_O)$, with $B_{\rm places}=S_O$. Let $\pi_{\rm off}$ denote translation after retaining only the components outside $S_O\cup\overline{S_O}$. For every descent form $y\in F_O$, the smooth form $y^{\rm sm}$ is fixed by the maximal integral subgroup $K_0$ under $\pi_{\rm off}$:
+\[\pi_{\rm off}(k)y^{\rm sm}=y^{\rm sm}\qquad(k\in K_0).\]
+Equivalently it belongs to the trivial-character level space for the level defined by the empty family of places.
+\end{result}
+\begin{proof}
+Let $k\in K_0$ and put $h=C_{(S_O\cup\overline{S_O})^c}(k)$, meaning the element retaining only the off-place components. The complement of the conjugation-closed set is conjugation-stable, so this truncation defines a unitary adelic element. It is integral at every place and is the identity at every level place. Consequently it reduces to the identity in the whole descent residue group. In particular $h\in K_O$ and $\chi_O(h)=1$ because the level character factors through the residue family. The level property of $y$ gives $\pi_{\rm tr}(h)y^{\rm sm}=y^{\rm sm}$. By the given equality $B_{\rm places}=S_O$, the left side is exactly $\pi_{\rm off}(k)y^{\rm sm}$. This holds for each $k\in K_0$. The empty-family level is $K_0$ itself with trivial character, giving the equivalent membership.
+\end{proof}
+
+\Needspace{5\baselineskip}\begin{result}[Commutation with the finite type action]\label{res:f03-487}
+Let $\pi$ be any complex representation of the finite adelic unitary group on a complex vector space $W$, and $T\in\operatorname{End}_{\mathbb C}(W)$ commute with $\pi(k)$ for every $k\in K_0$. For every $v\in W(K_O,\chi_O)$ and $a\in\mathbb C[H_O]$, the vector $Tv$ also lies in $W(K_O,\chi_O)$ and
+\[\rho_\pi(a)(Tv)=T\bigl(\rho_\pi(a)v\bigr)\]
+as vectors in $W$ (using the induced group-algebra action on the character space).
+\end{result}
+\begin{proof}
+Put $V=W(K_O,\chi_O)$. If $v\in V$ and $k\in K_O$, then $k\in K_0$ and
+\[
+ \pi(k)Tv=T\pi(k)v=T(\chi_O(k)v)=\chi_O(k)Tv.
+\]
+Thus $T(V)\subseteq V$. By Result~\ref{res:f03-122}, with $\alpha(g)$ as in Result~\ref{res:f03-165},
+\begin{align*}
+ \rho_\pi(a)(Tv)&=\sum_g a_g\alpha(g)\pi(\ell(g))Tv\\
+ &=\sum_g a_g\alpha(g)T\pi(\ell(g))v
+ =T(\rho_\pi(a)v).
+\end{align*}
+In these finite sums every chosen lift belongs to $K_0$, so commutation holds for each term. Complex linearity of $T$ justifies moving both scalar factors and the sum past it. The equality is on $V$ and therefore also after inclusion in $W$. It holds for all group-algebra elements, whether or not they are central or idempotent.
+\end{proof}
+
+\Needspace{8\baselineskip}\subsection{Forms of type and construction of the base level}
+The fixed space of the tuple projector, inside the truncated character space, is the base-level vector space. Commutation with the other local actions makes it stable. A nonzero eigensystem witness in this space then allows the assigned attachment results to be applied to the same representation throughout.
+
+A form of type $(c,S)$ means a nonzero Hecke eigenform with polynomials $H$ that belongs to the descent-level character space for translation truncated to $S_O\cup\overline{S_O}$, is fixed there by the tensor label idempotent, and is spherical at each place $w$ such that both $w,\bar w$ avoid $S\cup S_O$. This is a predicate on the given form and system, not a claim of existence. The following construction gives a base datum for the subsequent patching arguments, preserving the same weight and prescribed local types.
+
+\Needspace{5\baselineskip}\begin{result}[Normalized representation attached to a form of type]\label{res:f03-542}
+Assume $O,c,\vartheta$ is a lift setting, $Q=\vartheta.Q$ is auxiliary for the bad places $S_{\rm bad}$ dividing $\ell M D.N$, and $S$ is any set of finite places disjoint from $S_{\rm bad}$. Suppose $f$ is a form of type $(c,S)$ in the sense just defined, with Hecke polynomials $H$, and $R$ is attached to $H$. The target rank is nonzero. Then the normalized representation $U=\eta_O R$ is a representation of type with duality parameter $t=N-d$, jumps $J_O$, chosen-place polynomials $\widetilde c_i(X)(X-1)^t$, and level $Q^{\rm conj}\cup S^{\rm conj}$, where conjugation closure includes both the set and its conjugate.
+\end{result}
+\begin{proof}
+Let $\pi(k)=\pi_{\rm tr}(C_{S_O}(k))$. By Result~\ref{res:f03-134} this agrees with translation on all elements supported on $S_O\cup\overline{S_O}$. The form-of-type predicate places $f$ in the corresponding $(K_O,\chi_O)$ character space and says $\rho_\pi(e_c)f=f$. The vector $f$ is nonzero by the eigenform clause; hence its tuple projection is nonzero. Result~\ref{res:f03-399} gives the scaled label $\widetilde c_i$ and one trivial complementary block of size $N-d$ at every chosen place.
+
+Put $L=Q^{\rm conj}\cup S^{\rm conj}$. For a place $v\notin L\setminus(S_\ell\cup S_M)$ outside the chosen-place conjugation closure, apply Result~\ref{res:f03-224} with the family $U:S\to\{\text{finite places}\}$ given by inclusion. It avoids the bad set by hypothesis and $Q$ is auxiliary. Both $v$ and $\bar v$ therefore avoid $S\cup S_O$. The spherical clause of the type-of-form predicate applies at $v$. We have checked the spherical condition of Result~\ref{res:f03-269} with level $L$ and all its chosen-place label conditions. The given eigenform and attachment supply its remaining hypotheses. That result now gives $\eta_OR$ of type with parameter $N-d$, jumps $J_O$, the specified polynomials, and level $L$. The argument works for arbitrary $S$ because the place-exclusion result did not require a finite index set.
+\end{proof}
+
+\Needspace{5\baselineskip}\begin{result}[Construction of the base-level datum]\label{res:f03-589}
+Assume a lift setting $O,c,\vartheta$, with nonempty target coordinate set, and $Q=\vartheta.Q$ auxiliary for $S_{\rm bad}$. Let $h_*$ denote the fixed common multiple of bounded-rank stabilizer orders. There exist a jump family $J$ and a base-level datum $B$ on the standard target form space $F$ of weight $(\kappa_O,e_O)$, with denominator parameter $h_*$, having all the following properties.
+\begin{enumerate}
+\item For every descent form $y$ in the image of the type projection $P_c$, the smooth form $y^{\rm sm}$ belongs to $B$'s forms of empty extra level.
+\item For every descent form $y$ whose smooth form is $\ell$-integral, $h_*(P_c y)^{\rm sm}$ is $\ell$-integral.
+\item For every finite index set $K$ and family $U:K\to\{\text{finite places of }E\}$ avoiding $S_{\rm bad}$, and every eigensystem $x$ of $B$ at extra level $U$, write $R_x=\eta_O x_{\rm gal}$ for the normalized chosen attached representation. It has type parameter $t=N-d$, jumps $J$, chosen-place polynomials $\widetilde c_i(X)(X-1)^t$, and level $Q^{\rm conj}\cup(\operatorname{im}U)^{\rm conj}$. For every inertia element $g$ above $Q^{\rm conj}$,
+\[(R_x(g)-\vartheta^{-1}_{\rm av}(g)I)(R_x(g)-I)=0.\]
+\end{enumerate}
+Here $B$ consists of a finite set of places, a subspace of $F$ stable under operators commuting with the truncated maximal-level action, an open subgroup acting on this subspace through a character under that truncated action, and the common stabilizer-order divisibility. Its forms of extra level $U$ are the intersection of its form subspace with the invariant space for the principal residue-kernel level at $U$, acting through truncation off the places of $B$ and their conjugates. Eigensystems mean the isotypic subspaces containing a nonzero vector of that intersection.
+\end{result}
+\begin{proof}
+Write $\pi=\pi_{\rm tr}\circ C_{S_O}$, let $V=F(K_O,\chi_O)$ for this representation, and let $\rho=\rho_\pi(e_c)$ on $V$. Let $j:V\hookrightarrow F$ be the inclusion. Define
+\[
+ J=J_O,\qquad Y=j(\ker(\rho-1)),\qquad B_{\rm places}=S_O,\qquad B_{\rm forms}=Y.
+\]
+We check the base-level fields before using this datum. The set of indexed level places is finite and $Y$ is a complex subspace, being the image of a linear kernel. Let an endomorphism $T$ of $F$ commute with $\pi(k)$ for each $k\in K_0$. Result~\ref{res:f03-487} gives $T(V)\subseteq V$ and $\rho(Tu)=T\rho(u)$ for each $u\in V$ (identifying $V$ with its image). Thus if $\rho(u)=u$, then $\rho(Tu)=Tu$. This proves the required operator stability of $Y$.
+
+The group $K_O$ is open, being the preimage of a subgroup of a finite discrete residue group under the continuous reduction map on the open integral subgroup $K_0$. Equivalently it contains the intersection of the finitely many open principal residue kernels. On $Y\subseteq V$, its action under $\pi$ is the character $\chi_O$ by the definition of $V$. Finally D4, Result 6.22, gives the rank bound $N\le 2n_m$ for the lift setting. At the maximal integral subgroup $K_0$, the common stabilizer-divisibility theorem B1.7.28 gives for every adelic $g$ a finite stabilizer with order dividing $h_*$. This is precisely the denominator field required by the base-level definition. Thus the above data define $B$ with the prescribed denominator parameter, regardless of whether $Y$ contains any nonzero form.
+
+For clause (1), take $y=P_c z$ with $z\in F_O$. Result~\ref{res:f03-145} regards $y^{\rm sm}$ as a vector $u\in V$. The sum for $j(\rho u)$ from Result~\ref{res:f03-122}, using the representation $\pi$, has term $\pi_{\rm tr}(C_{S_O}(\ell(g)))$ with exactly the same coefficient as Result~\ref{res:f03-165}. Hence
+\[
+ j(\rho u)=(P_c y)^{\rm sm}=y^{\rm sm}=j(u).
+\]
+Here idempotence of $P_c$ for the given lift setting is D4, Result 6.25. By injectivity of $j$, $\rho u=u$ and $y^{\rm sm}\in Y$. Result~\ref{res:f03-472} gives invariance under the empty off-place level. The intersection defining the forms of $B$ at empty extra level contains $y^{\rm sm}$, as required. Clause (2) is exactly Result~\ref{res:f03-185}.
+
+For clause (3), fix a finite family $U$ avoiding the bad places and an eigensystem $x$ at that extra level. By its definition there is a nonzero vector $f$ of its isotypic space in $Y$ satisfying the extra-level invariance. By membership in $Y$ it is the image of $u\in V$ with $\rho u=u$. The eigensystem-to-eigenform and attachment suppliers on the standard definite space give the eigenform property for $f$ with the polynomials of $x$ and the attachment of the chosen $x_{\rm gal}$ to these polynomials. These inputs are applied to the nonzero witness; no eigenform is obtained from a zero intersection.
+
+To check the spherical clause, let $w,\bar w$ avoid $\operatorname{im}U\cup S_O$. Each local integral element supported at $\{w,\bar w\}$ is in the principal residue-kernel subgroup at $U$, since its residues at those indexed places are the identity. Its truncation to the complement of the level support is the element itself. The extra-level invariance of $f$ therefore gives invariance under its ordinary translation. This is spherical invariance at $w$ (with the local integral subgroup, also at nonsplit places). Since $f$ is an eigenform, belongs to the truncated character space, and is fixed by the tuple projector, it is a form of type $(c,\operatorname{im}U)$.
+
+Now apply Result~\ref{res:f03-542} to this form and its given attachment. It yields exactly the type of $R_x=\eta_O x_{\rm gal}$ with jumps $J_O=J$, stated polynomials, parameter $N-d$ and level $Q^{\rm conj}\cup(\operatorname{im}U)^{\rm conj}$. Also $\pi$ agrees with translation on the support by Result~\ref{res:f03-134}; thus Result~\ref{res:f03-431} gives the twist parahoric type of the same $u$. Result~\ref{res:f02-746} applies with the same $f$ and the same chosen attachment to give
+\[
+ (R_x(g)-\vartheta^{-1}_{\rm av}(g)I)(R_x(g)-I)=0
+ \quad(g\text{ in inertia above }Q^{\rm conj}).
+\]
+The type and quadratic conclusions therefore hold for a single normalized representation for each given $x$. Neither distinctness of the extra-level indices nor disjointness of their image from $Q$ is required. The construction of the base datum and the three clauses are proved at the registered scope, retaining the external attachment and local compatibility inputs.
+\end{proof}
+
+
+\Needspace{12\baselineskip}\section{Main summands from Hecke eigensystems}
+\Needspace{8\baselineskip}\subsection{Numerical conditions on the jumps}
+The row-index formula splits the jumps into a large separated block and a narrow block. The small-window count is exact, rather than an estimate for the number of distinct values. Pairing conjugate embeddings reverses the sign and controls the total negative count.
+
+Return to the admissible scales $r,m,k=r+1-m$, $t=5r$, $h=r^8$, $\Delta=2h$. For $v$ an infinite place, put $w_j(v)=\kappa(v)+j\Delta+h$ and define $\lambda_q(v)=\lfloor k/2\rfloor-1-q$ when $q+1<k$, and $h-w_{q+2-k}(v)$ otherwise. In the second branch the displayed index is nonnegative. The signs of embeddings are the CM-type signs from the previous section. The following indexed multiset counts retain all multiplicities and distinguish high jumps near the negative signed lift weight from low jumps in a bounded window. The main-summand weight conditions are those in D4: a rank in $[1,r]$, string length at most $t$, a single index $j\le m$ with the low-or-high condition at all embeddings, the small-count bound multiplied by $k$, and the bound on negative jumps over conjugate pairs.
+
+\Needspace{5\baselineskip}\begin{result}[Conjugation reverses the CM sign]\label{res:f04-63}
+For each complex embedding $\sigma:E\hookrightarrow\mathbb C$ of the CM field,
+\[\varepsilon_{\bar\sigma}=-\varepsilon_\sigma.\]
+\end{result}
+\begin{proof}
+At a complex infinite place of a CM field there are exactly two distinct embeddings, related by complex conjugation. The CM type selects exactly one of them. Thus, if $\sigma$ is the selected embedding, its sign is $1$ and the sign of $\bar\sigma$ is $-1$. If $\sigma$ is not selected, then $\bar\sigma$ is selected and the signs are $-1$ and $1$, respectively. In either case $[\bar\sigma]=[\sigma]$ and $\varepsilon_{\bar\sigma}=-\varepsilon_\sigma$.
+\end{proof}
+
+\Needspace{5\baselineskip}\begin{result}[High jumps of the descent pair]\label{res:f04-73}
+Let $j\ge0$, $\sigma:E\hookrightarrow\mathbb C$, and $q\ge0$ with $q+1<k$. Write $v=[\sigma]$ for its infinite place. If $u=\lfloor t/2\rfloor-\varepsilon_\sigma(\lambda_q(v)+w_j(v))$, then
+\[|\varepsilon_\sigma u+w_j(v)|\le t.\]
+\end{result}
+\begin{proof}
+Put $\epsilon=\varepsilon_\sigma$ and $s=\lfloor t/2\rfloor$. The first branch of the parameter formula in A4 gives $\lambda_q=\lfloor k/2\rfloor-1-q$. The hypothesis $q+1<k$ implies $k\ge2$ and $0\le q\le k-2$. Hence
+\[
+ -k/2\le\lfloor k/2\rfloor-1-q\le k/2,
+ \qquad |\lambda_q|\le k/2.
+\]
+Using $\epsilon^2=1$, the lift weight cancels exactly:
+\[
+ \epsilon u+w_j=\epsilon s-\lambda_q.
+\]
+By $k\le r\le t$ from the admissible ranks, the triangle inequality yields $|\epsilon u+w_j|\le s+k/2\le t$. The index $j$ is arbitrary; the proof does not use the lift-index bounds needed in the next result.
+\end{proof}
+
+\Needspace{5\baselineskip}\begin{result}[Low-jump window for the descent pair]\label{res:f04-91}
+Assume $1\le j\le m$, $k\le q+1$, and $q<r$. At any complex embedding $\sigma$ over $v$ let $u=\lfloor t/2\rfloor-\varepsilon_\sigma(\lambda_q(v)+w_j(v))$. Then
+\[\Delta\le4|u|,\qquad |u|\le 2m\Delta.\]
+\end{result}
+\begin{proof}
+Write $\epsilon=\varepsilon_\sigma$, $s=\lfloor t/2\rfloor$ and $i=q+2-k$. The exact relation $r+1=k+m$ and $k\le q+1\le r$ imply $1\le i\le m$. In particular the subtraction in the second branch of the parameter formula does not truncate. The A4 weight and parameter identities give
+\[
+ \lambda_q+w_j=h-w_i+w_j=h+(j-i)\Delta
+              =\left(j-i+\tfrac12\right)\Delta.
+\]
+Since $i,j$ belong to the same interval of $m$ consecutive integers, the half-integer has absolute value between $1/2$ and $m-1/2$. The admissible half-gap bound $k+t+1\le h$ gives $s\le h/2=\Delta/4$. Therefore
+\begin{align*}
+ |u|&=|s-\epsilon(\lambda_q+w_j)|\ge \Delta/2-s\ge \Delta/4,\\
+ |u|&\le s+|\lambda_q+w_j|\le \Delta/4+(m-1/2)\Delta
+       \le 2m\Delta.
+\end{align*}
+This proves the two integer inequalities at both embeddings, including the boundary index $q=k-1$.
+\end{proof}
+
+\Needspace{5\baselineskip}\begin{result}[Exact count of bounded descent-pair jumps]\label{res:f04-123}
+For $1\le j\le m$, let $B$ be a nonnegative integer with $2m\Delta\le B$ and $B+t<w_j(v)$. At the embedding $\sigma$ over $v$, form the multiset $J_{j,\sigma}=(\lfloor t/2\rfloor-\varepsilon_\sigma(\lambda_q(v)+w_j(v)))_{0\le q<r}$. Then exactly $m$ members, with multiplicities, satisfy $|u|\le B$.
+\end{result}
+\begin{proof}
+Write $u_q=\lfloor t/2\rfloor-\varepsilon_\sigma(\lambda_q+w_j)$. For $q+1<k$, Result~\ref{res:f04-73} implies
+\[
+ w_j\le |\varepsilon_\sigma u_q+w_j|+|u_q|\le t+|u_q|.
+\]
+Since $B+t<w_j$, such an index cannot contribute to the count. For $k\le q+1$ and $q<r$, Result~\ref{res:f04-91} implies $|u_q|\le2m\Delta\le B$. The counting predicate is therefore equivalent, on $0\le q<r$, to $k-1\le q$. Positivity of $k$ and $r+1=k+m$ give
+\[
+ \sum_{q=0}^{r-1}{\boldsymbol 1}_{\{|u_q|\le B\}}
+ =r-(k-1)=m.
+\]
+The indicator is summed over the indexing multiset, so the equality counts repeated values with their multiplicities.
+\end{proof}
+
+\Needspace{5\baselineskip}\begin{result}[Admissible main-summand weights of the descent pair]\label{res:f04-149}
+For every $1\le j\le m$, the indexed multiset family $J_{j,\sigma}$ of the preceding result satisfies the main-summand weight conditions with rank $r$ and string length $t=5r$. That is, $1\le r\le D.r$ and the string length is at most $D.t$ (here equalities at the upper ends hold); the same index $j\le m$ serves every embedding, and every jump is either low, with $\Delta\le4|u|$ and $|u|\le2m\Delta$, or high, with $|\varepsilon_\sigma u+w_j(v)|\le t$. At each embedding at most $rm/k$ jumps counted with multiplicity have $|u|\le2h^2$, in the exact form
+\[k\,\#\{u\in J_{j,\sigma}:|u|\le2h^2\}\le rm.\]
+The total number of strictly negative jumps at $\sigma$ and $\bar\sigma$ is at most $r$.
+\end{result}
+\begin{proof}
+The two rank bounds are immediate from $r\ge1$ and the chosen string length $t=5r$. Fix the stated index $j$ once for every embedding. For every index $q$ the two complementary cases of Results~\ref{res:f04-73} and \ref{res:f04-91} verify the low-or-high alternative.
+
+For the small-jump bound use $B=2h^2$. The A4 scale inequalities, with $Y=\log x\ge100$, give $m\le 2e^{Y/2}$, $h\ge e^{40Y}$ and $h\le e^{40Y+25}$. In particular
+\[
+ 2m\le 4e^{Y/2}\le e^{40Y}\le h,
+ \qquad 2m\Delta=4mh\le2h^2.
+\]
+Also $t=5r\le15e^{5Y}$. Since $Y\ge100$, we have $15e^{5Y}\le e^{80Y+50}$ and $3\le e^3$, so
+\[
+ B+t\le 2e^{80Y+50}+15e^{5Y}
+     \le e^{80Y+53}<e^{999Y}.
+\]
+The strict last inequality follows from $919Y>53$. The exact weight interval and separation in A4 give $e^{999Y}\le\kappa(v)\le w_j(v)$. Consequently the hypotheses of Result~\ref{res:f04-123} hold, giving exactly $m$ small jumps at each embedding, and $km\le rm$.
+
+Finally Result~\ref{res:f04-63} gives the same infinite place and opposite sign at $\bar\sigma$. For each row index $q$ the sum of the jumps at $\sigma$ and $\bar\sigma$ is $2\lfloor t/2\rfloor\ge0$. At most one of the two jumps is strictly negative. Summing these $r$ pairwise indicator inequalities proves the last weight condition with multiplicities. All five conditions have now been verified for the specified family; no existence of an attached representation is needed for them.
+\end{proof}
+
+\Needspace{5\baselineskip}\begin{result}[High jump of a rank-one main pair]\label{res:f04-179}
+Let $p$ be a main pair for $j$, with integer $z=p.z$, negative character weight $c_p(v)$ and $m<z\le r$, $c_p(v)\le w_j(v)$ and $w_j(v)+r\le c_p(v)+t$ at each infinite place. If $u=z-1-\varepsilon_\sigma c_p(v)$, then
+\[|\varepsilon_\sigma u+w_j(v)|\le t.\]
+\end{result}
+\begin{proof}
+The two given bounds on $c_p$ imply
+\[
+ 0\le w_j-c_p\le t-r.
+\]
+With $\epsilon=\varepsilon_\sigma$, the identity $\epsilon^2=1$ gives $\epsilon u+w_j=w_j-c_p+\epsilon(z-1)$. Since $1\le z\le r$,
+\[
+ |\epsilon u+w_j|\le(w_j-c_p)+(z-1)
+ \le(t-r)+(r-1)=t-1\le t.
+\]
+The inequality uses only the stated main-pair fields, and is valid separately at each embedding.
+\end{proof}
+
+\Needspace{5\baselineskip}\begin{result}[Admissible main-summand weights of a rank-one main pair]\label{res:f04-202}
+Let $p$ be a main pair for $j$. At each complex embedding $\sigma$ over $v$, take the single jump $u_\sigma=z-1-\varepsilon_\sigma c_p(v)$. The multiset family $(\{u_\sigma\})_\sigma$ satisfies the main-summand weight conditions with rank $1$ and string length $2z-1$.
+\end{result}
+\begin{proof}
+The main-pair conditions give $1\le j\le m<z\le r$. Hence $1\le r$ and $0\le2z-1\le2r-1\le t$. At every embedding the same $j$ satisfies the high-jump alternative by Result~\ref{res:f04-179}. The scale comparison established in the proof of Result~\ref{res:f04-149} is independent of the chosen family: $2h^2+t<w_j(v)$. Thus
+\[
+ |u_\sigma|\ge w_j(v)-t>2h^2.
+\]
+There are no small jumps, and the required weighted count is $0\le m$. At conjugate embeddings Result~\ref{res:f04-63} gives $u_\sigma+u_{\bar\sigma}=2(z-1)\ge0$, so the negative-jump count of the pair is at most one. These are precisely the five weight conditions in rank one and string length $2z-1$. The argument is conditional on the given main pair.
+\end{proof}
+\Needspace{8\baselineskip}\subsection{Hecke polynomials and the rank normalization}
+The polynomial of a lifted form contains a known factor from the rank difference. Multiplying monic polynomials adds their negative next-to-leading coefficients, hence adds traces. For instance, the next-to-leading coefficient of $(X-a)(X-b)$ is $-(a+b)$; the same identity holds for arbitrary positive degrees. The even-rank normalization is needed to identify the known powers of the cyclotomic character.
+
+The geometric Frobenius convention is important here: the inverse of a geometric Frobenius is the arithmetic Frobenius, and $\chi_\ell(g)^{-1}=q_w$ away from $\ell$. We use the algebraic Hecke character of a norm-one character and its avatar with the same conventions as above. For any descent pair, $d,N$ now denote its source and target ranks and $t_0=N-d$ its string length, not necessarily the full data string length $t=5r$. The space character of a norm-one character $\mu$ in rank $h$ is its base change times $\upsilon^{-h}$, where $\upsilon$ is the splitting character; the base change of its norm-one restriction is $\upsilon^2$. In even rank, the rank twist by $\upsilon^{\lfloor N/2\rfloor}$ therefore cancels the splitting factor exactly. We first compare the linear coefficients of the Hecke identity; then attachment and continuity convert this computation into the main-summand trace condition.
+
+\Needspace{5\baselineskip}\begin{result}[Linear coefficient of a lifted Hecke polynomial]\label{res:f04-246}
+Let $d,N$ be positive ranks, $w$ a finite place with norm $q$, and $s,z:\mathbb N\to\mathbb C$ two sequences. Write
+\[P_{h,w}(z;X)=\sum_{i=0}^{h}(-X)^i q^{\binom{i}{2}}z_i,\qquad A_t(X)=\prod_{i=0}^{t-1}(1-q^iX).\]
+Let $t\ge0$ be an integer, and $\alpha,\beta\in\mathbb C$. If, for every $X\in\mathbb C$,
+\[P_{N,w}(s;X)=A_t(\alpha X)P_{d,w}(z;\beta X),\]
+then $s_1=\beta z_1+\alpha z_0\sum_{i<t}q^i$.
+\end{result}
+\begin{proof}
+Take the coefficient of $X$ in the assumed polynomial identity. Since $N,d>0$, the terms of degree one occur in both evaluation sums and their $q$-exponent is $\binom12=0$. The two factors on the right have constant and linear coefficients
+\[
+ [X^0]A_t(\alpha X)=1,\qquad [X]A_t(\alpha X)=-\alpha\sum_{i<t}q^i,
+\]
+\[
+ [X^0]P_{d,w}(z;\beta X)=z_0,\qquad [X]P_{d,w}(z;\beta X)=-\beta z_1.
+\]
+The linear coefficient of a product is the sum of the two constant-linear products, so
+\[
+ -s_1=-\beta z_1-\alpha z_0\sum_{i<t}q^i.
+\]
+Negating proves the formula. The empty product and empty sum for $t=0$ give the same identity, and no nonzero assumption on $\alpha,\beta,z_0$ is necessary.
+\end{proof}
+
+\Needspace{5\baselineskip}\begin{result}[Twist of a type to a main-summand-like representation]\label{res:f04-268}
+Let $O$ have source rank $d$, target rank $N$, difference $t_0=N-d$, norm-one character $\mu_O$ of weight $w_O(v)$, and admissible labels $c_i$ for the trivial twist. Fix the coefficient-field isomorphism. Let $R$ be a rank-$d$ representation of type with duality parameter $d$, jumps $J$, labels $c_i$ and empty additional level. Suppose $a\in\mathbb Z$ satisfies $d-t_0=2a$. Set
+\[J'_\sigma=\{u-(a-\varepsilon_\sigma w_O(v)):u\in J_\sigma\},\]
+with multiplicity, where $v$ is the infinite place of $\sigma$. Assume $J'$ satisfies the main-summand weight conditions for rank $d$ and string length $t_0$. Let $\theta$ be the algebraic Hecke character
+\[\theta(x)=\mu_O(x/\bar x)^{-1}|x|^a.\]
+Then $T=\theta_{\rm av}R$ is main-summand-like, with parameter $t_0$ and jumps $J'$.
+\end{result}
+\begin{proof}
+Use the trivial-twist lift setting. It gives positive odd $d,t_0$, and a fixed index $j$ for which the tame part of $\mu_O$ is $\omega^j$, trivial away from the chosen places. The inverse character therefore has tame part trivial there as well.
+
+Apply Result~\ref{res:f01-562} to $R$ with old parameter $k=d$, new parameter $b=t_0$, the inverse norm-one character $\mu_O^{-1}$, and $(k',j')=(0,a)$. Its algebraic Hecke character is exactly the $\theta$ of the statement. The required exponent identity holds in integers:
+\[
+ (t_0-1)_++2a=t_0-1+d-t_0=d-1=(d-1)_+.
+\]
+The infinity-type formula for the inverse character with weight $-w_O$ gives $a-w_O(v)$ on the CM type and $a+w_O(v)$ at the conjugate. Thus the shifted family in the twist result is precisely $J'_\sigma$. The inverse tame character scales each root by the unit naming that inverse component, giving the polynomials $\widetilde c_i$ of the lift setting. Level remains empty. The resulting type has parameter $t_0$, the prescribed shifted jumps, and these scaled labels.
+
+Now use Result~\ref{res:f02-548} for this same lift setting with $n=d$, $k=t_0$ and $J=J'$. All its hypotheses are the type just obtained and the weight condition assumed in the statement. It gives the main-summand-like condition, including the integral lattice and scalar conditions, for $T=\theta_{\rm av}R$. No attachment or universal trace assertion has been inferred at this stage.
+\end{proof}
+
+\Needspace{5\baselineskip}\begin{result}[First Hecke coefficient of a nonzero lifted form]\label{res:f04-301}
+Let $V$ be a descent pair of source rank $d>0$ and target rank $N>d$, with $t_0=N-d$. Suppose a nonzero descent form $y$ lifts a family $b(w,i)$ of eigenvalues in the sense of the prescribed lifted Hecke-polynomial identity. Let $w$ be split, outside the conjugation closure of the places of $V$, and let $H$ be its Hecke polynomial there. Put $q=|k_w|$, $\nu=\chi_W(\varpi_w)q^{d/2}$, and $\nu'=\chi_V(\varpi_w)q^{N/2}$, where $\chi_W,\chi_V$ are the space characters in the indicated ranks, with the positive square root of $q$ in these expressions. Then
+\[-[X^{N-1}]H(X)=\frac{q^{t_0}\nu}{\nu'}b(w,1)+\nu\sum_{i<t_0}q^i.\]
+\end{result}
+\begin{proof}
+At the stated split off-level place, the Hecke-polynomial condition means $y$ is spherical and has indexed eigenvalues $s_i$, with
+\[
+ H(X)=\sum_{i=0}^N(-1)^i q^{\binom i2}s_iX^{N-i}.
+\]
+The zeroth Hecke operator is the identity on the spherical space, so its eigenvalue is $s_0=1$ since $y\ne0$. The polynomial-evaluation operator acts on $y$ through the scalar $P_{N,w}(s;X)$. The prescribed lift identity gives its action instead as multiplication by
+\[
+ A_{t_0}(\nu X)P_{d,w}\left(b(w,\cdot);q^{t_0}\nu X/\nu'\right).
+\]
+Both character values in $\nu,\nu'$ are nonzero, and $q>1$. For each $X$ cancel the same nonzero vector $y$ to get equality of these scalars. Evaluation at $X=0$ gives $b(w,0)=1$. By Result~\ref{res:f04-246},
+\[
+ s_1=\frac{q^{t_0}\nu}{\nu'}b(w,1)+\nu\sum_{i<t_0}q^i.
+\]
+Since $N>0$, the only summand of $H$ of degree $N-1$ is the one with $i=1$, and its coefficient is $-s_1$. Substitution proves the desired identity. In particular the normalization of $b(w,0)$ is a consequence, not an extra hypothesis.
+\end{proof}
+
+\Needspace{5\baselineskip}\begin{result}[Normalized trace coefficient at most geometric Frobenii]\label{res:f04-340}
+Fix the $\ell$-adic identification $\iota$. Let $O,c$ be a lift setting for the trivial twist, with ranks $d,N$, difference $t_0=N-d$, and $d-t_0=2a$ for $a\in\mathbb Z$. Let $\vartheta$ be a tame character and $V$ a descent pair of the same ranks with $\mu_V=\mu_O\vartheta$. Suppose $y$ is an eigenform of $V$ with Hecke polynomials $H(w)$, and it lifts the system $b(w,i)$ in the prescribed Hecke-polynomial sense. Let $\theta_0$ be the algebraic character $\vartheta(x/\bar x)^{-1}$ and $\theta$ the character $\mu_O(x/\bar x)^{-1}|x|^a$. Write $\eta_V$ for the normalizing avatar of $V$. Then along most geometric Frobenius data $x=(w,A,g)$ one has
+\begin{align*}
+-\eta_V(g)\,\iota([X^{N-1}]H(w))
+ &= (\theta_0)_{\rm av}(g)\,\theta_{\rm av}(g)\,\iota(b(w,1))\\
+ &\quad+\sum_{e<t_0}\chi_\ell(g)^{-e}.
+\end{align*}
+\end{result}
+\begin{proof}
+The lift setting makes $d$ and $t_0$ positive odd, so $N=d+t_0$ is even. Restrict the filter of most geometric Frobenius data to those whose places have prime norm and the given eigenform polynomial, avoid the finite level of $V$ and its conjugation closure, and are away from $\ell$. This is an eventual restriction by the definition of the filter, the eigenform condition, and the finiteness of the omitted sets. Intersect also the two eventual Frobenius evaluation conditions for the algebraic characters $\theta_0$ and $\theta$. Thus all these hypotheses hold together on an eventual set; in particular the place is split by the eigenform condition. Write $q=|k_w|$ there.
+
+Recall the even-rank cancellation in the space character formula: if $\upsilon$ is the splitting character, the base change of its norm-one restriction is $\upsilon^2$. The factor from the rank twist is $\upsilon^{2\lfloor N/2\rfloor}$, and the space-character factor is $\upsilon^{-N}$. Their product is $1$, since $N$ is even. Therefore $\chi_V=\mu_V^{\rm bc}$, where $\mu^{\rm bc}(x)=\mu(x/\bar x)$. Put $\nu,\nu'$ as in Result~\ref{res:f04-301}. From $t_0-N/2=(t_0-d)/2=-a$, we obtain
+\begin{align*}
+ \frac{q^{t_0}}{\nu'}
+ &=\mu_V^{\rm bc}(\varpi_w)^{-1}q^{-a}\\
+ &=\vartheta^{\rm bc}(\varpi_w)^{-1}
+   \mu_O^{\rm bc}(\varpi_w)^{-1}|\varpi_w|^a\\
+ &=\theta_0(\varpi_w)\theta(\varpi_w),
+\end{align*}
+using $|\varpi_w|=q^{-1}$. Apply Result~\ref{res:f04-301} to the nonzero eigenform and divide by the nonzero $\nu$. This gives
+\[
+ -\nu^{-1}[X^{N-1}]H(w)=
+ \theta_0(\varpi_w)\theta(\varpi_w)b(w,1)+\sum_{e<t_0}q^e.
+\]
+Transport by the field isomorphism $\iota$. The geometric Frobenius evaluations of the avatars give $\theta_{\rm av}(g)=\iota(\theta(\varpi_w))$ and the corresponding identity for $\theta_0$. The normalizing-avatar formula in D4 gives $\eta_V(g)=\iota(\nu^{-1})$ for the actual source character of $V$. Its cyclotomic evaluation gives $\chi_\ell(g)^{-1}=q$. Substituting these identities establishes the equality on the eventual set, with precisely the inverse-cyclotomic powers in the string. This is an eventual coefficient identity and does not alone assert convergence at an arbitrary Galois element.
+\end{proof}
+\Needspace{8\baselineskip}\subsection{Existence and trace comparison for all lifts}
+The final construction starts with the original nonzero good vector. A nonzero action of at least one good tuple projector verifies the required labels without replacing that vector by a new eigenform. First construct the representation from the source eigensystem and its shift; only then vary the twist and the lifted form. The trace identity is extended from geometric Frobenii using the proper refined filter.
+
+
+\Needspace{5\baselineskip}\begin{result}[A single main summand serving all tame twists]\label{res:f04-391}
+Let $O,c$ be a lift setting for the trivial twist with source rank $d$, target rank $N$ and difference $t_0=N-d$. Fix $\iota$ and a Hecke system $b(w,i)$. Suppose $R$ has rank $d$ and type parameter $d$, jumps $J$, labels $c_i$, and empty extra level. For every $g\in G_E$, suppose (with $w_x$ the place of the datum $x$)
+\[\lim_{x\to g\ \mathrm{along\ most\ Frobenii}}\iota(b(w_x,1))=\operatorname{tr}R(g).\]
+Assume that the jumps obtained from $J_\sigma$ by subtracting $(d-t_0)/2-\varepsilon_\sigma w_O(v)$ satisfy the main-summand weight conditions for $(d,t_0)$. The subtraction and division are in $\mathbb Z$. Then there exists a rank-$d$ representation $T$ which is main-summand-like for some jumps and parameter $t_0$ and serves the system $b$ for all tame twists: for every tame $\vartheta$, descent pair $V$ of the same ranks with $\mu_V=\mu_O\vartheta$, eigenform $y$ of $V$ lifting $b$ and representation $S$ attached to its Hecke polynomials, one has, for every $g\in G_E$,
+\[\operatorname{tr}(\eta_V(g)S(g))=\vartheta^{-1}_{\rm av}(g)\operatorname{tr}T(g)+\sum_{e<t_0}\chi_\ell(g)^{-e}.\]
+\end{result}
+\begin{proof}
+Let $a=(d-t_0)/2\in\mathbb Z$; integrality follows from the oddness of the two ranks. Define $\theta$ from $O$ and $a$ as in Result~\ref{res:f04-268}, and set $T=\theta_{\rm av}R$. The hypothesis on shifted jumps is exactly the weight condition of that result, which proves the main-summand-like part for this $T$. In particular $T$ has been chosen before any twist or lifted form.
+
+Fix an arbitrary $\vartheta,V,y,S$ satisfying the universal trace clause and an arbitrary $g\in G_E$. Let $\mathcal F$ be the filter of most geometric Frobenius data refined by the requirement that their Frobenius elements tend to $g$. The density supplier for these data (the Chebotarev argument with prime-norm places and finite exceptional sets) ensures this refinement is nontrivial: every neighborhood of $g$ contains a Frobenius element with place avoiding any prescribed finite exceptional set. The refinement retains every eventual equality from the original filter. The Frobenius element map converges to $g$ by construction.
+
+Write $g_x,w_x$ for the elements and places of the data. The coefficient-convergence property of attachment for $S$, applied to the index $N-1$, and continuity of the normalizing avatar give
+\[
+ \lim_{\mathcal F}-\eta_V(g_x)\,\iota([X^{N-1}]H(w_x))
+ =-\eta_V(g)[X^{N-1}]\det(XI-S(g)).
+\]
+The assumed trace limit for $R$, and continuity of the two character avatars, similarly yield
+\[
+ \lim_{\mathcal F}(\theta_0)_{\rm av}(g_x)\theta_{\rm av}(g_x)\iota(b(w_x,1))
+ =(\theta_0)_{\rm av}(g)\theta_{\rm av}(g)\operatorname{tr}R(g).
+\]
+Here $\theta_0(x)=\vartheta(x/\bar x)^{-1}$. The cyclotomic string is a finite sum of continuous functions, hence its limit is $\sum_{e<t_0}\chi_\ell(g)^{-e}$. By Result~\ref{res:f04-340}, the two sides whose limits are being compared agree eventually on $\mathcal F$. The coefficient field is Hausdorff and $\mathcal F$ is nontrivial, so their limits coincide.
+
+Since $N>0$, expansion of the characteristic polynomial gives $-[X^{N-1}]\det(XI-S(g))=\operatorname{tr}S(g)$. Multiplication by a scalar multiplies the trace by that scalar. Also $(\theta_0)_{\rm av}=\vartheta_{\rm av}^{-1}$, by the avatar convention for a tame character of weight zero. The equality of limits is therefore
+\[
+ \operatorname{tr}(\eta_V(g)S(g))
+ =\vartheta_{\rm av}^{-1}(g)\operatorname{tr}T(g)
+   +\sum_{e<t_0}\chi_\ell(g)^{-e}.
+\]
+Since all the choices after $T$ were arbitrary, the same $T$ serves every prescribed lift. This proves the trace clause only; it neither asserts a representation-level direct-sum decomposition nor constructs the assigned attachments.
+\end{proof}
+
+\Needspace{5\baselineskip}\begin{result}[Shifted jumps in target-parameter order]\label{res:f04-443}
+Return to the data ranks $r$ and $t=5r$, both odd. Let a weight with nonnegative column counts $d_v(h)$ and integral determinant exponent $\kappa(v)$ have doubled Harish--Chandra parameter $2\lambda_q(v)$ indexed by the row basis of the data. Let $J_\sigma$ be its rank-$r$ jump multiset. For any integer $w$, shifting each jump by subtracting $(r-t)/2+\varepsilon_\sigma w$ gives the multiset
+\[\left\{\left\lfloor\frac t2\right\rfloor-\varepsilon_\sigma(\lambda_q(v)+w):0\le q<r\right\},\]
+where $v$ is the infinite place of $\sigma$ and $\varepsilon_\sigma$ is its CM sign. In this assertion the expression $(r-t)/2$ is an integer, potentially negative.
+\end{result}
+\begin{proof}
+Use the inverse row numbering to pick the row indexed by $q$ for $0\le q<r$. The decreasing-position result C5, Result 9.1, identifies its position with $q$, i.e. exactly $q$ entries precede it in decreasing order. The listing of the doubled Harish--Chandra parameter by the weight and the explicit decreasing-position formula give, at each infinite place $v$,
+\[
+ 2\lambda_q(v)=2\left(\kappa(v)+\sum_{q<h<r}d_v(h)\right)+r-1-2q.
+\]
+Put $b_q=\kappa(v)+\sum_{q<h<r}d_v(h)+r-1-q$. The identity gives $2b_q=2\lambda_q(v)+r-1$. The jump definition gives $r-1-b_q$ for a CM-type embedding and $b_q$ for its conjugate. Thus in either case the term is $(r-1)/2-\varepsilon_\sigma\lambda_q(v)$, with no fractional ambiguity since $r$ is odd. Subtracting the prescribed signed shift gives
+\begin{align*}
+ \frac{r-1}{2}-\varepsilon_\sigma\lambda_q(v)
+ -\left(\frac{r-t}{2}+\varepsilon_\sigma w\right)
+ &=\frac{t-1}{2}-\varepsilon_\sigma(\lambda_q(v)+w)\\
+ &=\left\lfloor\frac t2\right\rfloor-\varepsilon_\sigma(\lambda_q(v)+w).
+\end{align*}
+Here $r-t$ is an even signed integer and $t$ is odd. The equality is termwise in the same indexed multiset, proving the multiset identity.
+\end{proof}
+
+\Needspace{5\baselineskip}\begin{result}[Eigenform criterion outside the chosen level]\label{res:f04-462}
+Let $D$ be the admissible data and $f$ a nonzero function on the finite adelic unitary group, valued in a complex coordinate space. Let $Q(w)$ be a polynomial family. Suppose that at every split place $w$ with $w$ and its conjugate outside the chosen-place family, $f$ is spherical with Hecke polynomial $Q(w)$ in the sense of simultaneous Hecke eigenrelations. Then $f$ is an eigenform for $Q$ in the almost-all-prime-norm sense used for attachment.
+\end{result}
+\begin{proof}
+Let $C$ be the finite family of chosen places together with their conjugates. Outside $C$, a split place satisfies the stated Hecke-polynomial condition. To check that this applies to prime-norm places, use the prescribed field, which contains a primitive root of unity of order $5040$ (in particular primitive roots of orders $3$ and $4$).
+
+Indeed, suppose $w$ has prime norm $p$ and is fixed by complex conjugation. Conjugation induces an automorphism of $k_w=\mathbb F_p$ and so acts trivially on that field. Choose a primitive root of unity $\zeta$ of order $3$ if $p\ne3$, and of order $4$ if $p=3$. Its order is prime to $p$ in either case and greater than $2$. Reduction is injective on roots of unity of order prime to $p$: if such a root $\xi\ne1$ of order dividing $n$ reduced to $1$, the relation $1+\xi+\cdots+\xi^{n-1}=0$ would reduce to $n=0$ in $k_w$, contradicting $p\nmid n$. But conjugation sends $\zeta$ to $\zeta^{-1}$, so the reductions cannot agree. This contradicts triviality on $k_w$. Thus a prime-norm place is not fixed by conjugation, and is split in the required sense.
+
+Consequently at every prime-norm place outside the finite set $C$ the polynomial $Q(w)$ is the spherical Hecke polynomial of $f$. Together with $f\ne0$, this is exactly the almost-all-prime-norm eigenform condition. The proof introduces no smoothness or attachment claim beyond that condition.
+\end{proof}
+
+\Needspace{22\baselineskip}\begin{result}[Existence of a main summand for each untwisted descent pair]\label{res:f04-480}
+Fix admissible data $D$, a prime $\ell$ and the chosen identification $\iota$. Let $p(w,i)$ be a Hecke system with a nonzero intersection of the good-form subspace of the principal-level forms on $W_m$ and the simultaneous eigenspace for $p$. For every lift index $j\in[1,m]$, let $O$ be the $j$-th descent pair of the trivial twist, with source rank $r$ and target rank $r+t$. Then there exists a representation $T:G_E\to\operatorname{GL}_{r}(\overline{\mathbb Q}_\ell)$ on the data row-index space that is a main summand for $O,p$: it satisfies the main-summand-like condition for some jumps and parameter $t$, and the universal lift trace identity of Result~\ref{res:f04-391}.
+\end{result}
+\begin{proof}
+Fix the index $j$ and choose a nonzero $z$ in the stated intersection. The fixed doubled row parameter of the admissible data satisfies the gap condition for the actual signs on $W_m$. The existence-of-weight theorem in B1 therefore supplies column counts and integral determinant exponents for which it lists the doubled Harish--Chandra parameter. Use the assigned definite automorphic-to-algebraic comparison for this weight on the standard rank-$r$ group. Denote by $L$ its linear equivalence followed by inclusion into coordinate-valued functions. Then $L$ is injective and intertwines the finite adelic translations. In particular $Lz$ is nonzero, is an algebraic form of that weight, and retains the principal-level invariance of $z$.
+
+At every split place $w$ outside the chosen-place conjugation closure, the local maximal compact subgroup is contained in the principal level. Hence $Lz$ is spherical there. B2's joint eigenspace criterion and its off-level evaluation identify the Hecke relations on $z$ with the ambient finite-sum operators at $w$. Since $L$ intertwines each translation and is linear, it commutes with the finite sums defining those operators. Thus the corresponding relations on $Lz$ have eigenvalues $p(w,i)$, and its polynomial is
+\[
+ H(w;X)=\sum_{i=0}^r(-1)^i q_w^{\binom i2}p(w,i)X^{r-i}.
+\]
+By Result~\ref{res:f04-462}, $Lz$ is an eigenform for $H$. These checks concern the original vector $z$; there is no need to replace it by a projected eigenvector.
+
+Let $\pi$ be the finite residue representation on the principal-level forms of $W_m$. By B1's good-family central idempotent theorem, $e_0$ is idempotent and equals the sum of the tuple idempotents $e_c$ over good families. Since $z$ lies in its image, $\pi(e_0)z=z\ne0$. Hence at least one good family satisfies $\pi(e_c)z\ne0$. Use this family in Result~\ref{res:f01-81} to obtain the lift setting for $O$ and the trivial twist. If $e_{c,i}$ denotes the component projector acting in the $i$-th chosen residue group, then all these component actions commute, and $\pi(e_c)=\prod_i\pi(e_{c,i})$. Therefore $\pi(e_{c,i})z\ne0$ for every $i$.
+
+For any chosen place, compare an actual local integral matrix embedded at that place and its conjugate with the chosen lift of its residue in the principal finite representation. Their residues at every chosen index coincide: this uses conjugation-apartness, and both are integral. Their quotient belongs to the principal kernel, which fixes $z$. The resulting action on $Lz$ agrees with the finite action through $L$. This verifies the parahoric type with the identity source inclusion, a full-rank block, no completing blocks, and the trivial scaling character. The assigned parahoric-to-product-label theorem applies: $L$ is injective, the local projector does not kill $z$, and the completing-character hypotheses are vacuous for the empty family. Its primary label is $c_i$, unchanged because the scaling character names $1$.
+
+Apply the assigned all-ranks standard-space Galois attachment theorem to the nonzero rank-$r$ algebraic eigenform $Lz$. It supplies a representation $R$ attached to $H$. Apply Result~\ref{res:f01-641} to this same $R$, with ambient rank $r$ equal to the source rank of $O$, empty extra level, the just-verified spherical condition and full-block product labels. The completing factor is $(X-1)^0=1$. This gives type parameter $r$, the algebraic-weight jumps, labels $c_i$, and empty additional level.
+
+For each $g\in G_E$, the attached coefficient-limit property at $r-1$ now supplies the trace-limit hypothesis of Result~\ref{res:f04-391}: for the characteristic polynomial of $R(g)$ its negative coefficient at $r-1$ equals $\operatorname{tr}R(g)$, and for $H(w)$ the corresponding negative coefficient equals $p(w,1)$. Both ranks are positive and the field identification preserves negation. The weight of $O$ is $-w_j(v)$ and the rank difference is $t$. By Result~\ref{res:f04-443}, with the integer $w_j(v)$ at each embedding, the shifted jumps in Result~\ref{res:f04-391} are the exact indexed family of Result~\ref{res:f04-149}, which satisfies the main-summand weight predicate. All hypotheses of Result~\ref{res:f04-391} have been checked. It constructs a single $T$ for this $O,p$ serving all of the prescribed tame lifts. Since $j$ was arbitrary, the stated existence holds for each lift index. The conclusion uses, rather than proves, the assigned attachment and local-global compatibility inputs.
+\end{proof}
+
+
+\section{Dependencies and scope of the conclusion}
+The preceding arguments use the admissible data and character conventions of A2 and A4, the finite-group labels, weights and descent forms of B1, the Hecke operators of B2, the row-parameter ordering of C5, and the lift settings, avatar and main-summand definitions of D4. Numbered references in the proofs identify the corresponding earlier results. The finite-dimensional algebra and polynomial calculations in this article are proved in the text.
+
+The following inputs are used at their stated hypotheses: the prime-norm Frobenius density and coefficient-limit comparison; the standard-space Galois attachment and its trace nondegeneracy; the labelled and crystalline local--global compatibility assertions; the local character and avatar compatibility, the tame local structure and chart estimates; and the definite automorphic-to-algebraic comparison. In particular, the construction of an attached representation of an arbitrary algebraic eigenform is not established here. Earlier conditional regular-family and Galois--Selmer hypotheses are not discharged by this article. The endpoint of Section 5 is the common main-summand trace comparison, which supplies representation-theoretic data for the subsequent local crystalline-defect and congruence arguments.
+
+\end{document}

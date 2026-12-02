@@ -1,0 +1,2121 @@
+\paperheading{A4}{Admissible data, sparse places and prime sums}{A}
+\providecommand{\dotminus}{\mathbin{\dot{-}}}
+
+\noindent\textit{Sections 4--13 contain the ten complete proof packages at their stated mathematical scopes. The wider reconstruction remains in progress.}
+
+\section{Purpose and reading order}
+The proof of the one-sided prime estimate requires a family of compatible arithmetic objects. Choosing a large weight alone does not suffice: the ranks of the lifts determine the field, the field determines the available infinite places and congruences, the places determine the weights, and the weights determine the range of a third prime. The construction in this manuscript keeps these dependencies in that order. In particular, it does not assume the one-sided prime estimate of the final manuscript to construct its own data.
+
+There are two distinct analytic inputs. The weighted remainder for a fixed modulus, established in A1, identifies the oscillatory part of the prime sums. A separate uniform prime-window result supplies ordinary primes in the growing modulus used in the data construction. The latter is not the sought-for estimate of the weighted remainder. We will keep its precise uniformity visible.
+
+The cyclotomic field and the labeling of its complex places are those of A2. The integral-vacuum normalization from A3 fixes one of the constants in the estimates; it is independent of the growing cutoffs. Later manuscripts use the sparse set to restrict exceptional prime chains, the levels and characters to specify the local representations, and the main amount to compare the three global estimates. The final arithmetic output of this manuscript is an exact identity of total remainders and quantitative upper and lower bounds, not a proof of the global comparison.
+
+The work is divided into ten mathematical packages. The first finds the interval in which the level must be chosen. The second constructs a sparse set by encoding a sphere of lattice points. The third makes the ranks, cutoffs, norm elements and primes simultaneous. The next three develop the scale identities, elementary logarithmic inequalities and quantitative rank estimates. The seventh gives the residue characters, their extensions and the different bounds. The eighth supplies shifted weights, levels and twists; the ninth assembles the remaining size inequalities. The tenth recovers the weighted prime remainders. This order separates the actual construction from deductions valid for any datum satisfying its defining conditions.
+
+\section{The exact arithmetic interface}
+\subsection{Fixed parameters, fields and places}
+Fix a positive integer $q_0$ divisible by $18480$ and a prime $d\equiv q_0/2-1\pmod{q_0}$. Let $K=\mathbb Q(\sqrt{-d})$, and, for $s\in\mathbb N$, put
+\[
+ \ell_0=3^{\lfloor\log_3 s\rfloor+4},\quad
+ T_s=3\ell_0 2^s,\quad Q=q_0 T_s,\quad q_2=(q_0d)^{s+6}.
+\]
+At $s=0$ the natural logarithm-to-base-three operation in this definition has value zero. Thus $\ell_0(0)=81$. Let $E=K(\zeta_Q)$, with the fixed primitive root and the CM-type embeddings $\Phi_v:E\hookrightarrow\mathbb C$ of A2. Write $\Phi$ for the set of infinite places, viewed as a multiplicative group via $\operatorname{Gal}(E/K)\simeq(\mathbb Z/Q\mathbb Z)^\times$. Let $f=|\Phi|=T_s\varphi(q_0)$ and $R=\operatorname{rd}(E)$; for a number field $F$ the root discriminant is $|\operatorname{disc}(F)|^{1/[F:\mathbb Q]}$. For $q\mid Q$, $\mathrm{class}_q$ denotes reduction of the place label to $(\mathbb Z/q\mathbb Z)^\times$. For an integer $j$, $[j]$ denotes the place of $j\bmod Q$ if $j$ is prime to $Q$, and the identity place otherwise. In particular the notation $[-n]\tau$ is defined even for nonunits. These are the conventions of A2, not an action of the whole residue ring by group automorphisms.
+
+For $z$ in a CM field let $\bar z$ denote its CM conjugate. Write $\delta_E$ for the chosen absolute different generator of A2 and $\mathfrak D_E$ for the different. We use the prior exact conclusions $Qd\in\mathfrak D_E$, $Qd\mid q_2$, and the formula for $f$ above. All three are valid for every $s$, not just the special exponents chosen later. In the notation of A2 its cyclotomic order $n$ is our $Q$; the quadratic field, the chosen primitive root and the conductor are unchanged.
+
+Let $c_d=\gamma-\Re(L'/L)(1,\chi_K)$, where $\gamma$ is Euler's constant and $\chi_K$ the quadratic character of $K$. The period normalization is $\Omega=e^{c_d}2\pi/R$. Define the fixed real constant
+\[
+ C_P=C_{\mathrm{vac}}+2d+6+q_0+|c_d|
+ +\sum_{\xi\in\mu_{q_0}^{\mathrm{prim}}}
+       \big|\log|\Phi_{q_0}'(\xi)|\big|,
+\]
+where $C_{\mathrm{vac}}$ is the nonnegative integral constant of A3's uniform bound for conjugates of the integral vacuum and $\Phi_{q_0}(X)$ here is the cyclotomic polynomial. The sum is over the complex primitive $q_0$-th roots. In particular the constant does not grow with $s$. We use $u_+=\max(u,0)$. Natural-number differences $a\dotminus b=\max(a-b,0)$ and quotients have their ordinary truncated meanings; expressions explicitly in real arithmetic do not truncate. Where a preliminary statement includes a zero denominator, the source totalizes division by zero as zero. Likewise its real logarithm has $\log0=0$ and $\log u=\log|u|$ for negative real $u$; real powers at zero use $0^0=1$ and $0^v=0$ for $v\ne0$. All main scales are positive, so no such exceptional convention changes their estimates.
+
+\subsection{Sparsity and the level window}
+Given a bound $L_0\in\mathbb N$, a subset $B\subset\Phi$ is sparse for the primes at most $L_0$ if, for each prime $\ell\le L_0$ and each $0<i<j<\ell_0$, no $\sigma,\tau,\rho\in B$ satisfy both
+\[
+ \mathrm{class}_{Q_{(\ell)}}(\tau/\sigma)=\pm\ell^i,\qquad
+ \mathrm{class}_{Q_{(\ell)}}(\rho/\sigma)=\pm\ell^j,
+ \qquad Q_{(\ell)}=Q/\ell^{v_\ell(Q)}.
+\]
+The signs are independent and the three places need not be distinct. All equalities here are in the residue group of the displayed prime-to-$\ell$ modulus. The absence of such patterns is stronger than the usual absence of unweighted three-term progressions. It is the precise condition later needed for the local losses.
+
+For a natural-valued weight family $\kappa$ on $\Phi$, integers $m,M$ and real $L$, define
+\begin{equation}\label{a4:level-target}
+ H_N=m\frac{\sum_{v\in\Phi}\log\kappa(v)}{f}
+ +(m-1)\log\frac{MR}{2\pi}-\frac{15}{2}L.
+\end{equation}
+All terms of this expression are defined before selecting $N$. If $\kappa$ is positive, this is the logarithm of $\bar\kappa^{\,m}(MR/(2\pi))^{m-1}e^{-15L/2}$, where $\bar\kappa$ is the geometric mean. Notice that the arithmetic discriminant in this formula is $R$, whereas the derivative size below uses $\Omega$.
+
+\subsection{Definition of an admissible datum}
+A datum $D$ over the fixed parameters consists of the following objects and conditions. The natural numbers $x,x_1,b$, and the reals $Y,Z,L$ satisfy $e^Y=x$, $e^Z=x_1$, $e^L=b$, and
+\begin{align*}
+ 10^{12}C_P&\le\log L,&100\log L&\le Y,\\
+ 10^6Y&\le Z,&10^6Z&\le L,&6\log Z&\le\log L.
+\end{align*}
+The ranks $m,r$ and exponent $s$ are natural numbers satisfying
+\begin{gather*}
+ e^{Y/2}\le m\le2e^{Y/2},\qquad e^{5Y}\le r\le3e^{5Y},\\
+ m=2^{e+1},\quad s=22(e+1),\quad r=3^{e'+1}\quad(e,e'\in\mathbb N),\qquad s\le32Y.
+\end{gather*}
+Put $k=r+1\dotminus m$, $t=5r$ and $a=xb$. Require $Qx_1\mid b$. The finite set $B=\Phi_b$ consists of places of class $-1$ modulo $q_0$, satisfies $T_s\le |B|L$, and is sparse for the primes at most $kt$. The weight function $\kappa:\Phi\to\mathbb N$ is exactly $b$ on $B$ and $\lfloor a/x_1\rfloor$ elsewhere. The latter quotient will be exact by the given divisibility.
+
+Choose two distinct primes $p_0,p_1\equiv1\pmod{q_2^2}$ with $b^{10}\le p_i\le b^{11}$ and a single integer $\pi_{\bar M}\in\mathcal O_K$ such that $\pi_{\bar M}\bar\pi_{\bar M}=p_0p_1$. Set $M=p_0p_1$. Choose the prime $N\equiv1\pmod{q_2^2}$ with $H_N\le\log N\le H_N+\sqrt L$, and a single integer $\pi_N\in\mathcal O_E$ with $\pi_N\bar\pi_N=N$. The congruence, window and norm conditions must hold on the same primes. The construction may not choose a new prime when verifying its norm.
+
+Other quantities read from the datum are
+\[
+ h=r^8,\quad\Delta=2h,\quad\widetilde h=h\dotminus\lfloor(t+1)/2\rfloor,
+ \quad n_j=k+j(t+1).
+\]
+The positive rank at lift $j$ is $(k+j)\dotminus1$ (natural subtraction after addition); $\kappa^{[i]}(v)=\kappa(v)+(i+1)h$ and $\kappa_j(v)=\kappa^{[2j]}(v)$. The row parameter at index $i\ge0$ is $\lfloor k/2\rfloor-1-i$ in integer arithmetic if $i+1<k$, and $-\kappa^{[2(i+1\dotminus k)+1]}(v)$ otherwise. All subsequent statements about a datum refer to this definition.
+
+\subsection{The exact choices and the large-scale criterion}
+A principal-level prime for $(P,s,L)$ is a prime congruent to $1$ modulo $q_2^2$ in $[e^{10L},e^{11L}]$. At an integer $x$ and real $W$, an exact admissible tuple has $m$ the least power of two at least $\sqrt x$, $r$ the least power of three at least $x^5$, $2^s=m^{22}$, and $b$ the least multiple of $Q\lfloor e^W\rfloor$ strictly exceeding $e^{W^6}$. Its fields $(B,g,\alpha,N,\beta)$ are respectively the sparse set, the function $g:\{0,1\}\to\mathbb N$ of distinct principal-level primes at $L=\log b$, the integer $\alpha\in\mathcal O_K$ with norm $g(0)g(1)$, the prime $N\equiv1\pmod{q_2^2}$ in the required logarithmic level window, and the integer $\beta\in\mathcal O_E$ with norm $N$. The set $B$ has class $-1$, size $T_s\le|B|\log b$ and sparsity for primes at most $(r+1\dotminus m)5r$. In the level formula the weights are $b$ and $\lfloor xb/\lfloor e^W\rfloor\rfloor$. Realization of this tuple by $D$ means exact equality of $x,m,r,s,b,B,g,\alpha,N,\beta$ with the corresponding datum fields, and $x_1=\lfloor e^W\rfloor$; equality of the place set and $\beta$ uses the same field after the equality of $s$. This exact-choice interface does not itself include the five logarithmic scale inequalities; realization must prove them.
+
+For a fixed natural integer $n$ and real $y,W$, the large-scale conditions are exactly
+\begin{align*}
+ 100(6\log W+1)&\le y,&10^{12}C_P&\le\log W,\\
+ 2\cdot10^6 y&\le W,&2h_K+2&\le W,\\
+ n&>0,& n+1&\le W,\\
+ 99q_0dy&\le n\log W,\\
+ (5184y)^n&\le W,&7776yn2^n&\le W,
+\end{align*}
+where $h_K$ is the ideal class number. The intended choice is $y=\log x$, $W=x^{\varepsilon/6}$, with $0<\varepsilon<1/100$. For example the first inequality compares $100\varepsilon\log x+100$ to $\log x$; it explains the strict upper restriction on $\varepsilon$. The large $n$ is fixed before the eventual threshold in $x$. It controls the modulus of the progression, while the powers of $y$ in the last two inequalities provide room for the digit construction. It must not be reselected with each prime window.
+
+\subsection{Characters and analytic outputs}
+Write $\pi_M$ for the conjugate of the image of $\pi_{\bar M}$ in $\mathcal O_E$. A finite place $w$ is chosen if its prime ideal contains $\pi_M$. At each chosen place, choose a multiplicative character $T_w$ of its residue field of order $q_2^2$, and put $\omega_w=T_w^{q_2}$; elsewhere $\omega_w=1$. These characters are defined on the residue field, with their usual multiplicative-character convention at zero. Let $U(1)$ be the norm-one torus of $E$ over its maximal real subfield. An automorphic character $\mu$ of this group means a continuous unitary character on its adelic points trivial on rational points. Weight $e(v)\in\mathbb Z$ and tame part $\psi_w$ mean that all but finitely many $\psi_w$ are trivial and, for integral finite part, its value is
+\[
+ \mu(u)=\prod_{v\in\Phi}u_v^{e(v)}\prod_w\psi_w(u_w\bmod w),
+\]
+with the specified CM-type infinite coordinates (which have complex modulus one). Existence of a character with these prescribed values requires compatibility on the rational points of this compact-at-finite-integral subgroup. It is not automatic from prescribing local weights.
+
+The critical pairs consist of such a character $\nu$, its nonnegative integer family $c(v)$ with weight $-c(v)$, its tame family $\psi$ trivial outside chosen places, and an integer $z$ with $1\le z\le t$ and $z\le c(v)\le4b$ for every $v$. A tame character $\vartheta$ has weight zero, a finite set $S$ disjoint from its conjugate, tame family $\psi$ trivial outside $S$, and $\gcd(MN,\prod_{w\in S} |\mathcal O_E/w|)=1$. It is a twist when each $\psi_w$ on $S$ is nontrivial, and an $m$-fold twist when all $\psi_w^j$ on $S$ remain nontrivial for $1\le j\le m$. The empty set is allowed. The fixed characters $\chi_0,\chi_M$ are chosen from the weight-and-tame-part existence result, with weights $-\kappa_0,0$ and tame parts $1,\omega$, respectively. Set $\mu_j^0=\chi_0(\upsilon_{U(1)}^{-\Delta}\chi_M)^j$, where $\upsilon_{U(1)}$ is A2's restricted splitting character, and $\mu_j(\vartheta)=\mu_j^0\vartheta$. The character in the chain uses $\vartheta^j$. These choices and all local conditions are part of the mathematical construction, not an assumption of existence of every twist.
+
+Use the A1 weighted von Mangoldt function $\lambda_{d,q}(n)=\boldsymbol1_{n\equiv1\pmod q}\Lambda(n)(1-\chi_K(n))$ and remainder $R_{d,q}(z)$ with centering constant $c_q=c_{d,q}$. For $\Phi_a=\{v:\mathrm{class}_{q_0}(v)=1\}$ define
+\begin{align*}
+ s_{\rm fin}(y,\tau)&=\sum_{1\le n\le a}\lambda_{d,1}(n)(y/n-\kappa([-n]\tau))_+,\\
+ s_\infty(j)&=\log(j!)+j\log(M/\Omega),\qquad j\in\mathbb N,\\
+ s_{\rm main}&=a\left(\log a-\frac1f\sum_{v\in\Phi}\log\kappa(v)+c_1\right),\\
+ R_{\rm tot}&=\sum_{\tau\in\Phi_a}(s_{\rm fin}(a,\tau)-s_{\rm main}),\\
+ \mathcal D&=\sum_{v\in\Phi}(s_\infty(\kappa(v))-s_{\rm fin}(\kappa(v),v)),\qquad M_0=mk\mathcal D.
+\end{align*}
+The error unit used downstream is $faL^3$. The signs in $R_{\rm tot}$ and $\mathcal D$ are different: the former subtracts an arithmetic mean from the long-order finite sum, while the latter subtracts guaranteed finite divisibility from the derivative size at the weight itself. Confusing these two evaluations would invalidate the comparison.
+
+\section{Mathematical plan and interfaces between packages}
+\subsection{From a sphere to an admissible family}
+An ordinary Behrend construction protects a set of exponents from short weighted relations: the digit map is injective and can carry the congruence of a weighted sum back to a vector equality only if its base and ambient modulus are chosen large enough. The weighted strict convexity argument then excludes every nontrivial relation at once. The cyclic subgroup with generator $1+3\ell_0q_0$ has the required large two-power order, and the coset of its negative lies in class $-1$ modulo $q_0$. For the prime two, work instead modulo $3\ell_0$: this avoids attempting to invert two in a two-primary quotient. For an odd prime, squaring both signed ratios and comparing the two power relations gives precisely a weighted relation with coefficient sum $2j<2\ell_0$. If the exponents coincide, a separate order estimate excludes the remaining degeneracy. The size bound deliberately accounts for both the digit-box loss and the passage from the two-primary cyclic group to $T_s$.
+
+The existence package next picks ranks by least powers. It uses the fixed large-scale triple to construct $B$ and the exact least multiple $b$. The resulting interval $[L,24mL]$ of logarithms is within the uniform prime-window range $[W,W^{n+7}]$. The two principal primes are found by disjoint windows, and an ideal-class pigeonhole pairs factors from distinct primes so that their product is principal. The third prime is located after the weights and $M$ are fixed. Its congruence modulo four allows a norm element from the Gaussian subfield of $E$. These are distinct steps: the norm for $M$ is in $K$, that for $N$ in $E$.
+
+\subsection{Quantitative bounds and the remainder identity}
+The size packages use the following bookkeeping convention: an upper exponent $l$ for a real $F$ means $|F|\le e^l$, and a lower exponent $l$ means $e^l\le F$. Lower bounds certify positivity, which is necessary before inversion, taking logarithms or applying monotonicity. Upper bounds are valid even for signed real quantities. All comparisons of exponents are obligations with the exact scale hypotheses above; no estimate is licensed solely because one scale is informally much larger than another. The crucial bounds control the growth of $T_s$ and the absolute different relative to $x^{11}$, and the weight shift relative to $\kappa$. The phase and support of the selected characters are fixed separately from these real inequalities.
+
+The prime-sum package uses multiplication by $[-n]$ in the place group. If it carries a place from $\Phi_a$ into $B$, then the class condition forces $n\equiv1\pmod{q_0}$. Conversely, for that congruence, each $B$-place has exactly one preimage in $\Phi_a$. Thus the sum over $\Phi_a$ may be written as a common contribution of the weight $a/x_1$, and a correction of multiplicity $|B|$ at the restricted residue class. The two cutoff terms with the same $q_0$ cancel their centering constants. Using $f=|\Phi_a|\varphi(q_0)$ identifies the remaining logarithms with $|\Phi_a|s_{\rm main}$. The exact identity proved in Section 13 is
+\[
+ R_{\rm tot}=a\left\{|B|(R_{d,q_0}(x)-R_{d,q_0}(x_1))
+       +|\Phi_a|R_{d,1}(x_1)\right\}.
+\]
+This explains why a sparse set must also be large: its cardinality is the coefficient multiplying the desired fixed-modulus remainder. A qualitative construction of a nonempty set would not preserve the quantitative estimate. The final bound $M_0\ge x^4fa$ and the error unit $faL^3$ determine the scale of the subsequent cancellation.
+
+\subsection{Foundational boundary of the simultaneous prime selection}
+The uniform prime-window theorem used in the existence package has the following form. Fix positive integers $B_0,A_0$, with $4\mid B_0$. For all sufficiently large real $W$, simultaneously for all integers $j>1$ with $B_0^j\le W^{A_0}$ and all $U\in[W,W^{A_0}]$, there is a prime $p\equiv1\pmod{B_0^j}$ with $U\le\log p\le U+W$. This is an unconditional prime-distribution statement, not the assertion being proved about the weighted sum. Its use here will set $B_0=q_0d$ and $A_0=n+7$ after $n$ is fixed. The proof of the final theorem in Section 6 derives this uniform statement from the same unconditional Siegel--Walfisz theorem used in A1, including the removal of higher prime powers.
+
+The remainder of the manuscript contains the ten proof packages, with each result stated and proved at its original mathematical scope rather than only at one downstream specialization. The final package uses the exact positive-part kernel from A1 and the place-label conventions from A2.
+
+\newtheorem{aFourTarget}[theorem]{Target}
+
+\section{Level-window bounds}
+Before any prime is chosen, bound its logarithmic target. The five results below use only the fixed field, its conductor and the input weight and principal-level intervals.
+
+\begin{theorem}[Lower bound for the root discriminant]\label{a4:D277}
+The root discriminant $\operatorname{rd}(F)$ of every number field $F$ is at least $1$.
+\end{theorem}
+\begin{proof}
+For a number field of degree $n_F>0$, the trace pairing is nondegenerate, since the extension of $\mathbb Q$ is separable. Its determinant in an integral basis is a nonzero integer, the field discriminant. Hence $|\operatorname{disc}(F)|\ge1$. Taking the positive $n_F$-th root gives the assertion.
+\end{proof}
+
+\begin{theorem}[A different containing a rational integer]\label{a4:D284}
+For a number field $F$ and positive integer $c\in\mathfrak D_{F/\mathbb Q}$, $1\le\operatorname{rd}(F)\le c$.
+\end{theorem}
+\begin{proof}
+Let $n_F=[F:\mathbb Q]$. Recall the trace-dual description of the inverse different, $\mathfrak D^{-1}=\{u\in F:\operatorname{Tr}_{F/\mathbb Q}(u\mathcal O_F)\subset\mathbb Z\}$. In an integral basis with trace matrix $G$, this lattice is $G^{-1}\mathbb Z^{n_F}$, while $\mathcal O_F$ is $\mathbb Z^{n_F}$. In particular the latter is contained in the trace-dual lattice and the index is $|\det G|=|\operatorname{disc}(F)|$. The hypothesis $c\in\mathfrak D$ implies $c\mathfrak D^{-1}\subset\mathcal O_F$, by the inverse-ideal identity. Thus $\mathfrak D^{-1}/\mathcal O_F$ is a subgroup of $c^{-1}\mathcal O_F/\mathcal O_F$, which has order $c^{n_F}$. The index therefore divides $c^{n_F}$, and since $c>0$ it is at most $c^{n_F}$. Taking $n_F$-th roots gives the upper bound; the preceding theorem gives the lower bound.
+\end{proof}
+
+\begin{theorem}[Mean of the logarithms]\label{a4:D300}
+Let $I$ be a nonempty finite set, $\kappa_i\in[1,e^L]$ real for all $i\in I$. Then $0\le |I|^{-1}\sum_{i\in I}\log\kappa_i\le L$.
+\end{theorem}
+\begin{proof}
+For each $i$, positivity follows from $1\le\kappa_i$, and logarithmic monotonicity gives $0\le\log\kappa_i\le L$. Consequently $0\le\sum_{i\in I}\log\kappa_i\le |I|L$. Since $I$ is nonempty, $|I|$ is positive, so division gives both bounds. No sign assumption on $L$ beyond that implied by the interval is necessary.
+\end{proof}
+
+\begin{theorem}[Scaled discriminant interval]\label{a4:D313}
+If $L\ge7$, $M\in[e^{20L},e^{22L}]$, $R\in[1,e^L]$ are real, then $19L\le\log(MR/(2\pi))\le23L$.
+\end{theorem}
+\begin{proof}
+The elementary inequalities $2\le\pi\le4$ and $e^L\ge1+L$ give $1\le2\pi\le8\le e^L$. Both $M$ and $R$ are positive. Therefore
+\[e^{19L}\le \frac{e^{20L}}{2\pi}\le\frac{MR}{2\pi}\le MR\le e^{23L}.\]
+Take logarithms, which preserve both inequalities on positive numbers.
+\end{proof}
+
+\begin{theorem}[The logarithmic level interval]\label{a4:D338}
+For fixed parameters and any $s$, integers $m\ge2$, $M\ge0$, real $L\ge7$, and $\kappa:\Phi\to\mathbb N$ with $1\le\kappa(v)\le e^L$, suppose $e^{20L}\le M\le e^{22L}$ and $Qd\le e^L$. Then $mL\le H_N\le24mL$, with $H_N$ as defined in the admissibility interface.
+\end{theorem}
+\begin{proof}
+By A2, Section A2.4 (the theorem on an integer contained in the absolute different), $Qd$ belongs to $\mathfrak D_E$. That proof applies to this same $E=K(\zeta_Q)$ and to every tower exponent $s$; its integer $n$ is our $Q$. In particular $Qd>0$. Applying the different bound above with $c=Qd$ and then the assumed conductor bound yields $1\le R\le Qd\le e^L$. The set $\Phi$ is nonempty, since $f=T_s\varphi(q_0)>0$. Thus the mean of the logarithms of the weights belongs to $[0,L]$, and the preceding theorem bounds the other logarithm in \eqref{a4:level-target} between $19L$ and $23L$. Since $m-1\ge0$ and $L>0$, we obtain
+\[
+ (19(m-1)-15/2)L\le H_N\le(m+23(m-1)-15/2)L.
+\]
+The left-hand coefficient minus $m$ is $18m-53/2$, which is nonnegative for $m\ge2$; the right-hand coefficient is $24m-61/2\le24m$. The stated interval follows. Importantly, $N$ has not yet been chosen or used in this deduction.
+\end{proof}
+
+\section{Weighted sphere and sparse places}
+The goal is one large set avoiding every signed prime-power pattern, including coincident places. The proof first removes the digit carries and then exploits the two-primary and three-primary orders of the cyclotomic group.
+
+\begin{theorem}[Strict convexity on a sphere]\label{a4:E59}
+For finite $I$, $u,v,w\in\mathbb N^I$ and positive integers $\alpha,\alpha'$, if $(\alpha+\alpha')v=\alpha u+\alpha'w$ and $\sum u_i^2=\sum v_i^2=\sum w_i^2$, then $u=v=w$.
+\end{theorem}
+\begin{proof}
+View the vectors as elements of $\mathbb R^I$ with its Euclidean norm. Put $A=\alpha+\alpha'$. For all $u,w$ the elementary polarization identity gives
+\[
+ A(\alpha\|u\|^2+\alpha'\|w\|^2)-\|\alpha u+\alpha'w\|^2
+ =\alpha\alpha'\|u-w\|^2.
+\]
+By the relation, the squared norm in the left side is $A^2\|v\|^2$. The equal-length hypotheses make the left side zero. Since $\alpha\alpha'>0$, each nonnegative summand $(u_i-w_i)^2$ is zero, so $u=w$. Then $Av=Au$ and $A>0$ imply $v=u$. This includes the empty-index case.
+\end{proof}
+
+\begin{theorem}[Weighted digit-sphere construction]\label{a4:E80}
+Let $n,H,L_0,o\in\mathbb N$, $L_0>0$, $(L_0H)^n\le o$. There is $S\subset\{0,\ldots,o-1\}$ with $|S|\ge H^n/(nH^2)$ such that for $e_1,e_2,e_3\in S$, positive integers $\alpha,\alpha'$ with $\alpha+\alpha'\le L_0$, the congruence $(\alpha+\alpha')e_2\equiv\alpha e_1+\alpha'e_3\pmod o$ implies $e_1=e_2=e_3$. The lower bound uses zero-totalized real division when $nH^2=0$.
+\end{theorem}
+\begin{proof}
+If $nH^2=0$, the required real lower bound is zero under the stated totalized division convention, and the empty set suffices. Assume $n,H>0$. Let $B_0=L_0H$ and $\mathcal C=\{0,\ldots,H-1\}^n$. Its $H^n$ points have squared lengths in the integer interval $[0,n(H-1)^2]$. There are at most $n(H-1)^2+1\le nH^2$ possible lengths. A sphere $\mathcal C_k$ therefore contains at least $H^n/(nH^2)$ points. Encode each $u\in\mathcal C_k$ by $e(u)=\sum_{j=0}^{n-1}u_j B_0^j$. If $B_0=1$, then $H=L_0=1$, the cube has a single vector, and the asserted property is immediate for its image $\{0\}$; $o\ge1$. Otherwise $B_0\ge2$, and the digit expansion is injective because each digit is less than $B_0$. Moreover $0\le e(u)<B_0^n\le o$. Let $S=e(\mathcal C_k)$. Now suppose the weighted congruence holds for points encoded by $u,v,w$. In each coordinate the weighted digits $(\alpha+\alpha')v_j$ and $\alpha u_j+\alpha'w_j$ are bounded above by $L_0(H-1)<B_0$. Hence neither weighted integer involves a carry, and both are in $[0,B_0^n)$, which is contained in $[0,o)$. The congruence is consequently an equality, and uniqueness of digits gives $(\alpha+\alpha')v=\alpha u+\alpha'w$. All three vectors are on the same sphere. The preceding theorem implies $u=v=w$, hence equality of their encoded integers. This proves the claimed cardinality and all weighted exclusions with a single set.
+\end{proof}
+
+\begin{theorem}[Order of the generator in the two-primary quotient]\label{a4:E119}
+For every $s$, some $v\in\mathbb N$ satisfies $2^{s+v}\mid Q$, and the class of $g=[1+3\ell_0q_0]$ modulo $2^{s+v}$ has order $2^s$.
+\end{theorem}
+\begin{proof}
+Write $q_0=2^v u$ with $u$ odd. The divisibility of $q_0$ by $16$ gives $v\ge4$, and $2^{s+v}\mid Q$. All prime divisors of $Q=q_0(3\ell_0)2^s$ divide $q_0$; hence $1+3\ell_0q_0$ is prime to $Q$ and its place label is its actual residue class. It has the form $1+2^v A$ with $A=3\ell_0u$ odd. For each $j\ge0$,
+\[v_2((1+2^v A)^{2^j}-1)=v+j.\]
+Indeed the formula at $j=0$ is immediate; at each squaring, the extra factor is $(1+2^vA)^{2^j}+1\equiv2\pmod4$, which adds exactly one to the valuation. If $s=0$, the residue class modulo $2^v$ is the identity. For $s>0$ the $2^s$-th power is one modulo $2^{s+v}$ and the $2^{s-1}$-th power is not. The order divides $2^s$ and cannot divide $2^{s-1}$, proving it is $2^s$.
+\end{proof}
+
+\begin{theorem}[Reduction and removal of signs]\label{a4:E140}
+For prime $\ell$, integer $i\ge0$ and place $y\in\Phi$ whose class modulo the prime-to-$\ell$ part of $Q$ is $\pm\ell^i$, every divisor $q\mid Q$ coprime to $\ell$ satisfies $\mathrm{class}_q(y)^2=\ell^{2i}\bmod q$.
+\end{theorem}
+\begin{proof}
+Because $q\mid Q$ and $\gcd(q,\ell)=1$, each prime power of $q$ divides the prime-to-$\ell$ part $Q_{(\ell)}$. Thus reduction from $Q_{(\ell)}$ to $q$ is defined and is compatible with the labeling of places. Reducing the assumed equality gives $\mathrm{class}_q(y)=\epsilon\ell^i$ for a sign $\epsilon\in\{1,-1\}$. Squaring eliminates the sign, proving the assertion, including the trivial modulus $q=1$.
+\end{proof}
+
+\begin{theorem}[A congruence between exponents]\label{a4:E154}
+In a commutative group, let $g$ be an element and $e_1,e_2,e_3,a',b'$ nonnegative integers. If
+\[ (g^{e_2}/g^{e_1})^{a'+b'}=(g^{e_3}/g^{e_1})^{b'},\]
+then $(a'+b')e_2\equiv a'e_1+b'e_3\pmod{\operatorname{ord}(g)}$. For infinite order the congruence means equality.
+\end{theorem}
+\begin{proof}
+Expand the powers of the quotients and cross-multiply. Commutativity yields
+\[g^{(a'+b')e_2+b'e_1}=g^{b'e_3+(a'+b')e_1}.\]
+Equivalently $g^{(a'+b')e_2-a'e_1-b'e_3}=1$, using integer exponents for the difference. The kernel of $j\mapsto g^j$ from $\mathbb Z$ is $\operatorname{ord}(g)\mathbb Z$ (the zero subgroup if the order is infinite). This is the asserted congruence.
+\end{proof}
+
+\begin{theorem}[Construction of a sparse place set]\label{a4:E167}
+For $s,n,H,L_0\in\mathbb N$ with $(2\ell_0 H)^n\le2^s$ and $2\ell_0(L_0+1)<2^s$, there is $B\subset\Phi$ of class $-1$ modulo $q_0$, sparse for primes $\ell\le L_0$, with $|B|\ge H^n/(nH^2)$.
+\end{theorem}
+\begin{proof}
+Apply the weighted sphere theorem with coefficient limit $2\ell_0$ and ambient modulus $2^s$ to obtain $S$ of the indicated size. Let $g=[1+3\ell_0q_0]$, and let $B=\{[-1]g^e:e\in S\}$. The order theorem shows that these labels are distinct modulo $2^{s+v}$, so $|B|=|S|$. Their reductions modulo $q_0$ are $-1$. They also all reduce to $-1$ modulo $3\ell_0$, since $3\ell_0\mid Q$ and $g\equiv1$ there.
+
+Suppose that a forbidden triple exists, with exponents $e_1,e_2,e_3$ and prime $\ell\le L_0$. For $\ell=2$, reduce the first signed ratio modulo $3\ell_0=3^c$, where $c=\lfloor\log_3s\rfloor+5$. This modulus is prime to two, and the ratio is $1$ there. Squaring gives $4^i\equiv1\pmod{3^c}$. The order of $4$ modulo $3^c$ is $3^{c-1}=\ell_0$: for $A\equiv1\pmod3$ with $v_3(A-1)=a\ge1$, the factor $A^2+A+1=3+3(A-1)+(A-1)^2$ has valuation exactly one, so cubing increases $a$ by one. Starting from $4-1=3$ proves the order by successive cubing. Since $0<i<\ell_0$, this is impossible.
+
+For odd $\ell$, reduce the two squared ratios modulo $2^{s+v}$ using the sign-removal theorem. With $\tilde g$ the reduction of $g$, their $2j$-th and $2i$-th powers agree, respectively:
+\[
+ (\tilde g^{e_2-e_1})^{2j} = \ell^{2ij} = (\tilde g^{e_3-e_1})^{2i}.
+\]
+The preceding group congruence with $a'=2(j-i)>0$, $b'=2i>0$ gives the relation $2je_2\equiv2(j-i)e_1+2ie_3\pmod{2^s}$. Its coefficient sum is $2j<2\ell_0$, so the defining property of $S$ forces all three exponents equal. This is not enough on its own: the definition of sparsity allows coincident places. We must now exclude a power of $\ell$ equal to a sign. As $2^{s+1}\mid Q$, reducing the first squared ratio to that modulus gives $\ell^{2i}\equiv1\pmod{2^{s+1}}$.
+
+For every odd integer $\ell>1$,
+\[ v_2(\ell^{2i}-1)=v_2(\ell-1)+v_2(\ell+1)+v_2(i). \]
+To see this, write $i=2^a b$ with $b$ odd. The factor $(\ell^{2b}-1)/(\ell^2-1)$ is a sum of an odd number of odd terms and is odd. Each subsequent squaring of a number congruent to one modulo four contributes exactly one additional factor of two, as in the earlier order proof. One of $v_2(\ell-1)$ and $v_2(\ell+1)$ is one, while the corresponding other power of two is at most $\ell+1$. Hence $2^{v_2(\ell^{2i}-1)}\le2(\ell+1)i$. Divisibility by $2^{s+1}$ implies $2^s\le(\ell+1)i\le (L_0+1)2\ell_0$, contradicting the strict hypothesis. Both prime cases are excluded. All three requirements on $B$ now hold simultaneously.
+\end{proof}
+
+\begin{theorem}[The quantitative sparse-set bound]\label{a4:E244}
+Suppose $n>0$, $1\le W\le2^s\le W^n$, $(2\ell_0)^n\le W$, $3\ell_0 n2^n\le W^3$, $2\ell_0(L_0+1)<2^s$. There is a set $B$ of class $-1$, sparse for primes at most $L_0$, with $T_s\le |B|W^6$.
+\end{theorem}
+\begin{proof}
+Since $n>0$ and $2^s/W\ge1$, there is a largest nonnegative integer $k'$ with $H^n\le2^s/W$, where $H=2^{k'}$; the unboundedness of powers of two gives existence of this largest integer. Thus
+\[H^nW\le2^s<2^nH^nW.\]
+The assumed $2^s\le W^n$, together with $W\ge1$, implies $H^n\le W^n$ and therefore $H\le W$. Also $(2\ell_0H)^n\le WH^n\le2^s$. The sparse-set theorem supplies a set $B$ of class $-1$ with $|B|\ge H^n/(nH^2)$, sparse for all primes up to $L_0$. Finally, since $n,H>0$,
+\begin{align*}
+ T_s=3\ell_0 2^s&<3\ell_0 n2^n W H^2\frac{H^n}{nH^2}\\
+ &\le W^3 W W^2|B|=W^6|B|.
+\end{align*}
+The weak inequality required in the statement follows. This proves the stronger size formulation without changing the set or the prime bound.
+\end{proof}
+
+\section{Simultaneous existence of the data}
+This package turns the sparse set and the level interval into a simultaneous existence statement. The integer in the quadratic field and the integer in the CM field have distinct constructions. All statements about exact admissible data use the definition in Section 2.
+
+\begin{theorem}[Pairing ideals by the class group]\label{a4:E274}
+Let $F$ have class number $h_F$ and let $(I_i,J_i)$ for $0\le i\le h_F$ be pairs of nonzero prime ideals with $I_iJ_i$ principal. Then some $i\ne j$ have $I_iJ_j$ principal.
+\end{theorem}
+\begin{proof}
+Let $[I]$ denote the ideal class of a nonzero ideal. The class group of $F$ has $h_F$ elements, so among the $h_F+1$ classes $[I_i]$ there are equal classes $[I_i]=[I_j]$ for distinct indices. Since $I_jJ_j$ is principal, $[I_j][J_j]=1$. Therefore $[I_iJ_j]=[I_j][J_j]=1$, which is precisely the condition for $I_iJ_j$ to be principal. No distinctness of the original prime ideals is required.
+\end{proof}
+
+\begin{theorem}[Principal-level product interval]\label{a4:E300}
+Two principal-level primes for $P,s,L$ have product in $[e^{20L},e^{22L}]$.
+\end{theorem}
+\begin{proof}
+Each factor is positive and belongs to $[e^{10L},e^{11L}]$. Multiplying the two lower bounds and the two upper bounds gives $e^{20L}\le p_0p_1\le e^{22L}$. This uses neither the norm-element condition nor the distinctness of the primes.
+\end{proof}
+
+\begin{theorem}[Two distinct primes with a common norm element]\label{a4:E310}
+Let $W>0$ and $(2h_K+2)W\le L$. If for every $U\in[10L,11L]$ there is a prime $p\equiv1\pmod{q_2^2}$ with $\log p\in[U,U+W]$, then there are distinct principal-level primes $p_0,p_1$ and $\alpha\in\mathcal O_K$ with $\alpha\bar\alpha=p_0p_1$.
+\end{theorem}
+\begin{proof}
+Put $h_K=|\operatorname{Cl}(K)|$. The $h_K+1$ closed windows
+\[
+ [10L+2iW,\,10L+(2i+1)W],\qquad 0\le i\le h_K,
+\]
+are pairwise disjoint because $W>0$. Their starting points are in $[10L,11L]$, and their right endpoints are at most $11L$: indeed $(2i+1)W\le (2h_K+2)W\le L$. Select a prime $p_i'$ in each logarithmic window using the stated hypothesis. These primes are distinct, satisfy the required congruence, and lie in $[e^{10L},e^{11L}]$.
+
+The conductor divisibility $Qd\mid q_2$ in A2, Theorem A2.4.1, gives $p_i'\equiv1\pmod{Qd}$. By A2, Theorem A2.4.98, these primes are completely split in $E$. In the intermediate quadratic field $K$ they are also completely split: the residue degrees and ramification indices in a tower multiply, so each equals one in $K$; there are two primes because $[K:\mathbb Q]=2$. Thus $(p_i')=I_iJ_i$ in $\mathcal O_K$, with $I_i,J_i$ nonzero prime ideals of norm $p_i'$.
+
+Theorem~\ref{a4:E274} gives distinct $i,j$ such that $I_iJ_j=(\alpha)$ is principal. This product is an integral nonzero ideal, so a generator $\alpha$ belongs to $\mathcal O_K$. Its absolute ideal norm is $p_i'p_j'$ by multiplicativity of ideal norm. Multiplication by $\alpha$ on an integral basis of $\mathcal O_K$ has determinant $N_{K/\mathbb Q}(\alpha)=\alpha\bar\alpha>0$, and its image is $(\alpha)$, so the absolute ideal norm equals $\alpha\bar\alpha$. Taking $p_0=p_i'$ and $p_1=p_j'$ proves all the claims at the same two primes. In particular, neither prime is replaced after the ideal class is chosen.
+\end{proof}
+
+\begin{theorem}[A norm element for the third prime]\label{a4:E356}
+For every $s$ and every prime $N\equiv1\pmod4$, some $\beta\in\mathcal O_E$ satisfies $\beta\bar\beta=N$.
+\end{theorem}
+\begin{proof}
+Since $4\mid Q$, the element $\iota=\zeta_Q^{Q/4}$ of $E$ is an integral primitive fourth root, so $\iota^2=-1$ and $\bar\iota=-\iota$. Fermat's two-square theorem for a prime $N\equiv1\pmod4$ gives integers $u,v$ with $N=u^2+v^2$. Here is a direct argument for the precise prime case. In the cyclic group $\mathbb F_N^\times$ choose $c$ of order four, and lift it to an integer $c_0$. Then $N\mid c_0^2+1$. In the Euclidean ring $\mathbb Z[i]$ (round the two real coordinates in the division algorithm), let $\eta=\gcd(N,c_0+i)$. This is not a unit: if it were, $c_0+i$ would be invertible modulo $N$, and $(c_0+i)(c_0-i)=0$ modulo $N$ would imply $c_0-i=0$ modulo $N$, impossible from the coefficient of $i$. Also $\eta$ is not associated to $N$, since $N$ does not divide $c_0+i$. Its norm is an integer divisor of $N^2$, greater than one and smaller than $N^2$ (the complementary factor of $N$ is also a nonunit). Hence $N_{\mathbb Q(i)/\mathbb Q}(\eta)=N$. Writing $\eta=u+vi$ proves the two-square statement. Now $\beta=u+v\iota\in\mathcal O_E$ and $\beta\bar\beta=u^2+v^2=N$. This works for every $s$, since the conductor is always divisible by four.
+\end{proof}
+
+\begin{theorem}[Least power above a real threshold]\label{a4:E368}
+For an integer $q>1$ and real $z>1$, there is $e\in\mathbb N$ such that the least power of $q$ at least $z$ is $q^{e+1}$ and $q^e<z$.
+\end{theorem}
+\begin{proof}
+Because $q>1$, its nonnegative integral powers are strictly increasing and unbounded. The set of exponents $j$ with $q^j\ge z$ is nonempty and has a least element $j_0$. It cannot be zero because $z>1$. Write $j_0=e+1$; minimality gives $q^e<z\le q^{e+1}$. Strict increase shows that $q^{e+1}$ is the least power satisfying the bound, including the case where $z$ equals that power.
+\end{proof}
+
+\begin{theorem}[The least-power ranks and tower exponent]\label{a4:E381}
+For $y\ge2$, there exist $m,r,s\in\mathbb N$ with $m$ the least power of $2$ at least $e^{y/2}$, $r$ the least power of $3$ at least $e^{5y}$, $m\le2e^{y/2}$, $r\le3e^{5y}$, $m=2^{e+1}$, $s=22(e+1)$ for some $e\ge0$, $r=3^{e'+1}$ for some $e'\ge0$, and $s\le32y$.
+\end{theorem}
+\begin{proof}
+Apply Theorem~\ref{a4:E368} to $(q,z)=(2,e^{y/2})$ and $(3,e^{5y})$, both having $z>1$. If the corresponding preceding exponents are $e,e'$, the inequalities $2^e<e^{y/2}$ and $3^{e'}<e^{5y}$ give $m<2e^{y/2}$ and $r<3e^{5y}$. Set $s=22(e+1)$, giving the required relation with $m$.
+
+Taking logarithms of the first predecessor inequality gives $e\log2<y/2$. The elementary bound $\log 2\ge2/3$ follows by integrating the tangent inequality $1/u\ge 4/3-4u/9$ on $[1,2]$ (it is equivalent to $(2u-3)^2\ge0$). Hence $e<3y/4$, and
+\[
+ s<\tfrac{33}{2}y+22\le\tfrac{55}{2}y<32y
+\]
+for $y\ge2$. In particular $s\le32y$. All ranks, exponents, and least-power properties have been obtained from the same choices.
+\end{proof}
+
+\begin{theorem}[The strict sparsity cutoff bound]\label{a4:E405}
+For $y>0$, $m,r,s\in\mathbb N$, suppose
+\[10^6y\le e^y,\quad e^{y/2}\le m,\quad r\le3e^{5y},\quad 2^s=m^{22},\quad\ell_0\le2592y.\]
+Then $2\ell_0((r+1\dotminus m)5r+1)<2^s$.
+\end{theorem}
+\begin{proof}
+The lower bound on $m$ implies $m\ge1$; hence $r+1\dotminus m\le r$. Using $e^{10y}\ge1$,
+\[
+ ((r+1\dotminus m)5r+1)\le5r^2+1
+ \le45e^{10y}+1\le46e^{10y}.
+\]
+The product with $2\ell_0$ is thus at most $2\cdot2592\cdot46\,y e^{10y}$. The numerical coefficient is $238464<10^6$; since $y>0$, the inequality with $10^6y e^{10y}$ is strict. Finally
+\[
+ 10^6y e^{10y}\le e^{11y}=(e^{y/2})^{22}\le m^{22}=2^s.
+\]
+This verifies the strict bound without replacing the natural subtraction by an unjustified integer subtraction.
+\end{proof}
+
+\begin{theorem}[Bounding the growing modulus]\label{a4:E425}
+If $y\ge2$, $W>0$, $s\le32y$ and $99q_0dy\le n\log W$ for $s,n\in\mathbb N$, then $q_2^2\le W^n$.
+\end{theorem}
+\begin{proof}
+Let $B_0=q_0d>0$. By definition $\log(q_2^2)=2(s+6)\log B_0$. Since $s\le32y$ and $y\ge2$, we have $2(s+6)\le64y+12\le70y\le99y$. Also $\log B_0\le B_0$. Consequently
+\[
+ \log(q_2^2)\le99B_0 y\le n\log W.
+\]
+Exponentiation gives $q_2^2\le W^n$; both logarithms represent positive real arguments. The hypotheses themselves exclude $W\le1$ and $n=0$, but these exclusions are not needed to strengthen the statement.
+\end{proof}
+
+\begin{theorem}[The logarithm of the first floor]\label{a4:E435}
+For $W\ge0$, $W-1\le\log\lfloor e^W\rfloor\le W$.
+\end{theorem}
+\begin{proof}
+Write $v=\lfloor e^W\rfloor$. Since $e^W\ge1$, $v\ge1$ and $v\le e^W<v+1\le2v\le ev$. Taking logarithms of the positive quantities gives $W-1\le\log v\le W$. In particular the floor is never zero, even at $W=0$.
+\end{proof}
+
+\begin{theorem}[The least multiple above a threshold]\label{a4:E443}
+If $q$ is a positive integer and $q\le e^U$, the least multiple $b$ of $q$ strictly exceeding $e^U$ exists and $U\le\log b\le U+1$.
+\end{theorem}
+\begin{proof}
+The integer $b=q(\lfloor e^U/q\rfloor+1)$ is a multiple of $q$ strictly above $e^U$. Every other such multiple $qc$ satisfies $c>e^U/q$ and thus $c\ge\lfloor e^U/q\rfloor+1$. This proves leastness. Moreover $e^U<b\le e^U+q\le2e^U<e^{U+1}$. Taking logarithms yields the asserted closed interval.
+\end{proof}
+
+\begin{theorem}[Exponential room for a multiple]\label{a4:E457}
+If $W\ge1$ and $n+1\le W$ for $n\in\mathbb N$, then $W^ne^W\le e^{W^6}$.
+\end{theorem}
+\begin{proof}
+Since $\log W\le W$ for $W\ge1$, we have $n\log W+W\le(n+1)W\le W^2\le W^6$. Exponentiate. This also covers the endpoint $W=1$, for which the hypotheses force $n=0$.
+\end{proof}
+
+\begin{theorem}[Both logarithmic bounds for the large weight]\label{a4:E467}
+For positive integer $q$, $W\ge1$, $n+1\le W$, $q\le W^n$, the least multiple $b$ of $q\lfloor e^W\rfloor$ strictly exceeding $e^{W^6}$ exists, with $W^6\le\log b\le W^6+1$ and $6\log W\le\log\log b\le6\log W+1$.
+\end{theorem}
+\begin{proof}
+Set $q'=q\lfloor e^W\rfloor$. It is a positive integer by $W\ge1$, and $q'\le W^n e^W\le e^{W^6}$ by Theorem~\ref{a4:E457}. Use Theorem~\ref{a4:E443} with $U=W^6$ and $q'$ for the modulus. The resulting least multiple satisfies $W^6\le\log b\le W^6+1$. Since $W^6\ge1$, the logarithm of $\log b$ is defined, and
+\[
+ W^6\le\log b\le W^6+1\le 2W^6\le e W^6.
+\]
+Taking logarithms gives the second interval, including its upper rounding error of one.
+\end{proof}
+
+\begin{theorem}[Sparse places at the chosen ranks]\label{a4:E488}
+Let $m,r,s,n\in\mathbb N$ and $y,W\in\mathbb R$ satisfy $y\ge2$, $n>0$, and
+\begin{gather*}
+e^{y/2}\le m,\quad r\le3e^{5y},\quad 2^s=m^{22}\le W^n,\quad s\le32y,\\
+ W\le e^{y/2},\quad 10^6y\le W,\quad (5184y)^n\le W,\quad 7776yn2^n\le W.
+\end{gather*}
+There is a set $B$ of class $-1$, sparse for primes at most $(r+1\dotminus m)5r$, with $T_s\le|B|W^6$.
+\end{theorem}
+\begin{proof}
+The hypotheses imply $W>1$, $m\ge W$, and $m^{22}=2^s\ge W$. Thus $s>0$, and the positive-exponent tower bound from A2, Theorem A2.4.1, gives $\ell_0\le81s\le2592y$. In particular $2\ell_0\le5184y$ and $3\ell_0\le7776y$. The hypotheses of Theorem~\ref{a4:E244} now follow as follows:
+\begin{gather*}
+ n>0,\quad 1\le W\le2^s\le W^n,\quad
+ (2\ell_0)^n\le(5184y)^n\le W,\\
+ 3\ell_0 n2^n\le7776yn2^n\le W\le W^3.
+\end{gather*}
+For its last, strict, room condition use Theorem~\ref{a4:E405}. Indeed $10^6y\le W\le e^{y/2}\le e^y$, and all the other hypotheses of that theorem are explicitly given or were just proved. It supplies
+\[
+ 2\ell_0((r+1\dotminus m)5r+1)<2^s.
+\]
+The sparse-set theorem at the stated rank cutoff therefore gives exactly the claimed class, sparsity and cardinality bound. No assumption that the three forbidden places are distinct is used.
+\end{proof}
+
+\begin{theorem}[The third prime in its level window]\label{a4:E513}
+For natural numbers $s,m,M$ and a natural-valued weight family $\kappa$ on $\Phi$, suppose $m\ge2$, $L\ge7$, $W^2\le L$, $1\le\kappa(v)\le e^L$, $M\in[e^{20L},e^{22L}]$ is integral, $Qd\le e^L$, and every $U\in[mL,24mL]$ has a prime window $[U,U+W]$ for primes $\equiv1\pmod{q_2^2}$. There exist a prime $N\equiv1\pmod{q_2^2}$ with $\log N\in[H_N,H_N+\sqrt L]$ and $\beta\in\mathcal O_E$ with $\beta\bar\beta=N$.
+\end{theorem}
+\begin{proof}
+By Theorem~\ref{a4:D338}, $mL\le H_N\le24mL$. Apply the window hypothesis with starting point $U=H_N$. It gives a prime $N\equiv1\pmod{q_2^2}$ with $H_N\le\log N\le H_N+W$. Since $W^2\le L$ and $L\ge7$, $W\le\sqrt L$; the desired upper endpoint follows. There is no need to add $W>0$ to this implication (a negative-width window could not contain a prime).
+
+As $4\mid q_0\mid Q$ and $Qd\mid q_2$ by A2, Theorem A2.4.1, we have $4\mid q_2^2$. Thus this very prime $N$ is $1$ modulo four. Apply Theorem~\ref{a4:E356} to it, obtaining the required $\beta\in\mathcal O_E$ with $\beta\bar\beta=N$.
+\end{proof}
+
+\begin{theorem}[Bounds for both possible weights]\label{a4:E533}
+For integers $1\le x\le x_1\le b$, each of $b$ and $\lfloor xb/x_1\rfloor$ is in $[1,b]$.
+\end{theorem}
+\begin{proof}
+The first value is $b\ge1$. For the second, $x\ge1$ implies $xb\ge b\ge x_1>0$, while $x\le x_1$ implies $xb\le bx_1$. Division by $x_1$ gives $1\le xb/x_1\le b$ in real arithmetic; taking the floor preserves both inequalities because the endpoints are integers. No exact divisibility is needed for this preliminary estimate.
+\end{proof}
+
+\begin{theorem}[A real exponential identity]\label{a4:E539}
+For real $x>0$, $e^{5\log x}=x^5$.
+\end{theorem}
+\begin{proof}
+For $x>0$ the exponential addition formula gives $e^{5\log x}=(e^{\log x})^5=x^5$.
+\end{proof}
+
+\begin{theorem}[The sixth power of the smaller scale]\label{a4:E542}
+For every $x\in\mathbb N$ and real $\varepsilon$, $(x^{\varepsilon/6})^6=x^\varepsilon$ (using the totalized real-power convention at zero).
+\end{theorem}
+\begin{proof}
+For $x>0$, real powers of $x$ are defined by $x^u=e^{u\log x}$, giving $(x^{\varepsilon/6})^6=e^{\varepsilon\log x}=x^\varepsilon$. If $x=0$ and $\varepsilon=0$, both sides are one by the convention in Section 2. If $x=0$ and $\varepsilon\ne0$, then $\varepsilon/6\ne0$ and both sides are zero by that same convention. Thus the result includes zero and negative exponents at the registered scope.
+\end{proof}
+
+\begin{theorem}[One eventual large-scale choice]\label{a4:E647}
+For $0<\varepsilon<1/100$, some fixed positive integer $n$ makes $(n,\log x,x^{\varepsilon/6})$ a large-scale triple for every sufficiently large integer $x$, with all nine conditions in Section 2.
+\end{theorem}
+\begin{proof}
+Choose once and for all a positive integer $n$ with $n\varepsilon/6>99q_0d$. For integers $x>1$ let $y=\log x$ and $W=x^{\varepsilon/6}=e^{\varepsilon y/6}$. Then $n\log W=(n\varepsilon/6)y\ge99q_0dy$ and $n>0$ hold. The first scale condition becomes
+\[
+ 100(6\log W+1)=100\varepsilon y+100\le y,
+\]
+which holds when $y\ge100/(1-100\varepsilon)$; the denominator is positive by hypothesis.
+
+The other conditions are simultaneous eventual estimates. In fact $\log W=(\varepsilon/6)y\to\infty$, giving $10^{12}C_P\le\log W$. As $W\to\infty$, it eventually dominates both $2h_K+2$ and $n+1$. For each fixed nonnegative integer $j$, $W/y^j\to\infty$ as $y\to\infty$: if $c=\varepsilon/6>0$, the exponential series gives $e^{cy}\ge(cy)^{j+1}/(j+1)!$ for $y\ge0$. With $j=1$, this proves $2\cdot10^6y\le W$ and $7776yn2^n\le W$; with $j=n$, it proves $(5184y)^n\le W$. There are finitely many thresholds, and $n$ is fixed before taking their maximum. All nine large-scale conditions in Section 2 therefore hold for every sufficiently large integer $x$, with the same $n$.
+\end{proof}
+
+\begin{theorem}[Positivity of the large scale]\label{a4:E681}
+Every large-scale triple $(n,y,W)$ has $W\ge1$.
+\end{theorem}
+\begin{proof}
+By the large-scale definition, $n>0$ and $n+1\le W$. Hence $W\ge2$, in particular $W\ge1$.
+\end{proof}
+
+\begin{theorem}[Lower bound for its logarithmic parameter]\label{a4:E685}
+Every large-scale triple has $y\ge100$.
+\end{theorem}
+\begin{proof}
+Theorem~\ref{a4:E681} gives $W\ge1$ and thus $\log W\ge0$. The first large-scale inequality gives $y\ge100(6\log W+1)\ge100$.
+\end{proof}
+
+\begin{theorem}[The squared modulus at large scale]\label{a4:E689}
+For a large-scale triple and $s\le32y$, $q_2^2\le W^n$.
+\end{theorem}
+\begin{proof}
+The preceding two theorems give $y\ge100\ge2$ and $W\ge1>0$. The large-scale definition supplies $99q_0dy\le n\log W$ and the present hypothesis is $s\le32y$. Apply Theorem~\ref{a4:E425} with these same parameters to obtain $q_2^2\le W^n$.
+\end{proof}
+
+\begin{theorem}[The conductor at large scale]\label{a4:E694}
+Under the same hypotheses, $Qd\le W^n$.
+\end{theorem}
+\begin{proof}
+A2, Theorem A2.4.1, proves $Qd\mid q_2$ for every $s$, with $q_2$ a positive integer. Hence $Qd\le q_2\le q_2^2$. Theorem~\ref{a4:E689} gives the required last bound. All conductors here are those of the field with exponent $s$ in the statement.
+\end{proof}
+
+\begin{theorem}[The two-primary order at large scale]\label{a4:E699}
+Under the same hypotheses, $2^s\le W^n$.
+\end{theorem}
+\begin{proof}
+Since $Q=q_0(3\ell_0 2^s)$ and $d,q_0,\ell_0$ are positive integers, $2^s\mid Qd$ and $2^s\le Qd$. Apply Theorem~\ref{a4:E694}.
+\end{proof}
+
+\begin{theorem}[The conductor relative to the large weight]\label{a4:E705}
+Under the same hypotheses, if $L\ge W^6$, then $Qd\le e^L$.
+\end{theorem}
+\begin{proof}
+Use $Qd\le W^n$ from Theorem~\ref{a4:E694}. The large-scale conditions give $W\ge1$ and $n+1\le W$. By Theorem~\ref{a4:E457}, $W^ne^W\le e^{W^6}$. Since $e^W\ge1$, we conclude $Qd\le W^n\le e^{W^6}\le e^L$.
+\end{proof}
+
+\begin{theorem}[The exact least multiple at large scale]\label{a4:E715}
+Under the same hypotheses there is the least multiple $b$ of $Q\lfloor e^W\rfloor$ above $e^{W^6}$, with $e^{\log b}=b$, $\log b\in[W^6,W^6+1]$, and $\log\log b\in[6\log W,6\log W+1]$.
+\end{theorem}
+\begin{proof}
+By Theorem~\ref{a4:E694}, $0<Q\le Qd\le W^n$. Together with $W\ge1$ and $n+1\le W$, these are precisely the hypotheses of Theorem~\ref{a4:E467} for $q=Q$. That theorem gives the least multiple and both logarithmic intervals. Moreover $b>e^{W^6}>0$, so $e^{\log b}=b$. This is the chosen $b$ for the fixed exponent $s$, not a multiple for another conductor.
+\end{proof}
+
+\begin{theorem}[Realization of every exact admissible tuple]\label{a4:E734}
+Given exact admissible data
+\[ (x,W,m,r,s,b,B,g,\alpha,N,\beta) \]
+and a large-scale triple $(n,\log x,W)$, there exists a datum $D$ with exactly these fields and $x_1=\lfloor e^W\rfloor$. Moreover $\log x_1\ge W-1$ and $W^6\le\log b\le W^6+1$.
+\end{theorem}
+\begin{proof}
+Let $y=\log x$. Theorems~\ref{a4:E681} and \ref{a4:E685} give $W\ge1$ and $y\ge100$. Since $x$ is a natural number and the logarithm is zero at zero, $x>0$. Put $x_1=\lfloor e^W\rfloor>0$. We first verify the ranks and cutoffs, which are fixed by leastness in the exact tuple.
+
+Apply Theorem~\ref{a4:E381} with $y$. Its least powers are exactly those in the given tuple since $e^{y/2}=\sqrt x$ and $e^{5y}=x^5$ (Theorem~\ref{a4:E539}). The least powers are unique, so its $m,r$ coincide with the given $m,r$. If $m=2^{e+1}$, the equality $2^s=m^{22}=2^{22(e+1)}$ implies $s=22(e+1)$. Thus the exponent of that theorem is also the given one, with $s\le32y$, and both rank intervals hold. Now Theorem~\ref{a4:E715} constructs the same $b$ by uniqueness of the least multiple for this fixed $Q,x_1$. In particular $b>0$ and $Qx_1\mid b$.
+
+Define the real logarithms $Y=y$, $Z=\log x_1$, $L=\log b$. By Theorems~\ref{a4:E435} and \ref{a4:E715},
+\begin{gather*}
+ W-1\le Z\le W,\qquad W^6\le L\le W^6+1,\\
+ 6\log W\le\log L\le6\log W+1.
+\end{gather*}
+The large-scale inequality $W\ge2\cdot10^6y\ge2\cdot10^8$ makes $Z>0$, and $L\ge W^2\ge2\cdot10^8 W$. We check all five defining scale inequalities in the order of Section 2:
+\begin{align*}
+ 10^{12}C_P&\le\log W\le6\log W\le\log L,\\
+ 100\log L&\le100(6\log W+1)\le y,\\
+ 10^6 y&\le W/2\le W-1\le Z,\\
+ 10^6 Z&\le10^6 W\le L,\\
+ 6\log Z&\le6\log W\le\log L.
+\end{align*}
+All exponential equalities $e^Y=x,e^Z=x_1,e^L=b$ hold by positivity. The given $B$ has class $-1$, the required size, and sparsity at the same cutoff; these properties are unchanged. Define $\kappa(v)=b$ on $B$ and $\lfloor xb/x_1\rfloor$ elsewhere. Use precisely the given $g$ for the two primes, $\alpha$ for $\pi_{\bar M}$, $N$ for the level, and $\beta$ for $\pi_N$. Their primality, distinctness of $g(0),g(1)$, congruences, principal prime intervals and both norm conditions are the corresponding exact-tuple assumptions. In the level formula the weights and $M=g(0)g(1)$ are exactly those in the tuple and the logarithm of $b$ is $L$; hence its given level interval is the datum interval with no change in the endpoints.
+
+These checks furnish all fields of a datum as defined in Section 2. Since its exponent is literally the same $s$, its field, place set and integer $\beta$ lie in the required identical field, not just an isomorphic field with a new choice of periods. By construction all prescribed fields agree, and the two remaining interval claims are the displayed bounds on $Z,L$.
+\end{proof}
+
+\begin{theorem}[Uniform realization for sufficiently large integers]\label{a4:E800}
+For $0<\varepsilon<1/100$, at every sufficiently large integer $x$ and $W=x^{\varepsilon/6}$, every exact admissible input tuple is realized by $D$ with its exact fields and $\log x_1\ge W-1$, $x^\varepsilon\le\log b\le x^\varepsilon+1$.
+\end{theorem}
+\begin{proof}
+Fix $0<\varepsilon<1/100$ and choose $n$ and a threshold in $x$ by Theorem~\ref{a4:E647}. For every integer $x$ beyond it, the large-scale condition is independent of the exact admissible tuple. Therefore Theorem~\ref{a4:E734} applies to \emph{every} such tuple at $W=x^{\varepsilon/6}$ and gives a datum realizing its fields. Its two additional inequalities become $\log x_1\ge x^{\varepsilon/6}-1$ and $\log b\in[x^\varepsilon,x^\varepsilon+1]$ by Theorem~\ref{a4:E542}. The one threshold works uniformly for all tuples, and no assertion of their existence was used here.
+\end{proof}
+
+\begin{theorem}[Existence of an exact admissible tuple]\label{a4:E820}
+Given a large-scale triple $(n,\log x,W)$, suppose for every integer $j>1$ with $(q_0d)^j\le W^{n+7}$ and every $U\in[W,W^{n+7}]$ there is a prime $p\equiv1\pmod{(q_0d)^j}$ with $\log p\in[U,U+W]$. Then there exist $m,r,s,b,B,g,\alpha,N,\beta$ constituting exact admissible data at $(x,W)$.
+\end{theorem}
+\begin{proof}
+Write $y=\log x$; then $W\ge1$, $y\ge100$ and $W\ge2\cdot10^6 y\ge2\cdot10^8$ by the large-scale conditions and Theorems~\ref{a4:E681}--\ref{a4:E685}. In particular $x>0$ and
+\[
+ \log W\le (y/100-1)/6\le y/2,\qquad W\le e^{y/2}.
+\]
+Choose $m,r,s$ by Theorem~\ref{a4:E381}; these are the required least powers at $x$, with $s\le32y$ and $2^s=m^{22}$. By Theorem~\ref{a4:E699}, $2^s\le W^n$, whence $m\le W^n$ since $m\ge1$. Apply Theorem~\ref{a4:E488}: the rank bounds and $W\le e^{y/2}$ were just obtained, $10^6y\le W$ follows from the large-scale condition, and both $(5184y)^n\le W$ and $7776yn2^n\le W$ are prescribed. This produces one set $B$ of class $-1$, sparse at the required rank cutoff, with $T_s\le |B|W^6$.
+
+Take $x_1=\lfloor e^W\rfloor$ and use Theorem~\ref{a4:E715} for the least multiple $b$. Put $L=\log b$. Then
+\[
+ W^6\le L\le W^6+1,\qquad W^2\le L,\qquad 24L\le W^7.
+\]
+For the last inequality use $W\ge48$ and $W^6+1\le2W^6$. Also $x_1\ge x$ because $W\ge y$, $e^W\ge x$, and $x$ is an integer. Since $Qx_1\mid b$ and $b>0$, we have $x_1\le b$. Define the required weight by $\kappa(v)=b$ on $B$, and $\lfloor xb/x_1\rfloor$ off $B$. Theorem~\ref{a4:E533} gives $1\le\kappa(v)\le b=e^L$. The cardinality bound on $B$ improves to $T_s\le |B|L$.
+
+We next verify the analytic window range \emph{before} choosing either level. By Theorem~\ref{a4:E689}, $q_2^2=(q_0d)^{2(s+6)}\le W^n\le W^{n+7}$, with integer exponent $2(s+6)>1$. Every starting point $U\in[L,24mL]$ satisfies
+\[
+ W\le L\le U\le24mL\le W^n W^7=W^{n+7}.
+\]
+Thus the assumed prime-window property supplies a prime in the class one modulo $q_2^2$ for each such $U$. Moreover $m\ge e^{y/2}>11$, so both the full principal range $[10L,11L]$ and the later range $[mL,24mL]$ are contained in $[L,24mL]$. The large-scale class-number inequality gives $(2h_K+2)W\le W^2\le L$. Theorem~\ref{a4:E310} now produces the two distinct primes $p_0,p_1$ and their common norm element $\alpha\in\mathcal O_K$. Put $g(0)=p_0$, $g(1)=p_1$ and $M=p_0p_1$. Theorem~\ref{a4:E300} gives the principal-level interval for $M$.
+
+To choose the third prime use Theorem~\ref{a4:E513}. We have $m\ge2$, $L\ge7$, $W^2\le L$, the weight interval and the interval for $M$; Theorem~\ref{a4:E705} gives $Qd\le e^L$ because $W^6\le L$. The required windows $[mL,24mL]$ are available by the preceding range calculation. The theorem supplies a prime $N\equiv1\pmod{q_2^2}$ in the logarithmic interval for $H_N$ and an integer $\beta\in\mathcal O_E$ with $\beta\bar\beta=N$.
+
+All exact-tuple requirements of Section 2 now hold: leastness of the three powers/multiples, the tower equation, class and cardinality and sparsity for $B$, distinctness, primality, congruences and intervals for $g$, the norm of $\alpha$, and the primality, congruence, level interval and norm of $N,\beta$. In particular the prime $N$ was selected after the actual weights and $M$ were fixed. This gives the asserted tuple, not just separately realizable conditions.
+\end{proof}
+
+\begin{theorem}[Simultaneous existence of the data]\label{a4:E898}
+For fixed parameters and $0<\varepsilon<1/100$, every sufficiently large integer $x$ has a datum with $x_1=\lfloor e^{x^{\varepsilon/6}}\rfloor$, $m$ and $r$ the least powers of $2$ and $3$ at least $\sqrt x$ and $x^5$, $b$ the least multiple of $Qx_1$ strictly above $e^{x^\varepsilon}$, $\log x_1\ge x^{\varepsilon/6}-1$, and $\log b\in[x^\varepsilon,x^\varepsilon+1]$.
+\end{theorem}
+\begin{proof}
+We first give the exact unconditional prime-window input, using the same classical theorem as A1, Section A1.4.5. Fix positive integers $B_0,A_0$ with $4\mid B_0$. For all sufficiently large real $W$, every integer $j>1$ with $q=B_0^j\le W^{A_0}$ and every real $U\in[W,W^{A_0}]$ have a prime $p\equiv1\pmod q$ with $U\le\log p\le U+W$.
+
+Indeed, put $X=e^U$. The Siegel--Walfisz theorem of Montgomery--Vaughan, \emph{Multiplicative Number Theory I: Classical Theory} (2007), Corollary 11.19, p.~381, in the uniform form stated in A1, gives for every fixed $A_0>0$
+\[
+ \psi(t;q,1)=\frac{t}{\varphi(q)}+O_{A_0}\bigl(t e^{-c_{A_0}\sqrt{\log t}}\bigr),
+ \qquad q\le(\log t)^{A_0},
+\]
+with a positive $c_{A_0}$ and constants independent of the reduced class and such $q$. This is applied at both $t=X$ and $t=2X$: $q\le W^{A_0}\le U^{A_0}=(\log X)^{A_0}\le(\log(2X))^{A_0}$ and $(1,q)=1$. To remove prime powers with exponent at least two, note that each underlying prime is at most $\sqrt{2X}$, and its higher powers contribute at most $\log(2X)$ in total. Thus their total weight is at most $\sqrt{2X}\log(2X)$, even without restricting the residue class. With $\theta$ denoting the analogous sum over primes alone, we get
+\begin{align*}
+ \theta(2X;q,1)-\theta(X;q,1)
+ &\ge \frac{X}{\varphi(q)}-C_{A_0}X e^{-c_{A_0}\sqrt U}
+             -\sqrt{2X}\log(2X)\\
+ &\ge X\left(W^{-A_0}-C_{A_0}e^{-c_{A_0}\sqrt W}
+             -\sqrt2(U+\log2)e^{-U/2}\right).
+\end{align*}
+The first inequality absorbs the two endpoint errors into one constant; the second uses $\varphi(q)\le q\le W^{A_0}$ and $U\ge W$. For $W\ge2$, $(u+\log2)e^{-u/2}$ is decreasing on $[W,\infty)$, so its value at $U$ is at most its value at $W$. Both error terms in parentheses are $o(W^{-A_0})$ by exponential dominance over powers. Thus the difference is strictly positive at one threshold depending only on $A_0$ (the displayed range is in fact more than sufficient). A prime $X<p\le2X$ in the required class exists, and when $W\ge\log2$, $U<\log p\le U+\log2\le U+W$. This proves the full required uniform window, without assuming GRH or the weighted remainder estimate that the collection seeks to prove.
+
+Now fix $0<\varepsilon<1/100$. Choose $n$ from Theorem~\ref{a4:E647}, set $B_0=q_0d$ and $A_0=n+7$, and let $W=x^{\varepsilon/6}$. The integers $B_0,A_0$ are fixed, $B_0>0$, and $4\mid B_0$. Since $W\to\infty$, one sufficiently large threshold in $x$ ensures both the large-scale condition and the uniform window just proved. Apply Theorem~\ref{a4:E820} to construct the exact tuple at this $x,W$. Apply Theorem~\ref{a4:E800} to that very tuple, increasing the threshold if necessary. The realized datum has $x$ and $x_1=\lfloor e^W\rfloor$ exactly, both least powers, the identical exponent $s$ and therefore conductor $Q$, and $b$ the least multiple of $Qx_1$ strictly above $e^{W^6}$. By Theorem~\ref{a4:E542}, $W^6=x^\varepsilon$. The realization theorem gives $\log x_1\ge x^{\varepsilon/6}-1$ and $x^\varepsilon\le\log b\le x^\varepsilon+1$. Every conclusion holds for the same datum and for every sufficiently large integer $x$; the uniform prime theorem and the fixed-exponent choice precede the tuple construction.
+\end{proof}
+
+\section{Exact scale and rank identities}
+For the following statements fix any admissible datum, rather than the exact choice made in the existence theorem. The real casts of the natural cutoffs and quotients are fixed before comparison.
+
+\begin{theorem}[Fixed-constant lower bounds]\label{a4:M56}
+Each of $64,q_0,d,\varphi(q_0)$ is at most $C_P$.
+\end{theorem}
+\begin{proof}
+All terms of $C_P$ other than $q_0+2d+6$ are nonnegative: the vacuum constant is a natural number, and the absolute values in the definition are nonnegative. Thus $C_P\ge q_0+2d+6$. Since $q_0\ge18480$ and the least nonnegative residue of $d$ modulo $q_0$ is $q_0/2-1$, the positive prime $d$ is greater than $64$. Finally $\varphi(q_0)\le q_0$, since the reduced residues are a subset of all residue classes. These inequalities give all four bounds.
+\end{proof}
+
+\begin{theorem}[Joint logarithmic scale inequalities]\label{a4:M77}
+The same datum satisfies all five inequalities: $10^{12}C_P\le\log L$, $100\log L\le Y$, $10^6Y\le Z$, $10^6Z\le L$ and $6\log Z\le\log L$.
+\end{theorem}
+\begin{proof}
+By definition of a datum, the following five inequalities hold for its same three logarithmic parameters:
+\[
+10^{12}C_P\le\log L,\quad 100\log L\le Y,\quad 10^6Y\le Z,\quad
+10^6Z\le L,\quad 6\log Z\le\log L.
+\]
+Taking their conjunction imposes no new constraint. In particular, using Theorem~\ref{a4:M56}, $Y\ge100\cdot10^{12}C_P>0$, $Z\ge10^6Y>0$ and $L\ge10^6Z>0$. Hence the logarithms of all three positive integer scales and the nested logarithms of $L,Z$ are the ordinary real logarithms. These positivity conclusions will justify the comparisons below.
+\end{proof}
+
+\begin{theorem}[Real value of the long order]\label{a4:M87}
+In real arithmetic the long order $a$ is $xb=e^{Y+L}$.
+\end{theorem}
+\begin{proof}
+The integers in the defining product $a=xb$ have real values $e^Y$ and $e^L$. The inclusion of the integers into the reals preserves products, so $a=e^Ye^L=e^{Y+L}$ in real arithmetic, which is the asserted product of scales.
+\end{proof}
+
+\begin{theorem}[Divisibility of the long order]\label{a4:M92}
+$Qx_1\mid a$.
+\end{theorem}
+\begin{proof}
+There is a natural number $u$ such that $b=Qx_1u$, by the divisibility condition on the datum. Therefore $a=xb=Qx_1(xu)$, proving the divisibility.
+\end{proof}
+
+\begin{theorem}[Exact quotient]\label{a4:M96}
+The real value of the natural quotient $\lfloor a/x_1\rfloor$ is the real quotient $a/x_1$.
+\end{theorem}
+\begin{proof}
+Theorem~\ref{a4:M92} gives $a=Qx_1u$ for some $u\in\mathbb N$. Since $x_1=e^Z>0$, the natural quotient is exactly $Qu$, and in real arithmetic $a/x_1=(Qx_1u)/x_1=Qu$. Thus the two quotients coincide, without a rounding error.
+\end{proof}
+
+\begin{theorem}[The integer and real large weight]\label{a4:M101}
+The real value of the integer $b$ is $e^L$.
+\end{theorem}
+\begin{proof}
+The equality $e^L=b$, with the right side the real value of the natural number $b$, is one of the defining exponential identities of the datum.
+\end{proof}
+
+\begin{theorem}[Two possible integral weights]\label{a4:M106}
+$\kappa(v)=b$ on $B$, and equals the natural quotient $a/x_1$ elsewhere.
+\end{theorem}
+\begin{proof}
+This is exactly the defining weight function: for $v\in B$ its value is the natural number $b$, and for $v\notin B$ it is the natural quotient of the natural product $a=xb$ by $x_1$.
+\end{proof}
+
+\begin{theorem}[Real values of the weights]\label{a4:M112}
+As a real number, $\kappa(v)=a/x$ on $B$ and $a/x_1$ elsewhere.
+\end{theorem}
+\begin{proof}
+By Theorem~\ref{a4:M87}, $a=xb$ in real arithmetic, and $x=e^Y>0$, so $b=a/x$. In the case $v\in B$, Theorems~\ref{a4:M101} and~\ref{a4:M106} identify the real weight with this value. In the other case Theorems~\ref{a4:M96} and~\ref{a4:M106} identify the natural quotient with $a/x_1$ in real arithmetic. This gives the stated two cases for every place.
+\end{proof}
+
+\begin{theorem}[Uniform elementary weight bound]\label{a4:M120}
+Every weight is at most $b+a/x_1$ (natural quotient).
+\end{theorem}
+\begin{proof}
+Both $b$ and the natural quotient $a/x_1$ are nonnegative. By Theorem~\ref{a4:M106}, each weight equals one of these two numbers, hence is at most their sum.
+\end{proof}
+
+\begin{theorem}[Divisibility of every weight]\label{a4:M127}
+$Q\mid\kappa(v)$ for every $v$.
+\end{theorem}
+\begin{proof}
+For $v\in B$, $Q\mid b$ follows from $Qx_1\mid b$. For $v\notin B$, Theorem~\ref{a4:M92} writes $a=Qx_1u$ with $u$ a natural number; since $x_1>0$, its natural quotient by $x_1$ is $Qu$. The two possibilities in Theorem~\ref{a4:M106} are therefore both multiples of $Q$.
+\end{proof}
+
+\begin{theorem}[Shifted lift weights]\label{a4:M137}
+For all $j,v$, $\kappa_j(v)=\kappa(v)+j\Delta+h$.
+\end{theorem}
+\begin{proof}
+For a natural index $j$, substitute the definitions of the shifted weights and the gap:
+\[
+\kappa_j(v)=\kappa^{[2j]}(v)=\kappa(v)+(2j+1)h
+=\kappa(v)+j\Delta+h,
+\]
+since $\Delta=2h$. All additions and multiplications here are natural-number operations, with no subtraction.
+\end{proof}
+
+\begin{theorem}[Congruence at the conductor]\label{a4:M144}
+$p_i\equiv1\pmod{Qd}$ for $i=0,1$.
+\end{theorem}
+\begin{proof}
+The conductor arithmetic in A2, Theorem A2.4.1, gives $Qd\mid q_2$ for the same exponent $s$ and parameters. In particular $Qd\mid q_2^2$. The datum gives $p_i-1\equiv0\pmod{q_2^2}$ for each $i=0,1$. Reduction to the divisor $Qd$ gives the claimed congruence for each of the original primes.
+\end{proof}
+
+\begin{theorem}[Divisibility of the prime difference]\label{a4:M149}
+$q_2^2\mid p_i-1$ for $i=0,1$.
+\end{theorem}
+\begin{proof}
+Since $p_i$ is prime, $p_i\ge2$; thus $p_i-1$ is its ordinary nonnegative integer difference. The congruence $p_i\equiv1\pmod{q_2^2}$ says precisely that $q_2^2$ divides this difference. No truncation changes the result.
+\end{proof}
+
+\begin{theorem}[Odd target rank]\label{a4:M153}
+$r$ is odd.
+\end{theorem}
+\begin{proof}
+By the rank condition, $r=3^{e'+1}$ for a natural $e'$. Since $3\equiv1\pmod2$, every such power is congruent to $1$ modulo two.
+\end{proof}
+
+\begin{theorem}[Even number of lifts]\label{a4:M159}
+$m$ is even.
+\end{theorem}
+\begin{proof}
+By the rank condition, $m=2^{e+1}=2\cdot2^e$ for a natural $e$. In particular $m$ is divisible by two, including the least possible exponent $e=0$.
+\end{proof}
+
+\section{Logarithmic-bound calculus}
+For a real quantity $F$, an upper exponent $l$ bounds its absolute value by $e^l$, while a lower exponent $l'$ bounds $F$ itself from below by $e^{l'}$. This asymmetry matters: an upper bound permits zeros and negative numbers, but a lower bound already implies strict positivity. The benefit of these rules is that products and powers become sums and multiples of exponents, and later large-scale comparisons can be proved by comparing explicit real expressions rather than invoking an unspecified asymptotic constant. All bounds below are valid for every admissible datum. For arbitrary real inputs, the square root has value zero at negative numbers; the reciprocal of zero is zero, as in the conventions of Section 2.
+
+\begin{theorem}[Upper-exponent interpretation]\label{a4:M175}
+An upper logarithmic bound $l$ for $F$ is equivalent to $|F|\le e^l$.
+\end{theorem}
+\begin{proof}
+The upper-exponent assertion for a real $F$ at $l$ is defined by the inequality $|F|\le e^l$. Thus the implication in each direction is the same inequality, without a sign condition on $F$.
+\end{proof}
+
+\begin{theorem}[Lower-exponent interpretation]\label{a4:M179}
+A lower logarithmic bound $l$ for $F$ is equivalent to $e^l\le F$.
+\end{theorem}
+\begin{proof}
+The lower-exponent assertion for a real $F$ at $l$ is defined by $e^l\le F$. In particular it is a bound on $F$ itself, not on $|F|$. Both directions of the equivalence follow from this definition.
+\end{proof}
+
+\begin{theorem}[Positivity from a lower exponent]\label{a4:M183}
+If $F$ has lower logarithmic bound $l$, then $F>0$.
+\end{theorem}
+\begin{proof}
+Theorem~\ref{a4:M179} gives $0<e^l\le F$, so $F>0$.
+\end{proof}
+
+\begin{theorem}[Transfer of exponents across an interval]\label{a4:M193}
+If $G\le F\le H$, $G$ has lower exponent $l$ and $H$ upper exponent $l'$, then $F$ has lower exponent $c$ when $c\le l$, or upper exponent $c$ when $l'\le c$.
+\end{theorem}
+\begin{proof}
+The given bounds and interval imply
+\[
+0<e^l\le G\le F\le H\le |H|\le e^{l'}.
+\]
+Thus $F>0$ and $|F|=F$. If $c\le l$, monotonicity gives $e^c\le e^l\le F$, the lower bound. If $l'\le c$, then $|F|=F\le e^{l'}\le e^c$, the upper bound. This proves the two alternatives under their respective hypotheses, with no need to choose a common value of $c$.
+\end{proof}
+
+\begin{theorem}[Relaxing an exponent]\label{a4:M208}
+If $F$ has lower exponent $l$ and upper exponent $l'$, it has lower exponent $c$ for $c\le l$ and upper exponent $c$ for $c\ge l'$.
+\end{theorem}
+\begin{proof}
+Use Theorem~\ref{a4:M193} with both interval endpoints equal to $F$. The two given bounds on $F$ provide the lower bound on the left endpoint and the upper bound on the right endpoint; the conditions on $c$ are unchanged.
+\end{proof}
+
+\begin{theorem}[Bounds on positive integers]\label{a4:M215}
+For every nonzero natural $A$, $1\le A\le e^A$.
+\end{theorem}
+\begin{proof}
+A nonzero natural number $A$ is at least one. In real arithmetic, $e^A\ge 1+A$ by the elementary inequality $e^z\ge1+z$. In particular $|A|=A\le e^A$. This proves the upper exponent $A$ and lower exponent zero.
+\end{proof}
+
+\begin{theorem}[The unit]\label{a4:M230}
+The real number $1$ has lower and upper exponent $0$.
+\end{theorem}
+\begin{proof}
+Since $e^0=1$, both inequalities $e^0\le 1$ and $|1|\le e^0$ are equalities.
+\end{proof}
+
+\begin{theorem}[The exponential itself]\label{a4:M233}
+For real $c$, $e^c$ has lower and upper exponent $c$.
+\end{theorem}
+\begin{proof}
+For real $c$ the number $e^c$ is positive, hence $|e^c|=e^c$. Its lower and upper inequalities with exponent $c$ are equalities.
+\end{proof}
+
+\begin{theorem}[Powers]\label{a4:M238}
+If $F$ has a lower (respectively upper) exponent $l$, then $F^A$ has the same kind of exponent $Al$ for $A\in\mathbb N$.
+\end{theorem}
+\begin{proof}
+In the lower-bound case, $0<e^l\le F$, so for the nonnegative integer $A$ we have $e^{Al}=(e^l)^A\le F^A$. In the upper-bound case, $|F^A|=|F|^A\le(e^l)^A=e^{Al}$. Both formulas include $A=0$: every zeroth power is one, even if the original number is zero.
+\end{proof}
+
+\begin{theorem}[Square roots]\label{a4:M248}
+A lower or upper exponent $l$ for $F$ gives the same kind of exponent $l/2$ for $\sqrt F$, using the nonnegative totalized real square root.
+\end{theorem}
+\begin{proof}
+For the lower bound $e^l\le F$, positivity and monotonicity of the nonnegative square root give $e^{l/2}=\sqrt{e^l}\le\sqrt F$. For an upper bound $|F|\le e^l$, use $\sqrt F=\sqrt{\max(F,0)}$ in the stated real convention. Since $\max(F,0)\le |F|$, one has $|\sqrt F|\le\sqrt{|F|}\le e^{l/2}$. Thus no nonnegativity assumption on $F$ is required in the upper-bound case.
+\end{proof}
+
+\begin{theorem}[Products]\label{a4:M261}
+If $F,G$ have exponents $l,l'$ of the same kind, then $FG$ has exponent $l+l'$ of that kind.
+\end{theorem}
+\begin{proof}
+If $F,G$ have the given lower bounds, both are positive and $FG\ge e^l e^{l'}=e^{l+l'}$. If they have the given upper bounds, $|FG|=|F||G|\le e^l e^{l'}=e^{l+l'}$. The conclusion uses the same kind of bound in each case.
+\end{proof}
+
+\begin{theorem}[Sums]\label{a4:M276}
+For lower exponents $l,l'$ of $F,G$, their sum has lower exponent $\max(l,l')$; for upper exponents their sum has upper exponent $\max(l,l')+1$.
+\end{theorem}
+\begin{proof}
+Put $u=\max(l,l')$. For lower bounds, both summands are positive, so $F+G\ge\max(F,G)\ge e^u$. For upper bounds, the triangle inequality gives
+\[
+|F+G|\le |F|+|G|\le e^l+e^{l'}\le 2e^u\le e^{u+1}.
+\]
+The last step follows from $e\ge2$. The extra constant in the upper exponent accounts for adding two terms; a lower exponent needs no such loss.
+\end{proof}
+
+\begin{theorem}[Upper bound on a reciprocal]\label{a4:M298}
+If $F$ has lower exponent $l$, then $F^{-1}$ has upper exponent $-l$.
+\end{theorem}
+\begin{proof}
+By Theorem~\ref{a4:M183}, $F\ge e^l>0$. Taking reciprocals reverses the inequality, so $|F^{-1}|=F^{-1}\le e^{-l}$, as required.
+\end{proof}
+
+\begin{theorem}[Lower bound on a reciprocal]\label{a4:M304}
+If $F$ has upper exponent $l$ and any lower exponent $l'$, then $F^{-1}$ has lower exponent $-l$.
+\end{theorem}
+\begin{proof}
+The additional lower bound with exponent $l'$ gives $F>0$ by Theorem~\ref{a4:M183}. Hence the upper bound says $F=|F|\le e^l$. Taking reciprocals gives $F^{-1}\ge e^{-l}$. Without the additional lower bound the sign and nonvanishing of $F$ would not follow from its upper bound.
+\end{proof}
+
+\begin{theorem}[Quotients]\label{a4:M310}
+Given exponents $l,l'$ of the same kind for $F,G^{-1}$, $F/G$ has exponent $l+l'$ of that kind.
+\end{theorem}
+\begin{proof}
+Apply Theorem~\ref{a4:M261} to the factors $F$ and $G^{-1}$ with the given exponents. The product equals $F/G$, including the stated convention $0^{-1}=0$ when $G=0$. In the lower-bound case the lower bound on $G^{-1}$ already excludes that case.
+\end{proof}
+
+\begin{theorem}[Nonnegative integer ceiling]\label{a4:M324}
+If $F$ has exponent $l$ of either kind and $|F|+1$ has upper exponent $c$, then the nonnegative integer ceiling $\lceil F\rceil_+$ has lower exponent $l$ in the lower case and upper exponent $c$ in the upper case.
+\end{theorem}
+\begin{proof}
+Write $J=\lceil F\rceil_+=\max(0,\lceil F\rceil)$. If $F$ has lower exponent $l$, then $F\ge e^l>0$ and $J\ge F$, so $J\ge e^l$. For the upper case, if $F\le0$ then $J=0$; if $F>0$ then $F\le J<F+1$. Consequently in all cases $0\le J\le |F|+1\le e^c$. This is precisely the required upper bound with exponent $c$.
+\end{proof}
+
+\begin{theorem}[Exponents of the large logarithmic scale]\label{a4:M328}
+$L$ has both exponents $\log L$.
+\end{theorem}
+\begin{proof}
+The positivity of $L$ follows from the chain of inequalities in Theorem~\ref{a4:M77} and $C_P\ge64$. Therefore $e^{\log L}=L=|L|$, which gives both exponents $\log L$.
+\end{proof}
+
+\begin{theorem}[Exponents of the intermediate logarithmic scale]\label{a4:M332}
+$Z$ has both exponents $\log Z$.
+\end{theorem}
+\begin{proof}
+Theorem~\ref{a4:M77} gives $Z\ge10^6Y>0$. Thus $e^{\log Z}=Z=|Z|$, and both claimed bounds are equalities.
+\end{proof}
+
+\begin{theorem}[Upper exponent of the tower index]\label{a4:M337}
+$s$ has upper exponent $\log Z$.
+\end{theorem}
+\begin{proof}
+The datum gives $s\le32Y$. As $Y>0$ and $10^6Y\le Z$ by Theorem~\ref{a4:M77}, we have $s\le Z$. Since $s\ge0$ and $Z=e^{\log Z}$ by Theorem~\ref{a4:M332}, this is the asserted upper exponent.
+\end{proof}
+
+\begin{theorem}[Absolute-value comparison]\label{a4:M341}
+If $F$ has upper exponent $l$ and $|G|\le F$, then $G$ has upper exponent $l$.
+\end{theorem}
+\begin{proof}
+The assumed inequalities imply $|G|\le F\le |F|\le e^l$. Thus $G$ has upper exponent $l$.
+\end{proof}
+
+\begin{theorem}[Comparison of a nonnegative quantity]\label{a4:M346}
+If $F$ has upper exponent $l$ and $0\le G\le F$, then $G$ has upper exponent $l$.
+\end{theorem}
+\begin{proof}
+As $G\ge0$, $|G|=G\le F$. Theorem~\ref{a4:M341} gives the claimed bound from the upper exponent of $F$.
+\end{proof}
+
+\begin{theorem}[Absolute values]\label{a4:M351}
+An upper exponent of $F$ is also an upper exponent of $|F|$.
+\end{theorem}
+\begin{proof}
+The inequality $||F||=|F|\le e^l$ is exactly the upper-exponent condition for the real number $|F|$.
+\end{proof}
+
+\begin{theorem}[Differences]\label{a4:M354}
+If $F,G$ have upper exponents $l,l'$, $F-G$ has upper exponent $\max(l,l')+1$.
+\end{theorem}
+\begin{proof}
+The absolute-value triangle inequality yields $|F-G|\le |F|+|G|\le e^l+e^{l'}$. As in Theorem~\ref{a4:M276}, the latter is at most $2e^{\max(l,l')}\le e^{\max(l,l')+1}$. This bound is valid even if one or both original real numbers are negative.
+\end{proof}
+
+\begin{theorem}[Upper exponent of a logarithm]\label{a4:M359}
+If $F$ has upper exponent $l$ and lower exponent $l'$, then $\log F$ has upper exponent
+\[\max(99+\log L,\max(l,-l')-99L)+1.\]
+\end{theorem}
+\begin{proof}
+The lower bound ensures $F>0$ by Theorem~\ref{a4:M183}. Taking logarithms of $e^{l'}\le F\le e^l$ gives $l'\le\log F\le l$, hence
+\[
+|\log F|\le U:=\max(l,-l').
+\]
+In particular $U\ge0$. Apply $z\le e^z$ to the real number $z=U-99L$, with no sign restriction. Rearrangement gives
+\[
+|\log F|\le U\le 99L+e^{U-99L}.
+\]
+By Theorem~\ref{a4:M328}, $L>0$ and $L=e^{\log L}$; since $99\le e^{99}$, $99L\le e^{99+\log L}$. Put $c=\max(99+\log L,U-99L)$. Each of the two terms in the last sum is at most $e^c$, so
+\[
+|\log F|\le 2e^c\le e^{c+1}.
+\]
+This proves exactly the stated exponent. The choice of the split at $99L$ is useful when the input exponents contain a term comparable with $L$; it prevents an unneeded large exponential loss in later logarithmic estimates.
+\end{proof}
+
+\begin{theorem}[Comparison of natural numbers]\label{a4:M377}
+For $A,B\in\mathbb N$, $B\le A$ and upper exponent $l$ of $A$ imply upper exponent $l$ of $B$.
+\end{theorem}
+\begin{proof}
+The real values of the natural numbers satisfy $0\le B\le A$; the assumption on $A$ gives $|A|=A\le e^l$. Apply Theorem~\ref{a4:M346} to their real values.
+\end{proof}
+
+\begin{theorem}[Transferring a lower exponent]\label{a4:M381}
+If $G\le F$ and $G$ has lower exponent $l$, then $F$ has lower exponent $l$.
+\end{theorem}
+\begin{proof}
+The lower bound for $G$ says $e^l\le G$. Combining it with $G\le F$ gives $e^l\le F$, the required lower bound on $F$.
+\end{proof}
+
+\begin{theorem}[Strict exponent comparison]\label{a4:M398}
+If $F$ has upper exponent $l$, $G$ lower exponent $l'$, and $l<l'$, then $F<G$.
+\end{theorem}
+\begin{proof}
+By the two exponent bounds and strict monotonicity of the exponential,
+\[
+F\le |F|\le e^l<e^{l'}\le G.
+\]
+Hence $F<G$. This conclusion uses $l<l'$ as a hypothesis, not an inference from the two bounds alone.
+\end{proof}
+
+\begin{theorem}[Weak comparison from strict exponents]\label{a4:M405}
+For real $F,G,l,l'$ with $|F|\le e^l$, $e^{l'}\le G$ and $l<l'$, one has $F\le G$.
+\end{theorem}
+\begin{proof}
+The hypotheses are exactly those of Theorem~\ref{a4:M398}, which gives $F<G$. Strict inequality implies $F\le G$.
+\end{proof}
+
+\begin{theorem}[Strict comparison of natural numbers]\label{a4:M408}
+For natural $A,B$ with upper exponent $l$ of $A$, lower exponent $l'$ of $B$, and $l<l'$, one has $A<B$.
+\end{theorem}
+\begin{proof}
+Apply Theorem~\ref{a4:M398} to the real values of $A$ and $B$ with the given exponents, obtaining $A<B$ as real numbers. The natural-number inclusion into the reals is strictly order preserving and reflects order, so this is the strict inequality between the natural numbers themselves.
+\end{proof}
+
+\begin{theorem}[Weak comparison of natural numbers]\label{a4:M411}
+For natural numbers $A,B$ and real $l,l'$ with $A\le e^l$, $e^{l'}\le B$ and $l<l'$, one has $A\le B$.
+\end{theorem}
+\begin{proof}
+Theorem~\ref{a4:M408} gives $A<B$ in the natural numbers. In particular $A\le B$.
+\end{proof}
+
+\section{Quantitative rank and level bounds}
+The source rank is defined by a natural difference, so we first show that this difference is exact and that the rank remains comparable to $r$. The other central issue is the growing cyclotomic degree: the relation $2^s=m^{22}$ produces the power $x^{11}$, but the factor $3\ell_0$ also grows. We retain the explicit loss $L^{1/5}$, proving that the five scale conditions absorb it. This is needed when the sum over all infinite places is compared with the global main amount. All inequalities are for an arbitrary datum, not only for the particular choices constructed in Section 6.
+
+\begin{theorem}[Bounds for the circle constant]\label{a4:M416}
+$\pi$ has lower exponent $0$ and upper exponent $4$.
+\end{theorem}
+\begin{proof}
+Since $2\le\pi\le4$ and $e^4\ge 1+4$, we have $1\le\pi\le e^4$. These are precisely the two asserted bounds.
+\end{proof}
+
+\begin{theorem}[Size of the lift count]\label{a4:M420}
+$m$ has lower exponent $Y/2$ and upper exponent $Y/2+2$.
+\end{theorem}
+\begin{proof}
+The datum gives $e^{Y/2}\le m\le 2e^{Y/2}$. Since $2\le e^2$, the upper endpoint is at most $e^{Y/2+2}$. The lower endpoint is already the required one.
+\end{proof}
+
+\begin{theorem}[Size of the target rank]\label{a4:M425}
+$r$ has lower exponent $5Y$ and upper exponent $5Y+3$.
+\end{theorem}
+\begin{proof}
+The defining range is $e^{5Y}\le r\le 3e^{5Y}$. The elementary inequality $3\le e^3$ gives the upper bound $e^{5Y+3}$.
+\end{proof}
+
+\begin{theorem}[The fixed constant against the largest logarithmic scale]\label{a4:M430}
+$C_P$ has upper exponent $\log L$.
+\end{theorem}
+\begin{proof}
+Theorems~\ref{a4:M56} and~\ref{a4:M77} give $C_P\ge64$ and $\log L\ge 10^{12}C_P$. In particular $L>0$, and $C_P\le\log L\le L=e^{\log L}$. Since $C_P$ is nonnegative, this is the required absolute-value bound.
+\end{proof}
+
+\begin{theorem}[A lower bound on the number of lifts]\label{a4:M436}
+$10^4\le m$.
+\end{theorem}
+\begin{proof}
+By Theorems~\ref{a4:M56} and~\ref{a4:M77}, $Y\ge 100\cdot10^{12}\cdot64$, so $Y/2\ge10^4$. Consequently $m\ge e^{Y/2}\ge1+Y/2>10^4$, as required.
+\end{proof}
+
+\begin{theorem}[Exact subtraction in the source rank]\label{a4:M440}
+$r+1=k+m$.
+\end{theorem}
+\begin{proof}
+The defining inequalities, or Theorems~\ref{a4:M420} and~\ref{a4:M425}, yield $m\le 2e^{Y/2}\le e^{5Y}\le r$, because $e^{9Y/2}\ge2$ by Theorems~\ref{a4:M56} and~\ref{a4:M77}. In particular $m\le r+1$, so the natural difference defining $k$ is exact: $k=r+1-m$. Rearranging gives the assertion in natural arithmetic.
+\end{proof}
+
+\begin{theorem}[Upper bound by the target rank]\label{a4:M445}
+$k\le r$.
+\end{theorem}
+\begin{proof}
+Theorem~\ref{a4:M436} gives $m\ge1$. The identity $k=r+1-m$ in Theorem~\ref{a4:M440} now gives $k\le r$.
+\end{proof}
+
+\begin{theorem}[Size of the source rank]\label{a4:M448}
+$k$ has lower exponent $5Y-2$ and upper exponent $5Y+3$.
+\end{theorem}
+\begin{proof}
+From Theorems~\ref{a4:M56} and~\ref{a4:M77} we have $9Y/2\ge3$, hence $e^{9Y/2}\ge4$. Using the defining rank bounds,
+\[
+ m\le2e^{Y/2}\le \tfrac12 e^{5Y}\le\tfrac12 r.
+\]
+The exact identity of Theorem~\ref{a4:M440} and the upper bound of Theorem~\ref{a4:M445} give $r/2\le k\le r$. Applying Theorem~\ref{a4:M425}, and using $e^2\ge2$, we obtain
+\[
+ e^{5Y-2}\le \tfrac12 e^{5Y}\le k\le e^{5Y+3}.
+\]
+This proves both exponents. The lower bound is important: the source rank does not become small after subtracting the lift count.
+\end{proof}
+
+\begin{theorem}[Size of the rank increment parameter]\label{a4:M456}
+$t$ has lower exponent $5Y$ and upper exponent $5Y+8$.
+\end{theorem}
+\begin{proof}
+Since $t=5r$, Theorem~\ref{a4:M425} gives $e^{5Y}\le r\le t\le5e^{5Y+3}\le e^{5Y+8}$, using $5\le e^5$.
+\end{proof}
+
+\begin{theorem}[The exact tower exponent]\label{a4:M462}
+Any lower or upper exponent for $m^{22}$ is an exponent of the same kind for $2^s$.
+\end{theorem}
+\begin{proof}
+For the integer $e\ge0$ supplied by the datum, $m=2^{e+1}$ and $s=22(e+1)$. Hence in the natural numbers, and therefore in the reals, $2^s=(2^{e+1})^{22}=m^{22}$. Either kind of bound transfers across this equality with the same exponent.
+\end{proof}
+
+\begin{theorem}[Tower size with its logarithmic loss]\label{a4:M472}
+$T_s$ has lower exponent $11Y$ and upper exponent $11Y+(\log L)/5$.
+\end{theorem}
+\begin{proof}
+The positive exponent $s=22(e+1)$ is at least $22$. By the defining integer logarithm, $3^{\lfloor\log_3s\rfloor}\le s$, so $3\ell_0\le 243s$. By Theorem~\ref{a4:M337}, $s\le Z$, and by Theorem~\ref{a4:M462}, $2^s=m^{22}$. Thus the defining rank range gives
+\[
+ e^{11Y}\le T_s=3\ell_0 m^{22}
+ \le 243Z\,2^{22}e^{11Y}.
+\]
+To check the precise loss, use $\log 243=5\log3\le15$, $\log2\le2$, and the scale inequalities in Theorem~\ref{a4:M77}. Together with $C_P\ge64$ from Theorem~\ref{a4:M56}, these give
+\begin{align*}
+ \log(243Z\,2^{22})&\le 59+\log Z\\
+ &\le59+\tfrac16\log L\le\tfrac15\log L,
+\end{align*}
+since $\log L\ge10^{12}\cdot64>30\cdot59$. Exponentiating yields $T_s\le e^{11Y}L^{1/5}$. Both required bounds are established without any asymptotic replacement of their constants.
+\end{proof}
+
+\begin{theorem}[Number of infinite places]\label{a4:M487}
+$f$ has lower exponent $11Y$ and upper exponent $11Y+(\log L)/5+C_P$.
+\end{theorem}
+\begin{proof}
+The count established in A2 (number of infinite places of the prescribed cyclotomic CM field) is $f=T_s\varphi(q_0)$ at this same exponent $s$. Since $q_0>0$, $1\le\varphi(q_0)\le C_P\le e^{C_P}$ by Theorem~\ref{a4:M56}. Combining with Theorem~\ref{a4:M472} gives
+\[
+ e^{11Y}\le f\le e^{11Y+(\log L)/5+C_P}.
+\]
+The factor $\varphi(q_0)$ is fixed, independent of the tower and of the three scales.
+\end{proof}
+
+\begin{theorem}[Cardinality of a subset of places]\label{a4:M494}
+For any finite subset $S\subset\Phi$, every upper exponent of $f$ is an upper exponent of $|S|$.
+\end{theorem}
+\begin{proof}
+For any subset $S$ of the finite set $\Phi$, $0\le|S|\le|\Phi|=f$. Therefore if $f\le e^l$, then its cardinality also satisfies $|S|\le e^l$. This also covers the empty subset.
+\end{proof}
+
+\begin{theorem}[Size of the last rank]\label{a4:M498}
+$n_m$ has lower exponent $11Y/2$ and upper exponent $11Y/2+12$.
+\end{theorem}
+\begin{proof}
+By Theorems~\ref{a4:M420}, \ref{a4:M448} and~\ref{a4:M456}, and the positivity of $Y$, we have $n_m=k+m(t+1)\ge mt\ge e^{11Y/2}$. Since $1\le e^{5Y+8}$, we have $t+1\le2e^{5Y+8}\le e^{5Y+9}$. Thus
+\begin{align*}
+ n_m&\le e^{5Y+3}+e^{Y/2+2}e^{5Y+9}\\
+ &\le2e^{11Y/2+11}\le e^{11Y/2+12}.
+\end{align*}
+Here $2\le e$ and $5Y+3\le11Y/2+11$; the latter follows from Theorem~\ref{a4:M77}.
+\end{proof}
+
+\begin{theorem}[Size of each principal-level prime]\label{a4:M503}
+$p_i$ has lower exponent $10L$ and upper exponent $11L$.
+\end{theorem}
+\begin{proof}
+For each $i\in\{0,1\}$ the datum requires $b^{10}\le p_i\le b^{11}$. Since $b=e^L$, these endpoints are $e^{10L}$ and $e^{11L}$. The primes are positive, so the upper bound is also an absolute-value bound.
+\end{proof}
+
+\begin{theorem}[Size of the principal level]\label{a4:M508}
+$M\in[b^{20},b^{22}]$.
+\end{theorem}
+\begin{proof}
+Apply Theorem~\ref{a4:M503} to the two primes simultaneously. All factors are positive, so multiplying gives $b^{20}\le p_0p_1=M\le b^{22}$.
+\end{proof}
+
+\begin{theorem}[Exponents of the principal level]\label{a4:M515}
+$M$ has lower exponent $20L$ and upper exponent $22L$.
+\end{theorem}
+\begin{proof}
+Theorem~\ref{a4:M508} gives $e^{20L}=b^{20}\le M\le b^{22}=e^{22L}$. Since $M>0$, these are its lower and upper exponents respectively.
+\end{proof}
+
+\begin{theorem}[Size of the half-gap]\label{a4:M520}
+$h=r^8$ has lower exponent $40Y$ and upper exponent $40Y+25$.
+\end{theorem}
+\begin{proof}
+By $h=r^8$ and Theorem~\ref{a4:M425}, $e^{40Y}\le h\le e^{40Y+24}\le e^{40Y+25}$. The last inequality follows from $24\le25$.
+\end{proof}
+
+\begin{theorem}[Size of the full gap]\label{a4:M525}
+$\Delta$ has lower exponent $40Y$ and upper exponent $40Y+27$.
+\end{theorem}
+\begin{proof}
+By $\Delta=2h$, Theorem~\ref{a4:M520} and $1\le2\le e^2$, we have $e^{40Y}\le\Delta\le e^{40Y+27}$.
+\end{proof}
+
+\begin{theorem}[Exact exponent of the long order]\label{a4:M530}
+$a$ has both exponents $L+Y$.
+\end{theorem}
+\begin{proof}
+Theorem~\ref{a4:M87} gives the equality $a=e^Ye^L=e^{Y+L}$ in the reals. As $a>0$, both bounds hold with equality.
+\end{proof}
+
+\begin{theorem}[Exact exponent of the large weight]\label{a4:M535}
+The natural value $b$ has both exponents $L$.
+\end{theorem}
+\begin{proof}
+By Theorem~\ref{a4:M101}, the natural scale $b$ has real value $e^L>0$. The lower and upper bounds are therefore both equalities.
+\end{proof}
+
+\begin{theorem}[Exact exponent of the small weight]\label{a4:M540}
+The natural quotient $a/x_1$ has both exponents $L-Z+Y$.
+\end{theorem}
+\begin{proof}
+Theorem~\ref{a4:M96} identifies the natural quotient with the real quotient, and Theorem~\ref{a4:M530} gives $a=e^{L+Y}$. Dividing by $x_1=e^Z>0$ shows that $a/x_1=e^{L-Z+Y}$ exactly. No rounding error enters either bound.
+\end{proof}
+
+\begin{theorem}[Upper bounds for finite sums]\label{a4:M546}
+If $|S|$ has upper exponent $l$ for finite $S$ and all $v(y)$ ($y$ in the ambient index set) have upper exponent $l'$, then $\sum_{y\in S}v(y)$ has upper exponent $l+l'$.
+\end{theorem}
+\begin{proof}
+Using the triangle inequality and the hypothesis on every term,
+\[
+ \left|\sum_{y\in S}v(y)\right|
+ \le\sum_{y\in S}|v(y)|\le |S|e^{l'}\le e^{l+l'}.
+\]
+The empty sum satisfies the same inequality. This is an upper bound only; cancellation can prevent any corresponding lower bound.
+\end{proof}
+
+\begin{theorem}[Logarithm of a real product]\label{a4:M558}
+An upper exponent of $|\log F|+|\log G|$ is an upper exponent of $\log(FG)$, including totalized logarithms at zero.
+\end{theorem}
+\begin{proof}
+If $FG\ne0$, then $\log(FG)=\log|FG|=\log|F|+\log|G|=\log F+\log G$ in the stated convention. The triangle inequality yields $|\log(FG)|\le|\log F|+|\log G|\le e^l$. If $FG=0$, its logarithm is zero by convention, and the same upper bound holds. In particular the proof does not require either factor to be positive.
+\end{proof}
+
+\begin{theorem}[Logarithm of a natural power]\label{a4:M562}
+An upper exponent of $A\log F$ gives the same upper exponent of $\log(F^A)$ for natural $A$.
+\end{theorem}
+\begin{proof}
+If $A=0$, both $\log(F^A)=\log1$ and $A\log F$ are zero. If $A>0$ and $F=0$, both are again zero by the logarithm convention. Otherwise $|F^A|=|F|^A$ gives $\log(F^A)=A\log F$. Thus the same upper exponent works in every case.
+\end{proof}
+
+\begin{theorem}[Logarithmic bound for factorials]\label{a4:M565}
+An upper exponent of $A\log A$ for natural $A$ gives the same upper exponent of $\log(A!)$.
+\end{theorem}
+\begin{proof}
+If $A=0$, then $A!=1$ and the asserted logarithm is zero. For $A\ge1$, $1\le A!\le A^A$ because each factor is at most $A$. Therefore
+\[
+ 0\le\log(A!)\le A\log A=|A\log A|\le e^l.
+\]
+This proves the requested upper bound without using an asymptotic Stirling formula.
+\end{proof}
+
+\begin{theorem}[Separation of the two ranks]\label{a4:M572}
+$100m\le k$.
+\end{theorem}
+\begin{proof}
+By Theorem~\ref{a4:M420}, $100m\le 100e^{Y/2+2}\le e^{Y/2+102}$, since $100\le e^{100}$. By Theorem~\ref{a4:M448}, $k\ge e^{5Y-2}$. From Theorems~\ref{a4:M56} and~\ref{a4:M77}, $9Y/2\ge104$, so $Y/2+102\le5Y-2$. The two bounds imply $100m\le k$.
+\end{proof}
+
+\begin{theorem}[Positivity of the source rank]\label{a4:M576}
+$k>0$.
+\end{theorem}
+\begin{proof}
+The lower bound of Theorem~\ref{a4:M448} is $k\ge e^{5Y-2}>0$.
+\end{proof}
+
+\begin{theorem}[Monotonicity of the ranks]\label{a4:M581}
+The sequence $j\mapsto n_j$ is nondecreasing.
+\end{theorem}
+\begin{proof}
+For natural indices $i\le j$, multiplication by the nonnegative integer $t+1$ preserves the inequality. Adding $k$ gives $n_i=k+i(t+1)\le k+j(t+1)=n_j$.
+\end{proof}
+
+\begin{theorem}[Parity of the source rank]\label{a4:M586}
+$k$ is even.
+\end{theorem}
+\begin{proof}
+By Theorems~\ref{a4:M153} and~\ref{a4:M159}, $r$ is odd and $m$ is even. The exact identity $k+m=r+1$ of Theorem~\ref{a4:M440} therefore gives $k\equiv0\pmod2$.
+\end{proof}
+
+\begin{theorem}[Parity of the rank increment parameter]\label{a4:M593}
+$t$ is odd.
+\end{theorem}
+\begin{proof}
+By Theorem~\ref{a4:M153}, $r$ is odd, and so $t=5r$ is odd as well. In particular $t+1$ is even.
+\end{proof}
+
+\begin{theorem}[A short rank inequality]\label{a4:M596}
+$r+6\le t$.
+\end{theorem}
+\begin{proof}
+The datum gives $r=3^{e'+1}\ge3$. Thus $t-(r+6)=4r-6\ge0$, which is the stated inequality.
+\end{proof}
+
+\begin{theorem}[The rank increment fits inside the half-gap]\label{a4:M605}
+$k+t+1\le h$.
+\end{theorem}
+\begin{proof}
+Using $k\le r$ from Theorem~\ref{a4:M445}, $t=5r$ and $r\ge3$ from the datum,
+\[
+ k+t+1\le6r+1\le7r\le r^8=h.
+\]
+For the last comparison, $r^7\ge3^7\ge7$ and $r>0$. Hence no truncation is needed in any subsequent subtraction of $(t+1)/2$ from the half-gap. This proof uses only the exact ranks and their positivity.
+\end{proof}
+
+\section{Chosen places, characters and different}
+The support of the residue characters is prescribed by the integer in the quadratic field. A finite character of exact order $q_2^2$ is first constructed at each chosen place; taking its $q_2$-th power both fixes the order of the required character and guarantees triviality on all residues of $Q$-th roots of unity. The rational compatibility condition is then checked separately at infinity and at the finite places. Only after this verification do we extend the character to the entire norm-one adelic group. For finiteness, one must bound not just the possible weight and residue data but also the number of global characters with each such datum. The last results determine the absolute different pointwise and by its archimedean geometric mean, connecting the arithmetic field to the analytic level formula.
+
+\begin{samepage}
+\begin{theorem}[Norm of the principal-level integer]\label{a4:C79}
+$\pi_M\bar\pi_M=M$ in $\mathcal O_E$.
+\end{theorem}
+\begin{proof}
+Let $i:K\hookrightarrow E$ denote the fixed inclusion. This inclusion commutes with CM conjugation: its restriction to the quadratic field sends $\sqrt{-d}$ to the specified square root, whose conjugate is its negative. Consequently $\pi_M=\overline{i(\pi_{\bar M})}$ and $\bar\pi_M=i(\pi_{\bar M})$. The defining equality in $\mathcal O_K$ gives
+\[
+ \pi_M\bar\pi_M=i(\pi_{\bar M}\bar\pi_{\bar M})=p_0p_1=M.
+\]
+Both factors are integral because the inclusion and conjugation preserve algebraic integrality.
+\end{proof}
+\end{samepage}
+
+\begin{theorem}[Nonvanishing in the quadratic field]\label{a4:C86}
+$\pi_{\bar M}\ne0$.
+\end{theorem}
+\begin{proof}
+The product $\pi_{\bar M}\bar\pi_{\bar M}=p_0p_1$ is nonzero: the two factors on the right are positive rational primes and $K$ has characteristic zero. Thus $\pi_{\bar M}\ne0$.
+\end{proof}
+
+\begin{theorem}[Nonvanishing after inclusion]\label{a4:C89}
+$\pi_M\ne0$.
+\end{theorem}
+\begin{proof}
+The inclusion $K\hookrightarrow E$ and conjugation on $E$ are injective. Applying them to Theorem~\ref{a4:C86} proves the assertion for the prescribed $\pi_M$.
+\end{proof}
+
+\begin{theorem}[Complementary principal-level factors]\label{a4:C94}
+For each $i=0,1$, some $c\in\mathbb N$ coprime to $p_i$ satisfies $\pi_M\bar\pi_M=p_ic$.
+\end{theorem}
+\begin{proof}
+For $i\in\{0,1\}$ put $c=p_{1-i}$. The datum requires $p_i$ and $p_{1-i}$ to be distinct primes, hence $\gcd(p_i,c)=1$. Theorem~\ref{a4:C79} now gives $\pi_M\bar\pi_M=p_ic$, with this same $c$ for the norm and coprimality assertions.
+\end{proof}
+
+\begin{theorem}[The prime below a chosen place]\label{a4:C107}
+Every chosen finite place $w$ lies over one of $p_0,p_1$.
+\end{theorem}
+\begin{proof}
+Write $\mathfrak p_w$ for the prime ideal of a chosen finite place $w$. By definition $\pi_M\in\mathfrak p_w$. Multiplication by $\bar\pi_M$ and Theorem~\ref{a4:C79} give $p_0p_1\in\mathfrak p_w$. Since $\mathfrak p_w$ is prime, one of $p_0,p_1$ belongs to it. This means precisely that $w$ lies above that prime.
+\end{proof}
+
+\begin{theorem}[Partition by the two rational primes]\label{a4:C117}
+A finite place is chosen iff it belongs to one of the two sets of chosen places above $p_i$.
+\end{theorem}
+\begin{proof}
+For $i=0,1$ let $S_i=\{w:\pi_M\in\mathfrak p_w,\ p_i\in\mathfrak p_w\}$. Theorem~\ref{a4:C107} puts every chosen place in $S_0\cup S_1$. Conversely, membership in either $S_i$ includes the chosen-place condition. In fact the sets are disjoint, since a prime ideal of characteristic residue $p_i$ cannot contain both distinct rational primes.
+\end{proof}
+
+\begin{theorem}[Residue cardinality at each principal-level prime]\label{a4:C124}
+For every $w\mid p_i$, its residue field has cardinality $p_i$.
+\end{theorem}
+\begin{proof}
+By Theorem~\ref{a4:M144}, the prime $p_i$ satisfies $p_i\equiv1\pmod{Qd}$. This is exactly the hypothesis of A2, Theorem A2.4.98 (residue cardinality at a completely split prime), at the same field $E$ and cyclotomic order $Q$ (called $n$ there). It applies to every $w$ above $p_i$, without a chosen-place hypothesis, and proves $|\mathcal O_E/\mathfrak p_w|=p_i$.
+\end{proof}
+
+\begin{theorem}[Finiteness of the chosen places]\label{a4:C127}
+The set of chosen places is finite.
+\end{theorem}
+\begin{proof}
+The principal ideal $(\pi_M)$ is nonzero by Theorem~\ref{a4:C89}. In the Dedekind domain $\mathcal O_E$, its unique prime-ideal factorization has finite support; the primes in that support are exactly those containing $\pi_M$. The unit ideal gives the empty support, so no extra properness assumption is necessary.
+\end{proof}
+
+\begin{theorem}[Residue characters of square order]\label{a4:C135}
+For each chosen place $w$, there exists a complex multiplicative character of the residue field of exact order $q_2^2$.
+\end{theorem}
+\begin{proof}
+For a chosen $w$, Theorems~\ref{a4:C107} and \ref{a4:C124} give $|\mathcal O_E/\mathfrak p_w|=p_i$ for some $i$. By Theorem~\ref{a4:M149}, $q_2^2\mid p_i-1$. The nonzero elements of the finite residue field form a cyclic group of order $p_i-1$. Send a generator to $\exp(2\pi\mathrm i/q_2^2)$. Because $q_2^2\mid p_i-1$, this gives a well-defined multiplicative character with exact order $q_2^2$: evaluating its powers on the generator tests divisibility by $q_2^2$. Extending the character by zero at zero gives the residue-field multiplicative character in the prescribed convention. Here $q_2=(q_0d)^{s+6}>0$. This works for every chosen place independently.
+\end{proof}
+
+\begin{theorem}[The order of the selected character]\label{a4:C149}
+The fixed residue character $T_w$ at a chosen place has order $q_2^2$.
+\end{theorem}
+\begin{proof}
+Choose $T_w$ once from the nonempty set supplied by Theorem~\ref{a4:C135} at each chosen $w$. This choice is the one used in the definition of $\omega_w$ in Section 2.5, and in particular has exact order $q_2^2$. No new character is chosen in subsequent evaluations of $\omega_w$.
+\end{proof}
+
+\begin{theorem}[The character on a chosen place]\label{a4:C161}
+At a chosen place $w$, $\omega_w=T_w^{q_2}$.
+\end{theorem}
+\begin{proof}
+By definition the chosen-place branch of $\omega_w$ is the power of this same $T_w$ with exponent $q_2$. Thus $\omega_w=T_w^{q_2}$.
+\end{proof}
+
+\begin{theorem}[Exact order after taking the power]\label{a4:C164}
+At a chosen place $w$, $\omega_w$ has exact order $q_2$.
+\end{theorem}
+\begin{proof}
+If $T$ has finite positive order $m_0$, then $(T^a)^j=1$ holds exactly when $m_0\mid aj$. Hence $T^a$ has order $m_0/\gcd(m_0,a)$. Using Theorems~\ref{a4:C149} and \ref{a4:C161}, with $m_0=q_2^2$ and $a=q_2>0$, gives order $q_2$ for $\omega_w$.
+\end{proof}
+
+\begin{theorem}[Triviality outside the prescribed support]\label{a4:C169}
+At an unchosen place, $\omega_w=1$.
+\end{theorem}
+\begin{proof}
+At an unchosen place the other branch of the defining family is the trivial residue character. The equality is an equality of characters, with the same extension-by-zero convention at zero.
+\end{proof}
+
+\begin{theorem}[Triviality on residues of the prescribed roots of unity]\label{a4:C174}
+For every place $w$ and residue $z$ with $z^Q=1$, $\omega_w(z)=1$.
+\end{theorem}
+\begin{proof}
+Since $Q>0$, the equality $z^Q=1$ implies $z\ne0$. If $w$ is unchosen, Theorem~\ref{a4:C169} gives $\omega_w(z)=1$. At a chosen place use $Q\mid q_2$, which follows from the A2 divisibility $Qd\mid q_2$. Thus $z^{q_2}=1$, and by Theorem~\ref{a4:C161} and the homomorphism property on the residue multiplicative group,
+\[
+ \omega_w(z)=T_w(z)^{q_2}=T_w(z^{q_2})=T_w(1)=1.
+\]
+It is the power construction, rather than just the order of $\omega_w$, that ensures this conclusion.
+\end{proof}
+
+\begin{theorem}[Powers with a trivial auxiliary component]\label{a4:C191}
+If a family of residue characters $\psi$ has $\psi_w=1$, then for every integer $n$, $(\omega_w^n\psi_w)^{q_2}=1$.
+\end{theorem}
+\begin{proof}
+At a chosen place $\omega_w^{q_2}=1$ by Theorem~\ref{a4:C164}; at an unchosen place this follows from Theorem~\ref{a4:C169}. Therefore, under the sole auxiliary condition $\psi_w=1$, in the abelian group of residue characters,
+\[
+ (\omega_w^n\psi_w)^{q_2}=(\omega_w^{q_2})^n=1.
+\]
+This identity holds for arbitrary integer $n$, including negative $n$ and zero, since the powers are taken in the character group.
+\end{proof}
+
+\begin{theorem}[Integral norm-one elements]\label{a4:C201}
+Every integral norm-one $\gamma\in E^\times$ is $\zeta_Q^k$ for some $k\in\mathbb N$.
+\end{theorem}
+\begin{proof}
+Let $\gamma\in E$ be integral over $\mathbb Z$ with $\gamma\bar\gamma=1$. Every complex embedding of this CM field commutes with conjugation, and hence every conjugate of $\gamma$ has ordinary complex modulus one. For each positive integer $j$ the characteristic polynomial of multiplication by $\gamma^j$ on $E$ is monic integral: multiplication preserves the integral lattice $\mathcal O_E$. Its roots are the conjugates of $\gamma^j$, and its coefficient of degree $[E:\mathbb Q]-i$ has absolute value at most $\binom{[E:\mathbb Q]}i$. There are only finitely many monic integral polynomials of this degree with these coefficient bounds. Thus all positive powers of $\gamma$ lie in a finite union of finite root sets, and two powers coincide. Since $\gamma\ne0$, it is a root of unity. A2, Theorem A2.4.25, classifies all roots of unity in this exact $E=K(\zeta_Q)$ as the powers of the prescribed $\zeta_Q$. It follows that $\gamma=\zeta_Q^j$ for a nonnegative integer $j$.
+\end{proof}
+
+\begin{theorem}[The archimedean compatibility product]\label{a4:C212}
+For every $k\in\mathbb N$,
+\[
+ \prod_{v\in\Phi}\Phi_v(\zeta_Q^k)^{\kappa_0(v)}=1.
+\]
+\end{theorem}
+\begin{proof}
+Theorem~\ref{a4:M127} gives $Q\mid\kappa(v)$, and Theorem~\ref{a4:M137} gives $\kappa_0(v)=\kappa(v)+h$. Thus $\kappa_0(v)\equiv h\pmod Q$ for every $v$. Since $\zeta_Q^k$ has $Q$-th power one, each factor in the required product equals $\Phi_v(\zeta_Q^k)^h$. A2, Theorems A2.4.26 and A2.4.27, give respectively the norm of $\zeta_Q$ and the product formula over precisely the chosen embeddings (each embedding over $K$ occurs once). Consequently
+\[
+ \prod_{v\in\Phi}\Phi_v(\zeta_Q^k)^{\kappa_0(v)}
+ =\operatorname N_{E/K}(\zeta_Q^{kh})=1.
+\]
+Here the norm is the relative norm to $K$, not just the norm to $\mathbb Q$; the latter alone would not establish the desired phase identity.
+\end{proof}
+
+\begin{theorem}[Existence with prescribed weight and tame part]\label{a4:C230}
+For $a',n\in\mathbb N$, a continuous automorphic character $\mu$ of the norm-one ideles, trivial on rational norm-one points, exists with weight $-a'\kappa_0$ and residue characters $\omega^n$ in the normalization of Section 2.5.
+\end{theorem}
+\begin{proof}
+Put $G=U(1)(\mathbb A)$, $G_{\mathbb Q}=\{\gamma\in E^\times:\gamma\bar\gamma=1\}$ embedded diagonally, and
+\[
+ H=\{u\in G:u_f\in\widehat{\mathcal O}_E\}.
+\]
+The symbol $u_f$ denotes the finite part. Since $u\bar u=1$ and conjugation preserves the full integral subring, $u_f^{-1}=\bar u_f$ is also integral. Thus $H$ is the subgroup with finite part in $\widehat{\mathcal O}_E^\times$, open in the adelic norm-one group. In particular every residue of such a point is nonzero. The set $S$ of chosen places is finite by Theorem~\ref{a4:C127}. The desired residue family $\omega^n$ is trivial off $S$ by Theorem~\ref{a4:C169}.
+
+Define a circle-valued character on $H$ by the actual formula
+\begin{equation}\label{a4:local-character}
+ \vartheta_H(u)=\prod_{v\in\Phi}u_v^{-a'\kappa_0(v)}
+    \prod_{w\in S}\omega_w(u_f\bmod w)^n.
+\end{equation}
+It is a homomorphism since each coordinate map and each residue map is multiplicative; the factors at infinity have modulus one, and the finite factors are roots of unity. It is continuous on $H$, since the archimedean monomial is continuous and each of the finitely many reductions of the integral finite part is locally constant.
+
+A point of $G_{\mathbb Q}\cap H$ is a norm-one algebraic integer: integrality at every finite place is equivalent to membership in $\mathcal O_E$. By Theorem~\ref{a4:C201}, write it as $\gamma=\zeta_Q^j$. The infinite product of its $\kappa_0$-powers is one by Theorem~\ref{a4:C212}, so the same is true for its $-a'\kappa_0$-powers. At each finite place its reduction satisfies $z^Q=1$, and Theorem~\ref{a4:C174} makes every residue factor one. Thus $\vartheta_H(\gamma)=1$ on this whole intersection.
+
+The only consistency obstruction to extending the formula while killing the rational points has therefore disappeared. Because $G$ is abelian, the rule $\gamma h_0\mapsto\vartheta_H(h_0)$ on $G_{\mathbb Q}H$ is well defined and multiplicative: if $\gamma h_0=\gamma' h'_0$, then $h_0(h'_0)^{-1}\in G_{\mathbb Q}\cap H$, on which the character is one. Extend this homomorphism to $G$ with values in the circle $\mathbb T$. For completeness, the extension argument used in A2's splitting-character construction is as follows. Order extensions to intermediate subgroups by restriction; a chain has an upper bound given by the union. For a maximal extension on a proper subgroup $J$, choose $g\notin J$. If some positive power of $g$ lies in $J$, let $m_0$ be the least positive exponent with this property and choose $z\in\mathbb T$ whose $m_0$-th power is the value assigned to $g^{m_0}$. On $J\langle g\rangle$ assign $h_0g^j$ the value of $h_0$ times $z^j$. The integers with $g^j\in J$ are exactly $m_0\mathbb Z$, which verifies independence of the decomposition. If no positive power lies in $J$, choose $z=1$ and the decomposition is unique. Either case contradicts maximality. This proves existence of the extension into the circle, not merely into the nonzero complex numbers.
+
+Call the extension $\mu$. Its restriction to the open subgroup $H$ is the continuous character \eqref{a4:local-character}, so it is continuous at the identity and therefore everywhere. It is trivial on $G_{\mathbb Q}$ by construction, and its prescribed tame family has finite support. On every integral finite point it satisfies the exact formula \eqref{a4:local-character}, equivalently the product over all places since the omitted characters are trivial on nonzero residues. This proves the asserted automorphic character at weight $-a'\kappa_0$ and tame part $\omega^n$ for all $a',n\in\mathbb N$, with no additional congruence assumption on these exponents.
+\end{proof}
+
+\begin{theorem}[The fixed initial weight character]\label{a4:C261}
+The chosen character $\chi_0$ has weight $-\kappa_0$ and trivial tame part.
+\end{theorem}
+\begin{proof}
+Use Theorem~\ref{a4:C230} at $a'=1$, $n=0$ and fix one such witness, denoted $\chi_0$. The weight is $-\kappa_0$ and the zeroth power of every residue character is the trivial character. Thus the same chosen $\chi_0$ has the asserted weight and trivial tame part.
+\end{proof}
+
+\begin{theorem}[The fixed principal-level character]\label{a4:C265}
+The chosen character $\chi_M$ has weight zero and tame part $\omega$.
+\end{theorem}
+\begin{proof}
+Use Theorem~\ref{a4:C230} at $a'=0$, $n=1$ and fix the resulting witness as $\chi_M$. Its weight is identically zero and its tame part is the prescribed family $\omega$, with the same local characters already fixed at the chosen places.
+\end{proof}
+
+\begin{theorem}[Finiteness of critical pairs]\label{a4:C307}
+The set of critical pairs (defined in Section 2.5) for a fixed datum is finite.
+\end{theorem}
+\begin{proof}
+First fix an integer weight family and a tame family. Two automorphic characters with these data have quotient trivial on $G_{\mathbb Q}$ and on $H$, with $G,G_{\mathbb Q},H$ as in the proof of Theorem~\ref{a4:C230}. The latter follows from cancellation of their identical integral-point formulas. We show that $G/(G_{\mathbb Q}H)$ is finite, which will control all characters with fixed weight and tame part.
+
+The map from the finite ideles $I_{E,f}$ to this quotient sends $y$ to the class of the norm-one adele with finite part $y/\bar y$ and infinite part one. It is onto. Indeed, for a norm-one finite adele $u_f$, at a pair of split conjugate places its two components are inverse under conjugation. Taking one component of $y$ equal to the corresponding component of $u_f$ and the conjugate component equal to one realizes the pair. At a place fixed by conjugation, let $E_w/F_v$ be the quadratic extension of completions for the maximal real subfield $F$. If the norm-one component $u_w\ne-1$, take $y_w=1+u_w$; its conjugate satisfies $u_w\overline{y_w}=y_w$. If $u_w=-1$, take any nonzero element anti-invariant under conjugation, for instance the difference of an element not fixed by conjugation and its conjugate. Again $y_w/\bar y_w=u_w$. At all but finitely many places the original point has unit components and the local extensions at the fixed places are unramified. At such fixed places adjust $y_w$ by a power of a uniformizer in $F_v$ so its valuation becomes zero (the ramification index is one); this does not change $y_w/\bar y_w$. At split pairs with unit components the first choice was already a pair of units. Thus the chosen components assemble into a finite idele, not just a product of arbitrary nonzero local elements. The residual infinite component of $u/(1,y/\bar y)$ has finite part one and belongs to $H$, proving surjectivity.
+
+Finite unit ideles lie in the kernel of this map because their ratios with their conjugates are integral units. Principal finite ideles also lie in the kernel: for $y$ the finite image of $c\in E^\times$, the finite ratio is the finite image of the rational norm-one element $c/\bar c$; the discrepancy at infinity belongs to $H$. The finite-idele map therefore factors through
+\[
+ I_{E,f}/(E^\times\widehat{\mathcal O}_E^\times)
+ \simeq\operatorname{Cl}(\mathcal O_E).
+\]
+Here the isomorphism sends an idele to the fractional ideal with its local valuations as exponents. Its kernel before quotienting by principal elements is exactly the finite units, and every fractional ideal has an idele representative obtained from local uniformizers at its finitely many prime divisors. The ideal class group is finite by the ordinary class-number finiteness theorem, as used in Section 6. Hence the norm-one quotient is finite. If a finite group has order $h_0$, a circle-valued character on it takes values among the $h_0$-th roots of unity, so there are only finitely many such characters. If the set of automorphic characters at the fixed weight and tame part is nonempty, division by any one of them injects it into this finite character group; if empty, it is already finite.
+
+Now vary the data of a critical pair. There are finitely many integer families $c:\Phi\to\mathbb N$ with $c(v)\le\lfloor4b\rfloor$, because $\Phi$ is finite. There are finitely many $z\in[1,t]\cap\mathbb Z$, and by Theorem~\ref{a4:C127} there are finitely many chosen places. At each such place the residue multiplicative group is finite cyclic, so it has finitely many complex multiplicative characters; outside these places the tame part is fixed to be trivial. These possibilities form a finite set of triples $(c,z,\psi)$, and restricting to $z\le c(v)$ only reduces it. For each triple, the character choices of weight $-c$ and tame part $\psi$ form a finite set by the preceding argument. A critical pair is determined by the triple and the character itself. The union of these finitely many finite fibers is finite, proving the assertion without any assumption that a character is uniquely determined by its weight and tame part.
+\end{proof}
+
+\begin{theorem}[Pointwise different normalization]\label{a4:C354}
+For any $s$ and $v\in\Phi$, there exists $A>0$ with $|\log A|\le C_P$ and $|v(\delta_E)|=A T_s\sqrt d$ for the A2 different generator $\delta_E$.
+\end{theorem}
+\begin{proof}
+The A2 generator of the relative different is $\Phi_Q'(\zeta_Q)$ (Theorem A2.4.51), and the ordinary complex absolute value of the specified generator of the absolute different is that of this relative generator times $\sqrt d$ (Theorem A2.4.66). By A2, Theorem A2.4.13, the cyclotomic polynomial satisfies
+\[
+ \Phi_Q(X)=\Phi_{q_0}(X^{T_s}).
+\]
+For the embedding $\Phi_v$ inducing $v$, set $\eta=\Phi_v(\zeta_Q)$ and $\xi=\eta^{T_s}$. The order of $\eta$ is $Q=q_0T_s$, so the order of $\xi$ is $Q/\gcd(Q,T_s)=q_0$. In particular $\xi$ is among the primitive roots in the definition of $C_P$. The derivative of the polynomial identity at $\eta$ gives
+\[
+ \Phi_Q'(\eta)=\Phi_{q_0}'(\xi)T_s\eta^{T_s-1}.
+\]
+Let $A=|\Phi_{q_0}'(\xi)|$. It is positive, since the cyclotomic polynomial has simple roots in characteristic zero. Since $|\eta|=1$, the preceding identities give $|v(\delta_E)|=AT_s\sqrt d$. The single nonnegative summand $|\log A|$ in $C_P$ is bounded by the full sum, hence by $C_P$. This computation applies at every $s\ge0$ and does not use the scale inequalities of a datum.
+\end{proof}
+
+\begin{samepage}
+\begin{theorem}[Uniform logarithmic difference]\label{a4:C387}
+For any $s,v$, $|\log|v(\delta_E)|-\log R|\le2C_P$.
+\end{theorem}
+\begin{proof}
+Put $B_0=\log(T_s\sqrt d)$ for the given exponent $s$. Theorem~\ref{a4:C354} gives, at every $v$,
+\[
+ |\log|v(\delta_E)|-B_0|\le C_P,
+\]
+with all absolute values of the different generator positive. A2, Theorem A2.4.64, gives the exact product $\prod_v|v(\delta_E)|=R^f$ with $f>0$. Taking logarithms yields $f\log R=\sum_v\log|v(\delta_E)|$. In particular,
+\[
+ |\log R-B_0|
+ \le\frac1f\sum_v|\log|v(\delta_E)|-B_0|\le C_P.
+\]
+Applying the triangle inequality with the same $B_0$ now gives the desired $2C_P$ bound at every $v$. This proof uses the ordinary absolute value at the complex places, consistently with the product theorem; no squared local normalization is inserted.
+\end{proof}
+\end{samepage}
+
+\begin{theorem}[Quantitative pointwise bounds for the different]\label{a4:C421}
+For a datum and every $v\in\Phi$, $|v(\delta_E)|$ has lower exponent $10Y$ and upper exponent $12Y$.
+\end{theorem}
+\begin{proof}
+Theorem~\ref{a4:C354} writes the absolute value as $AT_s\sqrt d$ with $|\log A|\le C_P$. Theorem~\ref{a4:M472} gives $11Y\le\log T_s\le11Y+(\log L)/5$. Also $1\le d\le C_P$ by Theorem~\ref{a4:M56}, so $0\le\log d\le C_P$. By Theorem~\ref{a4:M77},
+\[
+ 0<C_P\le\frac{\log L}{10^{12}},\qquad \log L\le Y/100.
+\]
+Combining the lower and upper estimates in real arithmetic gives
+\begin{align*}
+ \log|v(\delta_E)|&\ge 11Y-C_P\ge10Y,\\
+ \log|v(\delta_E)|&\le 11Y+\tfrac15\log L+\tfrac32 C_P\le12Y.
+\end{align*}
+For the last inequality, $(1/5+3/(2\cdot10^{12}))\log L\le\log L\le Y$; for the lower inequality $C_P\le Y$. Since the quantity is positive, exponentiating proves the required lower exponent $10Y$ and upper exponent $12Y$ at the specified place. The bounds are uniform in $v$.
+\end{proof}
+
+\begin{theorem}[The root-discriminant interval]\label{a4:C433}
+$x^{10}\le R\le x^{12}$.
+\end{theorem}
+\begin{proof}
+Theorem~\ref{a4:C421} yields $x^{10}\le |v(\delta_E)|\le x^{12}$ at every place. There are $f>0$ such places. Multiplying the bounds, which are positive, and using A2, Theorem A2.4.64, gives
+\[
+ x^{10f}\le\prod_v|v(\delta_E)|=R^f\le x^{12f}.
+\]
+The positive $f$-th root is order-preserving on nonnegative real numbers, and $R>0$. It gives the asserted interval without changing the constant or the normalization of $R$.
+\end{proof}
+
+\begin{theorem}[Logarithmic root-discriminant bounds]\label{a4:C449}
+$R$ has lower exponent $10Y$ and upper exponent $12Y$.
+\end{theorem}
+\begin{proof}
+Since $x=e^Y$, Theorem~\ref{a4:C433} reads $e^{10Y}\le R\le e^{12Y}$. The root discriminant is positive, so its absolute value is itself. These are exactly the lower and upper exponent assertions under the definitions in Section 8.
+\end{proof}
+
+\section{Weights, row parameters, levels and twists}
+The shift by a multiple of the half-gap is necessary to separate later rows, but it must remain small relative to every original weight. The first estimates establish this uniformly: $\kappa^{[i]}-\kappa\le x^{42}$, and even the smallest weight is much larger than $x^{43}$. Thus the logarithmic loss is at most $1/x$. The row parameter records the precise offset between successive lifts. After that, the level estimates compare the actual prime $N$ with the preselected target, and the character formulas distinguish the weight shift (supplied by the splitting character) from finite tame twists. Powers preserve the allowed support of a tame character; only the additional multiple-twist condition ensures that the support remains exactly nontrivial.
+
+\begin{theorem}[The exact weight interval]\label{a4:L57}
+For all $v\in\Phi$, $a/x_1\le\kappa(v)\le a/x$.
+\end{theorem}
+\begin{proof}
+By Theorem~\ref{a4:M77}, $Z\ge10^6Y\ge Y>0$, so $0<x\le x_1$. The exact weight identity of Theorem~\ref{a4:M112} gives either $a/x$ or $a/x_1$. Since $a>0$ and $a/x_1\le a/x$, both choices belong to the asserted interval.
+\end{proof}
+
+\begin{theorem}[Exponential bounds on the weights]\label{a4:L64}
+$\kappa(v)$ has lower exponent $L-Z$ and upper exponent $L$.
+\end{theorem}
+\begin{proof}
+The preceding interval, together with $a=xb$ (Theorem~\ref{a4:M87}), gives
+\[
+ e^{L-Z}\le e^{Y+L-Z}=a/x_1\le\kappa(v)\le a/x=e^L.
+\]
+Here $Y\ge0$. In particular the weights are strictly positive, and the upper bound also bounds their absolute values. These are precisely the two exponents claimed.
+\end{proof}
+
+\begin{theorem}[The upper weight bound]\label{a4:L69}
+$\kappa(v)\le b$.
+\end{theorem}
+\begin{proof}
+The upper endpoint in Theorem~\ref{a4:L57} is $a/x=b$, by Theorem~\ref{a4:M87} and $x>0$.
+\end{proof}
+
+\begin{theorem}[Room for a uniform additive shift]\label{a4:L73}
+$\kappa(v)+x^{42}\le2b$.
+\end{theorem}
+\begin{proof}
+By Theorem~\ref{a4:M77}, $L\ge10^{12}Y\ge42Y$, hence $x^{42}=e^{42Y}\le b$. Theorem~\ref{a4:L69} bounds the other summand by $b$. Adding the two inequalities proves the claim.
+\end{proof}
+
+\begin{theorem}[The minimum shift]\label{a4:L79}
+For every $j,v$, $\kappa(v)\le\kappa_j(v)-h$ as real numbers.
+\end{theorem}
+\begin{proof}
+Theorem~\ref{a4:M137} gives $\kappa_j(v)-h=\kappa(v)+j\Delta$ as a real equality. Since $j\Delta\ge0$, the claimed inequality follows for every natural $j$, without a restriction on its size.
+\end{proof}
+
+\begin{theorem}[Uniform control of shifted weights]\label{a4:L88}
+For $i\le4m$, $\kappa^{[i]}(v)\in[\kappa(v),\kappa(v)+x^{42}]$.
+\end{theorem}
+\begin{proof}
+For $i\le4m$, the difference from the unshifted weight is $(i+1)h$, nonnegative and at most $(4m+1)h$. The defining rank range gives $m\le2x^{1/2}$; since $x\ge1$, $4m+1\le9x^{1/2}$. Theorem~\ref{a4:M520} gives $h\le e^{25}x^{40}$. Consequently
+\[
+ 0\le(i+1)h\le9e^{25}x^{81/2}\le x^{42}.
+\]
+For the last inequality, $\log9\le9$ and $34\le3Y/2$ by Theorems~\ref{a4:M56} and~\ref{a4:M77}, so $9e^{25}\le e^{3Y/2}$. Adding $\kappa(v)$ proves both endpoints. This estimate is uniform in the place and in the entire range of indices, not just in the first $m$ lifts.
+\end{proof}
+
+\begin{theorem}[The logarithmic shift loss]\label{a4:L97}
+For $i\le4m$, $\log\kappa^{[i]}(v)\le\log\kappa(v)+1/x$.
+\end{theorem}
+\begin{proof}
+By Theorem~\ref{a4:L64}, $\kappa(v)\ge e^{L-Z}>0$. The scale inequalities give
+\[
+ L-Z\ge(10^6-1)Z\ge(10^6-1)10^6Y\ge43Y.
+\]
+Thus $\kappa(v)/x\ge x^{42}$. Theorem~\ref{a4:L88} now implies
+\[
+ \kappa(v)\le\kappa^{[i]}(v)\le\kappa(v)(1+x^{-1})
+ \le\kappa(v)e^{x^{-1}}.
+\]
+All entries are positive, so taking ordinary logarithms yields the exact stated loss $x^{-1}$.
+\end{proof}
+
+\begin{theorem}[Additive bound for lift weights]\label{a4:L109}
+For $j\le2m$, $\kappa_j(v)\le\kappa(v)+x^{42}$.
+\end{theorem}
+\begin{proof}
+The definition gives $\kappa_j(v)=\kappa^{[2j]}(v)$. The hypothesis $j\le2m$ gives $2j\le4m$, so Theorem~\ref{a4:L88} supplies the upper endpoint.
+\end{proof}
+
+\begin{theorem}[Upper lift-weight bound]\label{a4:L114}
+For $j\le2m$, $\kappa_j(v)\le2b$.
+\end{theorem}
+\begin{proof}
+Theorem~\ref{a4:L109} bounds $\kappa_j(v)$ by $\kappa(v)+x^{42}$, which is at most $2b$ by Theorem~\ref{a4:L73}.
+\end{proof}
+
+\begin{theorem}[Initial lift exponent]\label{a4:L119}
+$\kappa_0(v)$ has upper exponent $2+L$.
+\end{theorem}
+\begin{proof}
+Apply Theorem~\ref{a4:L114} at $j=0$, which belongs to the allowed range. Because $\kappa_0(v)\ge0$ and $2\le e^2$, we have $|\kappa_0(v)|\le2b\le e^{2+L}$.
+\end{proof}
+
+\begin{theorem}[Preservation of lower exponents]\label{a4:L125}
+Every lower exponent for $\kappa(v)$ is a lower exponent for $\kappa_j(v)$.
+\end{theorem}
+\begin{proof}
+Let $l$ be any lower exponent of $\kappa(v)$, so $e^l\le\kappa(v)$. Theorem~\ref{a4:L79} and $h\ge0$ yield $\kappa_j(v)\ge\kappa(v)$. Therefore $e^l\le\kappa_j(v)$ for every $j$; there is no dependence on the upper shift bound.
+\end{proof}
+
+\begin{theorem}[Logarithmic lift-weight bound]\label{a4:L131}
+For $j\le2m$, $\log\kappa_j(v)\le\log\kappa(v)+1/x$.
+\end{theorem}
+\begin{proof}
+Again $\kappa_j(v)=\kappa^{[2j]}(v)$ and $j\le2m$ implies $2j\le4m$. Apply Theorem~\ref{a4:L97} at $i=2j$.
+\end{proof}
+
+\begin{theorem}[The target row in integer arithmetic]\label{a4:L170}
+For $v\in\Phi$, $i\in\mathbb N$, the target row parameter is $k/2-1-i$ in integers if $i+1<k$, and $h-\kappa_{i+2\dotminus k}(v)$ otherwise; $k/2$ is natural division.
+\end{theorem}
+\begin{proof}
+The first branch is exactly the definition in Section 2.3. In the second branch $i+1\ge k$. Put $u=i+1-k\ge0$; no natural-number truncation occurs, and $i+2\dotminus k=u+1$. Using the two weight definitions, the row entry is
+\begin{align*}
+ -\kappa^{[2u+1]}(v)&=-\kappa(v)-(2u+2)h,\\
+ h-\kappa_{u+1}(v)&=h-\kappa(v)-(2u+3)h\\
+ &=-\kappa(v)-(2u+2)h.
+\end{align*}
+The equality is in $\mathbb Z$. At the first index of the second branch, $i=k-1$, the entry is $h-\kappa_1(v)$; the index has not been shifted by an extra lift. In the first branch $k/2$ denotes the natural quotient, as in the statement (it is exact by Theorem~\ref{a4:M586}).
+\end{proof}
+
+\begin{theorem}[The period interval]\label{a4:L184}
+$\Omega$ has lower exponent $-13Y$ and upper exponent $0$.
+\end{theorem}
+\begin{proof}
+The definition of $C_P$ and nonnegativity of all its terms give $|c_d|+6\le C_P$. Theorems~\ref{a4:M56} and~\ref{a4:M77} give $C_P\le Y$. Also $1\le2\pi\le e^6$ (for example $2\pi\le8\le e^6$ by $e^6\ge1+6+6^2/2$). By Theorem~\ref{a4:C433}, $e^{10Y}\le R\le e^{12Y}$. The exact positive period is $\Omega=e^{c_d}2\pi/R$, whence
+\begin{align*}
+ \log\Omega&\ge-|c_d|-12Y\ge-13Y,\\
+ \log\Omega&\le |c_d|+6-10Y\le-9Y\le0.
+\end{align*}
+Exponentiation gives $x^{-13}\le\Omega\le1$. No approximation to the Chowla--Selberg constant is used.
+\end{proof}
+
+\begin{theorem}[Identification of the level target]\label{a4:L204}
+The datum's logarithmic level target is exactly $H_N$ at its $m,\kappa,M,L$.
+\end{theorem}
+\begin{proof}
+In the datum the logarithmic target is defined by
+\[
+ m\frac{\sum_v\log\kappa(v)}{f}+(m-1)\log\frac{MR}{2\pi}-\frac{15}{2}L.
+\]
+Since the field is the field at exponent $s$, $R=\operatorname{rd}(E)$ and $f=|\Phi|$, this is literally formula~\eqref{a4:level-target}, with the same integer $M=p_0p_1$ and weights. Thus the two definitions coincide; no rounding of the geometric mean is involved.
+\end{proof}
+
+\begin{theorem}[The datum's level window]\label{a4:L212}
+$mL\le H_N\le24mL$.
+\end{theorem}
+\begin{proof}
+We verify each hypothesis of Theorem~\ref{a4:D338}. Theorem~\ref{a4:M436} gives $m\ge10^4>2$; Theorems~\ref{a4:M56} and~\ref{a4:M77} give $L\ge7$. The weights are positive integers by Theorem~\ref{a4:L64}, so are at least one, and Theorem~\ref{a4:L69} bounds them by $e^L$. Theorem~\ref{a4:M508} supplies $e^{20L}\le M\le e^{22L}$.
+
+For the remaining conductor bound, recall $Q=q_0T_s$. By Theorem~\ref{a4:M472},
+\[
+ \log(Qd)\le\log q_0+\log d+11Y+\tfrac15\log L.
+\]
+Because $q_0,d\le C_P\le Y$ by Theorems~\ref{a4:M56} and~\ref{a4:M77}, the first two logarithms are each at most $Y$. Since $100\log L\le Y$, the right side is at most $(13+1/500)Y\le L$. Hence $Qd\le b$ as required. Apply Theorem~\ref{a4:D338} and the identification in Theorem~\ref{a4:L204} to obtain the claimed closed interval. This argument does not use the value of $N$ to establish its own target.
+\end{proof}
+
+\begin{theorem}[The congruence at the conductor]\label{a4:L222}
+$N\equiv1\pmod{Qd}$.
+\end{theorem}
+\begin{proof}
+The fixed-field arithmetic of A2 gives $Qd\mid q_2$, hence $Qd\mid q_2^2$. The defining congruence $N\equiv1\pmod{q_2^2}$ therefore reduces to the claimed congruence. The same $N$ is used throughout.
+\end{proof}
+
+\begin{theorem}[Exact window of the selected prime]\label{a4:L228}
+$\log N\in[H_N,H_N+\sqrt L]$.
+\end{theorem}
+\begin{proof}
+The defining condition on $N$ in Section 2.3 is precisely the asserted interval, because the expression for the lower endpoint is the datum's target by Theorem~\ref{a4:L204}. Thus neither endpoint changes when the notation for the target changes.
+\end{proof}
+
+\begin{theorem}[Two-sided logarithmic level bound]\label{a4:L234}
+$mL\le\log N\le30mL$.
+\end{theorem}
+\begin{proof}
+Combine Theorems~\ref{a4:L212} and~\ref{a4:L228}:
+\[
+ mL\le H_N\le\log N\le H_N+\sqrt L\le24mL+\sqrt L.
+\]
+The scale inequalities give $L\ge1$, and $m\ge1$. Hence $\sqrt L\le L\le6mL$. This yields the upper endpoint $30mL$ while retaining the lower endpoint $mL$.
+\end{proof}
+
+\begin{theorem}[Exponents of the logarithmic level]\label{a4:L242}
+$\log N$ has lower exponent $Y/2+\log L$ and upper exponent $Y/2+\log L+32$.
+\end{theorem}
+\begin{proof}
+Theorem~\ref{a4:L234} gives $mL\le\log N\le30mL$. The defining interval for $m$ is $x^{1/2}\le m\le2x^{1/2}$. As $L>0$, we obtain
+\[
+ e^{Y/2+\log L}\le\log N\le60e^{Y/2+\log L}.
+\]
+Since $60\le e^{32}$ (already $1+32+32^2/2\ge60$), and $\log N>0$, these are the asserted lower and upper exponential bounds.
+\end{proof}
+
+\begin{theorem}[Separation of the prime level]\label{a4:L251}
+$N$ has lower exponent $101L$, that is, $N\ge b^{101}$.
+\end{theorem}
+\begin{proof}
+Theorems~\ref{a4:L234} and~\ref{a4:M436} give $\log N\ge mL\ge101L$ with $L>0$. Since $N$ is prime and positive, exponentiation gives $N\ge e^{101L}=b^{101}$.
+\end{proof}
+
+\begin{theorem}[The identity twist]\label{a4:L286}
+There is a trivial twist with empty support, trivial character and trivial local residue family, satisfying every twist condition.
+\end{theorem}
+\begin{proof}
+Choose the globally trivial automorphic character and the trivial multiplicative character of each residue field, with allowed set $S=\varnothing$. The weight-zero formula in Section 2.5 holds: for integral finite points the residues are units, so all factors equal one. There is no exceptional residue place, the set is disjoint from its conjugate, and its norm product is the empty product one, coprime to $MN$. The requirement that every local character on $S$ be nontrivial is vacuous. Thus the same datum is a twist, not merely a weight-zero automorphic character.
+\end{proof}
+
+\begin{theorem}[Weight and tame part of the untwisted lift]\label{a4:L318}
+For all $j\in\mathbb N$, $\mu_j^0=\chi_0(\upsilon_{U(1)}^{-\Delta}\chi_M)^j$ has weight $-\kappa_j$ and tame part $\omega^j$.
+\end{theorem}
+\begin{proof}
+First consider the restriction of the splitting character $\upsilon$ constructed in A2 to the norm-one adelic group. It is continuous, unitary and trivial on the rational norm-one points. If the finite part of $u$ is integral, then so is its inverse $\bar u$; hence the finite part is an integral idele unit. At infinity $|u_v|=1$. The A2 phase formula for $\upsilon$ therefore gives $\upsilon_{U(1)}(u)=\prod_v u_v$: its weight is the constant one and its tame part is trivial.
+
+For clarity, the weight formula is multiplicative. If two characters have weights $e_1,e_2$ and tame families $\psi_1,\psi_2$, then on an integral finite point their product has the formula with weight $e_1+e_2$ and tame family $\psi_1\psi_2$. The union of the two exceptional sets is finite. Each evaluated factor is nonzero (the residues of a norm-one integral idele are units); taking inverses therefore negates the weight and inverts the tame family. It follows for every integer power that the weight is multiplied by the exponent and the tame family is raised to that power. These operations preserve continuity and triviality on rational points.
+
+Apply this rule with the integer exponent $-\Delta$ to $\upsilon_{U(1)}$ and use the chosen characters of Theorems~\ref{a4:C261} and~\ref{a4:C265}. The product $\upsilon_{U(1)}^{-\Delta}\chi_M$ has constant weight $-\Delta$ and tame family $\omega$. Its $j$-th power has weight $-j\Delta$ and tame family $\omega^j$. Multiplication by $\chi_0$ therefore gives the weight $-\kappa_0(v)-j\Delta=-\kappa_j(v)$, by Theorem~\ref{a4:M137}, and tame family $\omega^j$. This includes the case $j=0$ and proves the claimed weight formula at every integral finite point with the very same global character.
+\end{proof}
+
+\begin{theorem}[The twisted lift]\label{a4:L342}
+For every tame character $\vartheta$ with tame part $\psi$, $\mu_j^0\vartheta$ has weight $-\kappa_j$ and tame part $\omega^j\psi$.
+\end{theorem}
+\begin{proof}
+The character $\vartheta$ has weight zero and tame part $\psi$ by hypothesis. The product law for the weight formula proved in Theorem~\ref{a4:L318} adds zero to the weight of $\mu_j^0$ and multiplies its tame family by $\psi$. Thus the weight remains $-\kappa_j$ and the family is $\omega^j\psi$. The exceptional set is contained in the union of the chosen places and the given allowed support, which is finite. No nontriviality assumption on the local values of $\vartheta$ is needed for this theorem.
+\end{proof}
+
+\begin{theorem}[Powers of tame characters]\label{a4:L361}
+For every tame character $\vartheta$ and $n\in\mathbb N$, its power $\vartheta^n$ is tame with weight zero, local part $\psi^n$, and the same allowed support.
+\end{theorem}
+\begin{proof}
+The power law from Theorem~\ref{a4:L318} gives weight $n\cdot0=0$ and tame family $(\psi_w^n)_w$. Outside the given allowed set $S$, $\psi_w=1$ implies $\psi_w^n=1$, including $n=0$. Keep precisely the same allowed set $S$: its disjointness from its conjugate and the coprimality of its norm product with $MN$ are unchanged. This supplies every condition in the definition of a tame character. The actual nontrivial support may shrink, which is why the conclusion is a tame character and not necessarily a twist.
+\end{proof}
+
+\begin{theorem}[The identity as a multiple twist]\label{a4:L381}
+The trivial twist is an $m$-fold twist.
+\end{theorem}
+\begin{proof}
+The trivial twist of Theorem~\ref{a4:L286} has empty support. For every $j\in[1,m]\cap\mathbb N$, the additional requirement that $\psi_w^j$ be nontrivial for every $w\in S$ is vacuous. Thus the very same twist is an $m$-fold twist.
+\end{proof}
+
+\begin{theorem}[Powers retaining the twist support]\label{a4:L387}
+If $\vartheta$ is an $m$-fold twist, then for every integer $1\le j\le m$, the power $\vartheta^j$ is a twist with the same support.
+\end{theorem}
+\begin{proof}
+Let $\vartheta$ be an $m$-fold twist with allowed support $S$, and take $1\le j\le m$. Theorem~\ref{a4:L361} gives a tame character $\vartheta^j$ with the same allowed set $S$ and tame family $\psi_w^j$. The defining power-nontriviality condition of the $m$-fold twist says exactly $\psi_w^j\ne1$ at every $w\in S$. This establishes the additional twist condition, with no deletion of places. It also includes the empty-support case. In particular the chain character $\mu_j^0\vartheta^j$ has weight $-\kappa_j$ and tame family $\omega^j\psi^j$ by Theorem~\ref{a4:L342}.
+\end{proof}
+
+\section{Remaining size inequalities}
+These consequences collect the size inequalities used at later boundaries, including the class-number bound, prime separation and the period-dependent derivative scale.
+
+\begin{theorem}[First scale-power inequality]\label{a4:S46}
+$x^{10^6}\le x_1$.
+\end{theorem}
+\begin{proof}
+By Theorem~\ref{a4:M77}, $10^6Y\le Z$. Since the exponential function is increasing and $x=e^Y$, $x_1=e^Z$, this gives $x^{10^6}=e^{10^6Y}\le e^Z=x_1$.
+\end{proof}
+
+\begin{theorem}[Second scale-power inequality]\label{a4:S52}
+$x_1^{10^6}\le b$.
+\end{theorem}
+\begin{proof}
+The same scale inequalities give $10^6Z\le L$. Exponentiating gives $x_1^{10^6}=e^{10^6Z}\le e^L=b$.
+\end{proof}
+
+\begin{theorem}[Logarithmic separation of the upper scales]\label{a4:S58}
+$Z^6\le L$.
+\end{theorem}
+\begin{proof}
+By Theorem~\ref{a4:M77}, both $Z$ and $L$ are positive, with $6\log Z\le\log L$. Exponentiation therefore gives $Z^6\le L$.
+\end{proof}
+
+\begin{theorem}[Logarithmic power of the upper scale]\label{a4:S63}
+$L^{100}\le x$.
+\end{theorem}
+\begin{proof}
+Again $L>0$ by Theorem~\ref{a4:M77}. Exponentiating $100\log L\le Y$ gives $L^{100}\le e^Y=x$.
+\end{proof}
+
+\begin{theorem}[Squared lift count]\label{a4:S69}
+$x\le m^2\le4x$.
+\end{theorem}
+\begin{proof}
+The defining interval is $\sqrt x\le m\le2\sqrt x$. Both endpoints and $m$ are nonnegative, so squaring preserves the order and yields $x\le m^2\le4x$.
+\end{proof}
+
+\begin{theorem}[Positivity of the tower index]\label{a4:S80}
+$s\ne0$.
+\end{theorem}
+\begin{proof}
+In the defining datum $s=22(e+1)$ for a natural number $e$. Thus $s\ge22>0$.
+\end{proof}
+
+\begin{theorem}[A tower-dependent power of the intermediate scale]\label{a4:S87}
+$x_1^{3\ell_0^2}\le\sqrt b$.
+\end{theorem}
+\begin{proof}
+Theorem~\ref{a4:S80} makes the integer logarithm in $\ell_0$ ordinary: $3^{\lfloor\log_3s\rfloor}\le s$. Thus $\ell_0\le81s\le2592Y\le2592Z$. By Theorems~\ref{a4:M56} and~\ref{a4:M77}, $Z\ge10^3$, hence $Z^3\ge10^9>6\cdot2592^2$. Using Theorem~\ref{a4:S58},
+\[
+ 3\ell_0^2 Z\le3\cdot2592^2 Z^3\le \tfrac12 Z^6\le\tfrac12 L.
+\]
+Exponentiating and using the positive scales gives the required $x_1^{3\ell_0^2}\le e^{L/2}=\sqrt b$. In particular the dependence on the varying tower does not change the square-root loss.
+\end{proof}
+
+\begin{theorem}[Comparison of source and target ranks]\label{a4:S103}
+$r\le2k$.
+\end{theorem}
+\begin{proof}
+Theorems~\ref{a4:M440} and~\ref{a4:M572} give $r+1=k+m$ and $m\le k$. Consequently $r\le k+m\le2k$.
+\end{proof}
+
+\begin{theorem}[The exact tower power]\label{a4:S108}
+$m^{22}=2^s$.
+\end{theorem}
+\begin{proof}
+Use the same exponent $e$ in $m=2^{e+1}$ and $s=22(e+1)$. Then $m^{22}=2^{22(e+1)}=2^s$.
+\end{proof}
+
+\begin{theorem}[The auxiliary tower power]\label{a4:S116}
+$m^{594}\le2^{\ell_0}$.
+\end{theorem}
+\begin{proof}
+Since $s>0$, the defining floor gives $s<3^{\lfloor\log_3s\rfloor+1}$. Multiplying by $27$ gives $27s<\ell_0$. By Theorem~\ref{a4:S108},
+\[
+ m^{594}=(m^{22})^{27}=2^{27s}\le2^{\ell_0}.
+\]
+\end{proof}
+
+\begin{theorem}[Bounds for the number of infinite places]\label{a4:S125}
+$m^{22}\le f\le Q$.
+\end{theorem}
+\begin{proof}
+The formula from A2 for the field in Section 2.1 gives $f=T_s\varphi(q_0)$, where $1\le\varphi(q_0)\le q_0$. Using $T_s=3\ell_0 2^s$, with $\ell_0\ge1$, and Theorem~\ref{a4:S108},
+\[
+ m^{22}=2^s\le T_s\varphi(q_0)\le T_s q_0=Q.
+\]
+\end{proof}
+
+\begin{theorem}[Parity of the number of infinite places]\label{a4:S135}
+$f$ is even.
+\end{theorem}
+\begin{proof}
+By Theorem~\ref{a4:S80}, $s>0$. In the exact expression $f=3\ell_0 2^s\varphi(q_0)$, the factor $2^s$ is divisible by two. Thus $f$ is even.
+\end{proof}
+
+\begin{theorem}[Upper bound for the cyclotomic order]\label{a4:S141}
+$Q\le x^{12}$.
+\end{theorem}
+\begin{proof}
+By Theorem~\ref{a4:M472}, $Q=q_0T_s\le q_0 x^{11}L^{1/5}$. Theorems~\ref{a4:M56} and~\ref{a4:M77} give
+\[
+ \log q_0\le q_0\le C_P\le Y/10^{14},\qquad
+ \tfrac15\log L\le Y/500.
+\]
+The sum of these last two bounds is at most $Y$. Therefore $q_0L^{1/5}\le e^Y=x$, and $Q\le x^{12}$.
+\end{proof}
+
+\begin{theorem}[Upper bound for the conductor auxiliary modulus]\label{a4:S146}
+$q_2\le x^{33q_0d}$.
+\end{theorem}
+\begin{proof}
+By the datum $s\le32Y$ and Theorems~\ref{a4:M56} and~\ref{a4:M77}, $Y\ge6$. Thus $s+6\le33Y$. Since $q_0d$ is a positive integer and $\log(q_0d)\le q_0d$,
+\[
+ \log q_2=(s+6)\log(q_0d)\le33Yq_0d.
+\]
+Exponentiation proves $q_2\le x^{33q_0d}$.
+\end{proof}
+
+\begin{theorem}[A quantitative ideal class-number bound]\label{a4:S161}
+$\log h_E\le x^{30}$, where $h_E$ is the ideal class number.
+\end{theorem}
+\begin{proof}
+We first record the explicit counting argument, in order not to use mere finiteness of the class group where a numerical bound is required. For any number field $F$ of degree $n\ge1$, let $D_F=|\operatorname{disc}(F)|$ and let $r_2$ be its number of complex pairs. The classical Minkowski ideal-class theorem (J. S. Milne, \emph{Algebraic Number Theory}, Theorem 4.3, p. 70) supplies in every ideal class an integral nonzero ideal of norm at most
+\[
+ (4/\pi)^{r_2}\frac{n!}{n^n}\sqrt{D_F}\le H:=2^nD_F.
+\]
+Here $r_2\le n$, $4/\pi\le2$, $n!\le n^n$ and $D_F\ge1$ justify the displayed upper bound.
+
+If an integral ideal $I$ has norm $j\in[1,H]\cap\mathbb N$, the additive group $\mathcal O_F/I$ has order $j$, so $j\mathcal O_F\subset I$. We claim that $I=(j,\alpha)$ for some $\alpha\in\mathcal O_F$. For each prime ideal $\mathfrak p$ dividing $(j)$, put $a_{\mathfrak p}=v_{\mathfrak p}(I)$. Since $I$ contains $(j)$, these exponents lie between zero and $v_{\mathfrak p}(j)$. Choose a residue in $\mathfrak p^{a_{\mathfrak p}}$ not in $\mathfrak p^{a_{\mathfrak p}+1}$ and prescribe it modulo $\mathfrak p^{a_{\mathfrak p}+1}$. The Chinese remainder theorem gives a simultaneous $\alpha$ in $\mathcal O_F$ with precisely these valuations. At every other prime $(j)$ already has valuation zero, and the support of $I$ is contained among the divisors of $(j)$. Unique ideal factorization now proves $(j,\alpha)=I$. For $j=1$ the ideal is the unit ideal and the same conclusion holds with $\alpha=0$.
+
+For fixed $j$, the ideal $(j,\alpha)$ depends only on $\alpha$ modulo $j\mathcal O_F$. Since $\mathcal O_F$ is free of rank $n$ over $\mathbb Z$, there are at most $j^n$ choices. Counting these ideals over $1\le j\le H$ gives
+\[
+ h_F\le\sum_{j=1}^{H}j^n\le H^{n+1}.
+\]
+This includes the trivial class and is an upper bound, not a claim that different pairs give different ideals.
+
+For our CM field $E$ the degree is $n=2f$ and $D_E=R^n$. Theorems~\ref{a4:S125}, \ref{a4:S141} and~\ref{a4:C433} give $f\le x^{12}$ and $R\le x^{12}$. Thus, since $x\ge1$ and $Y\ge100$,
+\begin{align*}
+ \log h_E&\le(n+1)n(\log2+\log R)\\
+ &\le6x^{24}(1+12Y)\le78x^{24}Y.
+\end{align*}
+Finally $x^6=e^{6Y}\ge18Y^2\ge78Y$, using the quadratic term of the exponential series. This proves the required $\log h_E\le x^{30}$.
+\end{proof}
+
+\begin{theorem}[Separation of the smaller weight]\label{a4:S182}
+$x^{999}\le a/x_1\le b/x^{999}$.
+\end{theorem}
+\begin{proof}
+The real identity of Theorem~\ref{a4:M87} gives $\log(a/x_1)=Y+L-Z$. From Theorem~\ref{a4:M77}, $Z\ge10^6Y$ and $L-Z\ge(10^6-1)Z\ge998Y$, with all three logarithms positive. It follows that
+\[
+ 999Y\le Y+L-Z\le L-999Y.
+\]
+Exponentiating yields $x^{999}\le a/x_1\le b/x^{999}$.
+\end{proof}
+
+\begin{theorem}[Separation of the principal-level primes]\label{a4:S206}
+For $i=0,1$, $b^2<p_i<N$.
+\end{theorem}
+\begin{proof}
+Since $b>1$, Theorem~\ref{a4:M503} and Theorem~\ref{a4:L251} give, for either $i=0$ or $1$,
+\[
+ b^2<b^{10}\le p_i\le b^{11}<b^{101}\le N.
+\]
+The strict inequalities thus hold for the same selected primes of the datum.
+\end{proof}
+
+\begin{theorem}[Upper bound for the period]\label{a4:S213}
+$\Omega\le1$.
+\end{theorem}
+\begin{proof}
+Theorem~\ref{a4:L184} gives $0<x^{-13}\le\Omega\le1$. In particular the desired upper bound holds for this positive period, with the chosen normalization unchanged.
+\end{proof}
+
+\begin{theorem}[Logarithmic size of the normalized principal level]\label{a4:S219}
+$20L\le\log(M/\Omega)\le23L$.
+\end{theorem}
+\begin{proof}
+From Theorems~\ref{a4:M508} and~\ref{a4:L184},
+\[
+ b^{20}\le M/\Omega\le b^{22}x^{13}\le b^{23},
+\]
+where the last step uses $13Y\le L$ by Theorem~\ref{a4:M77}. All terms are positive. Taking logarithms gives the asserted interval.
+\end{proof}
+
+\begin{theorem}[Logarithmic size of the discriminant factor]\label{a4:S232}
+$|\log(MR/(2\pi))|\le23L$.
+\end{theorem}
+\begin{proof}
+Theorem~\ref{a4:C433} gives $1\le x^{10}\le R\le x^{12}$. Since $1<2\pi<8$ and $L\ge1$, Theorems~\ref{a4:M508} and~\ref{a4:M77} give
+\[
+ 1\le b^{20}/8\le MR/(2\pi)\le b^{22}x^{12}\le b^{23}.
+\]
+The last inequality uses $12Y\le L$. The logarithm is nonnegative and at most $23L$, so its absolute value has the same bound.
+\end{proof}
+
+\section{Weighted prime sums and main amount}
+The final package computes the total remainder by summing over a place class, and then bounds the derivative and divisibility amounts at the actual weight. All finite sums have the cutoffs of Section 2.
+
+\begin{theorem}[Restriction to a residue class]\label{a4:P38}
+For prime $d$, natural $q$ and $n\in\mathbb N$, $\lambda_{d,q}(n)=\boldsymbol1_{n\equiv1\pmod q}\lambda_{d,1}(n)$, including the equality convention at modulus zero.
+\end{theorem}
+\begin{proof}
+The weight in A1 is $\Lambda(n)(1-\chi_d(n))$ multiplied by the indicator of the class $1$ modulo $q$. For modulus one every $n$ lies in that class, so the unrestricted factor is exactly $\lambda_{d,1}(n)$. The defining indicator therefore gives the asserted identity, also for modulus zero where congruence to one means equality to one. No nonunit assumption on $n$ is needed.
+\end{proof}
+
+\begin{theorem}[The scaled remainder identity]\label{a4:P45}
+For $q>0$, $A\in\mathbb N$ and $0<z\le A$,
+\[\sum_{1\le n\le A}\lambda_{d,q}(n)(A/n-A/z)_+=A\big(R_{d,q}(z)+\log z/\varphi(q)+c_q\big).\]
+\end{theorem}
+\begin{proof}
+The defining remainder of A1, with its same constant $c_q$ at $d,q$, is
+\[
+ R_{d,q}(z)=\sum_{1\le n\le z}\lambda_{d,q}(n)(1/n-1/z)
+              -\log z/\varphi(q)-c_q.
+\]
+Because $0<z\le A$, the integer $A$ is positive. In the sum over $1\le n\le A$ the positive part $(1/n-1/z)_+$ equals $1/n-1/z$ for $n\le z$ and vanishes otherwise, including the boundary $n=z$. This is the positive-part kernel identity of A1. It also applies when $z<1$, in which case the sum up to $z$ is empty. Multiply by $A$ and use $A u_+=(Au)_+$ for $A>0$. Rearranging proves the displayed equality with exactly the cutoff $A$ and the original remainder constant.
+\end{proof}
+
+\begin{theorem}[Cardinality of the distinguished place class]\label{a4:P79}
+$|\Phi_a|=T_s$.
+\end{theorem}
+\begin{proof}
+By definition $\Phi_a$ is the kernel of the reduction homomorphism from the place group $\Phi$ to $(\mathbb Z/q_0\mathbb Z)^\times$. This homomorphism is surjective: a representative coprime to $q_0$ is coprime to $Q$, since $Q$ and $q_0$ have the same prime divisors. Its index is therefore $\varphi(q_0)$. With the A2 identity $f=T_s\varphi(q_0)$, its kernel has exactly $T_s$ elements. This is the same reduction and tower as in A2, not a count in a larger group.
+\end{proof}
+
+\begin{theorem}[The cardinality factorization]\label{a4:P83}
+$f=|\Phi_a|\varphi(q_0)$.
+\end{theorem}
+\begin{proof}
+The A2 field degree formula in Section 2.1 gives $f=T_s\varphi(q_0)$. Substitute $T_s=|\Phi_a|$ from Theorem~\ref{a4:P79}.
+\end{proof}
+
+\begin{theorem}[Identification of the relevant residue class]\label{a4:P89}
+If $[-n]\tau\in B$ for natural $n$ and $\tau\in\Phi$, then $\tau\in\Phi_a$ iff $n\equiv1\pmod{q_0}$.
+\end{theorem}
+\begin{proof}
+Let $r_0=\mathrm{class}_{q_0}$, the reduction homomorphism. The assumption $[-n]\tau\in B$ gives $r_0([-n])r_0(\tau)=-1$. In the group of units this implies $r_0(\tau)=1$ if and only if $r_0([-n])=-1$. A2's negative-unit label identity states that the latter is equivalent to $-n\equiv-1\pmod{q_0}$, hence $n\equiv1\pmod{q_0}$. Explicitly, if $-n$ is not a unit modulo $Q$, its label is the identity and cannot reduce to $-1$ because $q_0>2$. Conversely, $n\equiv1$ modulo $q_0$ makes $-n$ a unit modulo $Q$. These cases confirm the claimed equivalence even for the exceptional labeling convention.
+\end{proof}
+
+\begin{theorem}[Exact multiplicity of the selected weights]\label{a4:P101}
+For every natural $n$, the number of $\tau\in\Phi_a$ with $[-n]\tau\in B$ equals $|B|$ if $n\equiv1\pmod{q_0}$, otherwise zero.
+\end{theorem}
+\begin{proof}
+Left multiplication by $[-n]$ is a bijection of the finite group $\Phi$, for every natural $n$ under the stated label convention. If $n\equiv1\pmod{q_0}$, then every $w\in B$ has a unique preimage $\tau=[-n]^{-1}w$. Theorem~\ref{a4:P89} puts that preimage in $\Phi_a$, so restriction of the bijection gives exactly $|B|$ such places. If the congruence fails, the same theorem excludes every $\tau\in\Phi_a$ with $[-n]\tau\in B$. This gives zero in the other case.
+\end{proof}
+
+\begin{theorem}[Summation over the place class at fixed index]\label{a4:P114}
+For every natural $n$, with the totalized division convention at zero,
+\begin{align*}
+&\sum_{\tau\in\Phi_a}\lambda_{d,1}(n)(a/n-\kappa([-n]\tau))_+\\
+&=|\Phi_a|\lambda_{d,1}(n)(a/n-a/x_1)_+\\
+&\quad+|B|\lambda_{d,q_0}(n)\big((a/n-a/x)_+-(a/n-a/x_1)_+\big).
+\end{align*}
+\end{theorem}
+\begin{proof}
+Put $U=(a/n-a/x_1)_+$ and $V=(a/n-a/x)_+$. By the exact weight formula, the positive part at $[-n]\tau$ equals
+\[
+ U+\boldsymbol1_{[-n]\tau\in B}(V-U).
+\]
+Indeed the two branches give respectively $V$ and $U$, since $\kappa$ takes the values $a/x$ and $a/x_1$ there. Summing over $\Phi_a$ gives $|\Phi_a|U$ plus $V-U$ times the number in Theorem~\ref{a4:P101}. Multiplying by $\lambda_{d,1}(n)$ and applying Theorem~\ref{a4:P38} gives precisely the displayed formula. The two-branch equality remains valid at $n=0$ using the convention $a/0=0$, so no positive-index hypothesis was introduced.
+\end{proof}
+
+\begin{theorem}[Total finite prime sum at the long order]\label{a4:P135}
+The sum of the prime sums at the long order is
+\begin{align*}
+\sum_{\tau\in\Phi_a}s_{\rm fin}(a,\tau)
+ &= a\big\{|B|(R_{d,q_0}(x)-R_{d,q_0}(x_1))+|\Phi_a|R_{d,1}(x_1)\big\}\\
+ &\quad+a\big\{|\Phi_a|(Z+c_1)+|B|(Y-Z)/\varphi(q_0)\big\}.
+\end{align*}
+\end{theorem}
+\begin{proof}
+By the definition of $s_{\rm fin}$, interchange the finite sums over $\tau\in\Phi_a$ and $1\le n\le a$. Apply Theorem~\ref{a4:P114} to the inner place sum. To see the cancellation explicitly, write
+\[
+ W_q(z)=\sum_{1\le n\le a}\lambda_{d,q}(n)(a/n-a/z)_+.
+\]
+The resulting expression is
+\[
+ |\Phi_a|W_1(x_1)+|B|\{W_{q_0}(x)-W_{q_0}(x_1)\}.
+\]
+The scale comparisons and $a=xb$ give $0<x\le x_1\le b\le a$, so each use of Theorem~\ref{a4:P45} is permitted, with $A=a$ and the indicated modulus and cutoff. It yields $W_1(x_1)=a(R_{d,1}(x_1)+Z+c_1)$ because $\varphi(1)=1$, and
+\[
+ W_{q_0}(x)-W_{q_0}(x_1)
+ =a\big(R_{d,q_0}(x)-R_{d,q_0}(x_1)+(Y-Z)/\varphi(q_0)\big).
+\]
+In particular the centering constants $c_{q_0}$ cancel for exactly the same modulus. Substituting both equalities gives the asserted decomposition into the total remainder and the main term.
+\end{proof}
+
+\begin{theorem}[Logarithmic sum of the actual weights]\label{a4:P153}
+The logarithms of the weights satisfy
+\[\sum_{v\in\Phi}\log\kappa(v)=f(\log a-Z)-|B|(Y-Z).\]
+\end{theorem}
+\begin{proof}
+The exact two weight values are $a/x$ on $B$ and $a/x_1$ on its complement. Both are positive. The sum of their logarithms is
+\begin{align*}
+ |B|(\log a-Y)+(f-|B|)(\log a-Z)
+ &= f(\log a-Z)-|B|(Y-Z),
+\end{align*}
+which is the asserted identity. No rounding of a weight or of the number of places occurs.
+\end{proof}
+
+\begin{theorem}[Identification of the common main term]\label{a4:P165}
+The main term satisfies
+\[|\Phi_a|s_{\rm main}=a\big\{|\Phi_a|(Z+c_1)+|B|(Y-Z)/\varphi(q_0)\big\}.\]
+\end{theorem}
+\begin{proof}
+The definition is $s_{\rm main}=a(\log a+c_1-f^{-1}\sum_{v\in\Phi}\log\kappa(v))$. By Theorem~\ref{a4:P153} this is
+\[
+ a\big(Z+c_1+(|B|/f)(Y-Z)\big).
+\]
+Since $f=|\Phi_a|\varphi(q_0)>0$ by Theorems~\ref{a4:P79} and~\ref{a4:P83}, multiplication by $|\Phi_a|$ gives the claimed expression. In particular its finite-field cardinality factor is the fixed $\varphi(q_0)$.
+\end{proof}
+
+\begin{theorem}[Exact total remainder]\label{a4:P177}
+The total remainder satisfies
+\[R_{\rm tot}=a\big\{|B|(R_{d,q_0}(x)-R_{d,q_0}(x_1))+|\Phi_a|R_{d,1}(x_1)\big\}.\]
+\end{theorem}
+\begin{proof}
+By definition $R_{\rm tot}=\sum_{\tau\in\Phi_a}(s_{\rm fin}(a,\tau)-s_{\rm main})$. Subtract the expression in Theorem~\ref{a4:P165} from that in Theorem~\ref{a4:P135}. The entire common main term cancels, leaving
+\[
+ a\{|B|(R_{d,q_0}(x)-R_{d,q_0}(x_1))+|\Phi_a|R_{d,1}(x_1)\}.
+\]
+This is an equality at the prescribed cutoffs and weights. It does not assume the later one-sided prime estimate.
+\end{proof}
+
+\begin{theorem}[Pointwise cutoff and prime-weight bound]\label{a4:P187}
+For $0\le y\le a$, $n>0$ natural and $v\in\Phi$, $\lambda_{d,1}(n)(y/n-\kappa(v))_+\le2y\Lambda(n)/n$ if $n\le\lfloor x_1\rfloor$, and is zero otherwise.
+\end{theorem}
+\begin{proof}
+The quadratic character has values in $\{-1,0,1\}$; consequently $0\le\lambda_{d,1}(n)\le2\Lambda(n)$. Since $0\le y\le a$ and $n>0$, the positive part $(y/n-\kappa(v))_+$ is bounded above by $y/n$, as $\kappa(v)\ge0$. This proves the desired estimate for $n\le\lfloor x_1\rfloor$.
+
+If $n>\lfloor x_1\rfloor$, integrality of $n$ gives $n>x_1>0$. By the lower bound on the weight in Theorem~\ref{a4:L57}, $y/n\le a/x_1\le\kappa(v)$. Thus the positive part vanishes. This argument works at every place, including the place named by a nonunit, and at $y=0$.
+\end{proof}
+
+\begin{theorem}[Uniform bound for the finite prime sum]\label{a4:P206}
+For $0\le y\le a$ and every $\tau$, $s_{\rm fin}(y,\tau)\le4yZ$.
+\end{theorem}
+\begin{proof}
+Theorem~\ref{a4:P187} applies to each summand with the place $[-n]\tau$, and all the bounding summands are nonnegative. Therefore
+\[
+ s_{\rm fin}(y,\tau)\le2y\sum_{1\le n\le\lfloor x_1\rfloor}\frac{\Lambda(n)}n.
+\]
+For a positive integer $J$, A1's elementary weighted bound gives $\sum_{n\le J}\Lambda(n)/n\le2\log J$. This bound follows from $J/n\le2\lfloor J/n\rfloor$ for $1\le n\le J$ and the identity $\sum_{n\mid k}\Lambda(n)=\log k$: summing yields $\sum_{n\le J}\Lambda(n)\lfloor J/n\rfloor=\sum_{k\le J}\log k\le J\log J$. Take $J=\lfloor x_1\rfloor\ge1$, so that $\log J\le Z$. The result is $s_{\rm fin}(y,\tau)\le4yZ$. No prime distribution theorem is used in this upper bound.
+\end{proof}
+
+\begin{theorem}[Bound on the logarithmic scale of the datum]\label{a4:P223}
+For $0\le y\le a$, $0\le s_{\rm fin}(y,\tau)\le yL$.
+\end{theorem}
+\begin{proof}
+Each summand defining $s_{\rm fin}$ is nonnegative. By Theorem~\ref{a4:P206}, $s_{\rm fin}(y,\tau)\le4yZ$. The scale condition $L\ge10^6Z$ with $Z>0$ implies $4Z\le L$; multiplication by the nonnegative $y$ gives the desired upper bound.
+\end{proof}
+
+\begin{theorem}[Uniform bounds for the infinite size]\label{a4:P235}
+For $j\in\mathbb N$, $j\le a$, $20jL\le s_\infty(j)\le25jL$.
+\end{theorem}
+\begin{proof}
+For $j=0$ the definition $s_\infty(j)=\log(j!)+j\log(M/\Omega)$ gives zero, satisfying both bounds. For $1\le j\le a$, use $1\le j!\le j^j$, and $a=xb\le b^2$ because $x\le b$. Thus
+\[
+ 0\le\log(j!)\le j\log j\le j\log a\le2jL.
+\]
+Theorem~\ref{a4:S219} gives $20L\le\log(M/\Omega)\le23L$. Multiply by $j$ and add the bounds on the factorial term. This gives the lower coefficient $20$ and the upper coefficient $25$ exactly.
+\end{proof}
+
+\begin{theorem}[Directional difference at the assigned weight]\label{a4:P253}
+For $v\in\Phi$, $\kappa(v)L\le s_\infty(\kappa(v))-s_{\rm fin}(\kappa(v),v)\le25\kappa(v)L$.
+\end{theorem}
+\begin{proof}
+By Theorem~\ref{a4:L69}, $0\le\kappa(v)\le b\le a$. This is an integer, so Theorem~\ref{a4:P235} applies at $j=\kappa(v)$; Theorem~\ref{a4:P223} applies at the same real order and place. Their difference lies between $19\kappa(v)L$ and $25\kappa(v)L$. Since $\kappa(v)L\ge0$, the former is at least the required lower bound $\kappa(v)L$.
+\end{proof}
+
+\begin{theorem}[Two-sided bounds for the direction amount]\label{a4:P267}
+$b|\Phi_a|\le\mathcal D\le25fbL$, where $\mathcal D$ is the direction amount.
+\end{theorem}
+\begin{proof}
+By definition $\mathcal D$ is the sum of the directional differences in Theorem~\ref{a4:P253} over all $v\in\Phi$. They are nonnegative, so the contribution on $B$ alone gives the lower estimate
+\[
+ \mathcal D\ge\sum_{v\in B}\kappa(v)L=b|B|L\ge bT_s=b|\Phi_a|.
+\]
+The middle inequality is the density requirement of the datum, and the last equality uses Theorem~\ref{a4:P79}. For the upper estimate, each difference is at most $25\kappa(v)L\le25bL$ by Theorem~\ref{a4:L69}. There are $f$ terms; hence $\mathcal D\le25fbL$.
+\end{proof}
+
+\begin{theorem}[Lower bound for the main amount]\label{a4:P289}
+$x^4fa\le M_0=mk\mathcal D$.
+\end{theorem}
+\begin{proof}
+By Theorems~\ref{a4:M420} and~\ref{a4:M448}, $mk\ge e^{11Y/2-2}$. Because $1\le\varphi(q_0)\le C_P\le Y/10^{14}$ and $Y\ge100$ by Theorems~\ref{a4:M56} and~\ref{a4:M77},
+\[
+ 2+\log\varphi(q_0)\le2+C_P\le Y/2.
+\]
+Thus $mk\ge e^{5Y}\varphi(q_0)=x^5\varphi(q_0)$. Apply the lower bound from Theorem~\ref{a4:P267}; with Theorem~\ref{a4:P83} and $a=xb$, it gives
+\[
+ M_0=mk\mathcal D\ge mk b|\Phi_a|
+ \ge x^5\varphi(q_0)b|\Phi_a|=x^4fa.
+\]
+In particular no cancellation from the finite-prime contribution is assumed in this lower estimate.
+\end{proof}
+
+\begin{theorem}[Nonnegativity of the main amount]\label{a4:P295}
+$M_0\ge0$.
+\end{theorem}
+\begin{proof}
+Theorem~\ref{a4:P289} gives $M_0\ge x^4fa$, and $x,f,a$ are nonnegative. Hence $M_0\ge0$.
+\end{proof}
+
+\section{Handoff}
+The ten packages establish the full arithmetic interface of this manuscript. In particular, the simultaneous choices, sparse-place construction, residue characters, different and level bounds, twists, remaining size inequalities, and exact total-remainder identity are all proved. The lower bound for the main amount is $M_0\ge x^4fa$. The subsequent representation-theoretic and comparison arguments must still establish the global one-sided prime estimate; neither the remainder identity nor this size bound assumes that estimate.
+
+\section{References and scope of their use}
+The prime-window estimate uses Montgomery--Vaughan, \emph{Multiplicative Number Theory I: Classical Theory} (2007), Corollary 11.19, p.~381, in the uniform range explained in A1, \S4.5. Its application at both window endpoints and removal of higher prime powers remain in the proof above. Field, conductor and local normalization inputs use A2 at their stated scope. The simultaneous choices, sparse-place estimates and final remainder identity are proved here, not inferred from a general reference on sparse sets or prime distribution.

@@ -1,0 +1,343 @@
+\clearpage
+\section{Norms along the chain}\label{unit-22}
+The triangle of Unit~21 has two types of commutation. The first moves a horizontal lift past a descent; its scalar has a Hecke-value modulus. The second moves the adjoint of the horizontal lift past a descent; its scalar has only a conductor-power modulus. Together with the first-lift norm formula these give the abstract triangle of Unit~6. No assertion of stable range for all the individual lifts is necessary.
+
+Fix admissible data $D$, with $m$ lifts, base rank $r$, block length $t$, flag $z\in\{0,1\}$ and $m$-fold twist $\vartheta$. We use the spaces, characters, real types and quotient measures of Unit~21. Write $I_j=U_z(0,j)$, $r_j=r+z+j(t-z)$, $s_{i,j}$ for the signs at offset $i$ and column $j$, and $V_{i,j}$ for its form space. The triangle modulus is $\mathfrak m=\mathfrak m_z^\triangle(\vartheta)$, with residue ring $R$, cardinality $q=|R|$ and group orders $N_j=|\mathrm{GL}_{I_j}(R)|$. These are positive. Write $a_{i,j}[F]$ for the horizontal lift with finite datum $F$ and $a_{i,j}$ for its inclusion point datum. Denote the left-pair transpose by $d_{i,j}(P,F)$, and the reversed-pair transpose by $b_{i,j}(P',F')$; their domains are respectively $V_{i,j+1}$ and $V_{i+1,j}$. The finite right action is $\pi_{i,j}$. Write $\mathcal N$ for the next-datum operation \eqref{b3-square-next-datum}, and $\widehat{\bar F}$ for the unnormalized matrix Fourier transform of the pointwise conjugate. All pairings are conjugate-linear in the first slot. Let $J_i:V_{0,0}\simeq V_{i,0}$ be the row isometry and $V_\circ$ the fixed-level base of Unit~21.
+
+We use $\mathcal M(c,f)$ from Unit~12, $\rho_{ij}=R_{ij}$ for its quotient ratio, and $p(j)$ for its quotient critical pair, with character $\nu_j$, point $t$ and negative weight $j\Delta=2j\,\mathrm{halfGap}$. The family $\vartheta_z$ is $\vartheta$ for $z=0$ and $1$ for $z=1$. Denote the positive Hecke product of Unit~18 by $L_*(S,\nu,e)=\mathcal P(S,\nu,e)$, with the conjugate places also erased in $L^S$. We retain the convention $0^{-1}=0$ in the abstract commutation relations; cancellation is used only for nonzero factors.
+
+\subsection{The numerical and character hypotheses of a square}
+\begin{lemma}[Balance of negative signs]\label{res-B3.F22.L82}
+For every flag and all $i,n\ge0$, writing $q_-(s)=\#\{x:s(x)=-1\}$,
+\[
+ q_-(s_{i,n+1})+q_-(s_{i+1,n+1})=q_-(s_{i,n+2})+q_-(s_{i+1,n}).
+\]
+\end{lemma}
+\begin{proof}
+By B1.6.8, only the $r+z$ stem entries contribute. At a stem entry with number $b$ put $a=(b+1)\dotminus k$ and $h=a\dotminus i$. B1's parity formula gives exponent $i+a+\min(h,j)$ at column $j$. The offset $i+1$ replaces $h$ by $h\dotminus1$ and adds one to the first summand. If $h\le n+1$, the changes from $n+1$ to $n+2$ in row $i$ and from $n+1$ to $n$ in row $i+1$ change neither exponent. If $h\ge n+2$, the two original exponents at $n+1$ differ by one, and both column changes reverse their parities. In either case the sum of the two negative indicators is unchanged. Sum over the stem. This includes $h=0$ and every offset, without an upper bound on $i+n$.
+\end{proof}
+
+\begin{lemma}[Strict sign range]\label{res-B3.F22.L93}
+For every $i,n,z$, $q_-(s_{i,n+1})+q_-(s_{i+1,n+1})<r_{n+1}$.
+\end{lemma}
+\begin{proof}
+Each negative count is at most $r+z$ by the same stem formula. Admissibility gives $r+6\le t$ and $z\le1$, hence $r+z<t-z$. Therefore $r_{n+1}\ge r+z+(t-z)>2(r+z)$.
+\end{proof}
+
+\begin{lemma}[Rank balance]\label{res-B3.F22.L103}
+For every $z,n$, $r_n+r_{n+2}=2r_{n+1}$.
+\end{lemma}
+\begin{proof}
+B1.6.7 gives the exact progression $r_j=r+z+j(t-z)$; add the two outer terms.
+\end{proof}
+
+\begin{lemma}[Weight bound for the quotient pair]\label{res-B3.F22.L111}
+For every $1\le j\le m$ and infinite place $\tau$, $r_j\le\operatorname{negWeight}(p(j))(\tau)$.
+\end{lemma}
+\begin{proof}
+The right side is $2j\,\mathrm{halfGap}$ by Lemma~\ref{res-B3.F12.L271}. We have $r+z<t-z$ as above and $j\ge1$. Thus $r_j\le 2j(t-z)\le2j\,\mathrm{halfGap}$ since $k+t+1\le\mathrm{halfGap}$. These inequalities apply to both flags.
+\end{proof}
+
+\begin{lemma}[Character product in the square]\label{res-B3.F22.L127}
+Let $1\le n+1\le m$, $i\ge0$, and let finite index sets $P,Q,H$ have $|P|+|Q|=|H|$ even. The horizontal character at index $n+i+1$ on $P$, denoted $g_P$, and the row $i$ left-pair character $\ell_Q$ obey
+\[
+ g_P\ell_Q=\operatorname{rt}_{|H|}(\nu_{n+1}\vartheta_z^{n+1}),
+ \qquad \operatorname{rt}_h(\alpha)=\alpha\upsilon_1^{\lfloor h/2\rfloor}.
+\]
+\end{lemma}
+\begin{proof}
+By Lemmas~\ref{res-B3.F13.L178}, \ref{res-B3.F13.L183} and the left-pair definition of Unit~21, writing $\lambda_j$ for the fixed untwisted lift character (denoted $\mu_j$ in Unit~13), the untwisted quotient in this product is $\lambda_{i+n+2}/\lambda_{i+1}=\nu_{n+1}$ by Lemma~\ref{res-B3.F12.L286}. The twist powers have difference $(i+n+2)-(i+1)=n+1$ in the first triangle and are both trivial in the second. The splitting-character exponent is $\lfloor |P|/2\rfloor+\lceil |Q|/2\rceil$ in the first triangle, and $\lceil |P|/2\rceil+\lfloor |Q|/2\rfloor$ in the second, because $\ell_Q$ is the inverse of the row-$i$ horizontal character times $\upsilon_1^{|Q|}$. The even sum of ranks makes both expressions $|H|/2$: the two ranks have equal parity, and the respective roundings compensate. This proves the identity for arbitrary finite $P,Q,H$ in its scope.
+\end{proof}
+
+\subsection{The weighted commutation and its reversed form}
+For the first square put $U_1=S_{i,n+1}$, $U_2=S_{i+1,n+1}$, $A=S_{i,n+2}$, $A'=S_{i+1,n}$, in the notation of Unit~19. The column sets are successive disjoint sums: if $T$ is the new block of size $t-z$, $I_{n+1}=I_n\sqcup T$ and $I_{n+2}=I_{n+1}\sqcup T$. The matching identification $I_n\sqcup I_{n+2}\simeq I_{n+1}\sqcup I_{n+1}$ interchanges the first two blocks $I_n,I_{n+1}$ in the ambient order, leaving the final $T$ fixed. This is the ordering for the point identity of Unit~9. For $X$ in the row test let $X_1,X_2$ be its two column blocks; for $Y$ in the column test let $Y_1,Y_2$ be its two row blocks. Write $\delta_X$ for the indicator of the single matrix $X$.
+
+\begin{lemma}[Square law for descents]\label{res-B3.F22.L157}
+Suppose $i+n+1<m$, $1\le n+1\le m$, and $P_0,P_1$ are left-pair edge polynomials at $(i,n)$ and $(i,n+1)$. Assume for each twist that $\eta=(\nu_{n+1}\vartheta_z^{n+1})^{-1}$ is tame for $(\mathfrak m,\chi_\vartheta)$ at weight $\operatorname{negWeight}(p(n+1))$. There are $C\in\mathbb R,\kappa\in\mathbb C$ independent of the twist and for every twist $c\ne0$ with
+\[
+ |c|^2=C L_*(\operatorname{places}(\mathfrak m),\eta,t-z),
+\]
+such that, for every $y\in V_{i,n+1}$ and linear functional $\lambda$ on $V_{i+1,n+1}$, the following functions satisfy the square law with scalar $\kappa/c$ and the preceding matching identification:
+\begin{align*}
+ A(X)&=\lambda\bigl(d_{i,n+1}(P_1,\delta_{X_2})a_{i,n+1}[\delta_{X_1}]y\bigr),\\
+ B(Y)&=\lambda\bigl(a_{i+1,n}[\delta_{Y_2}]d_{i,n}(P_0,\delta_{Y_1})y\bigr).
+\end{align*}
+\end{lemma}
+\begin{proof}
+Apply Lemma~\ref{res-B3.F19.L965} with flag $d=1$, the horizontal family as its family $a$ and the left-pair family as its family $b$. The two horizontal edges exist by Lemma~\ref{res-B3.F21.L631} at $(i,n+1)$ and $(i+1,n)$: both add the block with the same index $n+i+1$. The left-pair hypotheses give the other two edges at flag one, so the two endpoint types of the compositions are the flag-zero types. By Lemma~\ref{res-B3.F22.L82} the two total negative counts agree; put $q_0=q_-(s_{i,n+1})+q_-(s_{i+1,n+1})$. The rank of the total space is $2r_{n+1}=r_n+r_{n+2}$ by Lemma~\ref{res-B3.F22.L103}; the difference of intermediate ranks is $r_{n+2}-r_n=2(t-z)$. Since the counts are integers, Lemma~\ref{res-B3.F22.L93} gives $2q_0+2\le2r_{n+1}$. Lemma~\ref{res-B3.F22.L111} gives $2r_{n+1}\le2\operatorname{negWeight}(p(n+1))(\tau)\le2\operatorname{negWeight}(p(n+1))(\tau)+2q_0$ at each place. Lemma~\ref{res-B3.F22.L127} supplies the required rank-character identity for every pair of ranks with this sum, with $\eta^{-1}$ as its argument. The assumed tameness is exactly at the actual modulus. Thus every hypothesis of the two-family square theorem is satisfied. Its two compositions are the displayed maps by the definitions of the three lifts. Its scalar is chosen before the form, functional and matched functions; all three clauses of the square law follow.
+\end{proof}
+
+\begin{lemma}[Weighted horizontal--descent commutation]\label{res-B3.F22.L204}
+Under $i+n+1<m$ and the two left-pair hypotheses of the preceding lemma, there exists $\beta$ on the twist family such that, for every twist, finite datum $\Psi$, $y\in V_{i,n+1}$ and $x\in V_{i+1,n+1}$,
+\begin{align*}
+ N_n\langle x,a_{i+1,n}d_{i,n}(P_0,\Psi)y\rangle
+ &=\overline\beta^{-1}N_{n+2}
+ \langle x,d_{i,n+1}(P_1,\mathcal N\Psi)a_{i,n+1}y\rangle.
+\end{align*}
+If $z=0$, also $\mathcal M(\beta,\rho_{i+1,i+n+2})$.
+\end{lemma}
+\begin{proof}
+The integer $j=n+1$ is a lift index. The quotient pair $p(j)$ is ramified by Lemma~\ref{res-B3.F12.L292}. Apply Lemma~\ref{res-B3.F12.L420} to $p(j)$, the $m$-fold twist $\vartheta_z$ and chosen-place exponent $1$ or $B>0$ respectively. This gives precisely the tameness assumed in Lemma~\ref{res-B3.F22.L157}, also when $\vartheta_z=1$. Fix its $C,\kappa,c(\vartheta)$. For fixed $x,y$ evaluate its scalar square law with $\lambda(v)=\langle x,v\rangle$. In Lemma~\ref{res-B3.F09.L185} take the index sets called $n,a,b$ there to be $I_{n+1},I_n,T$. Then its two group orders are $N_n,N_{n+2}$ and its two inclusion matrices are exactly the horizontal point data. Its identity reads
+\begin{align*}
+ &N_n\sum_Y\Psi(Y) B\binom{Y}{\iota_{I_n}}\\
+ &\quad=\frac\kappa c N_{n+2}\sum_X(\mathcal N\Psi)(X) A(\iota_{I_{n+1}}\ X).
+\end{align*}
+The dimensions of the inclusion blocks are $I_{n+1}\times I_n$ and $I_{n+2}\times I_{n+1}$. Expansion of both descents by Lemma~\ref{res-B3.F21.L608} and linearity in the second pairing slot identify these sums with the two pairings. Put $\beta=\overline{c/\kappa}$ with the prescribed totalized quotient. Since $c\ne0$, $\overline\beta^{-1}=\kappa/c$ even when $\kappa=0$. For $z=0$ the modulus is $\mathfrak m_1(\vartheta)$ and
+\[
+ |\beta|^2=\frac{C}{|\kappa|^2}\mathcal P(M\cup Q,(\nu_j\vartheta^j)^{-1},t).
+\]
+The formula includes $\kappa=0$, with coefficient zero. Lemmas~\ref{res-B3.F12.L202} and \ref{res-B3.F12.L304} give exactly $\mathcal M(\beta,\rho_{i+1,i+n+2})$. In particular we have not divided a map equality by $\beta$ in the zero case.
+\end{proof}
+
+\begin{lemma}[Equal-rank reversed square]\label{res-B3.F22.L261}
+Take $z=0$, $i+n+1<m$, $1\le n+1\le m$, reversed-pair edge polynomials $P'_0,P'_1$ at the two columns, and the same tame-family hypothesis as in Lemma~\ref{res-B3.F22.L157}. There are $C,\kappa$ independent of the twist and for each twist $c\ne0$ with $|c|^2=C$ such that for every $y\in V_{i+1,n}$ and linear functional on $V_{i,n+2}$ the functions
+\begin{align*}
+ A(X)&=\lambda\bigl(b_{i,n+1}(P'_1,\delta_{X_2})a_{i+1,n}[\delta_{X_1}]y\bigr),\\
+ B(Y)&=\lambda\bigl(a_{i,n+1}[\delta_{Y_2}]b_{i,n}(P'_0,\delta_{Y_1})y\bigr)
+\end{align*}
+satisfy the square law with $\kappa/c$, for the ordering $I_{n+1}\sqcup I_{n+1}\simeq I_n\sqcup I_{n+2}$ interchanging the first two blocks.
+\end{lemma}
+\begin{proof}
+This time in Lemma~\ref{res-B3.F19.L965} set $U_1=S_{i+1,n},U_2=S_{i,n+2},A=S_{i+1,n+1},A'=S_{i,n+1}$. The horizontal edges are again of the same character family at flag zero and the reversed edges of the left-pair character family at flag one. The two endpoint ranks sum to $2r_{n+1}$, and the middle ranks are equal to $r_{n+1}$. Their negative counts sum to that of the endpoints by Lemma~\ref{res-B3.F22.L82}. The same strict integer inequality and weight bounds just proved for Lemma~\ref{res-B3.F22.L157} apply with this common count and rank; Lemma~\ref{res-B3.F22.L127} applies at the same even rank. The prescribed tame family is unchanged. Now the exchange parameter is zero, so $L_*(\operatorname{places}(\mathfrak m),\eta,0)=1$ by empty product. The two compositions are the displayed maps and the square theorem gives the result.
+\end{proof}
+
+\begin{lemma}[Residue-cardinality powers]\label{res-B3.F22.L305}
+For $z=0$, if a complex family $c$ and $k\in\mathbb N$ satisfy $|c(\vartheta)|^2|R|^k=1$ for all twists, then $\mathcal M(c,1)$.
+\end{lemma}
+\begin{proof}
+The ring cardinality is positive. Solve for $|c|^2=|R|^{-k}$ and apply Lemma~\ref{res-B3.F12.L151} at exponent $1$, using Lemma~\ref{res-B3.F13.L97}. This absorbs the fixed chosen-place cardinality.
+\end{proof}
+
+\begin{lemma}[Fourier commutation for reversed lifts]\label{res-B3.F22.L321}
+In the first triangle with $i+n+1<m$ and two reversed-pair polynomials as above there is $\gamma$ with $\mathcal M(\gamma,1)$ such that for all twists, $\Psi$, $y\in V_{i+1,n}$ and $x\in V_{i,n+2}$,
+\begin{align*}
+ &\langle x,a_{i,n+1}b_{i,n}(P'_0,\widehat{\bar\Psi})y\rangle\\
+ &\quad=\gamma\langle x,b_{i,n+1}(P'_1,\widehat{\overline{\mathcal N\Psi}})a_{i+1,n}y\rangle.
+\end{align*}
+\end{lemma}
+\begin{proof}
+As in Lemma~\ref{res-B3.F22.L204}, ramification and the admissible power $n+1$ give tameness by Lemma~\ref{res-B3.F12.L420}, now at the squarefree modulus. Lemma~\ref{res-B3.F12.L325} proves the multiplicative character primitive. The primitive character of the modulus is defined by $\psi_{\mathfrak m}(\operatorname{red}(x))=\psi_0(d^{-1}x)$, where $d$ generates the completed ideal and $\psi_0$ is the normalized self-dual additive character. This is well-defined by self-duality of $\widehat{\mathcal O}_E$. If $\psi_{\mathfrak m}(xy)=1$ for every residue class $y$, then $d^{-1}\tilde x\in\widehat{\mathcal O}_E$ by that same self-duality, so $x=0$ in $R$. This proves the required additive primitivity. Apply Lemma~\ref{res-B3.F09.L477} to the square of Lemma~\ref{res-B3.F22.L261}, with its sets $N,T$ equal to $I_n$ and the added block. It gives a Gauss multiplier $g(\vartheta)$, independent of the finite datum, forms and the square comparison scalar, with
+\[
+ |g(\vartheta)|^2 |R|^{t(t+2r_n)}=1.
+\]
+The two point arguments in that lemma have respectively the last row block and first column block equal to the horizontal inclusion, with the other block weighted by $\widehat{\bar\Psi}$ or $\widehat{\overline{\mathcal N\Psi}}$. Expanding by Lemma~\ref{res-B3.F21.L617} gives the displayed equality with $\gamma=g\kappa/c$. In this balanced square the common GL order cancels in Lemma~\ref{res-B3.F09.L477}; there is no extra GL factor. By Lemma~\ref{res-B3.F22.L305}, $\mathcal M(g,1)$. Also $|\kappa/c|^2=|\kappa|^2/C$ for every twist by the equal-rank formula and $c\ne0$. If the family were empty the modulus condition would be vacuous; otherwise $C>0$. This constant formula gives $\mathcal M(\kappa/c,1)$, including zero. Apply multiplicativity of $\mathcal M$.
+\end{proof}
+
+\subsection{Reversal and paired adjoints}
+Let $u_j$ be the central reversal scalar of rank $r_j$: if $g_\mathfrak m$ is the fixed finite generator of $\mathfrak m$ and $\alpha_f$ is the Weil scale, it is the scalar matrix with value $\overline{g_\mathfrak m\alpha_f}/(g_\mathfrak m\alpha_f)$. It is the same norm-one scalar in each rank.
+
+\begin{lemma}[Reversing the kernel]\label{res-B3.F22.L386}
+For every $i,n$ in the first triangle there exists a family $\tau(\vartheta)\ne0$ with $\mathcal M(\tau,1)$ such that for all left-pair data $P,\Psi$ and points $g,h$ of its two spaces,
+\[
+ \overline{K_{P,\Psi}(g,h)}=
+ \tau(\vartheta) K^{\mathrm{rev}}_{\operatorname{flip}(\bar P),\widehat{\bar\Psi}}(h,g(1,u_n)).
+\]
+The reversed kernel has the two original characters exchanged. No edge condition on $P$ is required.
+\end{lemma}
+\begin{proof}
+Here we verify the modular version of the adjoint transport, including the scalar's size. Write $S,T$ for the original spaces of ranks $a=r_n,b=r_{n+1}$ and $c_0\in\widehat{\mathcal O}_E^\times$ for the fixed norm-minus-one unit. By the opposite-source calculation in Lemma~\ref{res-B3.F21.L168}, conjugation changes the pointed source to $S^-$ with point $(1,c_0)x_S$, the characters to $\alpha^{-1}\upsilon_1^a,\beta^{-1}\upsilon_1^b$, the polynomial to $\bar P$ and the naming function to $D(X)=\overline{\Psi(c_0^{-1}X)}$ (the unit is reduced modulo $\mathfrak m$). The theta phase has modulus one and is independent of these data.
+
+On $(S^-,T)$ set $d=g_\mathfrak m$ and $v=\bar d/d$. For a residue matrix $X$ choose an integral lift $\widetilde X$. The vacuum translate by normalized finite vector $-e_{\operatorname{places}(\mathfrak m)}d^{-1}\widetilde X$ names the translated integral box on the selected places, by the split Schr\"odinger law \eqref{b3-eqv-schrod}. Act on its source by the scalar $v$. At the selected places $v=d^{-1}$, at the conjugates it is the inverse conjugate, and it is one elsewhere. The named function becomes the indicator of $Z\equiv X\pmod{\mathfrak m}$: the box condition is $d^{-1}(Z-\widetilde X)$ integral. The finite Weil scalar is independent of $X$; by the finite determinant-modulus action of Unit~7 its squared norm is $|\det(v I_a)|_{\operatorname{places}(\mathfrak m)}^b=q^{ab}$. The extra character is a phase. Equivalently the box has squared norm one and the residue cell has squared norm $q^{-ab}$ in \eqref{b3-eqv-inner}, while the finite Weil action preserves that norm. Thus, for one $C_1$ with $|C_1|^2=q^{ab}$, every such translated vacuum maps to $C_1$ times the named indicator of $X$.
+
+Use the adjoint transport of Unit~18 with the norm-minus-one unit $-c_0$. The point needed on the new target is $(1,\overline{-c_0\alpha_f/\bar\alpha_f})x_{S^-}=(1,\bar\alpha_f/\alpha_f)x_S$, since $-\bar c_0c_0=1$. Consequently moving back to $S$ shifts the target argument by the central scalar $\bar\alpha_f/\alpha_f$. The phase of the point change has modulus one; the adjoint transport verified in the proof of Lemma~\ref{res-B3.F18.L204}, with its multiplier and point calculation, applies to this point, with the same verification of the rational lattice. In the real Fock coordinates the signed adjoint pullback sends the monomial variable $X_{\tau,j,i}$ to $-s_i t_j X_{\tau,i,j}$: conjugation of an entry interchanges holomorphic and antiholomorphic coordinates, and the old source sign was negated. Hence the polynomial becomes $\operatorname{flip}(\bar P)$.
+
+For the finite translate the adjoint pulls back by $Z\mapsto -c_0 Z^*$ in normalized coordinates. The old translating vector $-e_Pd^{-1}\widetilde X$ is the image under that map of $\overline{e_P d^{-1}(-\bar c_0)\widetilde X^t}$, where $P=\operatorname{places}(\mathfrak m)$; indeed $(-c_0)(-\bar c_0)=-1$. The new translate is supported on the conjugate places. By \eqref{b3-eqv-schrod}, such a translate names the integral-box character
+\[
+ Z\longmapsto\psi_\mathfrak m\bigl(\operatorname{red}(-\bar c_0)\operatorname{tr}(ZX)\bigr),
+\]
+with $\psi_\mathfrak m$ the given primitive additive character (the generator inverse in the translate is exactly its defining scale). The quadratic term is zero because the two reading supports are disjoint. The real insertion commutes with all these finite translations. The two group shifts, $\bar d/d$ and $\bar\alpha_f/\alpha_f$, combine to $u_n$. The characters after the second transport are exactly $\beta,\alpha$, since the two inverse splitting twists cancel. Thus each point datum gives the displayed transformed kernel up to the same scalar $C_1^{-1}$ times a phase, with the shifted additive character above. Linearity gives the Fourier sum for $D$ without normalization. Substitute $X=c_0Y$ in that sum: $D(c_0Y)=\overline{\Psi(Y)}$ and $(-\bar c_0)c_0=1$. This gives precisely $\widehat{\bar\Psi}$ with the original additive character. The scalar is independent of all polynomial and finite data and satisfies $|\tau|^2q^{ab}=1$. It is nonzero, and Lemma~\ref{res-B3.F22.L305} yields $\mathcal M(\tau,1)$.
+\end{proof}
+
+For clarity about the remaining pairings, we record the real comparison used in both directions. Let $H_Q$ be the ordinary lift along an edge with polynomial $Q$ of a form of its source type, and $H_P$ the lift with the prescribed edge polynomial $P$ and identical finite datum and source form. By the half-edge property in Unit~13, at fixed real weights there is $\alpha_Q\in C_c(G_\infty)$ with $H_Q=R(\alpha_Q)H_P$. If $H_P$ has type $\bar e$ and $y$ type $e$, the scalar pairing law in Unit~19 gives
+\[
+ \int y H_Q=\omega_Q\int yH_P,\qquad
+ \omega_Q=\int\alpha_Q(v)\frac{e(v)}{\overline{e(1)}}\,dv.
+\]
+This follows by applying the minimal-idempotent pairing formula to $y$ and $R(v)H_P$ before integrating over $v$. Finite volumes, the bounded form norms and compact support of $\alpha_Q$ justify the integration. Both $\alpha_Q$ and $\omega_Q$ can be chosen before the finite characters and data; they depend only on the fixed real edge and $Q$. The transpose identity $\int yH_P=\int (L^t_P y)f$ for source form $f$ uses the absolutely integrable product of the kernel with the two rapid endpoint forms (Unit~19). These comparisons also apply when $\omega_Q=0$.
+
+\begin{lemma}[Pairing a descent with a vector]\label{res-B3.F22.L415}
+For any left-pair polynomial $P$ and reversed-pair polynomial $P'$ at $(i,n)$ in the first triangle, there is a family $c_0$ with $\mathcal M(c_0,1)$ such that for all twists, finite data and $x\in V_{i,n+1},y\in V_{i+1,n}$,
+\[
+ \langle d_{i,n}(P,\Psi)x,y\rangle
+ =c_0\langle x,b_{i,n}(P',\widehat{\bar\Psi})\pi_{i+1,n}(u_n^{-1})y\rangle.
+\]
+\end{lemma}
+\begin{proof}
+Put $Q=\operatorname{flip}(\bar P)$ and $y'=\pi_{i+1,n}(u_n^{-1})y$. Let $H_Q$ be the ordinary lift of $\bar x$ from $S_{i,n+1}$ to $S_{i+1,n}$ with polynomial $Q$ and datum $\widehat{\bar\Psi}$ for the reversed characters. By the arrow property and Lemma~\ref{res-B3.F21.L116}, conjugating the descent integral and applying Lemma~\ref{res-B3.F22.L386} gives
+\[
+ \overline{(d_{i,n}(P,\Psi)x)(g)}=\tau H_Q(g(1,u_n)).
+\]
+Integrate against $y(g)$ and substitute $g\mapsto g(1,u_n^{-1})$ using the right-invariant quotient measure. The result is $\tau\int y'H_Q$. The preceding real comparison for the reversed edge gives $\int y'H_Q=\omega_Q\int y'H_{P'}$. The transpose identity identifies the latter pairing with $\langle x,b_{i,n}(P',\widehat{\bar\Psi})y'\rangle$. Hence $c_0=\tau\omega_Q$. Its squared norm is a fixed multiple of $|\tau|^2$, so Lemma~\ref{res-B3.F22.L386} and Lemmas~\ref{res-B3.F12.L139}, \ref{res-B3.F12.L159} give the required modulus. Neither the polynomial comparison nor the descent is assumed nonzero.
+\end{proof}
+
+\begin{lemma}[Pairing a reversed lift with a vector]\label{res-B3.F22.L463}
+Under exactly the hypotheses of Lemma~\ref{res-B3.F22.L415}, there exists a family $c_1$ with $\mathcal M(c_1,1)$ such that
+\[
+ \langle x,b_{i,n}(P',\widehat{\bar\Psi})\pi_{i+1,n}(u_n^{-1})y\rangle
+ =c_1\langle d_{i,n}(P,\Psi)x,y\rangle
+\]
+for all twists, data and forms in that lemma.
+\end{lemma}
+\begin{proof}
+Use Lemma~\ref{res-B3.F21.L521} to choose $Q$ with $\operatorname{flip}(\bar Q)=P'$, independently of the twist. Form $H_Q$, the ordinary left-pair lift of $\bar y$ with polynomial $Q$ and finite datum $\Psi$. By Lemma~\ref{res-B3.F22.L386} and the shifted transpose integral of Lemma~\ref{res-B3.F21.L131},
+\[
+ \overline{H_Q(h)}=\tau\bigl(b_{i,n}(P',\widehat{\bar\Psi})\pi_{i+1,n}(u_n^{-1})y\bigr)(h).
+\]
+Pair with $\bar x$ and use the conjugate of the real comparison along the left edge: $\int xH_Q=\omega_Q\int xH_P$. The transpose identity gives $\int xH_P=\int \bar y\,d_{i,n}(P,\Psi)x$. Conjugating yields
+\[
+ \tau\langle x,b_{i,n}(P',\widehat{\bar\Psi})\pi_{i+1,n}(u_n^{-1})y\rangle
+ =\bar\omega_Q\langle d_{i,n}(P,\Psi)x,y\rangle.
+\]
+Only $\tau$ is divided out: it is nonzero by Lemma~\ref{res-B3.F22.L386}. Thus $c_1=\tau^{-1}\bar\omega_Q$. Inversion and multiplication of the modulus relation (Lemmas~\ref{res-B3.F12.L162}, \ref{res-B3.F12.L139}) give $\mathcal M(c_1,1)$. This is not deduced by inverting $c_0$ of the previous lemma.
+\end{proof}
+
+\begin{lemma}[Commuting the central translation past a lift]\label{res-B3.F22.L504}
+For either flag, each twist and $i+n<m$, there is a scalar $\eta$ of modulus one such that for all $y\in V_{i,n}$,
+\[
+ a_{i,n}\pi_{i,n}(u_n^{-1})y=\eta\,\pi_{i,n+1}(u_{n+1}^{-1})a_{i,n}y.
+\]
+\end{lemma}
+\begin{proof}
+The central pair $(u_n,u_{n+1})$ acts trivially on homomorphism coordinates, so on the entire datum its Weil action is multiplication by the pair-character value $\eta$, of absolute value one (Lemma~\ref{res-B3.F21.L148}). The horizontal arrow exists by Lemma~\ref{res-B3.F21.L631}. Kernel covariance and right-invariant integration along the source therefore yield
+\[
+ \pi_{i,n+1}(u_{n+1})a_{i,n}f=\eta a_{i,n}\pi_{i,n}(u_n)f.
+\]
+Put $f=\pi_{i,n}(u_n^{-1})y$ and apply the inverse target translation. The factor is $\eta$ itself, not its inverse or conjugate.
+\end{proof}
+
+\begin{lemma}[Existence of the horizontal adjoint image]\label{res-B3.F22.L525}
+For either flag, each twist and $i+n<m$, every $x\in V_{i,n+1}$ has an image $x'\in V_{i,n}$ such that for every $y\in V_{i,n}$, $\langle a_{i,n}y,x\rangle=\langle y,x'\rangle$.
+\end{lemma}
+\begin{proof}
+The horizontal edge of Lemma~\ref{res-B3.F21.L631} gives an ordinary arrow between the indicated types and the swapped arrow between their conjugates. Take the transposed lift of $\bar x$ with the same horizontal inclusion datum and real polynomial; it has the conjugate source type. Its conjugate $x'$ therefore belongs to $V_{i,n}$. By the transpose pairing identity, for every $y$,
+\[
+ \overline{\langle a_{i,n}y,x\rangle}=
+ \int \bar x\,a_{i,n}y=\int y\,\overline{x'}=\overline{\langle y,x'\rangle}.
+\]
+The endpoint forms are rapid and the product kernel estimate used in Unit~19 gives absolute integrability, so the transpose identity applies even at a rank outside the stable range of Rallis's formula. Conjugation gives the result. This constructs the actual adjoint image inside the form space without a completeness hypothesis.
+\end{proof}
+
+\begin{lemma}[Adjoint commutation]\label{res-B3.F22.L543}
+In the first triangle, suppose $i+n+1<m$ and $P_0,P_1$ make the two left-pair edges. There exists a family $\kappa_*$ with $\mathcal M(\kappa_*,1)$ such that for every twist, datum $\Psi$, $x\in V_{i,n+2}$ and $x'\in V_{i,n+1}$ satisfying
+\[
+ \langle a_{i,n+1}v,x\rangle=\langle v,x'\rangle\quad\text{for all }v\in V_{i,n+1},
+\]
+one has for every $y\in V_{i+1,n}$
+\[
+ \langle d_{i,n}(P_0,\Psi)x',y\rangle
+ =\kappa_*\langle d_{i,n+1}(P_1,\mathcal N\Psi)x,a_{i+1,n}y\rangle.
+\]
+\end{lemma}
+\begin{proof}
+Choose reversed polynomials $P'_0,P'_1$ by Lemma~\ref{res-B3.F21.L645}; both lie within the indicated edge range. Denote by $B_0,B_1$ the corresponding reversed lifts with data $\widehat{\bar\Psi}$ and $\widehat{\overline{\mathcal N\Psi}}$, respectively. Write $D_0,D_1$ for the two descents in the conclusion, and set $y'=\pi_{i+1,n}(u_n^{-1})y$. Use the two comparison scalars $c_0,c_1$ from Lemmas~\ref{res-B3.F22.L415} (first column) and \ref{res-B3.F22.L463} (next column), the Fourier commutation scalar $\gamma$ of Lemma~\ref{res-B3.F22.L321}, and the central shift scalar $\eta$ of Lemma~\ref{res-B3.F22.L504} for the lower horizontal lift. Their scopes give, in order,
+\begin{align*}
+ \langle D_0 x',y\rangle
+ &=c_0\langle x',B_0 y'\rangle\\
+ &=c_0\langle x,a_{i,n+1}B_0y'\rangle\\
+ &=c_0\gamma\langle x,B_1 a_{i+1,n}y'\rangle\\
+ &=c_0\gamma\eta\langle x,B_1\pi_{i+1,n+1}(u_{n+1}^{-1})a_{i+1,n}y\rangle\\
+ &=c_0\gamma\eta c_1\langle D_1x,a_{i+1,n}y\rangle.
+\end{align*}
+The second equality uses the conjugate of the assumed adjoint identity; the fourth uses linearity in the second slot. The product family $\kappa_*=c_0\gamma\eta c_1$ has the required modulus by Lemma~\ref{res-B3.F12.L139}, since the first, second and fourth factors have modulus in the sense of $\mathcal M(\cdot,1)$ and $|\eta|=1$. No zero scalar is cancelled.
+\end{proof}
+
+\subsection{The actual triangular system}
+\begin{lemma}[Existence of the triangular system]\label{res-B3.F22.L590}
+For either flag there exists a family of complex-linear descents $D_{i,n}:V_{i,n+1}\to V_{i+1,n}$, indexed also by the twist, such that the system of size $m$ with weights $N_n$, horizontal arrows $a_{i,n}$ and embeddings $J_i|_{V_\circ}$ satisfies the four triangle conditions of Unit~6. For the first flag it also satisfies the square modulus data of that unit with the predicate $\mathcal M$ and the ratio $\rho_{ij}$.
+\end{lemma}
+\begin{proof}
+For every $i+n<m$ fix a left-pair polynomial $P_{i,n}$ by Lemma~\ref{res-B3.F21.L638}, chosen before the twist. For $i<m$ and each twist use the opposite-source adjoint comparison of Lemma~\ref{res-B3.F21.L168} with the horizontal inclusion datum and this left-pair polynomial at $(i,0)$. It gives a naming function $\Psi_{i,0}$ for which
+\[
+ \langle x,a_{i,0}y\rangle=\langle d_{i,0}(P_{i,0},\Psi_{i,0})x,J_{i+1}J_i^{-1}y\rangle
+\]
+for every $y\in V_{i,0},x\in V_{i,1}$. The character on the opposite pair is the left-pair character by definition and the base space is the prescribed opposite space; the parameter there is unchanged under $J_{i+1}J_i^{-1}$ by Lemma~\ref{res-B3.F21.L250}. Define $\Psi_{i,n+1}=\mathcal N\Psi_{i,n}$ and $D_{i,n}=d_{i,n}(P_{i,n},\Psi_{i,n})$ at the valid positions. Outside the valid positions one may take arbitrary typed maps, for example zero, because no triangle axiom tests them.
+
+For each $i+n+1<m$, Lemma~\ref{res-B3.F22.L204} gives a common $\beta$ and precisely
+\[
+ N_n a_{i+1,n}D_{i,n}y=\overline\beta^{-1}N_{n+2}D_{i,n+1}a_{i,n+1}y,
+\]
+since equality against every $x$ implies equality of vectors (pair their difference with itself). This is \eqref{b3-tri-square}; for $z=0$ its scalar has the prescribed quotient-ratio modulus. The choice of $\Psi_{i,0}$ with $y=J_i v$, $v\in V_\circ$, gives \eqref{b3-tri-firstadj}.
+
+For the remaining base conditions let $v\in V_\circ$. The full isometry $J_{i+1}$ is onto by its recursive construction (Unit~21). Thus there exists $w\in V_{0,0}$ with
+\[
+ J_{i+1}w=D_{i,0}a_{i,0}J_i v.
+\]
+For every $x\in V_{0,0}$ the first adjoint identity with $y=J_i x$ and the isometry give
+\[
+ \langle w,x\rangle=\langle a_{i,0}J_i v,a_{i,0}J_i x\rangle.
+\]
+Lemma~\ref{res-B3.F21.L497} applies exactly to the first lift $a_{i,0}J_i$ and the base vector $v$; it yields $w\in V_\circ$ and $w=0\Longrightarrow v=0$. This proves both \eqref{b3-tri-range} and \eqref{b3-tri-firstinj}, now with an actual representing vector rather than merely a conditional statement. Finally, when $z=0$, for each valid square Lemma~\ref{res-B3.F22.L525} constructs the horizontal adjoint image, and Lemma~\ref{res-B3.F22.L543} supplies the second equality \eqref{b3-tri-adj2} with a scalar of modulus $\mathcal M(\cdot,1)$. The identity and multiplicativity requirements of the abstract modulus data are Lemmas~\ref{res-B3.F12.L157} and \ref{res-B3.F12.L139}. All required choices are uniform at the levels specified in their statements. This proves the full triangular system and its square modulus data.
+\end{proof}
+
+\subsection{Counting the last level and comparing norms}
+In this subsection the flag is zero. Write $M$ for the chosen-place set and $Q$ for the twist-place set, $w(\vartheta)=\prod_{v\in Q}q_v$. The final level $J_\vartheta$ of B1 is the inverse image of the identity subgroup at each chosen place and the upper-block parabolic at each twist place, under simultaneous integral reduction. The parabolic $P_j$ has block sizes $(r,t,\ldots,t)$ with $j$ copies of $t$.
+
+\begin{lemma}[Two-block parabolic index]\label{res-B3.F22.L675}
+For every commutative unital ring $R$, the index of the range parabolic for the first-block inclusion in $I_1=I_0\sqcup T$ equals that of $P_1(R)$.
+\end{lemma}
+\begin{proof}
+The range parabolic is the opposite block parabolic, given by zero upper-right block in the two-block decomposition: it stabilizes the complement of the included coordinate module. The map $g\mapsto(g^{-1})^t$ is an involutive automorphism of $\mathrm{GL}_{I_1}(R)$, since $(gh)^{-t}=g^{-t}h^{-t}$. An invertible block lower triangular matrix over a commutative ring has invertible diagonal blocks by the determinant product and adjugate criterion; its inverse is again block lower triangular. Consequently inverse transpose carries this subgroup bijectively to the upper block group with zero lower-left block. That zero-block condition is exactly the order condition for labels $0,1$ of $P_1$. The automorphism bijects cosets, proving equality of indices, whether finite or infinite (and hence also for the convention of natural index zero in the infinite case).
+\end{proof}
+
+\begin{lemma}[Index of the last level]\label{res-B3.F22.L686}
+For every $m$-fold twist,
+\[
+ [K_0:J_\vartheta]=\prod_{v\in M}|\mathrm{GL}_{r_m}(k_v)|\prod_{v\in Q}[\mathrm{GL}_{r_m}(k_v):P_m(k_v)].
+\]
+Here the chosen and twist places carry their prescribed distinct indices.
+\end{lemma}
+\begin{proof}
+By the final level construction of B1, the reduction subgroup is $\prod_{v\in M}\{1\}\times\prod_{v\in Q}P_m(k_v)$. The reduction from the standard integral finite group $K_0$ onto the product of all these general linear groups is onto: the primes are conjugation-apart, reduction of integral invertibles at each selected split place is onto, and the CRT and block unitary embedding supply simultaneous lifts (B1.8.39). The kernel lies inside $J_\vartheta$. The coset set of its inverse image is therefore the product of the indicated quotient sets, yielding the formula. This is the actual last level, not its principal-level subgroup.
+\end{proof}
+
+\begin{lemma}[Weights in the first triangle]\label{res-B3.F22.L698}
+For every twist and every $n\ge0$, the first-triangle group order is
+\[
+ N_n=\prod_{v\in M}|\mathrm{GL}_{r_n}(k_v)|\prod_{v\in Q}|\mathrm{GL}_{r_n}(k_v)|.
+\]
+\end{lemma}
+\begin{proof}
+Lemma~\ref{res-B3.F13.L97} identifies the modulus with $\mathfrak m_1(\vartheta)=MQ$. Each exponent is one; these are distinct primes. CRT identifies its residue ring with the product of the residue fields, and a matrix over a product is invertible if and only if every component is invertible, by the componentwise inverse. This gives the asserted count, also for the empty twist set.
+\end{proof}
+
+\begin{lemma}[Last-level index and the Gram factor]\label{res-B3.F22.L720}
+Let $g(\vartheta)$ be the Gram factor of the first descent pair, of ranks $(r,r+t)$ as in B2. There exist $C\in\mathbb C$, $k\in\mathbb Z$, independent of the twist, such that
+\[
+ [K_0:J_\vartheta]=C\,w(\vartheta)^k g(\vartheta)^m\frac{N_m}{N_0N_1^m}.
+\]
+\end{lemma}
+\begin{proof}
+The Gram factor in B2.5 (the level-index calculation) is $g=[K_{0,r+t}:K]G_Q w^{tr}/G_M$, where $G_Q=\prod_{v\in Q}|\mathrm{GL}_r(k_v)|$, $G_M=\prod_{v\in M}|\mathrm{GL}_r(k_v)|$, and $K$ is the first descent pair's target level. Its chosen-place subgroup is the pointwise stabilizer of the included frame and its twist-place subgroup is the opposite range parabolic of the first block. Hence by Lemma~\ref{res-B3.F22.L675} and the same product-index proof as Lemma~\ref{res-B3.F22.L686}, if $G_j(v)=|\mathrm{GL}_{r+jt}(k_v)|$ and $P_j(v)=|P_j(k_v)|$, then
+\[
+ g(\vartheta)=g(1)\prod_{v\in Q}\frac{G_1(v)}{P_1(v)}G_0(v)q_v^{tr},\qquad
+ g(1)=\prod_{v\in M}\frac{[\mathrm{GL}_{r+t}(k_v):\operatorname{Stab}(\iota)]}{G_0(v)}>0.
+\]
+All these levels and factors use the same fixed chosen-place set; the trivial twist has $Q=\varnothing$. The block count of Lemma~\ref{res-B3.F06.L101} gives $P_j(v)=G_0(v)H(v)^j q_v^{h_j}$ with $H(v)=|\mathrm{GL}_t(k_v)|$ and $h_j=jrt+\binom j2t^2$. Set $k=m(h_1-tr)-h_m$ and $C=N_0(1)(N_1(1)/g(1))^m$. At a single twist place the factor of the proposed right side, after inserting the three $N_j$ products, is
+\begin{align*}
+ &q_v^k\left(\frac{G_1(v)G_0(v)q_v^{tr}}{P_1(v)}\right)^m
+ \frac{G_m(v)}{G_0(v)G_1(v)^m}\\
+ &=\frac{G_m(v)}{G_0(v)H(v)^m}q_v^{k+m(tr-h_1)}
+ =\frac{G_m(v)}{P_m(v)}.
+\end{align*}
+At the chosen places the combined factor is $C g(1)^m N_m(1)/(N_0(1)N_1(1)^m)=N_m(1)$. These are exactly the factors of Lemma~\ref{res-B3.F22.L686}. All denominators in the calculation are positive finite group orders or the positive $g(1)$; negative integral powers of $q_v$ are ordinary reciprocals. Multiplying the local equalities proves the claim, including $Q=\varnothing$.
+\end{proof}
+
+\begin{lemma}[Inner product of the lower chain]\label{res-B3.F22.L771}
+For every $m$-fold twist and principal forms $x,y$ on $Y_0$ of level $J_M$, let $u$ be the weighted chain in the first triangle from $(0,0)$ to $(0,m)$, with source weights $N_j$. For the algebraic chain map $\iota_\vartheta$ at the last level,
+\[
+ \langle\iota_\vartheta x,\iota_\vartheta y\rangle_{J_\vartheta}
+ =[K_0:J_\vartheta]\dim U_{\mathrm{columnsY}}\,\langle ux,uy\rangle_{\rm Pet}.
+\]
+\end{lemma}
+\begin{proof}
+In B1's lower row chain (section on the lower chain and its final level character), the stage $j$ arrow uses exactly the grid with flag zero and offset zero, the untwisted lift character times $\vartheta^{j+1}$ and the floor rank twist, and the chosen joint harmonic. Its finite datum is the indicator of the first-block inclusion modulo the chosen-and-twist modulus. These are the definitions of $a_{0,j}$ in Unit~21. The normalization in B1 is $[K_{0,Y_j}:K^Y_j]$ for the principal level $K^Y_j$ of that squarefree modulus. The same surjective reduction as in Lemma~\ref{res-B3.F22.L686} gives exactly $N_j$ for this index, using Lemma~\ref{res-B3.F22.L698}. Starting with the same base form, induction on $j$ gives equality of each normalized row-chain function and the corresponding weighted chain; the endpoint is $u$. The endpoint pointed space is the standard positive definite space $Y_m$ with its actual doubled Harish--Chandra parameter and prescribed Weyl weight by B1. The final level and common residue character of all images are those established there, so the coefficient equivalence is defined on $u x,u y$. B1 defines $\iota_\vartheta$ by applying that equivalence to the normalized row chain, and its inverse recovers the functions $u x,u y$ exactly.
+
+Now apply B2.3.1 (algebraic and Petersson normalizations) with this standard pointed space, actual weight and inverse-image residue level $J_\vartheta$. That theorem requires the two forms to have the same finite-level character, which they do by B1's final-level character theorem; it requires no triviality of that character. The compact real Haar measure has mass one and the highest vector has norm one. Hence Schur orthogonality contributes the single coefficient-module dimension $\dim U_{\mathrm{columnsY}}$, and the finite class quotient contributes the index $[K_0:J_\vartheta]$. This is exactly the displayed formula. There is no additional factor at the source level or at an intermediate lift.
+\end{proof}
+
+\begin{lemma}[Injectivity of the lower chain]\label{res-B3.F22.L794}
+For every $m$-fold twist, the linear map $\iota_\vartheta$ on the principal forms of $Y_0$ is injective.
+\end{lemma}
+\begin{proof}
+If $\iota_\vartheta y=0$, apply Lemma~\ref{res-B3.F22.L771} with $x=y$. The level index is positive by Lemma~\ref{res-B3.F22.L686}; the dimension of the actual Weyl module is positive since its admissible weight has a nonzero highest vector. Hence $\langle uy,uy\rangle=0$ and $uy=0$ in the inner-product space. The first-triangle base is exactly the principal forms at $J_M$ by Unit~21, and $J_0$ is the identity. The system of Lemma~\ref{res-B3.F22.L590} satisfies the triangle conditions of Unit~6, with positive weights $N_j$. Apply Lemma~\ref{res-B3.F06.L349} to row zero and length $m$ (so $0+m\le m$) to get $y=0$. Since the algebraic map is linear, this proves injectivity on its entire stated domain. It uses neither stable-range injectivity of a later individual arrow nor nonvanishing of arbitrary square scalars.
+\end{proof}

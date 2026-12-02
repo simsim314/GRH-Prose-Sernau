@@ -1,0 +1,227 @@
+\subsection{Spaces, levels and the two edge families}\label{a.-the-two-grids-and-the-coefficient-ring}\label{b.-spaces-levels-and-characters}
+Let $X_{z,o}(a,b)$ be the prescribed pointed Hermitian space on $U_z(a,b)$ with signs $s_{z,o,a,b}$. At offset zero and $z=0,a=0$ it is the prescribed $Y_b$ of B1.10.11; at $(z,o,a,b)=(1,0,0,0)$ it is $Y_0\perp I_1$, with the identity identification and the signs of B1.6.10. At an origin of positive offset negate the preceding offset's space; elsewhere take the standard signed pointed space. At $p=(z,a,b)$ write $U(p)=U_z(a,b)$, $k_p^0,k_p^1$ for the kernels of $L_{z,0,a,b},-L_{z,0,a,b}$, and $F_p$ for the forms of type $k_p^1$. The prescribed parameters of B1 include the sign convention of the second grid. Write $g_c(l,N)$ for the weight $\lfloor(N+1-c)/2\rfloor-\kappa_{l+1}$ in B1.6.48 and B1.6.50, understood placewise. Write $\psi_{c,l}$ for the tame family in Lemma~\ref{res-B3.F13.L240}.
+
+A real edge family has conjugate cuspidal kernel pairs at both ends; the two families of characters have the prescribed fixed weights and have the same tame family for each parameter value. Its polynomial is an analytic edge for the selected kernels, meaning that both the forward and reversed conjugate half-edges satisfy the projection, lift-type and compact-convolution assertions established above. The real action depends on the weights, not on the varying tame family.
+
+\begin{lemma}[Row-step edge family]\label{res-B3.F13.L248}
+Let $(\vartheta_x)_{x\in I}$ be any family of $m$-fold twists. For $i+1\le m$, $j\le m$ and either $z$, the edge $p=(z,i,j)$ to $q=(z,i+1,j)$ is the real edge family of the characters $\gamma_{z,i,A}(\vartheta_x)$ at the respective endpoint sets $A$. It uses the kernel selection $d=1$ at both ends and the prescribed joint harmonic of the negated parameters.
+\end{lemma}
+\begin{proof}
+Both endpoints are bounded nodes, with positive ranks $N,N'$ by B1.6.23. By Lemma~\ref{res-B3.F13.L229}, both kernel pairs are conjugate cuspidal pairs. Lemma~\ref{res-B3.F13.L240} gives the weights $g_z(i,N),g_z(i,N')$ and the common tame family $\psi_{z,i}$ evaluated at the same twist $\vartheta_x$. B1.6.48 gives the block correspondence for exactly $-L_{z,0,i,j},-L_{z,0,i+1,j}$ with these weights and the actual endpoint signs; the gap for the pair is $500(N+N')^3$ by B1.6.47. The joint-harmonic existence argument and the analytic edge proof through Subsection~\ref{b3-edge-cusp-v110} thus apply to the prescribed harmonic. In particular the coefficient integral is nonzero in each direction; for every polynomial datum the compact reproducing convolution depends only on the real data, and the chosen harmonic lift has the prescribed type whenever it has an open finite level. The reversed half uses conjugate kernels. None of these assertions depends on the individual tame family, so they hold simultaneously for every $x\in I$. The ordinary lift here is on the negative-parameter form spaces. This verifies all clauses of the edge-family assertion, even for an empty family.
+\end{proof}
+
+\begin{lemma}[Column-step edge family]\label{res-B3.F13.L259}
+For an arbitrary family $(\vartheta_x)_{x\in I}$ of $m$-fold twists, $i\le m$, $j+1\le m$, the edge $(z,i,j)$ to $(z,i,j+1)$ is the real edge family for $\gamma_{1-z,j,A}(\vartheta_x)$, with selection $d=0$ and the joint harmonic of the unnegated parameters.
+\end{lemma}
+\begin{proof}
+The bounded-node and nonempty-rank hypotheses are verified as in the row case. The two weights are $g_{1-z}(j,N)$ and $g_{1-z}(j,N')$ by Lemma~\ref{res-B3.F13.L240}; the tame family is $\psi_{1-z,j}$ at each twist at both ends. B1.6.50 gives precisely the correspondence for these weights, the unnegated parameters and the actual signs: its extra offset alternative holds because $o=0$. B1.6.47 supplies the required large gap. Apply the complete two-direction analytic edge theorem just proved, with the kernel pairs of Lemma~\ref{res-B3.F13.L229}. It gives the forward half for the positive parameters and the reversed half for their conjugates, with the same polynomial datum and exchanged group action. Thus the transposed lift acts in the reverse direction on $F_q\to F_p$. No additional conjugation of the finite datum is taken. All real assertions are independent of $x$ since only its common endpoint tame family varies.
+\end{proof}
+
+\begin{lemma}[Diagonal space identity]\label{res-B3.F13.L270}
+If $j\le m$, then $X_{1,0}(j,j)$ is the reindexing of $X_{0,0}(j,j)\perp I_{(-1)^j}$ by the prescribed bijection $d_j:U_0(j,j)\sqcup\{*\}\to U_1(j,j)$.
+\end{lemma}
+\begin{proof}
+For $j=0$ the formula is the definition of the exceptional origin, with the extra sign $+1$. For $j>0$ both grid spaces are the standard signed spaces, and B1.6.12 identifies their sign vectors by this very bijection, with the added sign $(-1)^j$. A standard signed pointed space uses the diagonal form and the coordinatewise prescribed points of its signed lines. Orthogonal sum concatenates both the Gram matrices and the point matrices; reindexing permutes their coordinates. Thus both matrices agree with those of $X_{1,0}(j,j)$. This is an equality of pointed spaces, without choosing another rational isometry.
+\end{proof}
+
+\begin{lemma}[Adjacent off-diagonal identification]\label{res-B3.F13.L285}
+For every $j\ge0$ some sign-preserving bijection $\tau:U_1(j,j+1)\to U_0(j+1,j)$ identifies $X_{1,0}(j,j+1)$ with the reindexing of $X_{0,0}(j+1,j)$ along $\tau^{-1}$.
+\end{lemma}
+\begin{proof}
+B1.6.7 gives the rank $r+z+a(t+z)+b(t-z)$, since $t\ge1$. For the two nodes the ranks are respectively $r+1+j(t+1)+(j+1)(t-1)$ and $r+(j+1)t+jt$; both are $r+(2j+1)t$. By B1.6.9 the negative counts are $\lfloor((m\dotminus(j+1))+1)/2\rfloor$ and $\lfloor(m\dotminus j)/2\rfloor$, where $\dotminus$ is subtraction truncated at zero. For $j<m$ these are both $\lfloor(m-j)/2\rfloor$; for $j\ge m$ both are zero. Thus the positive counts agree as well. Choose a bijection between each pair of sign fibres and combine them. Neither node lies in the exceptional pointed-space case, including at $j=0$. The standard signed Gram matrices and point matrices therefore agree under the indicated reindexing. No restriction $j\le m$ is used.
+\end{proof}
+
+For a node $p=(z,a,b)$ let $H_p$ be the trivial subgroup of $\mathrm{GL}_{U(p)}(R)$ if $z=0,a=0$, and the kernel of reduction modulo $\mathfrak b$ otherwise. Put $J_p=[\mathrm{GL}_{U(p)}(R):H_p]$, interpreted as a complex scalar when used in a linear map. The subspace $F_{(1,0,i)}[\mathfrak b]$ consists of forms fixed by the principal level of $b_*$. Arbitrary elements of $F_p$ need not be of this level.
+
+\subsection{The elementary lift operators}\label{c.-operators-along-the-first-column-and-general-paths}
+For $p=(z,a,b)$ and $q=(z,a+1,b)$ write $A_{p,q}(Y):F_p\to F_q$ for the prescribed modular lift with point datum $\mathbf1_{\{Y\}}$, family $\gamma_{z,a,\cdot}$, and negated-parameter harmonic. For $q=(z,a,b+1)$ write $D_{p,q}(Y):F_q\to F_p$ for the transposed lift with the unnegated harmonic and family $\gamma_{1-z,b,\cdot}$. In either case $Y$ has rows at $q$ and columns at $p$. The maps are defined by the chosen linear-map construction even outside the bounded grid: extend the lift on rapidly decreasing input functions by a linear retraction onto that subspace and use a retraction from the output function space to the specified form space. Such retractions exist by choosing a complement to each subspace. On actual edge inputs the lift has the specified type and the retractions act as the identity on their respective subspaces. This explains the total linear maps without asserting an analytic correspondence for unbounded nodes. Their choice is the prescribed one.
+
+Let $c_z(b)=|\mathrm{GL}_{U_z(0,b)}(\mathcal O_E/\mathfrak m_z^\triangle)|$. Denote by $D_z^\triangle(b)$ the transposed lift for the first-column edge, with the point datum of the inclusion matrix over the triangle residue ring and multiplied by $c_z(b)$. Define $C_z(b):F_{(z,0,m)}\to F_{(z,0,b)}$ by recursion: for $b<m$ take $D_z^\triangle(b)\circ C_z(b+1)$, for $b=m$ take identity, and for $b>m$ take zero. The recursive branch decreases $m-b$ by one and terminates at $m$.
+\begin{lemma}[Transposed-chain recursion]\label{res-B3.F13.L327}
+If $b<m$, $C_z(b)=D_z^\triangle(b)\circ C_z(b+1)$.
+\end{lemma}
+\begin{proof} The hypothesis selects the first defining branch, whose lift uses the triangle modulus. The indicated domain and codomain of the composition are exactly those of $C_z(b)$. \end{proof}
+\begin{lemma}[Empty transposed chain]\label{res-B3.F13.L331}
+$C_z(m)=\mathrm{id}_{F_{(z,0,m)}}$.
+\end{lemma}
+\begin{proof} For $b=m$ the strict inequality fails and the equality branch applies. The zero convention for $b>m$ does not enter. \end{proof}
+
+\begin{lemma}[Finite determinant character]\label{res-B3.F13.L367}
+For $c\in\{0,1\}$, $l\ge0$, finite $A$, any finite unitary index set $A'$ with signs $s$, and $k$ in its standard finite level,
+\[
+ \gamma_{c,l,A}(\vartheta)(\det(1,k))
+ =\chi_{\mathfrak m,\psi_{c,l}}\bigl(\det(\operatorname{red}_{\mathfrak m}k)\bigr).
+\]
+Here $\chi_{\mathfrak m,\psi}$ denotes the residue character with the split-place convention.
+\end{lemma}
+\begin{proof}
+The determinant of the finite integral unitary point belongs to the integral norm-one ideles. The real component is one. By the weight-character formula of Lemma~\ref{res-B3.F13.L240}, its character value is the product of the tame character evaluations at the finite places, with each selected split-place coordinate read in the specified residue ring. Outside the chosen primes and twist primes the tame family is one, by A4 and the support identity of Unit~5 (the exponent $B$ is positive). At each selected prime the reduction of the determinant equals the determinant of the reduced matrix, since determinant is a polynomial with integer coefficients. Each local character factors through this reduction at the modulus exponent in question, by the residue-character construction. Multiplying these local identities yields the displayed equality. This requires only triviality outside the allowed support, not nontriviality at every allowed place. In particular arbitrary $l$, the untwisted branch, and an endpoint rank $|A|$ different from $|A'|$ are allowed.
+\end{proof}
+
+\begin{lemma}[Index independent of the twist away from the first column]\label{res-B3.F13.L384}
+If $z=1$ or $a\ne0$, then $J_{(z,a,b)}=|\mathrm{GL}_{U_z(a,b)}(\mathcal O_E/\mathfrak b)|$.
+\end{lemma}
+\begin{proof}
+The level in this case is the kernel of the group homomorphism induced by $R\to\mathcal O_E/\mathfrak b$. The ideals $M^B$ and $Q$ are coprime by admissibility (the twist primes exclude the chosen primes). The Chinese remainder theorem identifies $R$ with the product of their two quotient rings and the reduction with the first projection. Any invertible matrix in the first factor extends to an invertible matrix in the product by taking the identity in the second, including the trivial-twist case. Thus the map is onto, and the cosets of its kernel correspond bijectively to the target group. This proves the index as an integer, hence also as the prescribed complex scalar. The first column of grid zero is deliberately excluded.
+\end{proof}
+
+\subsection{Sums of roots of unity}\label{d.-sums-of-roots-of-unity}
+Let $\mathcal R_N\subset\mathbb C$ consist of the sums of at most $N$ complex roots of unity, allowing repetition and the empty sum. Roots of unity have finite multiplicative order, not merely absolute value one.
+\begin{lemma}[Empty sum]\label{res-B3.F13.L425}
+For every $N\ge0$, $0\in\mathcal R_N$.
+\end{lemma}
+\begin{proof} The empty multiset has cardinality zero and sum zero. \end{proof}
+\begin{lemma}[A single root]\label{res-B3.F13.L427}
+If $u$ has finite multiplicative order, then $u\in\mathcal R_1$.
+\end{lemma}
+\begin{proof} The singleton multiset with entry $u$ witnesses the claim. \end{proof}
+\begin{lemma}[Monotonicity of the root bound]\label{res-B3.F13.L430}
+If $z_0\in\mathcal R_N$ and $N\le N'$, then $z_0\in\mathcal R_{N'}$.
+\end{lemma}
+\begin{proof} The same multiset witnesses the larger bound by transitivity of the two cardinality inequalities. \end{proof}
+\begin{lemma}[Multiplication by a root]\label{res-B3.F13.L433}
+If $z_0\in\mathcal R_N$ and $u$ has finite order, then $uz_0\in\mathcal R_N$.
+\end{lemma}
+\begin{proof} For a witness $z_0=\sum_{h=1}^k u_h$, $k\le N$, replace each $u_h$ by $uu_h$. If their respective orders are $d,d_h$, then $(uu_h)^{dd_h}=1$ by commutativity. The cardinality is unchanged, and distributivity gives the required sum. \end{proof}
+\begin{lemma}[Summing a finite family]\label{res-B3.F13.L442}
+For a finite set $A$ and $f:A\to\mathbb C$ with $f(a)\in\mathcal R_N$ for each $a$, one has $\sum_{a\in A}f(a)\in\mathcal R_{|A|N}$.
+\end{lemma}
+\begin{proof} Choose a witness of length $k_a\le N$ at each $a$. Their disjoint concatenation contains only roots of unity and has length $\sum_a k_a\le\sum_aN=|A|N$. Associativity and commutativity of addition identify its sum with the asserted sum. For the empty family the concatenation is empty. \end{proof}
+\begin{lemma}[Minkowski sum bound]\label{res-B3.F13.L455}
+If $z_0\in\mathcal R_N$ and $V\subseteq\mathbb C$ contains zero and every $ua$ with $u$ of finite order for a fixed $a\in\mathbb C$, then $z_0a\in NV$, the $N$-fold Minkowski sum (with $0V=\{0\}$).
+\end{lemma}
+\begin{proof} Distribute multiplication by $a$ over a witness of length $k\le N$. Each of the $k$ resulting summands is in $V$. Add $N-k$ zero summands to obtain exactly $N$ members of $V$ with the same sum. This includes $N=0$ and uses no closure assumption on $V$. \end{proof}
+
+\subsection{Tuples, equivariance and arithmetic bounds}\label{e.-tuples-admissible-families-and-equivariant-weights}
+Let $\mathcal M_e=\operatorname{Mat}_{U(q)\times U(p)}(R)$ for every ordered pair $e=(p,q)$ of nodes, and $\mathcal T=\prod_e\mathcal M_e$. For a finite set $w$ of pairs let $\mathcal T_w$ be the image of the zero extension of $\prod_{e\in w}\mathcal M_e$ into $\mathcal T$. A node family $g=(g_p)_p$ has $g_p\in\mathrm{GL}_{U(p)}(R)$. For any ordered pair $e=(p,q)$ declare it vertical if the Boolean grid label $z(p)$ equals the truth value of $a(p)\ne a(q)$; thus column edges in grid zero and row edges in grid one are vertical. Write $c(e)$ for this vertical indicator, and $\ell(e)=b(p)$ if $a(p)=a(q)$ and $a(p)$ otherwise. These definitions apply to every ordered pair, including nonadjacent pairs. Let $\chi_e=\chi_{\mathfrak m,\psi_{c(e),\ell(e)}}$ and define
+\[
+ (S\cdot g)_e=g_q^{-1}S_eg_p,\qquad
+ \xi_w(g)=\prod_{e=(p,q)\in w}\chi_e\bigl(\det(g_q)\det(g_p)^{-1}\bigr).
+\]
+The character evaluations are on the units of $R$. A family is admissible if its value at each $(z,0,m)$ belongs to $H_{(z,0,m)}$, and, at every diagonal index $a\ge0$, its value at $(1,a,a)$ is the block embedding of its value at $(0,a,a)$ with identity on the extra coordinate under the prescribed $d_a$. The latter identification is defined even for $a>m$ (B1.6.11), without asserting the sign formula beyond $m$.
+
+A path datum for $(N,w)$ is a function $\Psi:\mathcal T\to\mathbb C$ satisfying all of the following: it depends only on the coordinates in $w$; for every admissible $g$ one has $\xi_w(g)\Psi(S\cdot g)=\Psi(S)$ for every $S$; if $\Psi(S)\ne0$ each vertical coordinate $S_e$ in $w$ has a left inverse over $R$; and $\Psi(S)\in\mathcal R_N$ for all $S$. In particular split injectivity is a condition over the full finite ring, not merely a field rank condition.
+
+\begin{lemma}[Enlarging the path-datum bound]\label{res-B3.F13.L545}
+If $\Psi$ is a path datum for $(N,w)$ and $N\le N'$, it is a path datum for $(N',w)$.
+\end{lemma}
+\begin{proof} The first three defining conditions are unchanged. For every $S$, Lemma~\ref{res-B3.F13.L430} gives $\Psi(S)\in\mathcal R_{N'}$ from $\Psi(S)\in\mathcal R_N$. \end{proof}
+\begin{lemma}[Multiplicativity of the edge character factor]\label{res-B3.F13.L551}
+For all node families $g,h$, $\xi_w(gh)=\xi_w(g)\xi_w(h)$.
+\end{lemma}
+\begin{proof} For every pair the determinant ratio of $gh$ is the product of the ratios of $g$ and of $h$, since the determinants belong to the commutative group $R^\times$. Apply the character homomorphism on units and multiply over $w$; finite complex multiplication is commutative. Neither admissibility nor division by any nonunit is involved. \end{proof}
+\begin{lemma}[Finite order of the edge factor]\label{res-B3.F13.L555}
+For all $g$, $\xi_w(g)$ is a root of unity.
+\end{lemma}
+\begin{proof} Each determinant ratio has finite order in the finite group $R^\times$, and applying $\chi_e$ preserves its finite-order relation. The product of finitely many such roots has order dividing the product of their orders. The empty product is one. \end{proof}
+\begin{lemma}[Right action on tuples]\label{res-B3.F13.L562}
+For all $S,g,h$, $S\cdot(gh)=(S\cdot g)\cdot h$.
+\end{lemma}
+\begin{proof} At $e=(p,q)$ the first side is $(g_qh_q)^{-1}S_e(g_ph_p)=h_q^{-1}(g_q^{-1}S_eg_p)h_p$, the other side at the same coordinate. \end{proof}
+\begin{lemma}[Identity family]\label{res-B3.F13.L567}
+$S\cdot1=S$ for every tuple.
+\end{lemma}
+\begin{proof} Both matrices multiplying each coordinate are the identity of the corresponding rank, so that coordinate is unchanged. \end{proof}
+\begin{lemma}[Characterization of supported tuples]\label{res-B3.F13.L571}
+$S\in\mathcal T_w$ if and only if $S_e=0$ for every $e\notin w$.
+\end{lemma}
+\begin{proof} Every zero extension has these zero coordinates. Conversely restrict $S$ to $w$ and extend the restriction by zero; it agrees with $S$ on $w$ by definition and outside $w$ by the hypothesis. \end{proof}
+\begin{lemma}[Empty supported tuple set]\label{res-B3.F13.L578}
+$\mathcal T_\varnothing=\{0\}$.
+\end{lemma}
+\begin{proof} Lemma~\ref{res-B3.F13.L571} makes membership equivalent to all coordinates being zero. The zero tuple is therefore the unique element, also when the index product has empty factors. \end{proof}
+\begin{lemma}[Splitting off one edge coordinate]\label{res-B3.F13.L585}
+If $e\notin w$, $M_0$ is an additive commutative monoid, and $f:\mathcal T\to M_0$, then
+\[
+ \sum_{S\in\mathcal T_{w\cup\{e\}}}f(S)
+ =\sum_{S\in\mathcal T_w}\sum_{Y\in\mathcal M_e}f(S[e\leftarrow Y]).
+\]
+Here $S[e\leftarrow Y]$ is the tuple with that coordinate replaced by $Y$.
+\end{lemma}
+\begin{proof}
+The map from $\mathcal T_w\times\mathcal M_e$ sending $(S,Y)$ to $S[e\leftarrow Y]$ has image in $\mathcal T_{w\cup\{e\}}$ by Lemma~\ref{res-B3.F13.L571}. Its inverse takes $T$ to $(T[e\leftarrow0],T_e)$, which has the stated type because all other coordinates outside $w$ were zero. The composites in both directions are identity, using $S_e=0$ for the starting pair. Reindex the finite monoid sum by this bijection and separate its product index. No group structure on $M_0$ is used.
+\end{proof}
+\begin{lemma}[Reindexing under node families]\label{res-B3.F13.L606}
+For any family $g$, finite $w$, additive commutative monoid $M_0$ and $f:\mathcal T\to M_0$,
+\[
+ \sum_{S\in\mathcal T_w}f(S\cdot g)=\sum_{S\in\mathcal T_w}f(S).
+\]
+\end{lemma}
+\begin{proof} Multiplication by matrices preserves zero coordinates, hence $\mathcal T_w$ by Lemma~\ref{res-B3.F13.L571}. Lemmas~\ref{res-B3.F13.L562} and~\ref{res-B3.F13.L567} show that the action by $g^{-1}$ is an inverse on the same set. Apply the resulting finite bijection. No admissibility is required. \end{proof}
+\begin{lemma}[Equivariant weighted sum]\label{res-B3.F13.L619}
+For a path datum $\Psi$ for $(N,w)$, an admissible $g$, and any $f:\mathcal T\to\mathbb C$,
+\[
+ \sum_{S\in\mathcal T_w}\Psi(S)f(S\cdot g)
+ =\xi_w(g)\sum_{S\in\mathcal T_w}\Psi(S)f(S).
+\]
+\end{lemma}
+\begin{proof} By Lemma~\ref{res-B3.F13.L606}, the right-hand side equals $\sum_S\xi_w(g)\Psi(S\cdot g)f(S\cdot g)$. The defining equivariance replaces each scalar $\xi_w(g)\Psi(S\cdot g)$ by $\Psi(S)$. The equality therefore holds, retaining the full path-datum hypothesis. \end{proof}
+
+\subsection{Cardinality bounds and path maps}\label{f.-cardinality-bounds-and-paths}
+Put $K=|R|^{(2n_m)^2}$ and $K_v=|R|^{2n_m}$; these use the full grid residue ring. It is nonempty and $K\ge1$. A stored column edge is $((z,a,b),(z,a,b+1))$; a stored row edge is $((z,a,b),(z,a+1,b))$. For a path $P$ from $(a_0,b_0)$ to $(a,b)$ in grid $z$ define $E_z(P)$ by inserting the corresponding stored edge at each step (column traversal is downward, row traversal rightward). For each tuple $S$, define $T_z(P,S)$ by the identity on the empty path, followed on each appended step by the corresponding operator $D_{p,q}(S_e)$ or $A_{p,q}(S_e)$. Thus a column edge is always stored in increasing second coordinate even though its map is traversed in the opposite direction. For a two-grid path $\Gamma$, put $E(\Gamma)=E_0(P_0)\cup E_1(P_1)$ where its halves go from $(0,m)$ to $(l,l)$, $l\le m$.
+
+\begin{lemma}[Counting matrices between bounded nodes]\label{res-B3.F13.L629}
+For nodes $p,q$ whose two coordinates are each at most $m$, one has $|\operatorname{Mat}_{U(p)\times U(q)}(R)|\le K$.
+\end{lemma}
+\begin{proof} Each matrix has $|U(p)||U(q)|$ independently chosen entries. Its exact cardinality is $|R|^{|U(p)||U(q)|}$. The rank bound B1.6.23 at both nodes gives exponent at most $(2n_m)^2$. Monotonicity holds since $|R|\ge1$, including the one-element ring and zero-dimensional shapes. \end{proof}
+\begin{lemma}[Counting tuples on a finite edge set]\label{res-B3.F13.L640}
+If both coordinates of both endpoints of every pair in $w$ are at most $m$, then $|\mathcal T_w|\le K^{|w|}$.
+\end{lemma}
+\begin{proof} Restriction and zero extension are mutually inverse between $\mathcal T_w$ and the finite product of the $\mathcal M_e$ for $e\in w$ by Lemma~\ref{res-B3.F13.L571}. Its cardinality is the product of the matrix cardinalities. Apply Lemma~\ref{res-B3.F13.L629} to each with rows at $q$, columns at $p$, and multiply. For $w=\varnothing$ the product and cardinality both equal one. \end{proof}
+\begin{lemma}[Edges of a concatenation]\label{res-B3.F13.L685}
+For composable paths $P,Q$, $E_z(PQ)=E_z(P)\cup E_z(Q)$, with $PQ$ traversing $P$ then $Q$.
+\end{lemma}
+\begin{proof} Induct on the length of $Q$. For $Q$ empty the second edge set is empty. If $Q=Q'e$ ends in a step with stored pair $e$, both sides of the inductive equality for $P,Q'$ acquire the same inserted pair: $(E_z(P)\cup E_z(Q'))\cup\{e\}=E_z(P)\cup(E_z(Q')\cup\{e\})$. This uses the stored orientation for either type of step. \end{proof}
+\begin{lemma}[Map of a concatenation]\label{res-B3.F13.L692}
+For composable $P,Q$ and every $S$, $T_z(PQ,S)=T_z(Q,S)\circ T_z(P,S)$.
+\end{lemma}
+\begin{proof} For $Q$ empty, its map is identity. If its final step has operator $L_e(S_e)$, the map of $PQ'e$ is $L_e(S_e)\circ T_z(PQ',S)$; substitute the inductive formula and associate compositions to give $(L_e(S_e)\circ T_z(Q',S))\circ T_z(P,S)$. The result is the stated map, with all intermediate form spaces matched by the composable endpoints. \end{proof}
+\begin{lemma}[Dependence only on path coordinates]\label{res-B3.F13.L699}
+If $S_e=S'_e$ for every $e\in E_z(P)$, then $T_z(P,S)=T_z(P,S')$.
+\end{lemma}
+\begin{proof} The empty map is independent of the datum. For a nonempty path remove its last step. Its stored pair belongs to the edge set, and the preceding edge set is a subset. The two tuples give the same last point datum and operator, and by induction give the same preceding composite. Composing proves equality of the linear maps. \end{proof}
+\begin{lemma}[Bounds on the endpoints of each stored edge]\label{res-B3.F13.L711}
+If $P$ goes from $(a_0,b_0)$ to $(a,b)$ in grid $z$, then for every $(u,v)\in E_z(P)$ both labels equal $z$, and in componentwise order
+\[
+ (a_0,b)\le(a(u),b(u))\le(a(v),b(v))\le(a,b_0).
+\]
+\end{lemma}
+\begin{proof}
+Every node visited has first coordinate between $a_0$ and $a$, since each first-coordinate step increases it by one and no other step changes it. Similarly the second coordinate stays between $b$ and $b_0$. Both endpoints of each stored edge were visited and have the same grid label by construction. A stored row pair increases only the first coordinate; a stored column pair increases only the second, regardless of the downward traversal. This gives the middle componentwise inequality as well as the outer bounds, including the vacuous case of an empty path.
+\end{proof}
+\begin{lemma}[Bound on the number of edges]\label{res-B3.F13.L737}
+For any such path, $|E_z(P)|+a_0+b\le a+b_0$.
+\end{lemma}
+\begin{proof} For the empty path equality holds. If a right-step is appended, the cardinality grows by at most one, the final first coordinate grows by one, and the other coordinates are unchanged. If a down-step is appended, the cardinality grows by at most one and the final second coordinate decreases by one. In each case the previous inequality implies the new one. This avoids subtraction of natural numbers. \end{proof}
+\begin{lemma}[Two-grid tuple count]\label{res-B3.F13.L759}
+For every two-grid path $\Gamma$ of size $m$, $|\mathcal T_{E(\Gamma)}|\le K^{2m}$.
+\end{lemma}
+\begin{proof} For each half insert the endpoints $(0,m),(l,l)$ in Lemma~\ref{res-B3.F13.L737}; its inequality reduces to $|E_z(P_z)|\le m$. Their union has cardinality at most $2m$. The bounds of Lemma~\ref{res-B3.F13.L711} and $l\le m$ ensure every endpoint has coordinates at most $m$. Apply Lemma~\ref{res-B3.F13.L640} to the union and then monotonicity for $K\ge1$. \end{proof}
+
+\subsection{The bilinear period and its quantifiers}\label{g.-the-period-and-its-quantifier-order}
+For a fixed $j\le m$, let $\eta_{\mathfrak m}=\overline u/u$, with $u$ the prescribed generating idele times the fixed finite scaling idele of the Weil data. The extra line has finite norm-one point $\eta_{\mathfrak m}^j$, with real point one. Using the precise identification of Lemma~\ref{res-B3.F13.L270}, let $\iota_j(x)$ be the direct sum of $x$ with this fixed adelic point, reindexed by $d_j$. It is a translate of the direct-sum embedding, not necessarily a group homomorphism. For real $g$ in the group of $X_{1,0}(j,j)$ put
+\[
+ \mathcal P_{j,\vartheta,g}(f,h)=\int_{[U(X_{0,0}(j,j))]}
+        f(x)h(\iota_j(x)(g,1))\,dx.
+\]
+\begin{lemma}[Diagonal period as a bilinear form]\label{res-B3.F13.L781}
+At each $j\le m$, for the prescribed twist and any such real $g$, the displayed period is a well-defined complex bilinear map on $F_{(0,j,j)}\times F_{(1,j,j)}$, with the quotient measure and weight one. The comparison map is continuous and its height is bounded by a constant times the source height.
+\end{lemma}
+\begin{proof}
+The extra component has norm one because its product with its conjugate equals one. The map $\iota_j$ is continuous by the block inclusion, reindexing and translation by the fixed extra component. For a rational source point $\gamma$, the rational embedding of $\gamma\oplus 1$ in the target follows from the pointed-space identity, and $\iota_j(\gamma x)$ is this point times $\iota_j(x)$; the extra component is unchanged. Thus both integrand factors descend under the source rational lattice. The source and target forms are bounded continuous by definition, and the source quotient has finite measure by Unit~4. The integrand is absolutely integrable with bound $\|f\|_\infty\|h\|_\infty$ times that volume. Linearity of the integral gives bilinearity, with no conjugation of either form. In particular no additional relation between the levels of $f,h$ is required.
+
+For the comparison-height estimate, let $H_0$ be the source height and $H_*$ the height of the fixed point on the extra signed line. The lattice of the orthogonal sum in the pointed direct-sum coordinates is the direct sum of the individual finite-integrality lattices. The Euclidean norm at infinity is the square root of the sum of their squared lengths. Every nonzero lattice vector has some nonzero component, hence its length is at least the minimum of the two first minima cut off at one. Taking reciprocals gives $H_{\oplus}\le\max(H_0,H_*)\le H_0H_*$, since both heights are at least one. Reindexing preserves the coordinate Euclidean norm and finite-integrality condition, so it preserves this height. Therefore $H(\iota_j(x))\le H_*H_0(x)$ for the fixed extra point, and the weight one has moderate bound one and exponent zero. These are the comparison conditions for the period construction. The source kernel pair is cuspidal by Lemma~\ref{res-B3.F13.L229}. The particular constant $H_*$ is allowed to depend on the twist and $j$. The real translate $g$ is exactly the one specified in the integral. This constructs the claimed bilinear map at the required scope.
+\end{proof}
+
+For a triple $x=(\vartheta,y',\phi)$ with $y'\in F_{(0,0,m)}$ and $\phi\in F_{(1,0,m)}$, and any family $\Psi_\vartheta:\mathcal T(\vartheta)\to\mathbb C$, define, at diagonal index $l$ of $\Gamma$,
+\[
+ I_\Gamma(\Psi;g)(x)=\sum_{S\in\mathcal T_{E(\Gamma)}(\vartheta)}
+ \Psi_\vartheta(S)\,\mathcal P_{l,\vartheta,g}
+   (T_0(P_0,S)y',T_1(P_1,S)\phi).
+\]
+This sum is finite by Lemma~\ref{res-B3.F13.L759}. The input forms have arbitrary levels, and this definition does not require that $\Psi$ be a path datum. For a complex-valued function $\Xi$ of triples, the relation $\Psi\propto_\Gamma\Xi$ means
+\[
+ \forall g\ \exists\beta_g\in\mathbb C\ \forall(\vartheta,y',\phi):\quad
+ I_\Gamma(\Psi;g)(\vartheta,y',\phi)=\beta_g\Xi(\vartheta,y',\phi).
+\]
+The scalar may depend on the real point $g$ but not on the twist or either form, and may be zero. The existence and invariance of a nonzero reference period are not asserted by this definition.

@@ -1,0 +1,267 @@
+\clearpage
+\section{Equivariant difference of theta integrals}\label{unit-7}
+The exchange will compare two theta integrals on the same source unitary group. They have different finite realizations: one reads the ramified places of a split tame character, the other reads their conjugates. This section proves that, on matched data, their difference is a linear equivariant function of the column datum. It does not assert that this difference vanishes. The common finite determinant factor in the two actions is essential for the next section.
+
+\subsection{Notations and basic identities}
+Fix a CM field $E$ with its Weil data, and signed Hermitian spaces with the prescribed adelic points, $W,V,V'$ of ranks $N,A,B$ and respective index sets $n,a,b$. Write $G(W)$ for the adelic unitary group in the standard coordinates, $[U(V)]$ for the rational quotient, and $K_0$ for the standard integral finite level of the relevant group. Use $\omega_{\alpha,\beta}$ for the pair representation of $(W,V)$, with character twist $\alpha(\det h)\beta(\det g)^{-1}$ on $(g,h)$. Its underlying Weil action on $\operatorname{Hom}(W,V)$ is induced by $X\mapsto hXg^{-1}$. For arbitrary datum $f$, set
+\[
+\Theta_{\alpha,\beta}(f;g,h)=\theta(\omega_{\alpha,\beta}(g,h)f),\qquad
+I_{\alpha,\beta}(f;g)=\int_{[U(V)]}\Theta_{\alpha,\beta}(f;g,h)\,dh.
+\]
+We retain the convention that a Banach-valued or scalar integral is assigned value zero outside its integrability domain. Later assertions of linearity on Schwartz data will use actual absolute convergence. Unit~4, in the proof of Lemma~\ref{b3-cone-386} and its convergence argument, uses the invariant quotient measure; in particular right translation preserves that measure. By the representation law and change of the integration variable, for any pair $(p,q)$,
+\begin{equation}\label{b3-eqv-shift}
+I_{\alpha,\beta}(\omega_{\alpha,\beta}(p,q)f;g)=I_{\alpha,\beta}(f;gp).
+\end{equation}
+The substitution preserves integrability as well as the value of the integral, so this identity also holds under the totalized convention. The two character parameters may be arbitrary. To avoid confusion with the splitting character, write $\upsilon$ for the splitting Hecke character of $E$ and $\upsilon_1$ for its restriction to the norm-one ideles. For a character $\xi$ of the norm-one idele classes, define
+\[
+\xi^{\rm bc}(d)=\xi(d/\bar d),\quad
+\xi_{[q]}=\xi^{\rm bc}\upsilon^{-q},\quad
+r_\xi(N)=\xi\upsilon_1^{\lfloor N/2\rfloor}.
+\]
+The normalized splitting character satisfies $\upsilon(\bar d)=\upsilon(d)^{-1}$, so $(\upsilon_1)^{\rm bc}=\upsilon^2$. Consequently, for even $N$,
+\begin{equation}\label{b3-eqv-ranktwist}
+(r_\xi(N))_{[N]}=\xi^{\rm bc},\qquad
+(r_\xi(N))_{[A]}=\xi^{\rm bc}\upsilon^{N-A}.
+\end{equation}
+These are identities of Hecke characters on all ideles, obtained by multiplying the indicated character powers, not just restrictions to the integral level.
+
+Fix a split tame character $\mathfrak c$ of weight $\mu$, with norm-one character $\nu$ and nonempty finite ramified set $S$ disjoint from its conjugate. Put $F=\prod_{w\in S}E_w$, $O=\prod_{w\in S}\mathcal O_w$. For a unit $d\in F^\times$ write $\widetilde d$ for the idele with components $d$ on $S$ and one elsewhere, and set
+\[
+\chi(d)=\nu^{\rm bc}(\widetilde d)|\widetilde d|^{N/2},\qquad
+\lambda(d)=\upsilon(\widetilde d)|\widetilde d|^{1/2}.
+\]
+Extend each character by zero outside the units of $F$. Define $\chi_0(d)=\nu^{\rm bc}(\widetilde d)$ on $F^\times$ and extend it by zero outside $F^\times$. On integral units this is the product of the prescribed residue characters, as checked below; the matching equations only evaluate it there. For finite unitary $g$, let $g_S$ denote its components at $S$ and $d_S(g)$ the idele of its determinant there and one elsewhere. If $g$ is supported on $S\cup\bar S$, its components at $\bar S$ are inverse conjugate transposes of $g_S$ under the conjugate identification. Hence its full norm-one determinant is $d_S(g)/\overline{d_S(g)}$. Conversely any $g_S\in\mathrm{GL}(F)$ extends to such a finite unitary point by precisely this assignment and the identity elsewhere. Its finite adele and inverse exist because $S$ is finite.
+
+For a finite set of places or a more general admissible reading set $P$ disjoint from its conjugate, use $D_\pi(v,\phi)$ for the named datum: the function $\phi$ of the entries read by a ring homomorphism $\pi$ at $P$, the vacuum at other finite factors, and the real Fock vector $v$. For $S$ take the usual product projection and abbreviate to $D_S(v,\Phi)$. The conjugate reading is $\pi\circ\mathrm{conj}$; it is denoted $\bar S$ with values still expressed over $F$. Define the large and small integrals by
+\begin{align*}
+T_L(v,\Phi)(x)&=I_{r_{\nu^{-1}}(N),r_{\nu^{-1}}(N)}(D_S(v,\Phi);x),\\
+T_S(v',\Psi)(x)&=I_{r_\nu(N),\upsilon_1^B}(D_{\bar S}(v',Y\mapsto\Psi(Y^t));x).
+\end{align*}
+In the first integral the target is $V$, in the second $V'$. In particular the small-side source character is the rank-$B$ power of $\upsilon_1$, not the large-side rank twist. Real vectors in the early covariance lemmas need not have all moments finite.
+
+\begin{lemma}[Target-boundedness is preserved by target translation]\label{res-B3.F07.L55}
+Suppose that $f$ on $\operatorname{Hom}(W,V)$ satisfies $|\Theta_{\alpha',\beta'}(f;g,h)|\le C H_W(g)^p$ for all characters $\alpha',\beta'$ and all $g,h$, for some $p\in\mathbb N,C\in\mathbb R$. For any $\alpha,\beta$ and $k\in G(V)$, the datum $\omega_{\alpha,\beta}(1,k)f$ satisfies the same bound.
+\end{lemma}
+\begin{proof}
+Each twisted pair representation differs from the untwisted one by the displayed product of unitary character values. Composing the two actions gives the underlying action of $(g,hk)$, with an additional unit-modulus scalar equal to the ratio of the two characters' values at $(1,k)$. Taking absolute values therefore gives precisely $|\Theta_{\alpha',\beta'}(f;g,hk)|$. The original bound holds at that point with the same constants.
+\end{proof}
+
+\begin{lemma}[Homogeneity of the theta integral]\label{res-B3.F07.L67}
+For every datum $f$, scalar $c\in\mathbb C$, every pair of characters $\alpha,\beta$, and source point $x$,
+\[
+I_{\alpha,\beta}(cf;x)=cI_{\alpha,\beta}(f;x).
+\]
+\end{lemma}
+\begin{proof}
+The kernel is linear in its datum, so its value at $cf$ is $c$ times its value at $f$. If $c=0$ the integral is zero. Otherwise multiplication by $c$ preserves integrability in both directions, and multiplication by a constant commutes with the integral. If the original integrand is not integrable, both sides are zero under the stated convention. Thus the equality does not require a boundedness assumption.
+\end{proof}
+
+\subsection{Exact supported finite action}
+We prove the finite normalization needed for the next five lemmas in the given reproducing model. The following calculation extends the split-level calculation in B1, \S B1.9.16, to the general reading maps required here. In particular it does not impose a residue-level or principal-level restriction.
+
+Let $P$ be conjugation-disjoint. Denote by $e_P$ the finite adele idempotent with entries one on $P$ and zero elsewhere. The reading hypotheses on $\pi:\mathbb A_{E,f}\to F_0$ are: $F_0$ is a semilocal field in the stated sense with its compact open integral subring, $\pi$ is a continuous unital ring homomorphism, and there is a continuous additive section $\sigma$ satisfying $\pi\sigma=1$ and $\sigma\pi(x)=e_Px$. In addition $\pi(x)$ is integral if and only if $e_Px$ is integral. For every locally constant compactly supported test function $\phi$ on matrices over $F_0$, let $\phi_P(Y)=\phi(\pi(Y))$, entry by entry. The section implies $\pi(e_PY)=\pi(Y)$, and its entrywise image of the compact support contains $e_PY$ whenever $\phi_P(Y)\ne0$. Hence $\phi_P$ is locally constant and has compact support in the selected coordinates, independent of other coordinates. These conclusions also apply if $P$ is not assumed finite. On conjugating the idempotent and composing the section with conjugation, the identical reading hypotheses hold at the conjugate set.
+
+Write $\mathcal N_P(\phi_P)$ for the finite named-data operator, and $e$ for the full normalized vacuum of the homomorphism space. Let $B_P$ be the characteristic function of the vectors integral on $P$, considered as a function of the selected finite coordinates. In the source construction $\mathcal N_P(B_P)$ is the projection $P_P$ obtained by averaging the phase-corrected integral Heisenberg translations above $P\cup\bar P$. As explained in Unit~4, the translates of $B_P$ in the Schr\"odinger action span the test functions depending on $P$ with compact support in the selected coordinates. This follows by partition into compact open cosets and finite Fourier expansion of a small coset inside an integral box. Even for general $P$, neighborhoods of the standard integral lattice restrict only finitely many coordinates at a time; compactness gives a common such finite refinement. The finite projection and translate construction therefore have the same meaning for the general reading map. In normalized finite coordinates the Schr\"odinger action is
+\begin{equation}\label{b3-eqv-schrod}
+(\mathcal H_y\phi_P)(X)=\psi_0\left(\tfrac12 y^*e_P(2X+y)\right)\phi_P(X+y).
+\end{equation}
+Here the coordinate product is the entry pairing, and $\psi_0$ is the self-dual finite character. The named vector of $\mathcal H_y B_P$ is the uncorrected Heisenberg translate of $e$ by the normalized $P\cup\bar P$ part of $y$; the same law holds on every test function by the group law and finite linearity. These facts are the normalized split representation from Unit~4, including its scale idele.
+
+For two test functions $\phi_P,\phi'_P$, the inner product of the corresponding named vacuum vectors equals
+\begin{equation}\label{b3-eqv-inner}
+\big\langle\mathcal N_P(\phi_P)e,\mathcal N_P(\phi'_P)e\big\rangle
+=\int_{P\text{ coordinates}}\overline{\phi_P(X)}\phi'_P(X)\,dX,
+\end{equation}
+where the integral box has mass one. Here and below the selected-coordinate measure means the product Haar measure, or equivalently the integral over finite adeles integral off $P$ with integrand depending only on $P$; the omitted integral coordinates have measure one. To see \eqref{b3-eqv-inner}, reduce by bilinearity to two translates of the box, then undo the first translate using the unitary Heisenberg law. On the function side, translations and multiplication by the unit character in \eqref{b3-eqv-schrod} preserve the inner product, and the same cocycle occurs as in the normalized Heisenberg action. It remains to pair the box with its translate by $z$. If $z_P$ is nonintegral, the two support cosets are disjoint. If $z_P$ is integral, the product of the indicators is $B_P$, and its integral against the character $X\mapsto\psi_0(z^*e_PX)$ is zero unless the conjugate component $z_{\bar P}$ is integral, by self-duality of the integral lattice. When both are integral, the coefficient is exactly the constant phase of \eqref{b3-eqv-schrod} on the box. The normalized finite vacuum has this same coefficient: its corrected integral translation fixes the vacuum, and its value is zero for a nonintegral translation. Thus the two pairings agree for the spanning translates, and hence for their finite sums. This proves the formula in precisely the finite-coordinate normalization used here.
+
+We next compute the transformation under a finite unitary element $u$ of the homomorphism space supported on $P\cup\bar P$. Temporarily denote its untwisted Weil operator by $W(u)$. For a selected-coordinate test function $\phi_P$ the map
+\[
+\phi_P\longmapsto W(u)\mathcal N_P(\phi_P\circ u)e
+\]
+intertwines the Schr\"odinger action with the Heisenberg action. Indeed $\mathcal H_y\phi_P$ precomposed with $u$ is the Schr\"odinger translate of $\phi_P\circ u$ by $u^{-1}y$: in \eqref{b3-eqv-schrod} the equality of the phases follows from $u^*u=1$ and commutation with $e_P$. Apply Heisenberg covariance of $W(u)$ to carry this translating vector back to $y$. In particular
+\[
+f_u=W(u)\mathcal N_P(B_P\circ u)e
+\]
+is fixed by all corrected integral Heisenberg operators at $P\cup\bar P$, because these fix $B_P$ in the Schr\"odinger realization. It has the original vacuum factors away from these places and at infinity, since both operators used to produce it act only on these finite factors. Hence it is a scalar multiple of $e$. For the last assertion one may average over all the integral finite translations and the real vacuum projection: on the full vacuum this gives the rank-one orthogonal projection. The rank-one assertion follows directly from the reproducing identities of Unit~3: on the finite side an integral translation of the vacuum is a scalar vacuum, and averaging a nonintegral translate over the integral lattice gives zero by self-duality; such coherent translates span densely. This also justifies the assertion when $P$ is arbitrary, as the finite integral lattice and its complementary factors are compact. Write $f_u=c_u e$.
+
+Let $u_P$ be the cut matrix with entries those of $u$ at $P$ and identity elsewhere, and put $D_- = \sum_{w\in P}d_w^-\log q_w$, $D_+ = \sum_{w\in P}d_w^+\log q_w$, where $d_w^+=\sum_i\max(\ell_{wi},0)$, $d_w^-=\sum_i\max(-\ell_{wi},0)$ for the integer elementary divisors $\ell_{wi}$ of $u$ at $w$, and $q_w$ is the residue cardinality. There are only finitely many nonzero summands. Formula \eqref{b3-eqv-inner} gives
+\[
+P_P\mathcal N_P(B_P\circ u)e=c_0 e,\qquad c_0=e^{-D_-}.
+\]
+Indeed the projection is onto the vacuum on this factor and the coefficient is the volume of the intersection of the integral box with its inverse image under $u$. Local elementary-divisor diagonalization gives its volume $q_w^{-d_w^-}$ at each selected place. No determinant sign is involved in this volume.
+
+For the Weil normalization put $\chi_f(d)=\upsilon(d)|d|^{-1/2}$ on finite ideles (extended by one at infinity). The multiplier $\Delta(u)$ in the defining Weil integral is $\chi_f(\det C)$ for a basis matrix of the saturated lattice $\widehat{\mathcal O}^{\,q}\cap u^{-1}\widehat{\mathcal O}^{\,q}$, where $q$ is the homomorphism-space rank. This is the same defining multiplier used in Unit~3; integral basis changes have character one. At a selected $w$, the elementary-divisor exponents of the lattice are the negative parts of the $\ell_{wi}$; at $\bar w$ they are the positive parts, since the matrix is the inverse conjugate transpose. The equal residue cardinalities at conjugate places and the identity $\upsilon(\bar d)=\upsilon(d)^{-1}$ give
+\begin{equation}\label{b3-eqv-delta}
+\Delta(u)=\exp((D_-+D_+)/2)\,\upsilon(\det u_P)^{-1},\qquad
+\Delta(u)c_0=\overline{\chi_f(\det u_P)}.
+\end{equation}
+In the last equality use $|\det u_P|=\exp(D_--D_+)$. This computes the phase as well as the absolute value. The standard integral case has $\Delta=1$.
+
+The normalized overlap $\langle e,W(u^{-1})e\rangle$ is $\Delta(u)^{-1}$. This follows also by evaluation at zero in the defining Weil integral of Unit~3. The integral of the two vacua is the volume of the intersected lattices: their phases multiply to one there, because the finite vacuum phase is invariant under a form-preserving substitution whenever both points are integral. The elementary-divisor formula gives this volume as $|\Delta(u)|^{-2}$, and $\Delta(u^{-1})=\overline{\Delta(u)}$ by the conjugate elementary divisors. Multiplication by $\Delta(u^{-1})$ gives the stated reciprocal. Since the remaining factors of $W(u^{-1})e$ are vacua, its $P_P$ projection equals this coefficient times $e$. Applying $P_PW(u^{-1})$ to $f_u=c_u e$ now gives $c_0 e=c_u\Delta(u)^{-1}e$. Thus $c_u=\Delta(u)c_0$. The intertwining property proved above and the span of translates of the box yield, for every selected-coordinate test function $\phi_P$,
+\begin{equation}\label{b3-eqv-finite-supported}
+W(u)\mathcal N_P(\phi_P)e=\overline{\chi_f(\det u_P)}\,\mathcal N_P(\phi_P\circ u^{-1})e.
+\end{equation}
+Explicitly, the intertwining map and $c_u\mathcal N_P(\cdot)e$ agree on the box and all its translates, so agree everywhere; evaluate at $\phi_P\circ u^{-1}$. This establishes the exact normalization without assuming that the support is primitive or that $u$ is integral on $P$.
+
+The corresponding integral-level identity holds for any integral finite unitary $u$: split $u$ into its component supported on $P\cup\bar P$ and its component off that set. Each is integral; the first acts by \eqref{b3-eqv-finite-supported} with scalar one since $\det u_P$ is an integral unit. The second fixes the vacuum (the defining multiplier is one and the finite vacuum is invariant on the lattice), and commutes with the translations defining the named datum. It acts trivially on that datum. This proves the integral-level identity. All these identities commute with insertion of an arbitrary real vector, since the finite operator is the identity on the real coordinates and the defining reproducing integral factors. No Schwartz hypothesis on the real vector is used.
+
+\begin{lemma}[Finite covariance for a general reading map]\label{res-B3.F07.L81}
+Let $P,\pi,F_0$ satisfy the reading hypotheses above, $v$ be any real Fock vector for $(W,V)$, and $\phi$ be locally constant with compact support in any prescribed subset of $M_{a,n}(F_0)$. For finite $g\in G(W),h\in G(V)$ supported on $P\cup\bar P$, set $d_g=d_P(g)$ and $d_h=d_P(h)$ as cut determinant ideles. Then for any $\alpha,\beta$,
+\begin{align*}
+&\omega_{\alpha,\beta}((1,g),(1,h))D_\pi(v,\phi)\\
+&\quad=\frac{\alpha_{[N]}(d_h)}{\beta_{[A]}(d_g)}\frac{|d_g|^{A/2}}{|d_h|^{N/2}}
+D_\pi(v,X\mapsto\phi(\pi(h^{-1})X\pi(g))).
+\end{align*}
+\end{lemma}
+\begin{proof}
+The induced finite unitary point on homomorphisms is $u:X\mapsto hXg^{-1}$, supported on the same set. The determinant on its selected factor is $d_h^N d_g^{-A}$: left multiplication acts on $N$ columns, and right multiplication on $A$ rows, so their determinants are the indicated powers. Its inverse substitution is $X\mapsto h^{-1}Xg$. The ring homomorphism $\pi$ reads this substitution entrywise. The full determinant of each supported point is its cut determinant divided by its conjugate, by the unitary relation. Apply \eqref{b3-eqv-finite-supported} and real insertion, and multiply by $\alpha^{\rm bc}(d_h)\beta^{\rm bc}(d_g)^{-1}$. The scalar obtained is
+\begin{align*}
+\frac{\alpha^{\rm bc}(d_h)}{\beta^{\rm bc}(d_g)}
+\overline{\chi_f(d_h^N d_g^{-A})}
+ &=\frac{\alpha^{\rm bc}(d_h)\upsilon(d_h)^{-N}}
+ {\beta^{\rm bc}(d_g)\upsilon(d_g)^{-A}}
+ \frac{|d_g|^{A/2}}{|d_h|^{N/2}}.
+\end{align*}
+This is the asserted factor. The translated test function is again locally constant with compact support, since the substitution is an invertible linear change of coordinates over $F_0$. The proof uses no full-rank condition on its support.
+\end{proof}
+
+For later use, the same computation in the integral-level case, without the supported restriction, gives for $g,h\in K_0$ the formula
+\begin{align}\label{b3-eqv-integral-level}
+&\omega_{\alpha,\beta}((1,g),(1,h))D_\pi(v,\phi)\notag\\
+&\qquad=\alpha(\det h)\beta(\det g)^{-1}D_\pi(v,X\mapsto\phi(\pi(h^{-1})X\pi(g))).
+\end{align}
+Here the determinants in the characters are full finite norm-one determinants, embedded with trivial real parts. This follows from the integral-level identity just proved, and the determinant twist of the pair representation. The ordinary restriction of a tame automorphic character to these integral determinants is its prescribed product of residue-character values; the splitting restriction $\upsilon_1$ has trivial finite tame part. In particular $\nu(\det k)=\upsilon_1(\det k)=1$ if $k\in K_0$ is trivial at the ramified set $S$. The statement for $\nu$ follows from the local weight and tame-part presentation: every finite factor off $S$ is trivial on integral units, and the factors at $S$ see identity. This is the same unit-character presentation used in A4 and B1.
+
+\subsection{Common covariance of the two integrals}
+\begin{lemma}[Translation by the inverse on the integration group]\label{res-B3.F07.L104}
+Let $N$ be even, let $v$ be arbitrary and let $\Phi$ be a Schwartz--Bruhat row function supported on right-invertible matrices. For finite $k\in G(V)$ supported on $S\cup\bar S$,
+\begin{align*}
+&\omega_{r_{\nu^{-1}}(N),r_{\nu^{-1}}(N)}(1,(1,k^{-1}))D_S(v,\Phi)\\
+&\qquad=\chi(\det k_S)D_S(v,X\mapsto\Phi(k_S X)).
+\end{align*}
+\end{lemma}
+\begin{proof}
+In Lemma~\ref{res-B3.F07.L81} set $g=1$ and $h=k^{-1}$. Equation \eqref{b3-eqv-ranktwist} identifies the space character at rank $N$ with $(\nu^{-1})^{\rm bc}$. Evaluating it at $d_S(k)^{-1}$ gives $\nu^{\rm bc}(d_S(k))$. The modulus term is $|d_S(k)|^{N/2}$, and the substituted function is $X\mapsto\Phi(k_S X)$. Their scalar product is exactly $\chi(\det k_S)$.
+\end{proof}
+
+\begin{lemma}[Large-side translation]\label{res-B3.F07.L126}
+Let $\sigma:b\sqcup a\simeq n$, so $N=A+B$, with $N$ even. Suppose $(\Phi,\Psi)\in\mathcal M_\chi(\sigma)$ is a same-section pair of Unit~2, and $v$ is arbitrary. For every finite supported $g\in G(W)$ and $x\in G(W)$,
+\[
+T_L(v,\chi(\det g_S^{-1})[Y\mapsto\Phi(Yg_S^{-1})])(x(1,g))
+=\frac{T_L(v,\Phi)(x)}{\lambda(\det g_S)^B}.
+\]
+\end{lemma}
+\begin{proof}
+Lemma~\ref{b3-partner-303} applied to $g_S^{-1}$ proves that the translated row function is Schwartz--Bruhat with right-invertible support. By \eqref{b3-eqv-shift} we may move the source translation to the datum. Lemma~\ref{res-B3.F07.L81} with $h=1$ then cancels the argument translation, because $\Phi((Yg_S)g_S^{-1})=\Phi(Y)$. Write $d=d_S(g)$. By \eqref{b3-eqv-ranktwist}, the rank-$A$ space character is $(\nu^{-1})^{\rm bc}\upsilon^B$. The remaining scalar is
+\begin{align*}
+\big((\nu^{-1})^{\rm bc}(d)\upsilon(d)^B\big)^{-1}|d|^{A/2}
+\nu^{\rm bc}(d^{-1})|d|^{-N/2}
+ &=\upsilon(d)^{-B}|d|^{-B/2}\\
+ &=\lambda(\det g_S)^{-B}.
+\end{align*}
+Homogeneity (Lemma~\ref{res-B3.F07.L67}) moves the scalar out of the integral. All character evaluations here are at units; the inverse is ordinary division by a nonzero number.
+\end{proof}
+
+\begin{lemma}[Small-side translation]\label{res-B3.F07.L161}
+Let $v'$ be arbitrary and $g$ be finite supported on $S\cup\bar S$. Assume $Y\mapsto\Psi(g_S Y)$ is Schwartz--Bruhat with left-invertible support. For every $x$,
+\[
+T_S(v',Y\mapsto\Psi(g_S Y))(x(1,g))
+=\frac{T_S(v',\Psi)(x)}{\lambda(\det g_S)^B}.
+\]
+No even-rank or same-section hypothesis is required.
+\end{lemma}
+\begin{proof}
+The transposed input function $Z\mapsto\Psi(g_S Z^t)$ is Schwartz--Bruhat with right-invertible support, since transpose is a homeomorphism and converts left inverses into right inverses. The element $g$ is also supported on the conjugate reading set. Under that reading the matrix of $g$ is $(g_S^t)^{-1}$, and its cut determinant as an idele is $\bar d^{-1}$ for $d=d_S(g)$. Move the source translation into the datum by \eqref{b3-eqv-shift}. Apply Lemma~\ref{res-B3.F07.L81} at the conjugate set with target identity. The argument becomes
+\[
+\Psi\bigl(g_S(Z(g_S^t)^{-1})^t\bigr)=\Psi(Z^t).
+\]
+The rank-$B$ space character of the source twist $\upsilon_1^B$ is $\upsilon^{2B}\upsilon^{-B}=\upsilon^B$. Consequently the scalar in the finite action is
+\[
+\upsilon(\bar d^{-1})^{-B}|\bar d^{-1}|^{B/2}=\upsilon(d)^{-B}|d|^{-B/2}.
+\]
+Use Lemma~\ref{res-B3.F07.L67} to take it out of the integral. This is the same factor as in the large-side lemma. The computation never invokes evenness of $N$.
+\end{proof}
+
+\begin{lemma}[Large side at the standard level]\label{res-B3.F07.L187}
+If $v$ is arbitrary, $\Phi$ is Schwartz--Bruhat with right-invertible support, and $k\in K_0$ is trivial at $S$, then for every $x$, $T_L(v,\Phi)(x(1,k))=T_L(v,\Phi)(x)$.
+\end{lemma}
+\begin{proof}
+Apply \eqref{b3-eqv-shift} and the integral-level formula \eqref{b3-eqv-integral-level}, with target identity. The argument of $\Phi$ is unchanged since $k_S=1$. The scalar is the inverse of $r_{\nu^{-1}}(N)(\det k)$, which is one by the unit-character presentation following \eqref{b3-eqv-integral-level}. Thus the datum is fixed and the integral is unchanged.
+\end{proof}
+
+\begin{lemma}[Small side at the standard level]\label{res-B3.F07.L202}
+If $v'$ is arbitrary, $\Psi$ is Schwartz--Bruhat with left-invertible support, and $k\in K_0$ is trivial at $S$, then for every $x$, $T_S(v',\Psi)(x(1,k))=T_S(v',\Psi)(x)$.
+\end{lemma}
+\begin{proof}
+The transpose of the test function is Schwartz--Bruhat with right-invertible support. The unitary relation implies that $k$ is also trivial at $\bar S$. Apply \eqref{b3-eqv-shift} and \eqref{b3-eqv-integral-level} to the conjugate reading. The argument is unchanged, and the character $\upsilon_1^B$ is trivial on every standard integral determinant. Thus the factor is one, and the datum, hence the integral, is fixed.
+\end{proof}
+
+\subsection{Convergence, linearity and continuity on the relevant subspaces}
+We need actual absolute convergence for the linear-extension arguments, not a formal claim that all totalized integrals are additive. We can obtain exactly the required scope by extending the fixed-source proof of Unit~4 to arbitrary compactly supported full-row-rank functions and locally uniformly in the source point. We give the details of this extension to clarify that no global uniform source-height bound is assumed.
+
+Fix the pair of characters, a Schwartz real vector $v$ (all moments finite), and a locally constant compactly supported finite test function $\phi$ with right-invertible support over the product of the selected split local fields. This product has at least one place, since the split tame character is ramified. The named finite vector $f_0$ is a finite linear combination of finite coherent translates, by the finite-coset expansion in Unit~4 and \eqref{b3-eqv-schrod}. All of the finite-part stabilizer and moment estimates of that unit consequently apply. If $\phi=0$, the kernel is zero. Otherwise every supported matrix has full row rank at every selected place. In particular the mean-vanishing calculation of Unit~4, equations \eqref{b3-cone-short-maps}--\eqref{b3-cone-mean-zero}, applies to this function: the proof of the nonzero entry of $(a')^*YC'$ uses only the right inverse of $Y$, not the stacked determinant that originally supplied it. The same finite character can be chosen separately at each support point, and compactness plus local constancy permits the finite partition exactly as in that proof. Thus for a fixed source point the short-vector estimate and the repeated real Heisenberg-difference estimate apply without any change to the moment exponent.
+
+To prove continuity, fix any compact set $K$ of source points. We explain why the constants in the preceding proof may be chosen uniformly for $x\in K$. In standard adelic coordinates of $W$, choose a rational basis $c_1,\ldots,c_N$ of $W(E)$. For each $i$, the finite coordinates $(x^{-1}x_W^{-1}c_i)_f$ range over a compact set. Every compact subset of the finite adeles lies in $D^{-1}\widehat{\mathcal O}_E$ for some positive integer $D$: these open sets, with increasing divisibility of $D$, cover the restricted product, and a finite subcover suffices. A single $D$ works for all finitely many entries. Replace the rational basis by $D c_i$ so that its moved finite coordinates are integral throughout $K$. The real Euclidean lengths of these coordinates are bounded throughout $K$, by continuity and compactness. Therefore the rank-one maps through a short target vector in Unit~4 have integral coordinates and lengths at most a fixed constant times $H_V(h)^{-1}$, uniformly in $x\in K$. The lattice representatives and the integer fixing $f_0$ depend only on the fixed finite datum and the field, not on $x$ or the target height. The repeated-difference bound of Unit~4 is uniform in the translating vectors of the specified length and in the norm of the bounded functional. This proves uniformity of its gain factor $H_V(h)^{-\ell}$ for each chosen moment $\ell$.
+
+The operator-norm growth bound used in Unit~4, equation \eqref{b3-cone-moderate-fixed}, is likewise uniform for $x\in K$. In the bounded-height case use the compact set of reduced target points established there, take its product with $K$, and apply uniform boundedness to the strongly continuous pair action. For large height, the same real height-halving operators of norm and inverse norm at most two give an exponent independent of $x$ (the reductions are solely in the target). All character twists have modulus one. The rational theta functional is left rational invariant by Unit~3, so those target reductions preserve its value. The proof of Unit~4 now gives constants $C_K,p$ independent of $x\in K$ and $h$ such that, for $\ell\ge p$ and the fixed datum,
+\[
+|\Theta_{\alpha,\beta}(D_S(v,\phi);x,h)|\le C_K\,m_\ell(v),\qquad x\in K,
+\]
+with $m_\ell(v)=\int (1+\|z\|)^\ell|v(z)|\,dz$. To see the last step explicitly, the difference bound contributes $H_V(h)^{-\ell}$ while the functional norm contributes $H_V(h)^p$; $H_V(h)\ge1$. For $H_V(h)\le2$ the direct norm bound suffices and $\|v\|_1\le m_\ell(v)$. All constants may depend on the compact set and the finite datum. A rank-zero target has height one; a rank-zero source with nonzero right-invertible support forces a rank-zero target. Thus the exceptional ranks do not require a short nonzero vector. The same proof at the conjugate places applies to $\Psi^t$ with $\Psi$ supported on left-invertible matrices.
+
+By the finite-volume result used in Unit~4 (Borel, Theorem 5.6(i), with the specialization there), the bound is integrable in $h$. This proves absolute convergence for every source point, and uniform domination on each compact source neighborhood. The kernel is jointly continuous by the strong continuity of the representation and boundedness of $\theta$, and is left rational invariant by Unit~3. Dominated convergence on such neighborhoods gives continuity of the theta integral, with left rational invariance inherited directly. We have thus proved the analytic conclusions needed in this section for exactly the Schwartz--Bruhat subspaces and Schwartz real vectors under consideration. A separate claim of polynomial growth in the source uniformly over the whole source group is unnecessary here and is not being accepted as a new theorem.
+
+\begin{lemma}[Linear extension of the small integral]\label{res-B3.F07.L215}
+For every Schwartz $v'$, there is a complex-linear map $T':\mathbb C^{M_{n,b}(F)}\to\mathbb C^{G(W)}$ with $T'\Psi=T_S(v',\Psi)$ for every locally constant compactly supported $\Psi$ with left-invertible support.
+\end{lemma}
+\begin{proof}
+These test functions form the vector subspace $\mathcal S_b$ of Unit~2. The named datum is linear in $\Psi$, including the transpose precomposition. On $\mathcal S_b$ the integral is absolutely convergent at each source point by the preceding argument, so addition and scalar multiplication of data commute with the integral. Thus $\Psi\mapsto T_S(v',\Psi)$ is an algebraic linear map on $\mathcal S_b$. Extend a basis of $\mathcal S_b$ to one of the vector space of all column functions, and send the added basis elements to zero. Linear extension gives $T'$ on all functions. This asserts equality with actual integration only on $\mathcal S_b$, as required.
+\end{proof}
+
+\begin{lemma}[Linear factorization of the large integral]\label{res-B3.F07.L235}
+Let $\sigma:b\sqcup a\simeq n$, let $N$ be even, and let $v$ be Schwartz. There is a complex-linear map $T:\mathbb C^{M_{n,b}(F)}\to\mathbb C^{G(W)}$ such that $T\Psi=T_L(v,\Phi)$ for every same-section pair $(\Phi,\Psi)\in\mathcal M_\chi(\sigma)$.
+\end{lemma}
+\begin{proof}
+Let $\mathcal S_a$ be the row test subspace of Unit~2. The preceding convergence argument proves that $\Phi\mapsto T_L(v,\Phi)$ is linear on $\mathcal S_a$, exactly as in Lemma~\ref{res-B3.F07.L215}. Extend this linear map algebraically to all row functions, calling the extension $\Lambda$. Fix $g\in\mathrm{GL}_a(F)$ and $\Phi\in\mathcal S_a$. The precomposition $X\mapsto\Phi(gX)$ is again in $\mathcal S_a$, since multiplication by $g$ is an invertible continuous map preserving right-invertibility. Realize $g$ as the $S$-component of a supported finite unitary $k$, by the explicit extension at conjugate places and the identity elsewhere. Lemma~\ref{res-B3.F07.L104}, followed by homogeneity and right invariance of the target integral in \eqref{b3-eqv-shift}, gives
+\[
+\chi(\det g)\,\Lambda(X\mapsto\Phi(gX))=\Lambda(\Phi).
+\]
+Both arguments lie in the subspace where $\Lambda$ agrees with actual integration. Lemma~\ref{b3-partner-428} therefore applies to this extension, the same-section pairs, and the function-valued range $\mathbb C^{G(W)}$. It yields a linear factor $T$ with $T\Psi=\Lambda\Phi$ for every such pair. Their row component lies in $\mathcal S_a$, so this is $T_L(v,\Phi)$, proving the desired factorization. Neither extension is asserted to be an integral on nonintegrable functions.
+\end{proof}
+
+\subsection{The equivariant difference}
+Say a pair $(M,\mathcal D)$, with $M$ a complex subspace of all column functions and $\mathcal D$ a complex-linear map on all column functions into $\mathbb C^{G(W)}$, is an equivariant lift for the split tame character and the rank-$B$ column space if the following four properties hold:
+\begin{enumerate}
+\item Every member of $M$ is locally constant, compactly supported and supported on left-invertible matrices.
+\item Every $\mathcal D\Psi$ for $\Psi\in M$ is continuous and left invariant under the rational points of $U(W)$.
+\item For every supported finite $g\in G(W)$, $\Psi_g(Y)=\Psi(g_S Y)$ belongs to $M$ and
+\[
+\mathcal D\Psi_g(x(1,g))=\frac{\mathcal D\Psi(x)}{\lambda(\det g_S)^B}\quad\text{for all }x.
+\]
+\item For every $k\in K_0$ trivial on $S$, $\mathcal D\Psi(x(1,k))=\mathcal D\Psi(x)$ for all $x$ and $\Psi\in M$.
+\end{enumerate}
+These are the precise equivariance requirements; they do not include vanishing or nonzero proportionality.
+
+\begin{lemma}[The difference on matched pairs is equivariant]\label{res-B3.F07.L281}
+Let $\sigma:b\sqcup a\simeq n$, with $N$ even, and let $v,v'$ be Schwartz real vectors for $(W,V)$ and $(W,V')$, respectively. For every $c\in\mathbb C$ there exist $M,\mathcal D$ as above forming an equivariant lift, such that for every pair $(\Phi,\Psi)$ matched over $O$ for $\chi_0,\sigma$, with $\Psi$ locally constant,
+\[
+\Psi\in M,\qquad \mathcal D\Psi=T_L(v,\Phi)-cT_S(v',\Psi).
+\]
+\end{lemma}
+\begin{proof}
+Use Lemmas~\ref{res-B3.F07.L235} and \ref{res-B3.F07.L215} to obtain $T,T'$. Take $M$ to be the image of the second projection of the same-section subspace $\mathcal M_\chi(\sigma)$. It is a complex vector subspace. Set $\mathcal D=T-cT'$ as a linear map on all column functions. For every $(\Phi,\Psi)\in\mathcal M_\chi(\sigma)$,
+\begin{equation}\label{b3-eqv-diff}
+\mathcal D\Psi=T_L(v,\Phi)-cT_S(v',\Psi),
+\end{equation}
+by the two factorization identities. In particular the right hand side does not depend on the choice of row partner within that subspace.
+
+Property 1 follows from the column-support condition in the definition of same-section pairs. Property 2 follows from the local-uniform convergence proof in this section applied to both components of the pair: their integrals are continuous and rational invariant. For property 3, if $\Psi\in M$, choose a row partner $\Phi$ witnessing its membership. By Lemma~\ref{b3-partner-303}, the translated pair
+\[
+\big(\chi(\det g_S^{-1})[Y\mapsto\Phi(Yg_S^{-1})],\ \Psi_g\big)
+\]
+is again in the same-section subspace. Thus $\Psi_g\in M$. Applying \eqref{b3-eqv-diff} to both pairs, then Lemmas~\ref{res-B3.F07.L126} and \ref{res-B3.F07.L161}, gives property 3 by subtraction of their identical covariance factors. The hypothesis about the support of the translated small-side datum is satisfied by its membership in the same-section subspace. Property 4 follows by \eqref{b3-eqv-diff} and Lemmas~\ref{res-B3.F07.L187} and \ref{res-B3.F07.L202}. This proves all four properties before invoking matching.
+
+Now let $(\Phi,\Psi)$ be a matched pair over $O$ for $\chi_0$, with $\Psi$ locally constant. On every determinant of an integral invertible frame, the cut idele has norm one, and $\nu^{\rm bc}$ on its integral units is the product of the tame residue characters: the conjugate places have trivial tame part, so the substitution $d/\bar d$ reads the original residue values on $S$. Hence $\chi=\chi_0$ on these determinants, and the pair is matched for $\chi$ as well. The character $\chi$ satisfies the precise tame hypothesis of Unit~2. Indeed let $\varpi$ have one local uniformizer component at every $w\in S$, and use the reduction $O\to\prod_{w\in S}k_w$ with kernel $\varpi O$. The inverse product of the prescribed nontrivial residue characters is the character $\eta$ for this quotient. For any nonzero tuple $a$ there, choose a nonzero component $a_w$ and a nonzero $u_w$ with $\eta_w(u_w)\ne1$, which exists by nontriviality of the residue character at each ramified place. Set the $w$-component of $c_0$ to $(u_w-1)/a_w$ and all others to zero. Then $1+c_0a$ is a unit tuple on which $\eta$ is neither zero nor one. On integral units $\eta$ is the inverse of $\chi$, and on other integral elements it is zero, as required in Unit~2. This proves primitivity and the exact quotient condition, not just local constancy. Lemma~\ref{b3-partner-602} now gives $(\Phi,\Psi)\in\mathcal M_\chi(\sigma)$. Hence $\Psi\in M$, and \eqref{b3-eqv-diff} is the claimed identity.
+\end{proof}
+
+The construction allows $c=0$, vanishing individual integrals, and either complementary index set to be empty. It uses no nonvanishing of a period. The next unit will exploit these four equivariance properties to reduce the vanishing question to standard finite data and Fourier coefficients; that additional assertion has not been used in the present proof.

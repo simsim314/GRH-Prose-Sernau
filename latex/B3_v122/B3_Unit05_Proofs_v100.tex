@@ -1,0 +1,596 @@
+\clearpage
+\section{Exchange data and determinant coordinates}\label{unit-5}
+The arithmetic parameters control two different parts of the exchange: the carrier and its finite choices, and the weights needed to separate the forms on $W_j$. We establish their exact rank and character identities, prove the quantitative separation estimates, and construct the integral monomial coefficient vector. All references to A4, A5, B1 and B2 are to the accepted v78 mathematical editions. We use these results with their original hypotheses; the final chain comparison is proved below.
+
+\subsection{Conventions and objects}
+
+Fix admissible \(D\) of A4 unless a statement is explicitly general.
+Write \(E\) for its CM field, \(I\) for its row index set of cardinal \(r\), \(\Phi\)
+for its infinite-place index set, \(f=|\Phi|\), \(m\) for the number of
+lifts, \(k=r+1-m\), \(t=5r\), \(\Delta=2r^8\), \(h_2=\Delta/2\), and
+\(\Delta'=h_2-\lfloor(t+1)/2\rfloor\). Write \(b\) for the size bound. For \(1\le j\le m\), \(p_j=k+j-1\) is the positive rank of
+\(W_j\), \(m-j\) its negative rank; \(s_j\) is its sign function,
+\(b(c)\) the basis number of \(c\) (distinct from the bound \(b\)), and
+\(o_j(c)=b(c)\) on positive vectors and \(r-1-b(c)\) on negative
+vectors. Write \(\kappa_j(\tau)\) for the natural lift weights, so
+\(\kappa_j=\kappa_0+j\Delta\); \(\lambda_{\tau,i}\) for the target
+parameters and \(l_W(\tau,c)=2\lambda_{\tau,b(c)}\) for the doubled row
+parameter. These conventions are fixed by A4 and B1. The untwisted
+descent pair \(O_j\) is the B1 pair at tame character 1, with column
+counts \(k^+_\tau(h),k^-_\tau(h)\), numbering \(o_j\), and target rank
+\(r+t\). All cardinal arithmetic in index types is natural arithmetic (with subtraction truncated at zero);
+subtraction of integer weights is in \(\mathbb Z\), whereas a quotient
+of two natural numbers, such as \(m/2\), means its floor before
+coercion.
+
+Let \(\varpi=\pi_M\), with chosen-place index set
+\(\{(i,w):i\in\{0,1\}, w\text{ chosen over }p_i\}\); let
+\(\mathfrak p_w\) denote the corresponding prime ideals. The
+trivial-character modulus \(M_c\) is
+the modulus with chosen-place exponent $c$ and no twist factor. For a tame
+\(\vartheta\), its support set \(Q_\vartheta\) is specified in its data;
+nontriviality everywhere on this set is an extra condition of a
+\emph{twist}. Write \(\mathfrak m_c(\vartheta)\) for its twist modulus
+with chosen-place power \(c\) and the \(Q_\vartheta\) factor included.
+Let \(\chi_M\) have weight zero and tame family \(\omega\), \(\chi_0\)
+weight \(-\kappa_0\) and trivial tame part, and \(\upsilon\) the Weil
+character of weight 1 and trivial tame part. Define
+\(\chi'=\chi_M^j\vartheta\), \(e_j=j+\lfloor(t+k-1)/2\rfloor\),
+\(\nu''=\mu_j^0\vartheta\upsilon^{e_j}\) (where \(\mu_j^0\vartheta\) is
+the lift character), and
+\(\chi_{\mathrm{car}}=\chi_0\upsilon^{m+e_j-j\Delta}\). The last
+exponent is signed. Thus the carrier character is independent of
+\(\vartheta\).
+
+Use \(S=I_{2m,m}\), \(F=I_{6m+1}\), \(V^\circ=I_{I\sqcup[0,t-9m-1-r)}\),
+and \(V''\) with index set
+\(J_1=(I\sqcup([0,j)\sqcup[0,2m+(m-j))))\sqcup[0,6m+1)\). Write
+\(d_1=|J_1|\), \(d_2=\dim V^\circ\). The same \(J_1\) indexes the
+signature-bearing padded target
+\(W'=W_j\oplus I_j^-\oplus I_{3m-j}\oplus F\). The determinant index
+\(D_\tau\) is the disjoint union of pairs \((h,i)\) with \(h<p_j\),
+\(i<k^+_\tau(h)\), and a block of \(\Delta'\) indices; let
+\(d_\tau=|D_\tau|\).
+
+The carrier is the theta lift of 1 from \(I_m^-\) to \(S\), with
+characters \((\upsilon^m,1)\), unit modulus, constant finite datum and
+polynomial \(\prod_\tau\det(Y^-_\tau)^{2m}\) on the negative square
+block. Its coefficient function with character \(c\) is the standard
+finite class sum on \(I_m\) of the definite kernel to \(I_{n'}\), with
+characters \((c,1)\), unit modulus, constant finite datum, polynomial 1
+and archimedean arguments the identity. This class sum and the carrier are distinct functions.
+
+A row choice is a principal-level-\(\varpi^2\) class of \(F\) and, at
+each \(\tau\), \(\Delta'\) lists of \(2m\) row indices of \(F\). A short
+row matrix is the transpose of the chosen short-basis witness at its
+class representative; its size bounds and lattice membership are
+inherited from the short-basis theorem, not assumed for arbitrary
+representatives. The choice index \(i\) is this row choice together with
+a \(3m\times d_1\) matrix \(\Lambda\) over the residue ring of \(M_2\).
+On the padded \(W_j\), the negative selector sends \(i<j\) to the
+\(i\)-th negative padding row, and \(j\le i<m\) to the row numbered
+\(p_i\). For a height \(h<p_j\) the positive selector sends \(i<2m\) to
+row number \(h+i\) if \(h+i<p_j\), and otherwise to the positive padding
+index \(i\). The row-number inverse clamps to \(\min(i,r-1)\); it is not
+a claim of injectivity for all natural numbers. The padded polynomial is
+\[
+ P_j=\prod_{\tau\in\Phi}\left(\det Y^-_\tau\right)^{d_\tau+d_1+m}
+                 \prod_{h<p_j}\left(\det Y^+_{\tau,h}\right)^{k^+_\tau(h)},
+\] where the minors use exactly those selectors, with negative and
+positive column blocks of sizes \(m\) and \(2m\). Let \(P_i^F\) denote
+the paired determinants on \(F\) formed using the selected rows of the
+short row matrix at each embedding and the positive-column variables.
+The function associated to \(i\) is the integral over the quotient of
+\(U(S)\) of the carrier times the kernel for \((S,W')\) evaluated at
+\((x,(g,1,h_F))\), with characters \((\upsilon^m,\chi_{\mathrm{car}})\),
+modulus \(M_2\), trace-character datum of \(\Lambda\), and polynomial
+\(P_jP_i^F\) with their rows included into the two summands. These are definitions for later use, not assertions of convergence or nonvanishing.
+
+For arbitrary finite \(N\), signs \(s\) on a finite basis \(I\),
+numbering \(o:I\to\mathbb N\), column family
+\(K:\{\pm1\}\times\mathbb N\to\mathbb N\) and integer shift \(q\), let
+\(\operatorname{St}(N,s,o,K,q)\) be the staircase weight of B1, defined by
+\[
+ \operatorname{St}(N,s,o,K,q)(c)=q+|N|\mathbf1_{s(c)=-1}
+                  -s(c)\sum_{o(c)<a<|N|}K(s(c),a).
+\] Put
+\(u^\circ=\operatorname{St}(V^\circ,s_j,o_j,\mathbf1_{-}k^-_\tau,j-\lfloor m/2\rfloor)\)
+and \(u=\operatorname{LK}(-l_W(\tau,\cdot),s_j)\). Define \(n_*=2ft^3\),
+and \(O(c)=-1-o_j(c)\) for positive \(c\) and \(O(c)=o_j(c)\) for
+negative \(c\). Let \(S_+(c)=\sum_{o_j(c)<h<d_1}k^+_\tau(h)\) and
+\(S_-(c)=\sum_{o_j(c)<h<d_2}k^-_\tau(h)\), with strict endpoints. For
+weight inequalities, all these sums are regarded as integers or reals
+when necessary.
+
+
+For a constant matrix $\eta$ with $l$ rows and a variable array $X_{\tau,a,b}$ with $n'$ rows, the stacked determinant at $\tau$ along a column selection $\iota$ is the determinant of the $(l+n')$-square matrix obtained by stacking $\eta$ above $X_\tau$ and taking its columns in the order $\iota$. The selection need not be injective. The second factor classes are the finite adelic classes of $V^\circ$ at principal level $\varpi^2$; in particular their definition uses the same generator as the row choices on $F$.
+
+\subsection{Chosen primes and weights of the characters}
+\Needspace{6\baselineskip}
+\begin{lemma}[Chosen prime product]\label{res-B3.F05.L80}
+For every admissible datum,
+\[ (\varpi)=\prod_{(i,w)}\mathfrak p_w, \]
+where the product is over the chosen places above the two level primes.
+\end{lemma}
+\begin{proof}
+The principal ideal is nonzero by A4, Theorem A4.10.3 (p.~28). The chosen places are exactly those containing $\varpi$, by the definition and A4.10.6 (p.~28). B1.7.23 (p.~53) proves that each is indexed only once. In the normalized multiplicative valuation, B1.7.17 (p.~52) gives $v_w(\varpi)=\exp(-1)$ at each chosen place. Thus its additive prime-ideal order is one there. At any other finite place $\varpi$ is integral and outside the maximal ideal, hence has order zero. The factorization of a nonzero integral ideal in the Dedekind ring $\mathcal O_E$ is determined by these orders; the displayed product has exactly these orders. This proves the equality in the ring of integers, rather than only an equality of norms.
+\end{proof}
+
+\Needspace{6\baselineskip}
+\begin{lemma}[Unit modulus]\label{res-B3.F05.L110}
+For any CM number field $E$, the ideal $\mathcal O_E$ defines a valid modulus (including the condition of being prime to its conjugate).
+\end{lemma}
+\begin{proof}
+The ring of integers contains $1\ne0$, so its unit ideal is nonzero. Every prime ideal $\mathfrak p_w$ is proper and therefore does not contain the unit ideal. In particular no pair of conjugate primes can both contain it. These are the two requirements on the ideal of a modulus; no condition that its place set be nonempty is imposed at this definition.
+\end{proof}
+
+\Needspace{6\baselineskip}
+\begin{lemma}[Untwisted modulus]\label{res-B3.F05.L159}
+For every $c\in\mathbb N$, the ideal of $M_c$ is $(\varpi^c)$.
+\end{lemma}
+\begin{proof}
+By the product definition of the modulus (B1.10.4, p.~93), its chosen factor is the product of the chosen prime ideals raised to $c$, with no twist factor in this case. Lemma~\ref{res-B3.F05.L80} gives $(\varpi)^c$. Multiplication of principal ideals gives $(\varpi^c)$, also for $c=0$, when both sides are the unit ideal.
+\end{proof}
+
+\Needspace{6\baselineskip}
+\begin{lemma}[Nonzero number of lifts]\label{res-B3.F05.L164}
+The integer $m$ is nonzero.
+\end{lemma}
+\begin{proof}
+A4.9.5 (p.~23) gives $10^4\le m$ for every admissible datum. Hence $m>0$.
+\end{proof}
+
+\Needspace{6\baselineskip}
+\begin{lemma}[Row number inverse]\label{res-B3.F05.L183}
+For every natural number $i$, there is a unique row with basis number $\min(i,r-1)$; this specifies the row-number inverse used by the selectors.
+\end{lemma}
+\begin{proof}
+The rank is positive, since $r+1=k+m$ and $0<k\le r$ by A4.9.6--7 and A4.9.28 (pp.~24,27). Thus $0\le\min(i,r-1)<r$. The prescribed basis numbering is a bijection $I\simeq[0,r)$ (B1, Section 3, with B1.3.12, p.~10). Taking its inverse proves the claim, including $i\ge r$. The clamp is part of the definition and is not an injective map on all natural numbers.
+\end{proof}
+
+\Needspace{6\baselineskip}
+\begin{lemma}[Weight of the twisted power]\label{res-B3.F05.L211}
+For any tame $\vartheta$ and $1\le j\le m$, $\chi'=\chi_M^j\vartheta$ has weight zero and tame family $(\omega_w^j\vartheta_{\mathrm{tame},w})_w$.
+\end{lemma}
+\begin{proof}
+A4.10.20 (p.~31) supplies the weight zero and tame family $\omega$ of $\chi_M$. The tame character $\vartheta$ has weight zero by its defining data. Restriction of a character to each local torus commutes with multiplication and taking powers, so the exponents of the archimedean characters add and the finite residue characters multiply. Thus the indicated weight is zero and its tame family is precisely the displayed product. No assertion about the exact nontrivial support of $\vartheta$ is needed.
+\end{proof}
+
+\Needspace{6\baselineskip}
+\begin{lemma}[Carrier character]\label{res-B3.F05.L276}
+The character $\chi_{\mathrm{car}}$ has weight $m+e_j-\kappa_j(\tau)$ and trivial tame part.
+\end{lemma}
+\begin{proof}
+The weight of $\chi_0$ is $-\kappa_0(\tau)$ with trivial tame part by A4.10.19 (p.~31). The Weil character $\upsilon$ has weight one with trivial tame part in the fixed normalization. Consequently its signed integral power of exponent $m+e_j-j\Delta$ contributes that integer to the weight and still has trivial tame part. Add the weights and use $\kappa_j=\kappa_0+j\Delta$ (A4.7.11, p.~18, or B1.5.8, p.~24). The exponent is taken in $\mathbb Z$, so there is no truncation even when it is negative.
+\end{proof}
+
+\subsection{Counting determinants and controlling ranks}
+Set $T_0=\lfloor t/2\rfloor$ and $h_2=r^8$. For the following calculation the accepted B1.10.15 (p.~97) gives, at each $\tau$,
+\begin{align*}
+ k^+_\tau(a)&=[\lambda_{\tau,a\mathbin{\dot{-}}1}-\max(\lambda_{\tau,a},T_0-\kappa_j(\tau))-1]_+,\\
+ k^-_\tau(a)&=[\min(\lambda_{\tau,r\mathbin{\dot{-}} a\mathbin{\dot{-}}1},-\kappa_j(\tau)-T_0)
+                   -\lambda_{\tau,r\mathbin{\dot{-}} a}-1]_+.
+\end{align*}
+Here $x\mathbin{\dot{-}} y=\max(0,x-y)$ for natural numbers and $[z]_+=\max(0,z)$ for integers. The formula for the target parameter is A4.11.13 (p.~35):
+\begin{equation}\label{b3-exchange-target-param}
+ \lambda_{\tau,i}=\begin{cases}
+ k/2-1-i,&i+1<k,\\ h_2-\kappa_{i+2\mathbin{\dot{-}} k}(\tau),&i+1\ge k.
+ \end{cases}
+\end{equation}
+The expression $i+2\mathbin{\dot{-}} k$ in the second line means $(i+2)\mathbin{\dot{-}} k$. The parameters are strictly decreasing (B1.6.24, p.~38). The same B1 construction has $s_j(c)=+1$ exactly when $b(c)<p_j$ and, by B1.10.28 (p.~101), exactly $m-j$ negative letters. These statements fix the numbering used in the column formulas.
+
+\Needspace{6\baselineskip}
+\begin{lemma}[Determinant count]\label{res-B3.F05.L330}
+For each $\tau$ and $1\le j\le m$,
+\[d_\tau+e_j=\kappa_j(\tau).\]
+\end{lemma}
+\begin{proof}
+Suppress $\tau$ in the calculation. A4.9.28, A4.9.30 and A4.9.31 (p.~27) imply that $k$ is positive even and $t$ odd. In particular $p_j=k+j-1\ge2$. A4.9.33 gives $k+t+1\le h_2$, so $T_0+1\le h_2$. For $a<p_j$, B1.6.28 (p.~38) gives $\lambda_a+\kappa_j\ge h_2$, so the maximum in the positive-column formula is $\lambda_a$. At $a=0$ the resulting count is zero. For $0<a<p_j$ the difference $\lambda_{a-1}-\lambda_a$ is a positive integer, and taking the positive part does not change that difference minus one.
+
+Put $F(a)=\lambda_{a\mathbin{\dot{-}}1}+\max(a,1)$. For every $0\le a<p_j$ we have $k^+(a)=F(a)-F(a+1)$, including $a=0$. By \eqref{b3-exchange-target-param},
+\[
+ F(0)=k/2,\qquad F(p_j)=p_j+h_2-\kappa_j,
+\]
+since $p_j-1=k+j-2$ lies in the second branch and its shifted index is $j$. The determinant index is a finite disjoint union, so
+\begin{align*}
+ d_\tau&=\sum_{a=0}^{p_j-1} k^+(a)+\Delta'\\
+ &=k/2-p_j-h_2+\kappa_j+h_2-\lfloor(t+1)/2\rfloor\\
+ &=\kappa_j+k/2-p_j-\lfloor(t+1)/2\rfloor.
+\end{align*}
+There is no truncation in $\Delta'$ by the above half-gap bound. Since $k$ is even, $\lfloor(t+k-1)/2\rfloor=k/2+\lfloor(t+1)/2\rfloor-1$. Hence $e_j=p_j-k/2+\lfloor(t+1)/2\rfloor$ and the result follows.
+\end{proof}
+
+For the magnitude estimates put $Y=\log x$ and $L=\log b$ in the A4 parameter package. To avoid confusing this $L$ with a column index, we use it only in the next few estimates. The established scale inequalities A4.7.1--2 (p.~17) give
+\[
+ Y\ge 100\log L\ge 100\cdot10^{12}C_P,\quad C_P\ge64,
+ \qquad L\ge10^{12}Y.
+\]
+A4.9.2--3 (p.~23), A4.9.8--9 (p.~24), and A4.9.12, .9.14, .9.18 (p.~25) give the following lower and upper bounds (we retain weak inequalities where sufficient):
+\begin{align*}
+ m&\le e^{Y/2+2}, & r&\le e^{5Y+3}, & k&\ge e^{5Y-2},\\
+ t&\le e^{5Y+8}, & f&\le e^{11Y+(\log L)/5+C_P}, & n_m&\ge e^{11Y/2},\\
+ h_2&\ge e^{40Y}. &&&&
+\end{align*}
+In particular $f\le e^{12Y}$, since $(\log L)/5\le Y/500$ and $C_P\le Y/(100\cdot10^{12})$. These are prior inequalities at exactly the present datum; the elementary estimates below require no asymptotic assumption in addition to them.
+
+\Needspace{6\baselineskip}
+\begin{lemma}[Rank versus size]\label{res-B3.F05.L372}
+We have $2r\le b$.
+\end{lemma}
+\begin{proof}
+As $2<e$ and $Y\ge100\cdot10^{12}C_P$, we have $2r\le e^{5Y+4}\le e^L=b$, using $L\ge10^{12}Y$.
+\end{proof}
+
+\Needspace{6\baselineskip}
+\begin{lemma}[Available holomorphic gap]\label{res-B3.F05.L375}
+With $n_*=2ft^3$, one has $300n_*+t\le h_2$.
+\end{lemma}
+\begin{proof}
+The preceding bounds give
+\[
+ 300n_*+t=600ft^3+t\le e^{27Y+34}+e^{5Y+8}\le e^{27Y+35}\le e^{40Y}\le h_2.
+\]
+For the first inequality use $600<2^{10}<e^{10}$ and $f\le e^{12Y}$; for the second, $5Y+8\le27Y+34$ and $2<e$. For the third, $35\le13Y$ follows already from the scale bound. This proves the exact stated inequality.
+\end{proof}
+
+\Needspace{6\baselineskip}
+\begin{lemma}[Positive auxiliary count]\label{res-B3.F05.L377}
+We have $0<n_*$.
+\end{lemma}
+\begin{proof}
+The number of infinite places $f$ is positive, also by the positive lower bound in A4.9.12. A4.9.9 gives $t\ge e^{5Y}>0$. Thus $2ft^3>0$.
+\end{proof}
+
+\Needspace{6\baselineskip}
+\begin{lemma}[Positive staircase entry]\label{res-B3.F05.L383}
+For any finite row set $N$, sign function $s$ on the column indices, numbering $o$, natural column multiplicities $K$ and integer $q$, if $s(c)=1$, then
+\[\operatorname{St}(N,s,o,K,q)(c)=q-\sum_{o(c)<a<|N|}K(1,a).\]
+\end{lemma}
+\begin{proof}
+Insert $s(c)=1$ in the definition of the staircase weight: the negative-sign indicator is zero and the factor $-s(c)$ is $-1$. The formula includes the case of an empty interval, whose sum is zero.
+\end{proof}
+
+\Needspace{6\baselineskip}
+\begin{lemma}[Negative staircase entry]\label{res-B3.F05.L392}
+Under the same general conventions, if $s(c)=-1$, then
+\[\operatorname{St}(N,s,o,K,q)(c)=q+|N|+\sum_{o(c)<a<|N|}K(-1,a).\]
+\end{lemma}
+\begin{proof}
+Now the negative-sign indicator equals one and $-s(c)=1$. Substitute these values in the defining formula, including the empty-sum case.
+\end{proof}
+
+\Needspace{6\baselineskip}
+\begin{lemma}[Positive kernel weight]\label{res-B3.F05.L420}
+If $s_j(c)=1$, then $u^\circ(c)=j-\lfloor m/2\rfloor$.
+\end{lemma}
+\begin{proof}
+The column family of $u^\circ$ has only its negative component nonzero. In Lemma~\ref{res-B3.F05.L383}, all positive-column terms therefore vanish. Its shift is $j-\lfloor m/2\rfloor$ in integers, as claimed.
+\end{proof}
+
+\Needspace{6\baselineskip}
+\begin{lemma}[Negative kernel weight]\label{res-B3.F05.L428}
+If $s_j(c)=-1$, then
+\[u^\circ(c)=j-\lfloor m/2\rfloor+d_2+S_-(c).\]
+\end{lemma}
+\begin{proof}
+The negative-column family of $u^\circ$ is $k^-_\tau$, and its row set has cardinality $d_2$. Apply Lemma~\ref{res-B3.F05.L392} with this family and the same integer shift.
+\end{proof}
+
+\Needspace{6\baselineskip}
+\begin{lemma}[Rank bound at the end of the chain]\label{res-B3.F05.L436}
+We have $6r\le n_m$.
+\end{lemma}
+\begin{proof}
+The bounds give $6r\le e^{5Y+6}$, since $6<2^3<e^3$. As $6\le Y/2$, $e^{5Y+6}\le e^{11Y/2}\le n_m$.
+\end{proof}
+
+\Needspace{6\baselineskip}
+\begin{lemma}[Strong lower bound on k]\label{res-B3.F05.L440}
+We have $100m+9<k$.
+\end{lemma}
+\begin{proof}
+Because $e^{Y/2+2}\ge1$,
+\[
+ 100m+9\le109e^{Y/2+2}<e^{Y/2+9}< e^{5Y-2}\le k.
+\]
+Here $109<2^7<e^7$ and $11<9Y/2$, the latter by the scale bound. Thus the strict version holds, not just the already known weak bound $100m\le k$.
+\end{proof}
+
+\Needspace{6\baselineskip}
+\begin{lemma}[Auxiliary rank]\label{res-B3.F05.L444}
+We have $t=5r$.
+\end{lemma}
+\begin{proof}
+This is the definition of $t$ in the admissible parameter package. It is an equality in the natural numbers.
+\end{proof}
+
+\Needspace{6\baselineskip}
+\begin{lemma}[First factor rank]\label{res-B3.F05.L448}
+For every lift index $j$, $d_1=r+9m+1$.
+\end{lemma}
+\begin{proof}
+The padding has $j$ negative indices and $2m+(m-j)$ positive indices. Since $j\le m$, no truncation occurs in $m-j$, and their total is $3m$. The other two disjoint blocks have $r$ (B1.3.12) and $6m+1$ indices. Adding these counts gives $r+9m+1$.
+\end{proof}
+
+\Needspace{6\baselineskip}
+\begin{lemma}[Size of the negative determinant exponent]\label{res-B3.F05.L454}
+For every $\tau$,
+\[2(d_\tau+d_1+m)\le5b.\]
+\end{lemma}
+\begin{proof}
+Since $t=5r$, $k=r+1-m$ and $m$ is even (A4.7.15, p.~19),
+\[ e_j=j+\lfloor(t+k-1)/2\rfloor=3r-m/2+j.\]
+By A4.9.27 and A4.9.7, $100m\le k\le r$. Also $m\ge10^4$, so $2r-m/2-10m-1+j\ge0$. Hence $d_1+m=r+10m+1\le e_j$. Lemma~\ref{res-B3.F05.L330} gives $d_\tau+d_1+m\le\kappa_j(\tau)$. As $1\le j\le m\le2m$, A4.11.9 (p.~35) gives $\kappa_j(\tau)\le2b$. Therefore $2(d_\tau+d_1+m)\le4b\le5b$, since $b>0$.
+\end{proof}
+
+\subsection{Lowest compact types and separation}
+For use in this subsection note that $r\ge k>100m+9$ by Lemma~\ref{res-B3.F05.L440}. Thus $t-9m-1-r=4r-9m-1>0$. In particular the truncated cardinal defining $V^\circ$ has not lost any terms and
+\begin{equation}\label{b3-exchange-rank-sum}
+ d_2=t-9m-1>r,\qquad d_1+d_2=r+t=6r,\qquad d_1>r.
+\end{equation}
+All the column counts with heights exceeding their corresponding sign rank vanish by B1.10.37 (p.~104). Both cutoffs in $S_+(c)$ and $S_-(c)$ therefore include every nonzero contribution. In the following proofs $u,u^\circ$ and the sums are evaluated at the same fixed $j,\tau$.
+
+\Needspace{6\baselineskip}
+\begin{lemma}[Splitting the compact-type weight]\label{res-B3.F05.L473}
+One has the equality of integer weights on $I$,
+\[
+ u=\operatorname{St}(J_1,s_j,o_j,\mathbf1_+ k^+_\tau,\kappa_j(\tau)-e_j)+u^\circ.
+\]
+\end{lemma}
+\begin{proof}
+The particular descent pair fits its prescribed doubled parameter by B1.10.37, with all its signs, numbering, weight and column bounds. The fitted staircase theorem B1.8.32 (p.~70) thus computes $\operatorname{LK}(-l_W,s_j)$ by the single staircase on the target of rank $r+t=6r$. The shift there is minus $\lfloor(r+t)/2\rfloor$ minus the lift-character weight $-\kappa_j(\tau)$, namely $\kappa_j(\tau)-3r$. This is the convention of that theorem, with definite target signs and column weights, not a separate lowest-type approximation.
+
+The two shifts on the right sum to
+\[
+ (\kappa_j-e_j)+(j-m/2)=\kappa_j-3r
+\]
+by the formula for $e_j$ in Lemma~\ref{res-B3.F05.L454}. If $s_j(c)=1$, the positive-column sum for the rank-$d_1$ staircase agrees with the sum for the rank-$6r$ staircase because the terms at heights $\ge d_1>r$ vanish. The second positive contribution is just its shift. If $s_j(c)=-1$, the first staircase has no negative-column terms; the second has exactly the full negative sum since $d_2>r$. The two negative vacuum corrections add to $d_1+d_2=6r$ by \eqref{b3-exchange-rank-sum}. Lemmas~\ref{res-B3.F05.L383} and \ref{res-B3.F05.L392} now give the single full staircase entry in either case. This proves equality at every index, with the prescribed sign numbering.
+\end{proof}
+
+\Needspace{6\baselineskip}
+\begin{lemma}[Positive compact-type entry]\label{res-B3.F05.L520}
+For $s_j(c)=1$,
+\[u(c)=\kappa_j(\tau)-e_j+(j-\lfloor m/2\rfloor)-S_+(c).\]
+\end{lemma}
+\begin{proof}
+Apply Lemma~\ref{res-B3.F05.L473}. Its first summand is the positive staircase in Lemma~\ref{res-B3.F05.L383}; its second summand is given by Lemma~\ref{res-B3.F05.L420}. Add the two entries in $\mathbb Z$.
+\end{proof}
+
+\Needspace{6\baselineskip}
+\begin{lemma}[Negative compact-type entry]\label{res-B3.F05.L531}
+For $s_j(c)=-1$,
+\[u(c)=\kappa_j(\tau)-e_j+d_1+u^\circ(c).\]
+\end{lemma}
+\begin{proof}
+In Lemma~\ref{res-B3.F05.L473}, the first summand has no negative columns but does have its negative vacuum correction of $d_1$. Apply Lemma~\ref{res-B3.F05.L392} with those zero column counts. This yields the displayed entry.
+\end{proof}
+
+\Needspace{6\baselineskip}
+\begin{lemma}[Large negative column contribution]\label{res-B3.F05.L541}
+If $s_j(c)=-1$, then $300n_*\le S_-(c)$.
+\end{lemma}
+\begin{proof}
+Put $a_0=m-j$. Since $s_j(c)=-1$, the number $b(c)$ is at least $p_j=k+j-1=r-a_0$. Thus $a_0>0$ and $o_j(c)=r-1-b(c)<a_0$. By \eqref{b3-exchange-rank-sum}, $a_0<d_2$. The height $a_0$ therefore occurs in $S_-(c)$.
+
+At this height the two parameters in the negative-column formula are those with indices $r-a_0-1=p_j-1$ and $r-a_0=p_j$. Formula \eqref{b3-exchange-target-param} and B1.5.8 yield
+\[
+ \lambda_{p_j-1}=h_2-\kappa_j,\qquad
+ \lambda_{p_j}=h_2-\kappa_{j+1}=-h_2-\kappa_j.
+\]
+Since $h_2\ge T_0+1$, the minimum is $-\kappa_j-T_0$, and the exact count is
+\[
+ k^-_\tau(a_0)=h_2-T_0-1\ge300n_*,
+\]
+where the last inequality uses Lemma~\ref{res-B3.F05.L375} and $t\ge T_0+1$. All counts are nonnegative, so the sum is at least this one term. If $j=m$ there are no negative indices; the conditional statement is then vacuous.
+\end{proof}
+
+\Needspace{6\baselineskip}
+\begin{lemma}[Absolute compact-type bound]\label{res-B3.F05.L551}
+For every $c\in I$, $|u(c)|\le5b$ (regarding the integer weight as a real number).
+\end{lemma}
+\begin{proof}
+First bound the doubled parameter. In the initial branch of \eqref{b3-exchange-target-param}, $0\le i+1<k$ with $i\ge0$, whence $|k/2-1-i|\le k/2$. In the later branch $i=b(c)\le r-1$, so $i+2-k\le r+1-k=m$. Every $\kappa_a=\kappa+a\Delta+h_2$ is at least $h_2$ and the sequence is nondecreasing, by A4.7.11. Also $k/2\le h_2$ by A4.9.33. Thus $|\lambda_{\tau,b(c)}|\le\kappa_{m+1}(\tau)$ in both branches. By $m\ge1$ and A4.11.9, $\kappa_{m+1}\le2b$. In particular $|-l_W(c)|\le4b$.
+
+For a doubled parameter $l$ with the gap and parity hypotheses, the defining root correction to the lowest compact type is
+\[
+ 2\operatorname{LK}(l,s)(c)=l(c)+2\rho_{\mathrm{nonc}}(c)-2\rho_{\mathrm{c}}(c),
+\]
+where each doubled half-sum counts roots in its indicated class, positive relative to $l$. Each such entry has absolute value at most the rank $r$: each other index contributes $0$ or $\pm1$. This formula applies to $-l_W$ by B1.10.20; negation preserves distinctness, parity and the absolute gap. Therefore $|\operatorname{LK}(-l_W,s_j)(c)|\le2b+r$ (in particular it is at most $4b+r$). Lemma~\ref{res-B3.F05.L372} implies $r\le b$, which gives the claimed $5b$ bound. The root correction is the one for a doubled Harish--Chandra parameter, not for the undoubled parameter.
+\end{proof}
+
+\Needspace{6\baselineskip}
+\begin{lemma}[Kernel dominance]\label{res-B3.F05.L565}
+The weight $u^\circ$ is compact-dominant for the order $O$: for $s_j(a)=s_j(b)$ and $O(a)<O(b)$,
+\[u^\circ(b)\le u^\circ(a).\]
+\end{lemma}
+\begin{proof}
+If both indices are positive, Lemma~\ref{res-B3.F05.L420} makes the entries equal. If both are negative, $O(a)<O(b)$ says $o_j(a)<o_j(b)$. The strict height interval $(o_j(b),d_2)$ is contained in $(o_j(a),d_2)$, so $S_-(b)\le S_-(a)$ by nonnegativity. Insert this in Lemma~\ref{res-B3.F05.L428}.
+\end{proof}
+
+\Needspace{6\baselineskip}
+\begin{lemma}[Compact-type dominance]\label{res-B3.F05.L581}
+The weight $u$ is compact-dominant for the same order $O$.
+\end{lemma}
+\begin{proof}
+For two positive indices with $O(a)<O(b)$ we have $o_j(b)<o_j(a)$, since $O=-1-o_j$. Thus $S_+(a)\le S_+(b)$. The positive formula in Lemma~\ref{res-B3.F05.L520} subtracts this sum from a common constant, giving $u(b)\le u(a)$. For two negative indices the difference of their entries in Lemma~\ref{res-B3.F05.L531} is exactly the difference of the corresponding kernel entries. Lemma~\ref{res-B3.F05.L565} gives the same inequality. This is dominance only within each sign, as required.
+\end{proof}
+
+\Needspace{6\baselineskip}
+\begin{lemma}[Kernel holomorphic gap]\label{res-B3.F05.L601}
+For every pair $a,b$ with $s_j(a)=1$, $s_j(b)=-1$,
+\[u^\circ(a)+300n_*\le u^\circ(b).\]
+\end{lemma}
+\begin{proof}
+Subtract Lemma~\ref{res-B3.F05.L420} from Lemma~\ref{res-B3.F05.L428}. The difference equals $d_2+S_-(b)$, with $d_2\ge0$. Lemma~\ref{res-B3.F05.L541} gives $S_-(b)\ge300n_*$.
+\end{proof}
+
+\Needspace{6\baselineskip}
+\begin{lemma}[Compact-type holomorphic gap]\label{res-B3.F05.L612}
+For every such pair, $u(a)+300n_*\le u(b)$.
+\end{lemma}
+\begin{proof}
+By Lemmas~\ref{res-B3.F05.L520}, \ref{res-B3.F05.L531} and \ref{res-B3.F05.L420},
+\[
+ u(b)-u(a)=u^\circ(b)-u^\circ(a)+d_1+S_+(a).
+\]
+The added terms are nonnegative. Apply Lemma~\ref{res-B3.F05.L601} to the first difference.
+\end{proof}
+
+\Needspace{6\baselineskip}
+\begin{lemma}[Positive-first order]\label{res-B3.F05.L628}
+The integer-valued order $O$ is injective and places every positive index before every negative index.
+\end{lemma}
+\begin{proof}
+For positive indices $O(c)=-1-b(c)<0$; for negative indices $O(c)=r-1-b(c)\ge0$, because the numbering is bounded by $r-1$. Both formulas are injective on their respective sign sets since $b$ is injective. The images have disjoint signs as integers, proving full injectivity and the positive-first property.
+\end{proof}
+
+\Needspace{6\baselineskip}
+\begin{lemma}[Ordering of the doubled parameter]\label{res-B3.F05.L635}
+If $a,b$ have equal sign and $O(a)<O(b)$, then $l_W(\tau,a)<l_W(\tau,b)$.
+\end{lemma}
+\begin{proof}
+On the positive sign set, $O=-1-b$, and on the negative sign set, $O=r-1-b$ as an integer. In both cases the strict inequality implies $b(b)<b(a)$. By B1.10.27 (p.~101), that is equivalent to $l_W(\tau,a)<l_W(\tau,b)$.
+\end{proof}
+
+\subsection{Twist moduli and exact ramification}
+\Needspace{6\baselineskip}
+\begin{lemma}[Nonzero powers of the generator]\label{res-B3.F05.L656}
+For every natural $c$, $\varpi^c\ne0$.
+\end{lemma}
+\begin{proof}
+A4.10.3 gives $\varpi\ne0$ and $\mathcal O_E$ is an integral domain. A product of nonzero factors is nonzero, including the empty product $\varpi^0=1$.
+\end{proof}
+
+\Needspace{6\baselineskip}
+\begin{lemma}[Places of the modulus]\label{res-B3.F05.L661}
+For $c>0$ and any tame $\vartheta$,
+\[\{w:\mathfrak p_w\supseteq\mathfrak m_c(\vartheta)\}
+=\{w:w\text{ is chosen}\}\cup Q_\vartheta.\]
+\end{lemma}
+\begin{proof}
+By the product definition of the level modulus, its ideal is the product of the $c$-th power of the chosen prime product and the prime product indexed by $Q_\vartheta$. A proper prime contains a product of ideals exactly when it contains one of the factors; because $c>0$, containment of a power is equivalent to containment of its base ideal. Distinct nonzero primes of the ring of integers are maximal, so one contains another exactly when they agree. These facts give precisely the displayed set, even for $Q_\vartheta=\varnothing$. This is a statement about the designated level, not the actual ramification of a general tame character.
+\end{proof}
+
+We say an automorphic character $\nu$ is tame for the modulus $\mathfrak m$ at weight $\gamma$ and residue character $\chi$ when its place set is nonempty, there is a tame residue family $\psi$ giving $\nu$ its weight $\gamma$, the nontrivial components $\psi_w$ are exactly the places dividing $\mathfrak m$, and $\chi$ is the character induced by that family on $\mathcal O_E/\mathfrak m$. The induced character uses reduction to each residue field and the prescribed product, with extension by zero on nonunits. This is the exact tameness condition for the later exchange identities; it includes no positivity condition on the weight.
+
+\Needspace{6\baselineskip}
+\begin{lemma}[Disjoint supports give tameness]\label{res-B3.F05.L672}
+Let $c>0$, let $\vartheta$ be a twist, and suppose an automorphic character $\nu$ has weight $\gamma$ with tame family $\psi\vartheta_{\mathrm{tame}}$, where $\psi_w\ne1$ exactly at the chosen places. Then $\nu$ is tame for $\mathfrak m_c(\vartheta)$ at weight $\gamma$ with the residue character induced by that same product family.
+\end{lemma}
+\begin{proof}
+The modulus has a prime divisor by B1.10.5 (p.~94) because $c>0$. The stated weight and tame family are given. The chosen places and $Q_\vartheta$ are disjoint by B1.10.3 (p.~93), which excludes every place above $Q_\vartheta$ from the places containing $\varpi$. By the twist condition $\vartheta_{\mathrm{tame},w}$ is nontrivial exactly for $w\in Q_\vartheta$. Thus at a chosen place the product is $\psi_w\ne1$, at a twist place it is $\vartheta_{\mathrm{tame},w}\ne1$, and elsewhere it is one. Lemma~\ref{res-B3.F05.L661} identifies this union with the modulus place set. Finally take the residue character induced by the indicated product family, exactly as in the assertion. All four conditions of tameness have now been verified; no cancellation at a shared place is possible.
+\end{proof}
+
+\Needspace{6\baselineskip}
+\begin{lemma}[Tameness of the twisted power]\label{res-B3.F05.L691}
+For $c>0$, a lift index $j$ and a twist $\vartheta$, the character $\chi_M^j\vartheta$ is tame for $\mathfrak m_c(\vartheta)$ of weight zero with the residue character induced by $\omega^j\vartheta_{\mathrm{tame}}$.
+\end{lemma}
+\begin{proof}
+Lemma~\ref{res-B3.F05.L211} computes the weight and family. Since $1\le j\le m$, the exponent $j$ is nonzero and $|j|\le8m$. B1.7.30 (p.~55) applies at that exact signed exponent and proves $\omega_w^j\ne1$ if and only if $w$ is chosen. Therefore Lemma~\ref{res-B3.F05.L672} applies with $\psi=\omega^j$ and $\gamma=0$. Its residue character is precisely the one specified here.
+\end{proof}
+
+\subsection{Integral monomial coefficient vectors}
+The last three results are algebraic and, except for the rank-one descent datum in the last, do not require the size hypotheses on $D$. Use a finite set $\Phi_0$ and finite row sets $n_\tau$ of cardinality $N_\tau$, with natural multiplicities $K(\tau,h)$ of columns of height $h<N_\tau$. Choose the prescribed row enumerations, and use variables $X_{\tau,a,j}$ ($a\in n_\tau$, $j\in\mathbb N$). At each place the diagram weight of column $j$ is
+\[
+ \lambda_{\tau,j}^{K}=\sum_{j<h<N_\tau}K(\tau,h).
+\]
+The space $\mathcal N_K(R)$ of column semi-invariant polynomials consists of the $P$ satisfying
+\[
+ P(XB)=P(X)\prod_{\tau,j}B_{\tau,jj}^{\lambda_{\tau,j}^{K}}
+\]
+for generic upper triangular $B$ (within each place). Its condition is a polynomial identity, so it specializes to all upper triangular matrices in every coefficient algebra. The standard products of flag minors $B_i$ use these column counts, and have integral coefficients. We need only the standard-basis assertion for the span of the products of minors, as stated and used in A5.14.27 (p.~61), with the standard basis theorem for Schur modules cited there: K.~Akin, D.~A.~Buchsbaum and J.~Weyman, \emph{Schur functors and Schur complexes}, Adv. Math. 44 (1982), 207--278, II.2.16 and II.4.11. Apply it place by place, using the polynomial ring in the other variables as the coefficient ring, so that the ranks $N_\tau$ may differ. No basis of arbitrary monomials in the semi-invariant space is asserted.
+
+Let $f_K(X)$ denote the product of the leading principal flag minors of sizes $h<N_\tau$, with their multiplicities. With the first $N_\tau$ columns used at each place, the Weyl kernel is the polynomial in two independent arrays
+\[
+ \mathcal K(X,Y)=f_K(Y^tX)
+ =\prod_{\tau}\prod_{h<N_\tau}
+ \det\bigl((Y_\tau^tX_\tau)_{[0,h),[0,h)}\bigr)^{K(\tau,h)}.
+\]
+Only these finite blocks of columns occur. Cauchy--Binet expresses each factor as a sum of products of the corresponding flag minors in the two arrays. Expanding the factors and then using the integral standard basis in each array gives a unique integral matrix $G$ with
+\[
+ \mathcal K(X,Y)=\sum_{i,k}G_{ik}B_i(X)B_k(Y).
+\]
+Independence over the polynomial coefficient rings gives uniqueness of the double expansion. This is the defining Gram matrix of the Weyl kernel, not the matrix of the Fock pairings of the basis polynomials. Symmetry of the kernel, by transposition of each leading block, gives $G^t=G$. For a column vector $v$, the specified coordinate-to-polynomial map is $\mathcal T(v)=\sum_i(Gv)_i B_i$. We use the symmetric \emph{bilinear} Fock pairing
+\[
+ \langle P,Q\rangle_F=P(\partial)Q(0),\qquad
+ \langle X^\delta,Q\rangle_F=\delta!\,[X^\delta]Q,
+ \quad \delta!=\prod_q\delta(q)!.
+\]
+Write $H_K=\langle f_K,f_K\rangle_F$, the hook number defined by this pairing (in the row enumerations). The displayed pairing formula follows by differentiating monomials, and all its factors are integral for integral polynomials. In particular $H_K>0$ since $f_K$ is integral and evaluates to one at the identity frame. The pairing is not conjugate-linear in either variable.
+
+\Needspace{6\baselineskip}
+\begin{lemma}[The monomial coefficient vector]\label{res-B3.F05.L724}
+If $X^\delta\in\mathcal N_K(\mathbb C)$ and $v_i=[X^\delta]B_i$ in the integral basis, then
+\[
+ \mathcal T(v_\mathbb C)=\frac{H_K}{\delta!}X^\delta.
+\]
+\end{lemma}
+\begin{proof}
+We prove the needed reproducing identity directly from the polynomial kernel, to account for the hook normalization without any irreducibility hypothesis. For the proof let $P$ be a column semi-invariant of the same weight. Substitution of diagonal $B$ shows that each monomial of $P$ has column degrees $\lambda^K_{\tau,j}$. In particular no variable with $j\ge N_\tau$ occurs. Let $I_0$ be the identity array in the first $N_\tau$ columns, zero elsewhere. Decompose $P$ by row multidegrees, using the chosen enumeration. Row scalings commute with right column substitutions; hence each row multihomogeneous component of $P$ is again a column semi-invariant (compare coefficients of independent row scalars). At $I_0$ only the component with row degrees $\lambda^K_{\tau,a}$ can contribute: any surviving monomial uses only diagonal entries. The same component alone can pair nontrivially with $f_K$, because $f_K$ has those row degrees, and the Fock pairing pairs only equal monomials.
+
+Call that component $P_\lambda$. It is a scalar multiple of $f_K$. Indeed on a tuple of lower unitriangular matrices only variables of row index $a\ge j$ can occur in a nonzero monomial. Row and column degrees agree, so the sum of the differences $a-j$ counted with all monomial exponents is zero at each place. Hence every nonzero monomial there uses diagonal entries only. Thus $P_\lambda(L)=P_\lambda(I_0)$ for all such lower unitriangular matrices $L$. On the open dense set of square frames with all leading principal minors nonzero, there is a factorization $X=L B$ with $L$ lower unitriangular and $B$ upper triangular invertible (ordinary Gaussian elimination without row interchanges). The same holds independently at each place. Semi-invariance implies
+\[
+ P_\lambda(X)=P_\lambda(I_0)\prod_{\tau,j} B_{\tau,jj}^{\lambda^K_{\tau,j}}
+              =P_\lambda(I_0) f_K(X).
+\]
+The last equality follows by multiplying the leading principal minors of $LB$, which are products of the first diagonal entries of $B$. Equality on this open dense set proves equality of the two polynomials. A rank-zero block contributes no variables and rank-one blocks have no positive heights below their rank, so the argument also covers those cases. We have shown
+\begin{equation}\label{b3-exchange-fock-eval}
+ \langle f_K,P\rangle_F=H_K P(I_0).
+\end{equation}
+For a matrix family $g$ define $R_g Q(X)=Q(gX)$. The chain rule for constant-coefficient derivatives gives
+\begin{equation}\label{b3-exchange-transpose-adjoint}
+ \langle R_{g^t}F,Q\rangle_F=\langle F,R_g Q\rangle_F.
+\end{equation}
+For clarity, multiplication by a variable $X_{a,j}$ is adjoint to $\partial_{a,j}$. On substituting $gX$, the derivative with respect to $X_{a,j}$ becomes $\sum_b g_{ba}\partial_{b,j}$ acting before substitution. Apply this rule repeatedly to a monomial of $F$ and evaluate at zero; extend by linearity. This proves \eqref{b3-exchange-transpose-adjoint} over any characteristic-zero field and even for singular $g$.
+
+If the first square blocks of $Y$ are invertible, take $Y=gI_0$ on these blocks; other columns do not affect the kernel or $P$. Then $\mathcal K(X,Y)=R_{g^t}f_K(X)$ and $R_g P$ has the same column semi-invariance. By \eqref{b3-exchange-transpose-adjoint} and \eqref{b3-exchange-fock-eval},
+\[
+ \langle\mathcal K(\cdot,Y),P\rangle_F=\langle f_K,R_gP\rangle_F=H_KP(Y).
+\]
+Both sides are polynomials in $Y$ and invertible frames are dense, so the equality holds for all $Y$. Take $P=X^\delta$. By the double expansion of the kernel the left side is
+\[
+ \delta!\sum_{i,k}G_{ik}v_iB_k(Y)=\delta!\,\mathcal T(v_\mathbb C)(Y),
+\]
+using $G^t=G$. The right side is $H_KY^\delta$. Since $\delta!$ is a nonzero integer, division proves the assertion at the exact scalar, not merely up to a nonzero multiple.
+\end{proof}
+
+\Needspace{6\baselineskip}
+\begin{lemma}[Invariance of the coefficient vector]\label{res-B3.F05.L744}
+Let $R$ be any field of characteristic zero, with $g_\tau$ arbitrary square matrices over $R$. If $R_{g^t}(X^\delta)=X^\delta$, then the Schur matrix $S_K(g)$ satisfies
+\[S_K(g)\bigl([X^\delta]B_i\bigr)_i=\bigl([X^\delta]B_i\bigr)_i\]
+with the coefficients read over $R$.
+\end{lemma}
+\begin{proof}
+In equal row ranks the defining Schur expansion is $R_g B_i=\sum_k S_K(g)_{ik} B_k$. To see that it applies to arbitrary square matrices, use Cauchy--Binet to expand the row substitutions of flag minors into flag minors of the same height and use the standard basis theorem from A5.14.27, separately at each place; the determinant exponent for equal ranks is zero. This establishes the expansion and identifies its coefficients uniquely without needing $g$ to be invertible.
+
+Put $v_i=[X^\delta]B_i$. Equation \eqref{b3-exchange-transpose-adjoint}, proved algebraically in the preceding proof, gives
+\[
+ \delta!\sum_k S_K(g)_{ik}v_k
+ =\langle X^\delta,R_g B_i\rangle_F
+ =\langle R_{g^t}X^\delta,B_i\rangle_F
+ =\delta!v_i.
+\]
+Cancel $\delta!$ in the characteristic-zero field. This proof makes no assumption that the monomial lies in $\mathcal N_K(R)$; it uses only the stated fixed-monomial identity.
+\end{proof}
+
+\Needspace{12\baselineskip}
+\begin{lemma}[One integral invariant vector for rank-one data]\label{res-B3.F05.L766}
+Let $X$ be the given rank-one $L$-value datum over the field of $D$ with finite row index set $n$ (so $|n|>1$ as required by that datum). Let $e:[0,r_0)\hookrightarrow n$, and let $\alpha$ be a finitely supported exponent on $\Phi\times[0,r_0)\times\{*\}$ with
+\[\sum_{i<r_0}\alpha(\tau,i,*)=d_\tau^X\qquad(\tau\in\Phi),\]
+where $d_\tau^X$ is the row length of the datum. There exists one integral vector $v$ in the prescribed Weyl coordinates of its mixed weight such that
+\begin{equation}\label{b3-exchange-rank-one-poly}
+ \operatorname{FockPoly}_X(\overline{v_\mathbb C})=
+ \frac{\prod_\tau(d_\tau^X)!}{\alpha!}\operatorname{Rename}_{e,\mathrm{id}}(X^\alpha).
+\end{equation}
+Moreover over every characteristic-zero field $R$ and for every $g_\tau\in GL_n(R)$ whose columns indexed by $e(i)$ equal the corresponding columns of the identity, the prescribed Weyl representation, including its determinant exponent, fixes $v_R$.
+\end{lemma}
+\begin{proof}
+Embed the exponent $\alpha$ by the injective map $(\tau,i,*)\mapsto((\tau,e(i)),0)$, extending by zero elsewhere, and call the new exponent $\delta$. Because this is an injection, $\delta!=\alpha!$. The descent datum of B2.3.4 (p.~8) is the actual rank-one pair: $|n|>1$, $k^+_\tau(h)=d_\tau^X\mathbf1_{h=1}$ and $k^-_\tau=0$. Its mixed weight at height $h$ is $k^+_\tau(h)+k^-_\tau(|n|\mathbin{\dot{-}} h)=k^+_\tau(h)$, and the determinant exponent $-\sum_{1\le h<|n|}k^-_\tau(h)$ is zero. Thus the diagram at each place is a single row of length $d_\tau^X$.
+
+The first column of $XB$ for upper triangular $B$ is the first column of $X$ times $B_{00}$. The monomial $X^\delta$ uses only these first-column variables, and has degree $d_\tau^X$ at each place by the given degree condition. Therefore it has exactly the required column semi-invariance. Choose the integer vector $v_i=[X^\delta]B_i$ in this mixed-weight basis. Lemma~\ref{res-B3.F05.L724} gives $\mathcal T(v_\mathbb C)=H_KX^\delta/\alpha!$. For these very row lengths and this same descent pair, B2.3.22 (p.~14) gives $H_K=\prod_\tau(d_\tau^X)!$. B2.3.15 (p.~11) identifies $\mathcal T$ with the renaming of its Fock polynomial, by the injection $(\tau,a,*)\mapsto((\tau,a),0)$. Since $v_i\in\mathbb Z$, complex conjugation fixes $v_\mathbb C$. Renaming by an injective variable map is injective on polynomials; consequently the equality of renamed polynomials proves \eqref{b3-exchange-rank-one-poly} with the exact scalar, which is positive and nonzero.
+
+For any field $R$ as in the statement the coefficient vector of the same monomial in the basis over $R$ is precisely $v_R$: the products of determinants are defined over the integers, and extension of coefficients commutes with extracting a monomial coefficient. The fixed-column condition says $(g_\tau)_{a,e(i)}=\mathbf1_{a=e(i)}$ for every $a$. Hence substitution by $g_\tau^t$ fixes the variable at row $e(i)$ and column zero, and fixes $X^\delta$. Lemma~\ref{res-B3.F05.L744} now gives $S_K(g)v_R=v_R$. The determinant exponent computed above is zero, so this is exactly the action of the required Weyl representation. The construction of $v$ took place before the choice of $R$ and $g$, and neither part required $r_0>0$ (in the zero-row case the degree hypothesis forces all row lengths to vanish).
+\end{proof}
+
+\subsection{Handoff}
+The determinant count, character laws and weight estimates are now established. The integral monomial vector supplies the normalization needed later in the rank-one height argument. The definitions of the carrier and its choices above do not establish the convergence, nonvanishing or comparison identities of their associated theta integrals. Those are separate subsequent obligations. The next chapter develops the abstract triangular norm relations; no square law or chain determinant has been assumed here.

@@ -1,0 +1,530 @@
+\clearpage
+\section{Factorization of the chain determinant}\label{unit-23}
+The long chain is now injective. Its volume can be computed from the
+Gram operators of its first lifts, rather than by computing a matrix
+of the full chain. The comparison is made on good spaces of equal
+Hecke multiplicities; no isomorphism between their individual vectors
+is required. In particular, multiplicativity of determinants does not
+require the factors in the ordered operator product to commute.
+
+Fix admissible data $D$, with $m$ lifts, base rank $r$, block size $t$,
+chosen places $M$ and $m$-fold twists $\vartheta$ with twist places $Q$.
+Write $w(\vartheta)=\prod_{v\in Q}q_v$ and use the first triangle (flag
+zero). Its residue ring is $R_\vartheta=\mathcal O_E/\mathfrak m_1(\vartheta)$,
+where $\mathfrak m_1(\vartheta)$ is the squarefree modulus $MQ$
+(Lemma~\ref{res-B3.F13.L97}). As in Unit~22, put
+$N_j=|\mathrm{GL}_{r+jt}(R_\vartheta)|$ and
+$M_\vartheta=|R_\vartheta|^{r(r+t)}$, the number of all $(r+t)\times r$
+residue matrices. The positive finite-level index at the endpoint is
+$I_\vartheta=[K_0:J_\vartheta]$.
+
+Let $V$ be the principal form space on $Y_0$ at $J_M$, and
+$\mathcal T=\operatorname{im}\rho_M(e_0)\subseteq V$ its good subspace;
+write $d=\dim_{\mathbb C}\mathcal T$. Denote the good subspace of principal
+forms on the row space $W_j$ by $\mathcal G_j$. For any tame character
+$\xi$, write $L_j(\xi)$ for B2's single lift on all principal forms on
+$W_j$, and $U_j(\xi)=L_j(\xi)|_{\mathcal G_j}$. All inner products here
+have the normalizations of B2 and Unit~22 and are linear in their second
+argument. The spaces are finite-dimensional: B1.6.44 and B1.10.20 give
+the prescribed gap at $Y_0,W_j$, and B1's fixed-level finiteness applies;
+the algebraic form targets at definite spaces are finite-dimensional by
+the finite class description and the finite Weyl modules.
+
+Let $R_j(\xi;W)$ be the restriction to good forms on $W$ of the
+unnormalized Rallis series operator of B2.5.35--36 (the restriction is
+B2.9.11--12). Put $R_j(\vartheta)=R_j(\vartheta^j;Y_0)$ and define
+\[
+ R(\vartheta)=R_1(\vartheta)R_2(\vartheta)\cdots R_m(\vartheta).
+\]
+Multiplication means composition, with the rightmost map applied first.
+The map $\Theta_\vartheta$ is the restriction of the algebraic lower
+chain $\iota_\vartheta$ of Lemma~\ref{res-B3.F22.L771} to $\mathcal T$;
+its target is the algebraic form space on $Y_m$ of the prescribed
+Weyl column weight, final determinant exponent and finite-level character.
+For a finite-dimensional complex linear map $u$ define its nonnegative
+norm determinant by $\operatorname{vol}(u)=\sqrt{\det(u^*u)}$.
+The determinant of a zero-dimensional endomorphism is one. Define
+\begin{align*}
+ \lambda_j(\vartheta)&=\operatorname{vol}(U_j(\vartheta^j))^2,\\
+ \Delta(\vartheta)&=\operatorname{vol}(\Theta_\vartheta)^2.
+\end{align*}
+The source definitions of the single lift and its determinant allow all
+natural indices; the assertions involving a lift index here use
+$1\le j\le m$.
+
+Let $c_Q(\xi,j)$ be the B2 twist factor of the descent pair for
+$(\xi,j)$. At each valid power $\xi=\vartheta^j$ its allowed places
+and their ramified support are precisely $Q$ (by the $m$-fold hypothesis),
+and the source and target ranks are $r,r+t$ for every single lift.
+Thus the factor for all these powers is the first-pair factor
+\[
+ c_Q(\vartheta)=w(\vartheta)^{rt}
+ \prod_{v\in Q}\prod_{a=t+1}^{t+r}(1-q_v^{-a}).
+\]
+It is positive, also when $Q$ is empty. This is the exact factor of
+B2.5.29, not a power of the norm determinant of a lift.
+Finally set $f(\vartheta)=\prod_{1\le i<j\le m}\rho_{ij}(\vartheta)$,
+where $\rho_{ij}=R_{ij}$ is the quotient ratio of Unit~12. We keep
+its definition for arbitrary indices but only the indicated pairs
+occur in this product. Recall that $\mathcal M(c;f)$ means
+$|c(\vartheta)|^2=Cw(\vartheta)^k f(\vartheta)^2$ with fixed real $C$
+and integral $k$, possibly $C=0$.
+
+\subsection{Individual determinants and the chain Gram form}
+\begin{lemma}[Gram determinant identity]\label{res-B3.F23.L63}
+Let $U,V$ be finite-dimensional complex inner product spaces, $u:U\to V$
+linear, $S\in\operatorname{End}_{\mathbb C}(U)$ and $a\in\mathbb C$.
+If $\langle ux,uy\rangle=a\langle x,Sy\rangle$ for every $x,y\in U$, then
+\[
+ \operatorname{vol}(u)^2=a^{\dim U}\det S.
+\]
+\end{lemma}
+\begin{proof}
+For every $y$, the difference $u^*uy-aSy$ pairs to zero against all
+$x$. Test against the difference itself to conclude $u^*u=aS$. In a
+basis of $U$ the determinant is homogeneous of degree $\dim U$ in
+scalar multiplication, by the determinant expansion. This gives the
+identity, with no injectivity or nonzero scalar hypothesis. In dimension
+zero the determinant and the zeroth power are both one.
+\end{proof}
+
+\begin{lemma}[Positive individual volume]\label{res-B3.F23.L78}
+For every tame character $\xi$ and every $1\le j\le m$,
+$\operatorname{vol}(U_j(\xi))^2>0$.
+\end{lemma}
+\begin{proof}
+B2.5.43 (v78, pp.~41--42) is the single-lift injectivity theorem for
+exactly $L_j(\xi)$, with the chosen principal level, fitted real parameter
+and the arbitrary tame character of the descent pair. It applies at
+every indicated index. The restriction of an injective map to a subspace
+is injective. For such a map $u$, $\langle x,u^*ux\rangle=\|ux\|^2>0$
+for every nonzero $x$. A positive-definite Hermitian matrix has positive
+real eigenvalues, so their product is positive. If its dimension is
+zero the product is one. Apply this to $U_j(\xi)$.
+\end{proof}
+
+\begin{lemma}[Lift determinant at a twist power]\label{res-B3.F23.L86}
+For every $m$-fold twist $\vartheta$ and $1\le j\le m$,
+$\lambda_j(\vartheta)>0$ as a real number.
+\end{lemma}
+\begin{proof}
+The tame power $\vartheta^j$ is in the scope of Lemma~\ref{res-B3.F23.L78}.
+The definition of $\lambda_j$ identifies it with that positive squared
+norm determinant; its inclusion in $\mathbb C$ changes neither value
+nor the assertion of positivity.
+\end{proof}
+
+\begin{lemma}[Positive chain determinant]\label{res-B3.F23.L109}
+For every $m$-fold twist, $\Delta(\vartheta)>0$.
+\end{lemma}
+\begin{proof}
+Lemma~\ref{res-B3.F22.L794} proves injectivity of $\iota_\vartheta$ on
+$V$. Composing with the inclusion of $\mathcal T$ proves injectivity
+of $\Theta_\vartheta$. Apply the positive Gram determinant argument of
+Lemma~\ref{res-B3.F23.L78}, including the zero-dimensional case.
+\end{proof}
+
+\begin{lemma}[Determinant of a normalized individual lift]\label{res-B3.F23.L122}
+For every $1\le j\le m$ there is a nonzero $A_j\in\mathbb C$, independent
+of the tame character $\xi$, such that
+\[
+ \operatorname{vol}(U_j(\xi))^2
+   =(A_jc_Q(\xi,j))^d\det R_j(\xi;Y_0).
+\]
+\end{lemma}
+\begin{proof}
+The exact norm operator of B2.5.46 (v78, p.~42) states
+$L_j(\xi)^*L_j(\xi)=A_jc_Q(\xi,j)\widetilde R_j(\xi;W_j)$ on the
+principal space, where $\widetilde R_j$ denotes the unrestricted
+unnormalized series. Its constant is fixed before $\xi$. By B2.9.11--12
+(v78, p.~65) the series preserves good forms and restricts to the
+specified $R_j(\xi;W_j)$. Thus for $x,y\in\mathcal G_j$,
+\begin{align*}
+ \langle U_j(\xi)x,U_j(\xi)y\rangle
+ &=\langle L_j(\xi)x,L_j(\xi)y\rangle\\
+ &=A_jc_Q(\xi,j)\langle x,R_j(\xi;W_j)y\rangle.
+\end{align*}
+The inclusions of good forms are isometries for the inherited pairing.
+Both $W_j$ and $Y_0$ have the same rank, prescribed doubled parameter
+and gap for their respective signs, by B1.6.44, B1.10.20 and the actual
+row-space definitions. They have the same chosen level and projector.
+These are the hypotheses of B2.9.13 (v78, p.~65) and B2.9.17 (p.~66):
+the determinants on their good spaces agree and their dimensions both
+equal $d$. Apply Lemma~\ref{res-B3.F23.L63} and these two equalities.
+This does not identify the vectors on the two spaces or assume equality
+of their operators under an arbitrary identification.
+\end{proof}
+
+\begin{lemma}[Gram form of the weighted chain]\label{res-B3.F23.L158}
+There exists $\kappa$ with $\mathcal M(\kappa;f)$ such that, for every
+$\vartheta$ and $x,y\in\mathcal T$, the first-triangle weighted chain
+$u_\vartheta$ from $(0,0)$ to $(0,m)$ satisfies
+\[
+ \langle u_\vartheta x,u_\vartheta y\rangle
+ =\kappa(\vartheta)\frac{N_0N_1^m}{N_m M_\vartheta^m}
+           \langle x,R(\vartheta)y\rangle.
+\]
+\end{lemma}
+\begin{proof}
+For each $i<m$, Lemma~\ref{res-B3.F21.L497} gives the convergent
+first-lift series at row $i$ with constant $C_i$ chosen before the twist.
+Write $a_i=A_{i,0}J_i$ for that lift read at the base. For the first
+triangle the character on its target of rank $r+t$ is, by
+Lemma~\ref{res-B3.F13.L178},
+\[
+ \mu_{i+1}\vartheta^{i+1}\upsilon_1^{\lfloor(r+t)/2\rfloor}.
+\]
+Here $\mu_{i+1}$ is the untwisted lift character of Unit~13. This is
+exactly the target character of the B2 descent pair at lift index
+$i+1$ and tame power $\vartheta^{i+1}$ (B1.10, the actual descent-pair
+construction). Its allowed level places are $M\cup Q$, since the
+power retains $Q$; Lemma~\ref{res-B3.F13.L97} therefore gives the same
+modulus as that of the first triangle. The coset spaces both use the
+subgroup integral outside $(M\cup Q)\cup\overline{(M\cup Q)}$; in
+Unit~21 the coset representatives and the finite right action have
+been pulled back to the base using the row isometry. The coefficient
+in the two series is consequently the same vacuum coefficient, at
+rank $r+t$ and the identical target character. There is precisely one
+normalizing difference: Unit~21's term is divided by $M_\vartheta$,
+whereas B2.5.36 (v78, p.~39) uses the unnormalized term.
+
+For every $x\in V$ (not just good forms) and $y\in\mathcal T$,
+B2.5.36 and B2.9.12 give the same coset sum as the matrix coefficient
+of the Rallis operator on the principal form space, evaluated at the
+underlying good vector. Uniqueness of the sum over finite subsets,
+after scaling by $C_i/M_\vartheta$, gives the first-lift identity
+\[
+ N_0\langle a_i x,a_i y\rangle
+   =C_i\langle x,M_\vartheta^{-1}R_{i+1}(\vartheta)y\rangle.
+\]
+On the right the good vector is included in $V$. No trace comparison
+or equality only on good test vectors is substituted for this stronger
+first-lift hypothesis.
+
+Apply Lemma~\ref{res-B3.F06.L442} with the actual triangle and square
+moduli of Lemma~\ref{res-B3.F22.L590}, base $V$, good space $\mathcal T$
+and its inclusion, at $(i,n)=(0,m)$. All weights $N_j$ are positive,
+constant families $C_i$ have $\mathcal M(C_i;1)$ by
+Lemma~\ref{res-B3.F12.L159}, and the endomorphisms used there are
+$S_i=M_\vartheta^{-1}R_{i+1}(\vartheta)$ on $\mathcal T$. The first-lift
+identity just proved has exactly the required quantifiers. The modulus
+of the resulting scalar is the product of $\rho_{ij}$ over the stated
+pairs, and the weight factor is $N_0N_1^m/N_m$. Since scalar multiplication
+commutes with composition, the ordered product of the $S_i$ equals
+$M_\vartheta^{-m}R(\vartheta)$. Substitution proves the identity, even
+if the scalar supplied by the abstract theorem is zero.
+\end{proof}
+
+\begin{lemma}[Gram form of the algebraic chain]\label{res-B3.F23.L212}
+There is a family $c$ with $\mathcal M(c;f)$ such that every $m$-fold
+ twist and $x,y\in\mathcal T$ satisfy
+\[
+ \langle\Theta_\vartheta x,\Theta_\vartheta y\rangle
+   =c(\vartheta)c_Q(\vartheta)^m\langle x,R(\vartheta)y\rangle.
+\]
+\end{lemma}
+\begin{proof}
+Use Lemma~\ref{res-B3.F23.L158} with scalar $\kappa$. Put
+$h=\dim U_{\mathrm{columnsY}}$, the fixed final coefficient dimension.
+Lemma~\ref{res-B3.F22.L771} says the algebraic Gram form is $hI_\vartheta$
+times the weighted-chain Gram form. By Lemma~\ref{res-B3.F22.L720}
+there are fixed $\gamma\in\mathbb C$, $k\in\mathbb Z$ with
+\[
+ I_\vartheta=\gamma w(\vartheta)^k g(\vartheta)^m
+                  \frac{N_m}{N_0N_1^m},
+\]
+where $g$ is the first-pair Gram factor at $(r,r+t)$. This uses the
+actual frame stabilizer at chosen places. B2.5.21 and B2.5.29
+(v78, pp.~34 and 37--38) give exactly $g(\vartheta)/M_\vartheta=c_Mc_Q(\vartheta)$,
+with $c_M$ the chosen-place factor of the same first pair at the trivial
+twist; the matrix cardinality is the full residue matrix count at $MQ$.
+All group orders and matrix counts cancelled below are strictly positive.
+The coefficient of $\langle x,R(\vartheta)y\rangle$ becomes
+\begin{align*}
+ hI_\vartheta\kappa(\vartheta)\frac{N_0N_1^m}{N_mM_\vartheta^m}
+ &=h\gamma\kappa(\vartheta)w(\vartheta)^k
+       \left(\frac{g(\vartheta)}{M_\vartheta}\right)^m\\
+ &=\kappa(\vartheta)h\gamma c_M^m w(\vartheta)^k c_Q(\vartheta)^m.
+\end{align*}
+Set $c(\vartheta)=\kappa(\vartheta)h\gamma c_M^m w(\vartheta)^k$.
+The second factor in this product has squared modulus
+$|h\gamma c_M^m|^2 w(\vartheta)^{2k}$, hence modulus
+$\mathcal M(\cdot;1)$. Multiplicativity
+(Lemma~\ref{res-B3.F12.L139}) yields $\mathcal M(c;f)$. This proves the
+Gram form with no additional matrix-count or level-index factor.
+\end{proof}
+
+\subsection{Normalization of the comparison factor}
+\begin{lemma}[Ramification of the individual factors]\label{res-B3.F23.L253}
+For every $(i,j)$ with $1\le i<j\le m$, $\rho_{ij}$ is a ramified ratio.
+\end{lemma}
+\begin{proof}
+Lemma~\ref{res-B3.F12.L313} applies since $i<j\le m$. Its witnesses are
+$n=j-i\in[1,m]$ and the fixed quotient critical pair $p(n)$, ramified
+by Lemma~\ref{res-B3.F12.L292}. Their ratio at $\vartheta^n$ is
+$\rho_{ij}(\vartheta)$ for every twist by Lemma~\ref{res-B3.F12.L304}.
+\end{proof}
+
+\begin{lemma}[Count of ordered pairs]\label{res-B3.F23.L260}
+For every natural number $m$, the set $\mathcal I_m$ of pairs
+$(i,j)$ with $1\le i<j\le m$ has cardinality at most $m^2$.
+\end{lemma}
+\begin{proof}
+The inclusion into $\{1,\ldots,m\}^2$ is injective, and the Cartesian
+square has $m^2$ elements. This also proves the assertion when $m=0$.
+\end{proof}
+
+\begin{lemma}[Normalization at the trivial twist]\label{res-B3.F23.L265}
+$f(1)=1$.
+\end{lemma}
+\begin{proof}
+By Lemma~\ref{res-B3.F23.L253} every factor is ramified, so
+Lemma~\ref{res-B3.F12.L261} gives its value one at the trivial twist.
+The finite product of these values is one, including the empty product.
+\end{proof}
+
+\begin{lemma}[Nonnegative quotient product]\label{res-B3.F23.L272}
+For every $m$-fold twist, $f(\vartheta)\ge0$.
+\end{lemma}
+\begin{proof}
+Each factor is a ramified ratio by Lemma~\ref{res-B3.F23.L253} and is
+nonnegative by Lemma~\ref{res-B3.F12.L256}. A finite product of
+nonnegative real numbers is nonnegative.
+\end{proof}
+
+\begin{lemma}[Normalized modulus of a comparison scalar]\label{res-B3.F23.L281}
+If $\mathcal M(c;f)$ and $c(1)\ne0$, then there is one $e\in\mathbb Z$
+for which
+\[
+ |c(\vartheta)/c(1)|=w(\vartheta)^{e/2} f(\vartheta)
+\]
+for every $m$-fold twist. The exponent is real, not integer division.
+\end{lemma}
+\begin{proof}
+Lemmas~\ref{res-B3.F23.L265} and \ref{res-B3.F23.L272} give exactly the
+normalization and sign hypotheses of Lemma~\ref{res-B3.F12.L182}.
+The conductor norm $w(1)=1$ and $w(\vartheta)>0$ by definition.
+Apply that lemma: the squared-modulus constant equals $|c(1)|^2>0$,
+so division by it and the nonnegative square root are legitimate.
+\end{proof}
+
+\begin{lemma}[Chain adjoint and product of Rallis operators]\label{res-B3.F23.L303}
+There exist $C>0$, an integer $e$ and a family $c(\vartheta)\in\mathbb C$
+such that, for every $m$-fold twist,
+\begin{align*}
+ |c(\vartheta)|&=C w(\vartheta)^{e/2} f(\vartheta),\\
+ \Theta_\vartheta^*\Theta_\vartheta
+   &=c(\vartheta)c_Q(\vartheta)^m R(\vartheta).
+\end{align*}
+\end{lemma}
+\begin{proof}
+Use the family $a$ furnished by Lemma~\ref{res-B3.F23.L212}. Its Gram
+identity gives the operator identity with $a$ in place of $c$ by
+nondegeneracy, as in Lemma~\ref{res-B3.F23.L63}.
+If $a(1)\ne0$, choose $C=|a(1)|>0$, $c=a$ and the integer of
+Lemma~\ref{res-B3.F23.L281}. Multiplying the normalized modulus by
+$|a(1)|$ gives the first assertion.
+
+If $a(1)=0$, its Gram identity at the trivial twist gives
+$\|\Theta_1 y\|^2=0$ for every $y\in\mathcal T$. Since $\Theta_1$ is
+injective by Lemma~\ref{res-B3.F22.L794} restricted to $\mathcal T$,
+this means $\mathcal T=0$. All its endomorphisms are the zero map,
+including its identity. Set $C=1$, $e=0$, $c(\vartheta)=f(\vartheta)$
+with the real number viewed in $\mathbb C$. Its modulus is exactly
+$f(\vartheta)$ by Lemma~\ref{res-B3.F23.L272}, and the operator identity
+is equality of zero maps. This separate case is needed to get a
+strictly positive uniform constant without assuming nonzero target
+dimension.
+\end{proof}
+
+\subsection{Absolute and relative determinant identities}
+\begin{lemma}[Absolute factorization]\label{res-B3.F23.L352}
+There exist $C_1>0$ and $e\in\mathbb Z$ such that for every $m$-fold
+ twist,
+\[
+ \Delta(\vartheta)=\bigl(C_1w(\vartheta)^{e/2}f(\vartheta)\bigr)^d
+                     \prod_{j=1}^m\lambda_j(\vartheta).
+\]
+\end{lemma}
+\begin{proof}
+Choose $C,e,c$ by Lemma~\ref{res-B3.F23.L303}; choose $A_j\ne0$
+by Lemma~\ref{res-B3.F23.L122} for each of the finitely many lift indices,
+before the twist. Put $A=\prod_{j=1}^m A_j\ne0$.
+For each $j$ the single-lift identity applied to $\xi=\vartheta^j$
+has twist factor $c_Q(\vartheta)$, as verified at the start of the
+unit. Thus
+\begin{align*}
+ \lambda_j(\vartheta)&=(A_jc_Q(\vartheta))^d\det R_j(\vartheta),\\
+ \Delta(\vartheta)&=(c(\vartheta)c_Q(\vartheta)^m)^d
+                       \prod_{j=1}^m\det R_j(\vartheta).
+\end{align*}
+The second line follows by taking determinants of the adjoint identity,
+using scalar homogeneity and multiplicativity in the prescribed order.
+Multiplying the first lines and multiplying by $(c(\vartheta)/A)^d$
+gives exactly the second line. In particular,
+\[
+ \Delta(\vartheta)=(c(\vartheta)/A)^d\prod_{j=1}^m\lambda_j(\vartheta).
+\]
+Only the constant $A$ has been inverted; no possibly vanishing Rallis
+determinant or comparison scalar has been divided out. Each Gram
+determinant is a nonnegative real number by definition (in fact positive
+by the earlier lemmas). Take the complex absolute value of the equality,
+which preserves those numbers and replaces the scalar by its modulus.
+Then $|c(\vartheta)/A|=(C/|A|)w(\vartheta)^{e/2}f(\vartheta)$.
+Choose $C_1=C/|A|>0$. The argument uses the empty determinant convention
+and remains valid when $d=0$, even if $c(\vartheta)=0$.
+\end{proof}
+
+\begin{lemma}[Relative factorization]\label{res-B3.F23.L396}
+There exists $e\in\mathbb Z$ such that for all $m$-fold twists,
+\begin{equation}\label{b3-final-factorization}
+ \boxed{\displaystyle
+ \frac{\Delta(\vartheta)}{\Delta(1)}
+ =\bigl(w(\vartheta)^{e/2} f(\vartheta)\bigr)^d
+       \prod_{j=1}^m\frac{\lambda_j(\vartheta)}{\lambda_j(1)}.}
+\end{equation}
+\end{lemma}
+\begin{proof}
+Use Lemma~\ref{res-B3.F23.L352} both at $\vartheta$ and at the trivial
+ twist. By Lemma~\ref{res-B3.F23.L265} and the trivial modulus,
+$f(1)=w(1)=1$, hence
+$\Delta(1)=C_1^d\prod_{j=1}^m\lambda_j(1)$.
+By Lemmas~\ref{res-B3.F23.L86} and \ref{res-B3.F23.L109}, all these
+Gram determinant denominators are positive; $C_1>0$ as well. Divide the
+two expressions and cancel $C_1^d$. This yields the displayed formula
+with the same integer $e$ for every twist.
+\end{proof}
+
+\begin{lemma}[Factorization with positivity]\label{res-B3.F23.L419}
+There is one integer $e$ such that every $m$-fold twist simultaneously
+satisfies $\Delta(\vartheta)>0$, $\lambda_j(\vartheta)>0$ for all
+$1\le j\le m$, and the identity \eqref{b3-final-factorization}.
+\end{lemma}
+\begin{proof}
+Take the integer furnished by Lemma~\ref{res-B3.F23.L396}.
+The independent positivity statements of Lemmas~\ref{res-B3.F23.L109}
+and \ref{res-B3.F23.L86} hold at every twist, so all three assertions
+hold jointly. In particular the quotient is a quotient of the actual
+positive Gram determinants, not just of auxiliary scalar expressions.
+\end{proof}
+
+\begin{lemma}[Height of the inverse comparison factor]\label{res-B3.F23.L436}
+Let $\theta=(\theta_\iota)_\iota$ be a family of $m$-fold twists satisfying
+the small-ratio condition of Unit~12. For every $e\in\mathbb Z$ the family
+\[
+ \left(\left[w(\theta_\iota)^{e/2}f(\theta_\iota)\right]^{-1}\right)_\iota
+\]
+has height at most $m^2t x_1$, in the family-height convention of A6.
+\end{lemma}
+\begin{proof}
+Use the finite index set $\mathcal I_m$ of
+Lemma~\ref{res-B3.F23.L260}. Each of its ratio functions is ramified by
+Lemma~\ref{res-B3.F23.L253}. The hypothesis on $\theta$ is exactly that
+of Lemma~\ref{res-B3.F12.L227}: the twist modulus is prime to the prime
+of $\iota$, and the inverse signed ratios at each allowed power and
+ramified critical pair satisfy the height bound $x_1$. Apply that
+lemma to $\mathcal I_m$ and the displayed exponent $e$, with the norm
+$N(\theta_\iota)=w(\theta_\iota)$. It gives the exact inverse family
+in the statement a bound $|\mathcal I_m|t x_1$ (the norm power has zero
+additional contribution at these primes). By
+Lemma~\ref{res-B3.F23.L260}, $|\mathcal I_m|\le m^2$, and $t x_1\ge0$.
+Monotonicity of A6.6.2 gives the asserted bound. The common multiplier
+in the family-height convention is preserved in this application.
+No construction of a small-ratio family is asserted by this lemma.
+\end{proof}
+
+\subsection{Spanning the good-lift range}
+Write $\mathcal G_M$ for the finite product of the chosen general
+linear groups. For a good tuple family $c$, let $p_c$ be its label
+idempotent in $\mathbb C[\mathcal G_M]$. By B1.3.15 (v78, pp.~10--11),
+$e_0=\sum_{c\,\text{good}}p_c$ is the prescribed good-family central
+projection, with $p_c^2=p_c$ and $p_{c'}p_c=0$ for distinct good tuples.
+On principal forms $\rho_M$ is the chosen group action extended to
+the group algebra. On the algebraic target of a single lift use
+$\rho_{j,\xi}$, the target action of the actual descent pair, including
+its prescribed tame factor. For a system $p$ of Hecke eigenvalues
+indexed by the pairs of finite places and natural degrees, denote
+the simultaneous eigenspace of principal forms on $W$ by $E_W(p)$.
+
+\begin{lemma}[Range of a tuple idempotent]\label{res-B3.F23.L454}
+Let $U$ be a complex inner product space and
+$F:\mathbb C[\mathcal G_M]\to\operatorname{End}_{\mathbb C}(U)$ a
+complex algebra homomorphism. For every good tuple $c$,
+$\operatorname{im}F(p_c)\subseteq\operatorname{im}F(e_0)$.
+\end{lemma}
+\begin{proof}
+B1.3.15 gives the indicated orthogonality and sum. In particular
+$e_0p_c=\sum_{c'}p_{c'}p_c=p_c^2=p_c$.
+Apply multiplicativity of $F$ to get $F(e_0)F(p_c)=F(p_c)$. Each vector
+in the latter's range is therefore in the range of $F(e_0)$. This
+argument applies to any such representation and requires no
+finite-dimensionality of $U$ or self-adjointness of $F(p_c)$.
+\end{proof}
+
+\begin{lemma}[Equivariance for the group algebra]\label{res-B3.F23.L472}
+For each tame $\xi$, $1\le j\le m$, $a\in\mathbb C[\mathcal G_M]$
+and principal form $y$ on $W_j$,
+\[
+ L_j(\xi)\rho_M(a)y=\rho_{j,\xi}(a)L_j(\xi)y.
+\]
+\end{lemma}
+\begin{proof}
+Expand $a=\sum_{g\in\mathcal G_M}a_g[g]$. By B2.5.49 (v78, p.~43),
+for each $g$ the single lift intertwines the chosen group action on
+principal forms and the normalized target group action of the descent
+pair. The fixed integral representative and the target tame factor
+are those in this definition of $\rho_{j,\xi}$; the theorem applies
+at the given lift index to every principal form. Both algebra actions
+are the linear extensions of these group actions, so
+\begin{align*}
+ L_j(\xi)\rho_M(a)y
+ &=\sum_g a_g L_j(\xi)\rho_M(g)y\\
+ &=\sum_g a_g \rho_{j,\xi}(g)L_j(\xi)y
+ =\rho_{j,\xi}(a)L_j(\xi)y.
+\end{align*}
+This proves the equality for an arbitrary group-algebra element.
+\end{proof}
+
+\begin{lemma}[Spanning criterion for the good-lift image]\label{res-B3.F23.L499}
+Let $\xi$ be tame, $1\le j\le m$, and $N$ a complex-linear subspace
+of the algebraic form target of $L_j(\xi)$. Suppose for every
+Hecke eigensystem $p$, every $y\in\mathcal G_j\cap E_{W_j}(p)$ and every
+good tuple $c$ that
+\[
+ L_j(\xi)y\in\operatorname{im}\rho_{j,\xi}(p_c)
+ \quad\Longrightarrow\quad L_j(\xi)y\in N.
+\]
+Then $\operatorname{im}U_j(\xi)\subseteq N$.
+\end{lemma}
+\begin{proof}
+The principal form space on $W_j$ is finite-dimensional by its fixed
+level and the prescribed parameter gap. B2.4.36 (v78, p.~27)
+expresses every principal form as a finite sum of its joint eigenparts.
+Given a good vector $v$, choose $y$ in the principal space with
+$v=\rho_M(e_0)y$, by definition of the good subspace. Write
+$y=\sum_p y_p$, $y_p\in E_{W_j}(p)$, with finitely many nonzero terms.
+Use the finite sum defining $e_0$ to get
+\[
+ v=\sum_p\sum_{c\,\text{good}} v_{p,c},\qquad
+ v_{p,c}=\rho_M(p_c)y_p.
+\]
+Each $v_{p,c}$ is good by Lemma~\ref{res-B3.F23.L454} with $F=\rho_M$.
+By B2.4.32 (v78, p.~26) the group algebra of the chosen places preserves
+every simultaneous eigenspace: its action commutes with the actual
+admitted Hecke operators. Hence $v_{p,c}\in\mathcal G_j\cap E_{W_j}(p)$.
+Lemma~\ref{res-B3.F23.L472} gives
+$L_j(\xi)v_{p,c}=\rho_{j,\xi}(p_c)L_j(\xi)y_p$ in the specified target
+range, including when the vector is zero. The hypothesis on $N$ therefore
+puts every such image in $N$. By linearity their sum $L_j(\xi)v$ lies
+in $N$. This is the value of the restricted lift at $v$, proving the
+range inclusion, also when there are no good tuples.
+\end{proof}
+
+\subsection*{Scope of the completed factorization}
+The positive Gram determinants and the exact relative identity
+\eqref{b3-final-factorization} are established with an integer exponent
+independent of the twist. The height statement is a consequence at
+its stated small-ratio-family hypothesis. Existence of that family,
+and the subsequent application to the height of a basis or lattice,
+are not asserted here. The result is a determinant factorization at
+the stated hypotheses, not a deduction of GRH by itself.

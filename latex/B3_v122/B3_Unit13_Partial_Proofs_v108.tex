@@ -1,0 +1,203 @@
+\clearpage
+\section{Path data: grid moduli and edge characters}\label{unit-13}
+
+The two grids carry a common coefficient ring, with smaller rings on their boundary triangles. We establish the modulus reductions and character conventions first. The real-kernel and period assertions require separate proofs.
+
+Fix the admissible datum $D$ of A4, with $m$ lifts, base rank $r$, $t=5r$ (odd), and $n_m=D.n(m)$. Write $U_z(a,b)$ for the grid index set of B1, where $z=0$ denotes $Y^a_b$ and $z=1$ denotes $\widetilde Y^b_a$. Denote its rank by $N_z(a,b)$, signs at offset $o$ by $s_{z,o,a,b}$ and doubled Harish--Chandra parameter by $L_{z,o,a,b}$. Use offset zero unless specified otherwise. Let $M=(\varpi)$ be the product of the chosen prime ideals, with $\varpi$ the prescribed integral generator (A4 and Unit~5). Let $Q$ be the product of the allowed prime ideals of an $m$-fold twist $\vartheta$; the empty product is the unit ideal. Write $B$ for the prescribed natural-number weight scale (the integer denoted by $b$ in A4), and put
+\[
+ b_*=\varpi^B,\qquad \mathfrak b=(b_*),\qquad
+ \mathfrak m(\vartheta)=M^B Q,\qquad R=\mathcal O_E/\mathfrak m(\vartheta).
+\]
+Moduli are understood with the admissibility properties established in Unit~5, rather than merely their norms.
+
+\begin{lemma}[Positivity of the level exponent]\label{res-B3.F13.L59}
+The prescribed natural-number scale $B$ is nonzero, hence $B\geq1$.
+\end{lemma}
+\begin{proof}
+The admissible datum of A4 identifies the real value of the same integer $B$ with $\exp L$, where $L$ is the prescribed real weight-scale logarithm. The identity in A4.7.6 implies $B>0$, since the real exponential is strictly positive. Thus $B\neq0$ and integrality gives $B\geq1$. No comparison with a second asymptotic scale is necessary.
+\end{proof}
+
+\begin{lemma}[Untwisted grid ideal]\label{res-B3.F13.L69}
+The ideal of the grid modulus at the trivial twist is $(b_*)$.
+\end{lemma}
+\begin{proof}
+The trivial twist has no twist primes, so its associated ideal is $\mathcal O_E$. By the definition of the modulus and the untwisted modulus identity of Unit~5,
+\[
+ \mathfrak m(1)=M^B\mathcal O_E=(\varpi)^B=(\varpi^B)=(b_*).
+\]
+The multiplication law for principal ideals proves equality of ideals, not only equality of absolute norms.
+\end{proof}
+
+For a triangle, the prescribed twist is $\vartheta$ for $z=0$, and the trivial twist for $z=1$. The exponent of the chosen primes is respectively $1$ and $B$; both are positive by Lemma~\ref{res-B3.F13.L59}. Its modulus is the twist modulus of Unit~5 for these two inputs. Write it as $\mathfrak m_z^\triangle(\vartheta)$.
+
+\begin{lemma}[First-grid triangle modulus]\label{res-B3.F13.L97}
+The first-grid triangle modulus is the twist modulus at exponent $1$ and twist $\vartheta$.
+\end{lemma}
+\begin{proof}
+Substituting $z=0$ into the two defining inputs gives exactly $(\vartheta,1)$. The modulus construction is the same one in each expression. In particular its ideal is $MQ$.
+\end{proof}
+
+\begin{lemma}[Second-grid triangle modulus]\label{res-B3.F13.L99}
+The second-grid triangle modulus equals the grid modulus at the trivial twist.
+\end{lemma}
+\begin{proof}
+For $z=1$ the two defining inputs are $(1,B)$, exactly those defining $\mathfrak m(1)$. Thus equality holds as moduli; their common ideal is $\mathfrak b$ by Lemma~\ref{res-B3.F13.L69}.
+\end{proof}
+
+\begin{lemma}[Reduction to the triangle]\label{res-B3.F13.L105}
+For either grid, the grid ideal is contained in the triangle ideal:
+\[
+ \mathfrak m(\vartheta)\subseteq\mathfrak m_z^\triangle(\vartheta).
+\]
+\end{lemma}
+\begin{proof}
+For $z=0$, since $B\geq1$, the ideal $M^{B-1}$ is contained in $\mathcal O_E$. Multiplication by $MQ$ preserves ideal inclusion, giving $M^BQ\subseteq MQ$. For $z=1$, multiply $Q\subseteq\mathcal O_E$ by $M^B$ to obtain $M^BQ\subseteq M^B$. Lemmas~\ref{res-B3.F13.L97} and~\ref{res-B3.F13.L99} identify the respective right-hand ideals. The containment induces a unital quotient homomorphism
+\[
+ R\longrightarrow\mathcal O_E/\mathfrak m_z^\triangle(\vartheta),\qquad
+ x+\mathfrak m(\vartheta)\longmapsto x+\mathfrak m_z^\triangle(\vartheta).
+\]
+The inverse of an invertible matrix maps to an inverse, so this gives the indicated reduction on general linear groups. Neither the inclusion nor this conclusion requires the grid modulus to be squarefree.
+\end{proof}
+
+\begin{lemma}[Divisibility of the level generator]\label{res-B3.F13.L127}
+In $\mathcal O_E$, $\varpi\mid b_*$.
+\end{lemma}
+\begin{proof}
+By Lemma~\ref{res-B3.F13.L59}, $B-1$ is a nonnegative integer. Thus $b_* = \varpi\,\varpi^{B-1}$, with $\varpi^{B-1}\in\mathcal O_E$; this includes $B=1$.
+\end{proof}
+
+For the edge-character construction, let $\mu_j$ be the untwisted lift character at index $j$. The corresponding lift character with tame character $\xi$ is $\mu_j\xi$. Write $\upsilon_1$ for the norm-one restriction of the splitting character. For $l\geq0$, a finite endpoint index set $A$, and $c\in\{0,1\}$, the prescribed edge character is
+\[
+ \gamma_{c,l,A}(\vartheta)=\mu_{l+1}\xi_c\,
+ \upsilon_1^{\lfloor(|A|+1-c)/2\rfloor},\qquad
+ \xi_1=\vartheta^{l+1},\quad\xi_0=1.
+\]
+The power is taken in the tame-character construction with its prescribed allowed places. It is defined for arbitrary nonnegative exponents, even when the powered local character becomes trivial at an allowed place. The restriction $l+1\leq m$ is not needed for the character identities below.
+
+\begin{lemma}[Twisted edge character]\label{res-B3.F13.L178}
+For every $l\geq0$ and finite $A$,
+\[
+ \gamma_{1,l,A}(\vartheta)=\mu_{l+1}\vartheta^{l+1}
+ \upsilon_1^{\lfloor |A|/2\rfloor}.
+\]
+\end{lemma}
+\begin{proof}
+At $c=1$ the twist input is the tame power $\vartheta^{l+1}$, and $|A|+1-c=|A|$. Substituting both into the fixed character definition proves equality as characters on the norm-one ideles. It also holds if $A$ is empty, when the exponent of $\upsilon_1$ is zero.
+\end{proof}
+
+\begin{lemma}[Untwisted edge character]\label{res-B3.F13.L183}
+For every $l\geq0$ and finite $A$,
+\[
+ \gamma_{0,l,A}(\vartheta)=\mu_{l+1}
+ \upsilon_1^{\lfloor(|A|+1)/2\rfloor}.
+\]
+\end{lemma}
+\begin{proof}
+At $c=0$ the twist input is the trivial character, and the integer exponent is $\lfloor(|A|+1)/2\rfloor=\lceil|A|/2\rceil$. Multiplying the fixed lift character by the trivial twist leaves it unchanged. The equality does not remove the tame part of $\mu_{l+1}$ and remains valid for empty $A$.
+\end{proof}
+
+\subsection*{The real kernels: normalization and convergence}
+We next establish the analytic input for the two kernels attached to a grid node. The proof uses a published coefficient formula, with its normalization checked explicitly, rather than assuming that the defining integral is already a matrix coefficient.
+
+\begin{auxlemma}[Conjugate cuspidal kernels]
+Let $J=\operatorname{diag}(\epsilon_i)$, $G=U(J)$, $K=G\cap U(N)$, with $N\ge1$, and let $l=2\lambda$ be a doubled parameter: the $\lambda_i$ are distinct, lie in $(N-1)/2+\mathbb Z$, and $|\lambda_i-\lambda_j|\ge h$ when $\epsilon_i\ne\epsilon_j$. For an integer $A\ge0$ suppose $h\ge500N^3+A$. Order the indices by decreasing $\lambda_i$. Let $\rho$ and $\rho_c$ be the half sums of positive roots and of compact positive roots for this order. Put $\mu=\lambda+\rho$ and $\Lambda=\mu-2\rho_c$.
+
+For an integral weight $w$ and a matrix $X$ for which the required minors are nonzero in the denominator, put
+\[
+ m_w(X)=(\det X)^a\prod_{a<t\le b}\det X_{\{i:w_i\ge t\}},
+ \qquad a\le\min_i w_i,\quad b\ge\max_i w_i,
+\]
+where principal submatrices are intended and the empty determinant is $1$. This expression is independent of the bounds. Define $b_g$ to be the sign-block-diagonal part of $g\in G$. With probability Haar measure on $K$, set
+\begin{align*}
+ C_\Lambda&=\int_K |m_\Lambda(u)|^2\,du,\\
+ \Xi(P,Z)&=\frac1{C_\Lambda}\int_K
+ \frac{m_\Lambda(Pu)\overline{m_\Lambda(u)}}{m_{-\mu}(u^*Zu)}\,du,
+ \qquad c_l(g)=\Xi(b_g,b_g^{-1}g),\\
+ d_l&=\left(\int_G|c_l(g)|^2\,dg\right)^{-1},
+ \qquad e_l(g)=d_l\overline{c_l(g)}.
+\end{align*}
+Here $dg$ is the fixed Haar measure of the real unitary group; no rescaling of it is assumed. Then $e_l$ is a cuspidal kernel of order $A$: it is a continuous integrable minimal convolution idempotent, satisfies the inverse-conjugation law, has $e_l(1)\ne0$, has integrable moment $|e_l(g)|\|g\|^{A+1}$, is reproduced by left convolution with a continuous compactly supported function, and $|e_l(g)|\|g\|^A$ is bounded. Moreover $e_{-l}=\overline{e_l}$. The norm here is the Euclidean operator norm.
+\end{auxlemma}
+\begin{proof}
+\textit{Identification on the polar decomposition.}
+Use Vogan's good-range induction theorem (D. A. Vogan, Jr., \emph{Unitarizability of certain series of representations}, Ann. of Math. 120 (1984), 141--187, Theorems 1.2 and 1.3(a), p.~142) and Sun's matrix-coefficient formula (B. Sun, \emph{Matrix coefficients of cohomologically induced representations}, Compos. Math. 143 (2007), 201--221, \href{https://doi.org/10.1112/S0010437X06002508}{DOI}, Theorem 6.3, p.~219, and (25)--(26), p.~220). The following specialization checks the inputs and the scalar in those results.
+
+The diagonal torus $T\subset K$ is the real Levi of the $\theta$-stable upper triangular Borel of $\mathrm{GL}_N(\mathbb C)$ in the chosen order. Its positive roots are $e_i-e_j$ for $i<j$. The integral weight $\nu=\lambda-\rho$ defines a unitary character of $T$. The normalized induction has infinitesimal character $\nu+\rho=\lambda$, which pairs strictly positively with each root of the nilradical. Thus Vogan's irreducibility, nonvanishing and unitarizability assertions apply. Write $\pi$ for the resulting irreducible unitary representation. In the bottom-layer formula of Sun, the weight is $\nu+2(\rho-\rho_c)=\Lambda$. It is compact dominant: for two indices of the same sign in decreasing order, both the difference of the $\lambda$ coordinates and the difference of the $\rho$ coordinates are at least the corresponding difference of the $\rho_c$ coordinates. Integrality follows from the parity condition. Consequently Sun's bottom $K$-type $W$ of weight $\Lambda$ occurs once. Its unit highest vector $v$ has compact coefficient $\langle v,\pi(u)v\rangle=m_\Lambda(u)$ (inner products are linear in the second variable). Indeed the coefficient of a highest exterior-power vector is the corresponding leading principal minor in each sign block; tensoring these exterior powers and a determinant character realizes the highest weight. Compact Schur orthogonality gives $C_\Lambda=1/\dim W$.
+
+Write $g=kz$ in polar form, with $k\in K$, $z=z^*>0$ in $G$. In Sun's (26) use $x=z^{1/2}$, which lies in $\exp(\mathfrak p)$ because $JzJ=z^{-1}$. The complexification is $\mathrm{GL}_N(\mathbb C)$ with compact form $U(N)$. For $u\in K$, reverse triangular factorization of $u x$ gives $u x=n y k_1$ with $n$ upper unitriangular, $y$ diagonal and $k_1$ unitary. Thus $u z u^*=n\operatorname{diag}(d_i)n^*$ with $d_i=|y_i|^2>0$. In (25) the torus argument is precisely $\operatorname{diag}(d_i)$, since compact conjugation is $y\mapsto(y^*)^{-1}$. The product of the nilradical determinant character with the inducing character has weight $2\rho+\nu=\mu$. Trailing principal determinants of $u z u^*$ equal the products of the trailing $d_i$; since $-\mu$ is increasing, the weight-minor formula gives
+\[
+ (\delta_{\mathfrak n}\nu)(\operatorname{diag}(d_i))
+   =\prod_i d_i^{\mu_i}=m_{-\mu}(u z u^*)^{-1}.
+\]
+Taking the matrix entry of (26) at $v$ replaces the two compact operators and the intervening rank-one projection by $m_\Lambda(k u^{-1})m_\Lambda(u)$. Substituting $u^{-1}$ for $u$ in probability Haar measure, and using $\dim W=C_\Lambda^{-1}$, gives exactly $\Xi(k,z)=\langle v,\pi(g)v\rangle$. This checks the normalization of the defining integral without selecting a new Haar normalization on $G$.
+
+\textit{Independence of the accretive splitting.}
+For fixed $g\in G$, let $\mathcal A_g$ consist of block-diagonal complex matrices $P$ with $g^{-1}P+(g^{-1}P)^*>0$. This is convex and open; its matrices are invertible, and $P^{-1}g$ has positive Hermitian part as well. The complementary-minor identity gives $m_{-w}(X)=m_w(X^{-1})$ on the common domain. The integrand of $\Xi(P,P^{-1}g)$ is therefore
+\[
+ F_P(u)=\frac{m_\Lambda(Pu)m_\Lambda(u^{-1})}{m_\mu(u^{-1}g^{-1}Pu)}.
+\]
+All principal compressions of an accretive matrix are accretive, so its required determinants are nonzero. The integrand and its derivatives extend holomorphically near $K$ in the complex block-diagonal group, locally uniformly in $P$. Differentiation under the compact integral is legitimate.
+
+For a block-diagonal direction $X$, put $Y=u^{-1}P^{-1}Xu$. Expand $X$ in the directions $Pu E_{ij}u^{-1}$, with coefficients $Y_{ij}$ and only pairs with $\epsilon_i=\epsilon_j$. Write $D_{ij}$ for the complexified right derivative on the group in the direction $E_{ij}$. For $i<j$ in the same sign block, right multiplication by $I+tE_{ij}$ preserves the selected principal determinants defining the two weight-minor factors involving $P$. This is because their column sets are prefixes within each block. For $i=j$ the derivative of the quotient is $(\Lambda_i-\mu_i)F_P$. For $i>j$ in the same block the $P$ derivative is $D_{ij}F_P$: the extra left multiplication by $I-tE_{ij}$ in the two factors involving $u^{-1}$ preserves the selected row prefixes. These statements also apply to negative weights by the determinant factor in $m_w$. Since $D_{ij}Y=[Y,E_{ij}]$, one has $(D_{ij}Y)_{ij}=Y_{ii}-Y_{jj}$. The diagonal contribution is $-2\rho_c\cdot Y_{\rm diag}$, which is the sum of $Y_{ii}-Y_{jj}$ over the lower compact pairs. Hence
+\[
+ \partial_X F_P(u)=\sum_{\substack{i>j\\\epsilon_i=\epsilon_j}}
+ D_{ij}\bigl(Y_{ij}F_P(u)\bigr).
+\]
+Each derivative integrates to zero, by right invariance of Haar measure for the real Lie algebra of $K$ and complex linear extension to its complexification. The integral is thus constant on $\mathcal A_g$. In polar form, both $P=k$ and $P=b_g=k(z+z^{-1})/2$ are in this domain: their products with $g^{-1}$ on the left are positive definite. The latter equality uses $JzJ=z^{-1}$ and the fact that $k$ is block diagonal. It follows that the prescribed $c_l(g)$ equals the normalized matrix coefficient just proved. In particular it is continuous, $c_l(1)=1$, $|c_l(g)|\le1$, and $c_l(g^{-1})=\overline{c_l(g)}$.
+
+\textit{The weighted integrability.}
+For $z>0$ as above put $b=(z+z^{-1})/2$. Fix an integer $0\le j\le h$. For each integral threshold $t$, let $S=\{i:\mu_i\ge t\}$, $T=\{i:\mu_i+j\ge t\}$, $C=T\setminus S$. All indices of $C$ have one sign: their $\mu$ coordinates differ by less than $j$, whereas opposite-sign differences are at least $h$. For $j=0$ take $C$ empty. Fischer's determinant inequality for positive definite matrices (obtained by taking the Schur complement) and the complementary-minor identity give
+\begin{align*}
+ \det b_T&\le\det b_S\det b_C
+ =\det b_S\det z_C=\det b_S\det z_{C^c}\\
+ &\le\det b_S\det z_S\det z_{T^c}.
+\end{align*}
+Indeed $b_C=z_C$, $\det z=1$, and $z^{-1}=JzJ$. Multiply over a finite threshold interval containing all weights $\mu_i,\mu_i+j$ and $0$. Using the weight-minor definition, $\det z=1$ and Jacobi's identity once more gives
+\[
+ (\det b)^j\le m_\mu(z)m_{\mu+j}(z)=m_{-\mu}(z)^2.
+\]
+This bound is unchanged on conjugating $z$ by $K$. Apply it to the denominator of the polar integral; Cauchy--Schwarz and Haar invariance bound the numerator integral in absolute value by $C_\Lambda$. Thus $|c_l(g)|\le (\det b)^{-j/2}$. The positive eigenvalues of $z$ occur in reciprocal pairs. If $\|z\|>1$, the pair containing its largest eigenvalue contributes at least $(\|z\|/2)^2$ to $\det b$, and all other factors are at least $1$. For $\|z\|=1$ the same inequality holds. Consequently
+\[
+ |c_l(g)|\le (2/\|g\|)^j.
+\]
+For completeness, Haar volume of $\{g:\|g\|\le R\}$, $R\ge1$, is $O(R^{4N^2})$. Fix a compact identity neighborhood containing the closed group ball $\|g-I\|\le\delta$ for some $\delta>0$. In the matrix ball of radius $R$, a maximal $\delta/R$-separated subset of the group has size at most $(1+2R^2/\delta)^{2N^2}$ by disjoint-ball packing in the real space of dimension $2N^2$. Every group element in the ball lies in a left translate of the fixed neighborhood centered at one of these points, since $\|g^{-1}\|=\|g\|$. The volume bound follows by left invariance. With $j=500N^3+A\le h$, dyadic shells now give integrability of $|c_l(g)|\|g\|^{A+1}$: the exponent $4N^2+A+1-j$ is strictly negative for every $N\ge1$. The same estimate gives boundedness of $|c_l(g)|\|g\|^A$. The square integral defining $d_l$ is finite and strictly positive, by $|c_l|\le1$ and continuity at the identity.
+
+\textit{Convolution and compact reproduction.}
+Here is the rank-one orthogonality argument for the chosen Haar measure. The group $G$ is unimodular (its connected reductive Lie group has trivial modular character). For the unit vector $v$, the operator $w\mapsto W_v w$, where $W_v w(g)=\langle v,\pi(g)w\rangle$, is defined on the vectors for which this coefficient is in $L^2(G)$. Its domain contains the orbit span of $v$, dense by irreducibility; its graph is closed, since convergence of vectors implies pointwise convergence of coefficients and $L^2$ convergence admits a pointwise almost-everywhere subsequence. Right translation intertwines $W_v$ and $\pi$. Thus the positive self-adjoint operator $W_v^*W_v$ commutes with $\pi$, so its spectral projections are scalar by irreducibility. It is a scalar operator, with value $d_l^{-1}$ by evaluation at $v$. In particular $W_v$ is bounded on the whole Hilbert space. For $u$ in the orbit span of $v$, $W_u$ is a finite combination of left translates of $W_v$, hence also bounded and intertwining. By Schur's lemma $W_v^*W_u$ is scalar, and evaluation at $v$, changing $g$ to $g^{-1}$, gives
+\[
+ \langle W_v v,W_u v\rangle
+ =\langle W_v u,W_v v\rangle=d_l^{-1}\langle u,v\rangle.
+\]
+It follows, using the integrability of $c_l$ and density of the orbit span, that
+\[
+ \int_G e_l(g)\pi(g)\,dg=P_v,
+\]
+where $P_v$ is the orthogonal projection onto $\mathbb C v$. This proves the precise minimal-idempotent law:
+\begin{align*}
+ \int_G e_l(z)e_l(x^{-1}z^{-1}y)\,dz
+ &=d_l\langle\pi(y)v,P_v\pi(x)v\rangle\\
+ &=d_l c_l(x)\overline{c_l(y)}
+ =\frac{e_l(x^{-1})e_l(y)}{e_l(1)}.
+\end{align*}
+For compact reproduction, let $p$ be the finite measure $(\dim W)\overline{m_\Lambda(u)}\,du$ supported on $K$. Compact Schur orthogonality and multiplicity one of the bottom type imply $\pi(p)=P_v$. Choose a continuous nonnegative compactly supported function $f$ of integral $1$ supported near $1$ where $\operatorname{Re} c_l>1/2$. Put $a=\langle v,\pi(f)v\rangle\ne0$ and $\alpha=a^{-1}p*f*p$. This convolution is a continuous compactly supported function, with $\pi(\alpha)=P_v$. In particular $\pi(\alpha)v=v$, so $\alpha*e_l=e_l$ by the coefficient formula. No compactness of the support of $e_l$ has been assumed.
+
+Finally, replacing $l$ by $-l$ negates $\rho,\rho_c,\mu,\Lambda$. For unitary $u$, $m_{-\Lambda}(u)=\overline{m_\Lambda(u)}$ by complementary minors; on positive $z\in G$, $m_{-\mu}(z)=m_\mu(z)>0$ by $z^{-1}=JzJ$. The polar formulas are conjugates. Thus $c_{-l}=\overline{c_l}$, $d_{-l}=d_l$, and the stated kernel relation follows. This proves every property of the auxiliary kernel assertion.
+\end{proof}
+
+\begin{lemma}[Conjugate kernel pair at a grid node]\label{res-B3.F13.L229}
+For either $z$ and $0\le i,j\le m$, the kernels $k_{z,i,j}^0$ and $k_{z,i,j}^1$ form a conjugate cuspidal pair of order zero. They are respectively the products over the real places of $E^+$ of the kernels of doubled parameters $L_{z,0,i,j}$ and $-L_{z,0,i,j}$.
+\end{lemma}
+\begin{proof}
+At each place use the signs and parameter of B1. The rank $N_z(i,j)$ is positive by B1.6.23 (also directly from its rank formula). B1.6.44 gives regularity, parity and cross-sign gap $\Delta$. The cubic bound B1.6.47 applied twice at the same bounded node gives $500N_z(i,j)^3\le\Delta$. Thus the auxiliary assertion applies with $A=0$ at every place, including when a sign block is empty. Negation preserves the hypotheses. The two kernels are products with product Haar measure: continuity, the inverse-conjugation law, the boundedness and positive value at the identity follow factorwise; absolute integrability and the order-one moment follow by Fubini from the respective local integrals. The minimal-idempotent formula and compactly supported reproducing convolution likewise multiply by Fubini, using the product of the local reproducing functions. The identity $e_{-l}=\overline{e_l}$ holds factorwise, giving the exact conjugate pair. This is the prescribed kernel of the doubled parameter, rather than a different representative of the same representation type.
+\end{proof}
+
+\begin{lemma}[Weight and tame family of the edge character]\label{res-B3.F13.L240}
+For every $c\in\{0,1\}$, $l\ge0$, and finite $A$, the character $\gamma_{c,l,A}(\vartheta)$ has the weight
+\[
+ \left\lfloor\frac{|A|+1-c}{2}\right\rfloor-\kappa_{l+1}
+\]
+at each infinite place, and has tame part $\omega^{l+1}\psi_\vartheta^{l+1}$ if $c=1$ and $\omega^{l+1}$ if $c=0$, where $\omega$ is the fixed tame family and $\psi_\vartheta$ that of the twist. The weight is the prescribed grid weight and the tame family is independent of the endpoint rank.
+\end{lemma}
+\begin{proof}
+A4.11.24 gives the weight $-\kappa_{l+1}$ of the lift character with the indicated tame twist and the product of the two tame families. It applies also to the tame power with a retained set of allowed places. The splitting character restricted to the norm-one ideles has weight one and trivial tame part. The product rule for weights therefore adds the integer exponent in Lemma~\ref{res-B3.F13.L178} or~\ref{res-B3.F13.L183} and leaves the tame family unchanged. Both integer expressions are exactly the corresponding floor and ceiling in B1's grid-weight definition; they also hold for rank zero. There is no restriction to a nontrivial local character and no claim that the archimedean weight is independent of $A$.
+\end{proof}

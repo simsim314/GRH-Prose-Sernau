@@ -1,0 +1,432 @@
+\clearpage
+\section{One square of theta lifts}\label{unit-19}
+The exchange theorem of Unit~18 compares integrals on complementary intermediate spaces. To use it in a chain, the real vector that it constructs must be compared with the prescribed polynomial vectors on the edges. This chapter establishes that comparison uniformly in the character, the modulus, the finite point data and the forms at the endpoints. A zero comparison scalar is permitted: only the arithmetic exchange scalar is required to be nonzero.
+
+\paragraph{Notation.} Write $R=\mathcal O_E/\mathfrak m$ for the residue ring of a split modulus, $S$ for its set of prime divisors, $\delta_x$ for the function supported at the single matrix $x$ with value one there, and $D_{S_0,T_0}(\Psi,v)$ for the modular datum on $\operatorname{Hom}(S_0,T_0)$ with real part $v$ and finite function $\Psi$ modulo $\mathfrak m$. Subscripts $S_0,T_0$ denote pointed spaces, not sets of primes. Denote its theta kernel with characters $\alpha,\beta$ by $K_{S_0,T_0}^{\alpha,\beta}[\Psi,v](g,h)$. Its character multiplier is $\alpha(\det h)\beta(\det g)^{-1}$. For polynomials $P$ abbreviate $K[\Psi,v_P]$ to $K[\Psi,P]$. Use $M_j(v)=\int(1+\|z\|)^j|v(z)|\,dz$ in the fixed normalized real Fock coordinates, with the maximum norm; a Schwartz vector has all these moments finite. All quotient measures, heights $H\ge1$, and real convolutions are those of the preceding chapters. In statements concerning arbitrary functions, the integral retains the prescribed convention of being zero for a nonintegrable function. Applications below involving forms and supported data are absolutely integrable.
+
+\subsection{Point data, support and approximation}
+\begin{lemma}[Target point-data covariance]\label{res-B3.F19.L64}
+For any pointed spaces $S_0,T_0$, $g\in\mathrm{GL}_{\dim T_0}(R)$ and chosen integral finite lift $k$ of $g$, any matrix $x$ and any real vector $v$,
+\[
+ \omega_{\alpha,\beta}(1,(1,k^{-1}))D_{S_0,T_0}(\delta_{gx},v)
+ =\alpha(\det_f k)^{-1}D_{S_0,T_0}(\delta_x,v).
+\]
+\end{lemma}
+\begin{proof}
+Reduction of the full standard level is onto: at each prime of $S$ lift an invertible residue matrix over the local integers (its determinant is a unit); use its inverse conjugate transpose at the paired prime and identity at all other places. The Chinese remainder decomposition for the whole modulus, including prime powers, gives the desired lift. In the full-level action of Unit~7, \eqref{b3-eqv-integral-level}, the finite function is precomposed by $X\mapsto gX$ and the character factor is $\alpha(\det_f k)^{-1}$. Since multiplication by $g$ is a bijection, $\delta_{gx}(gX)=\delta_x(X)$. The real vector is unchanged. No rank hypothesis on $x$ is needed.
+\end{proof}
+
+\begin{lemma}[Source point-data covariance]\label{res-B3.F19.L77}
+For $g\in\mathrm{GL}_{\dim S_0}(R)$, its integral finite lift $k$, and arbitrary $y,v$,
+\[
+ \omega_{\alpha,\beta}((1,k),1)D_{S_0,T_0}(\delta_{yg},v)
+ =\beta(\det_f k)^{-1}D_{S_0,T_0}(\delta_y,v).
+\]
+\end{lemma}
+\begin{proof}
+The same integral-level law precomposes by $X\mapsto Xg$. The point indicator becomes $\delta_y$ by invertibility of $g$; the source multiplier is the inverse of $\beta(\det_f k)$. This uses the same integral lift and no assumption on $y$.
+\end{proof}
+
+\begin{lemma}[Split-surjective row support]\label{res-B3.F19.L90}
+For functions $(\Psi,\Psi')$ matched over all of $R$ with ordering $\sigma:b\sqcup a\simeq n$ and character $\chi$, $\Psi(x)\ne0$ implies that $x^t$ has a left inverse.
+\end{lemma}
+\begin{proof}
+The support clause of matching gives $x$ as the last $a$ rows of $k^{-1}$ in the indicated order, for an actual $k\in\mathrm{GL}_n(R)$. The corresponding last $a$ columns of $k$ give a right inverse of $x$ by $k^{-1}k=1$. Transpose. This reasoning holds even over a ring with zero divisors or for an empty block.
+\end{proof}
+
+\begin{lemma}[Split-injective column support]\label{res-B3.F19.L101}
+Under the same matching hypotheses, $\Psi'(y)\ne0$ implies that $y$ has a left inverse.
+\end{lemma}
+\begin{proof}
+The column support clause writes $y$ as the first $b$ columns of $k$. Select the corresponding rows of $k^{-1}$; their product with $y$ is $1_b$.
+\end{proof}
+
+\begin{lemma}[Tameness of the inverse rank twist]\label{res-B3.F19.L112}
+If $\nu$ is tame of weight $\mu$ for $(\mathfrak m,\chi)$, then $(\operatorname{rt}_N(\nu^{-1}))^{-1}$ is tame for the same modulus and character at some integral weight, where $\operatorname{rt}_N(\xi)=\xi\upsilon_1^{\lfloor |N|/2\rfloor}$ and $N$ is any finite index set.
+\end{lemma}
+\begin{proof}
+It equals $\nu\upsilon_1^{-\lfloor |N|/2\rfloor}$. The fixed norm-one splitting character $\upsilon_1$ has weight one and trivial finite tame part (Unit~5). Its indicated power changes only the weight, to $\mu_w-\lfloor |N|/2\rfloor$ at every real place. Nonempty ramified prime support and all residue characters are therefore unchanged. No parity or positivity condition is needed on the resulting weight.
+\end{proof}
+
+\begin{lemma}[Integrating supported finite sums]\label{res-B3.F19.L124}
+Write $d\mu_U=dg_1\,dg_2$ for the product quotient measure of $U_1,U_2$ and $dh$ for that of $A$. For a finite family $F_i(g_1,g_2,h)$ and $c_i,r_i\in\mathbb C$, suppose $F_i$ is integrable for $d\mu_U\,dh$ and its integral is $r_i$ whenever $c_i\ne0$. Then
+\[
+ \int\!\int\sum_i c_i F_i(g_1,g_2,h)\,dh\,d\mu_U=\sum_i c_i r_i.
+\]
+\end{lemma}
+\begin{proof}
+Each weighted term is integrable: for $c_i=0$ it is the zero function, irrespective of $F_i$. Apply Fubini to their finite sum, followed by linearity of the integrable terms. The result does not assert integrability of unweighted terms outside the support.
+\end{proof}
+
+\begin{lemma}[Rapid decay absorbs a height bound]\label{res-B3.F19.L152}
+Let $f_j$ be rapid automorphic functions on $U_j$, $W=U_1\oplus U_2$, and $\nu_0$ a norm-one character. Suppose $K_v(g,h)$ on $G_W\times G_A$ is continuous for each Fock vector $v$ of a fixed signed space, and some $B,N\in\mathbb N$, $C\in\mathbb R$ give $|K_v(g,h)|\le C M_N(v)H_W(g)^B$ whenever $M_N(v)<\infty$. Then for some $N,D$, every such $v$ has
+\begin{equation}\label{b3-square-kernel-weight}
+ F_v(g_1,g_2,h)=f_1(g_1)f_2(g_2)\nu_0(\det g_2)K_v(g_1\oplus g_2,h)
+\end{equation}
+integrable for the three quotient measures, and $|F_v|\le D M_N(v)$ at every point.
+\end{lemma}
+\begin{proof}
+For a block point the integral lattice is the direct sum of the two lattices and the squared real lengths are sums. Thus its truncated first minimum is the minimum of the two truncated minima (also for a zero-dimensional summand), so $H_W=\max(H_{U_1},H_{U_2})\le H_{U_1}H_{U_2}$. Choose $D_j\ge0$ bounding $|f_j(g_j)|H_{U_j}(g_j)^B$. The character has modulus one. Hence $|F_v|\le |C|D_1D_2 M_N(v)$. This is a bounded continuous function and each prescribed quotient measure has finite total mass, by the finite-volume result of Unit~4. This proves integrability and the bound even when $K$ itself is not assumed automorphic; for automorphic kernels the integrals are the ordinary quotient integrals.
+\end{proof}
+
+\begin{auxlemma}[Approximation in every Fock moment]\label{b3-square-poly-density}
+For every Schwartz Fock vector $v$ there is one sequence of polynomials $P_m$ with $M_j(v-v_{P_m})\to0$ for every integer $j\ge0$.
+\end{auxlemma}
+\begin{proof}
+Use the coherent reproducing integral of Unit~3 with the normalized Lebesgue measure. If $\zeta$ denotes the signed holomorphic coordinates (conjugate the positive coordinates, leave the negative coordinates unchanged), it is
+\[
+ v(w)=\int v(y)e^{-(|y|_2^2+|w|_2^2)/2}
+                e^{\overline{\zeta(y)}\cdot\zeta(w)}\,dy.
+\]
+Replace the last exponential by its Taylor polynomial through degree $m$. Each resulting function is a polynomial in $\zeta(w)$ times the Gaussian in $w$, because its finitely many coefficient integrals converge. Denote the polynomial by $P_m$. By Cauchy--Schwarz and the exponential series, both the full kernel and every truncated kernel have absolute value at most $e^{-(|w|_2-|y|_2)^2/2}$. For any integer $d>2\dim_{\mathbb C}\mathcal F_{\rm coord}$ (the dimension here is the finite coordinate space, not the Fock space), the elementary bound
+\[
+ (1+|w|_2)^{j+d}e^{-(|w|_2-|y|_2)^2/2}
+ \le C_{j,d}(1+|y|_2)^{j+d}
+\]
+follows from $1+|w|_2\le(1+|y|_2)(1+||w|_2-|y|_2|)$ and boundedness of a polynomial times a real Gaussian. Equivalence of Euclidean and maximum norms changes only constants. Thus the weighted absolute difference of the two kernels multiplied by $|v(y)|$ is dominated by
+\[
+ 2C'_{j,d}(1+\|y\|)^{j+d}|v(y)|(1+\|w\|)^{-d}.
+\]
+This is integrable on the product: the first factor is a finite moment and $d$ exceeds the real coordinate dimension. Pointwise convergence of the exponential series, dominated convergence, and the triangle inequality under the $y$ integral prove the assertion. The polynomials themselves have all moments finite, and the same sequence works for every $j$. For zero coordinates it is the constant polynomial sequence.
+\end{proof}
+
+\begin{lemma}[A common scalar survives approximation]\label{res-B3.F19.L193}
+Let $J$ be an arbitrary set, $\rho:J\to\mathbb C$, and $\Lambda_j$ complex-valued functions of a real Fock vector. For each $j$ suppose some $N_j,D_j$ give
+\[
+ |\Lambda_j(v)-\Lambda_j(w)|\le D_j M_{N_j}(w-v)
+\]
+whenever the indicated moments of $v,w,w-v$ are finite. Assume for every polynomial $P$ there is $r_P$ with $\Lambda_j(v_P)=r_P\rho(j)$ for all $j$. For each Schwartz $x$ there is one $\kappa\in\mathbb C$ with $\Lambda_j(x)=\kappa\rho(j)$ for every $j$.
+\end{lemma}
+\begin{proof}
+Use the sequence of the auxiliary lemma. The inequality gives convergence of each $\Lambda_j(v_{P_m})$ to $\Lambda_j(x)$; no uniform bound in $j$ is required. If $\rho$ vanishes identically, all limits vanish and choose $\kappa=0$. Otherwise choose $j_0$ with $\rho(j_0)\ne0$. Then $r_{P_m}\to\Lambda_{j_0}(x)/\rho(j_0)$. Passing to the limit for every $j$ proves the claim with this scalar. This includes an empty set of cases.
+\end{proof}
+
+\subsection{Products and the uniform kernel estimates}
+For the square use $A,A'$ of ranks $a,b$, $U_1,U_2$ of ranks $n_1,n_2$ and $W=U_1\oplus U_2$. Polynomial products in disjoint row or column blocks, with the original variable labels inserted, are denoted $P_1\boxtimes P_2$. Write $x=(x_1\ x_2)$ for the column blocks of a matrix with $a$ rows, and $y=\binom{y_1}{y_2}$ for the row blocks of one with $b$ columns. No rank identity is imposed until the square theorem.
+
+\begin{lemma}[Upper product of kernels]\label{res-B3.F19.L228}
+If $b_2\nu_0=b_1$ (letters here denote characters), then for arbitrary $x,P_1,P_2,g_1,g_2,h$,
+\begin{align*}
+ &\nu_0(\det g_2)K_{W,A}^{a_1a_2,b_1}[\delta_x,P_1\boxtimes P_2](g_1\oplus g_2,h)\\
+ &\qquad=K_{U_1,A}^{a_1,b_1}[\delta_{x_1},P_1](g_1,h)
+           K_{U_2,A}^{a_2,b_2}[\delta_{x_2},P_2](g_2,h).
+\end{align*}
+\end{lemma}
+\begin{proof}
+The point indicator on the whole matrix is the product of those on the two column blocks. The two Hom spaces form an orthogonal sum with the product frame. The normalized direct-sum theta identity proved in Unit~10 applies to either choice of source or target block: the rational homomorphisms, Gaussian, coherent actions, local measures and normalized signed-line theta factors split by those blocks. Consequently the kernel with $a_1a_2,b_1$ is the product with characters $(a_1,b_1)$ and $(a_2,b_1)$ respectively; the determinant of $g_1\oplus g_2$ is the product. Replace the second $b_1$ by $b_2\nu_0$. Its inverse character multiplier contributes $\nu_0(\det g_2)^{-1}$, giving the formula. No proportionality phase is introduced by the product, since the canonical normalization was checked in Unit~10.
+\end{proof}
+
+\begin{lemma}[Lower product of kernels]\label{res-B3.F19.L251}
+If $b_1\nu_0=b_2$, then for arbitrary $y,P_1',P_2',h,g_1,g_2$,
+\begin{align*}
+ &\nu_0(\det g_2)K_{A',W}^{b_1,a_1a_2}[\delta_y,P_1'\boxtimes P_2'](h,g_1\oplus g_2)\\
+ &\qquad=K_{A',U_1}^{b_1,a_1}[\delta_{y_1},P_1'](h,g_1)
+          K_{A',U_2}^{b_2,a_2}[\delta_{y_2},P_2'](h,g_2).
+\end{align*}
+\end{lemma}
+\begin{proof}
+Split the point indicator in its row blocks and apply the same product identity. The kernel on the left without the prefactor splits with first character $b_1$ in both factors. Replacing it in the second factor by $b_2=b_1\nu_0$ multiplies that factor by $\nu_0(\det g_2)$, now because it is a target determinant. The source determinant gives the two inverse factors of $a_1a_2$. This gives the stated formula for every point datum.
+\end{proof}
+
+For arbitrary endpoint functions $f_1,f_2$ and characters $\nu_0,\gamma,\beta$ define
+\begin{align*}
+ \mathcal U_x(w;g,h)&=f_1(g_1)f_2(g_2)\nu_0(\det g_2)
+ K_{W,A}^{\gamma,\beta}[\delta_x,w](g_1\oplus g_2,h),\\
+ \mathcal D_y(v;g,h)&=f_1(g_1)f_2(g_2)\nu_0(\det g_2)
+ K_{A',W}^{\beta,\gamma}[\delta_y,v](h,g_1\oplus g_2),
+\end{align*}
+where $g=(g_1,g_2)$, and $h$ belongs to the indicated intermediate group. The characters and endpoint functions are understood in the notation. Put $d\mu_A=dg_1\,dg_2\,dh_A$ and $d\mu_{A'}=dg_1\,dg_2\,dh_{A'}$.
+
+\begin{lemma}[Additivity of the upper integrand]\label{res-B3.F19.L286}
+$\mathcal U_x(v+w)=\mathcal U_x(v)+\mathcal U_x(w)$ for all real Fock vectors and all arguments and characters in its definition.
+\end{lemma}
+\begin{proof}
+Real insertion into the fixed finite datum, the Weil action, and the theta functional are complex-linear. The exterior factors are independent of the vector. This proves pointwise additivity (and complex homogeneity).
+\end{proof}
+
+\begin{lemma}[Differences of upper integrands]\label{res-B3.F19.L294}
+$\mathcal U_x(v-w)=\mathcal U_x(v)-\mathcal U_x(w)$ at the same unrestricted scope.
+\end{lemma}
+\begin{proof}
+Use $v=(v-w)+w$ in the preceding identity and subtract. No convergence hypothesis is required.
+\end{proof}
+
+\begin{auxlemma}[Uniform two-variable kernel estimate]\label{b3-square-uniform-decay}
+Fix arbitrary pointed spaces $S_0,T_0$, characters $\alpha,\beta$, and a nonempty split modulus. If the modular function $\Psi$ is supported on matrices having a right inverse, then for each integer $M\ge0$ there are $B,N\in\mathbb N$ and $C\ge0$ such that
+\begin{equation}\label{b3-square-uniform-bound}
+ |K_{S_0,T_0}^{\alpha,\beta}[\Psi,v](g,h)|H_{T_0}(h)^M
+ \le C M_N(v)H_{S_0}(g)^B
+\end{equation}
+for all $g,h$ and all $v$ with finite indicated moment. For support on matrices having a left inverse, the analogous inequality has the rapid factor on $S_0$ and the moderate factor on $T_0$. Without either support hypothesis the kernel is bounded by $C M_0(v) H_{S_0}(g)^B H_{T_0}(h)^{B'}$ for some constants.
+\end{auxlemma}
+\begin{proof}
+We strengthen the fixed-point estimates in Units 4 and 10. The lift of a modular function is a locally constant compactly supported function of integral matrices at $S$. A split-surjection modulo $\mathfrak m$ lifts to a split-surjection over every completed integer ring at $S$: lift a right inverse, and the product is identity modulo the prime power and hence invertible over that local ring. Correct the right inverse by the inverse of that product. The same argument applies to a left inverse. Thus the support conditions imply the finite-rank hypotheses of the short-vector cancellation arguments in the actual semilocal coordinates. The named vector is a finite linear combination of finite vacuum translates and is fixed by a sufficiently small integral Heisenberg translation lattice, as established in Unit~4. This fixing lattice is determined by $\Psi$, not by $v$ or the points. All character twists have modulus one and leave Heisenberg covariance unchanged.
+
+First restrict the source point $g$ to a compact set $C_S$. The compact-sublevel proof and height-halving construction in \eqref{b3-cone-moderate-fixed} give a bound for the operator norm of the theta functional after the paired action of $(g,h)$, at most $C_0H_{T_0}(h)^{B_0}$, uniformly in $g\in C_S$. Indeed when $H_{T_0}\le2$ both points can be taken in compact sets by rational translation, which does not change the theta functional. The product action is strongly continuous, so uniform boundedness gives a common norm bound. For other $h$ the same halving uses at most $\lceil\log_2 H_{T_0}(h)\rceil$ factors of uniformly bounded operator norm. No support hypothesis is used in this estimate.
+
+For $H_{T_0}(h)>2$, choose a shortest nonzero rational target vector, which is isotropic by the integral-pairing criterion of Unit~4. The argument of \eqref{b3-cone-short-maps} uses this vector and a rational basis of the source. A single such basis works for every $g\in C_S$: start with any rational basis and multiply it by a common positive integer so that its coordinates in all the moved finite frames are integral. Such an integer exists because a compact set of finite adele matrices is contained in a bounded-denominator integral box, by the restricted-product topology and a finite subcover. The real lengths of all these basis vectors in the moved frames are uniformly bounded by compactness. In particular the pulled-back short rank-one maps have integral finite coordinates and real lengths at most $C_1/H_{T_0}(h)$, with $C_1$ independent of $g,h$. Their rational span is totally isotropic. The mean of the theta functional along its compact additive quotient annihilates the moved datum: at a prime of the nonempty set $S$, a nonzero row from the isotropic vector cannot annihilate a right-invertible support matrix. The finite character multiplication and compact-open partition argument of \eqref{b3-cone-mean-zero} therefore applies without modification, for every real vector. The same lattice of fixing translations and the same bound for representatives of the additive quotient give \eqref{b3-cone-difference} with a uniform $C_2$. Iterating $\ell$ times and applying \eqref{b3-cone-difference-est}, then the uniform operator-norm bound just proved, gives
+\[
+ |K[\Psi,v](g,h)|\le C_\ell H_{T_0}(h)^{B_0-\ell}M_\ell(v).
+\]
+Choose $\ell\ge B_0+M$. The sublevel $H_{T_0}\le2$ is already bounded in the unweighted norm and hence in $M_\ell$. Thus the claimed rapid estimate holds uniformly on $C_S$. For left-invertible support use the other orientation of the short rank-one maps in Unit~10, now taking a shortest source vector and a rational target basis in a compact moving frame. A left inverse of the support matrix precludes its annihilating the nonzero column. All of the integral, shortness and compact partition bounds follow with source and target exchanged. A zero-rank decaying space has height one; if the other space is zero and the decaying rank positive, the required full-rank support is empty. These cases need no short-vector choice.
+
+It remains to remove the compact restriction. Apply source height halving to $g$ (or target halving for the reversed estimate), then left-translate rationally into a fixed compact set of representatives of height at most two, using the compactness proved in Unit~4. In the notation $g_* = \delta g u$, the real right factor $u$ is a product of at most $\lceil\log_2 H_{S_0}(g)\rceil$ unitary factors with matrix and inverse norms at most two. Rational theta invariance and the real insertion identity give
+\[
+ K[\Psi,v](g,h)=K[\Psi,\Omega(u^{-1},1)v](g_*,h).
+\]
+Here $\Omega$ includes the same real determinant twists as the paired action. For every $N$ and any real factor $d$ in this compact family, there is a common $D_N\ge1$ such that $M_N(\Omega(d^{\pm1},1)v)\le D_N M_N(v)$. To see this, the coherent superposition of $v$ is carried to the integral of $v(z)$ times the coherent states at the transformed $z$, multiplied by the continuous real Weil multiplier. The moment of a coherent state at $z'$ is at most $C_N(1+\|z'\|)^N$ by translation of the Gaussian; the norm of the induced linear transformation and the multiplier are bounded on the compact family. Integration gives the bound, also for every inverse in that family. The twists do not change absolute values. Iteration gives at most $D_N^{\lceil\log_2 H_{S_0}(g)\rceil}\le D_N H_{S_0}(g)^B$ for a suitable integral $B$. Apply the uniform compact-source estimate with $N=\ell$ to conclude \eqref{b3-square-uniform-bound}. The left-inverse case follows by the same reasoning. Finally, without a support condition, reduce both variables to compact sublevels with the same norm-bounded steps and use the compact norm bound and $M_0$; this proves the asserted two-sided moderate estimate. All constants may depend on the fixed spaces, finite function, characters and $M$; none depends on either point or on the vector.
+\end{proof}
+
+\begin{lemma}[Bound for the upper integrand]\label{res-B3.F19.L308}
+Suppose $S\ne\varnothing$, $x^t$ has a left inverse over $R$, and $f_j$ are rapid automorphic functions on $U_j$. For arbitrary characters $\nu_0,\gamma,\beta$ there exist $N,D$ such that for every $w$ with finite $M_N(w)$, $\mathcal U_x(w)$ is integrable for $\mu_A$ and $|\mathcal U_x(w)|\le D M_N(w)$ everywhere.
+\end{lemma}
+\begin{proof}
+The support of $\delta_x$ consists of the single split-surjective matrix. Apply \eqref{b3-square-uniform-bound} with $M=0$ to $K_{W,A}^{\gamma,\beta}[\delta_x,w]$. The kernel is continuous by the theta construction and strong continuity of the action. Lemma~\ref{res-B3.F19.L152} yields precisely the assertion.
+\end{proof}
+
+\begin{lemma}[Upper integrability]\label{res-B3.F19.L328}
+With the hypotheses of the preceding lemma and a Schwartz $w$, $\mathcal U_x(w)$ is integrable for $\mu_A$.
+\end{lemma}
+\begin{proof}
+All moments of $w$ are finite; in particular the order supplied by Lemma~\ref{res-B3.F19.L308} is finite.
+\end{proof}
+
+\begin{lemma}[Continuity of the upper period in a moment]\label{res-B3.F19.L343}
+Under the hypotheses of Lemma~\ref{res-B3.F19.L308}, there exist $N,D$ such that
+\[
+ \left|\int\mathcal U_x(v)d\mu_A-\int\mathcal U_x(v')d\mu_A\right|
+ \le D M_N(v'-v)
+\]
+whenever the moments of order $N$ of $v,v',v'-v$ are finite.
+\end{lemma}
+\begin{proof}
+Use the order $N$ and bound $D_0$ from Lemma~\ref{res-B3.F19.L308}. All three integrands are integrable and their difference is the integrand of the difference by Lemma~\ref{res-B3.F19.L294}. Integrating its bound gives $D=D_0\mu_A(1)$, where $\mu_A(1)$ denotes total mass, finite by Unit~4.
+\end{proof}
+
+\begin{lemma}[Lower integrability]\label{res-B3.F19.L366}
+If $S\ne\varnothing$, $y$ has a left inverse over $R$, $f_1,f_2$ are rapid automorphic functions, and $v$ is Schwartz, then $\mathcal D_y(v)$ for arbitrary characters is integrable for $\mu_{A'}$.
+\end{lemma}
+\begin{proof}
+For the point function $\delta_y$, use the reversed full-rank estimate of the auxiliary lemma with rapid exponent zero on $A'$. It supplies exactly a polynomial height bound on $W$, uniform in the variable of $A'$, times one finite moment of $v$. Apply Lemma~\ref{res-B3.F19.L152} to the kernel with its two arguments reversed. The exterior rapid factors absorb the height bound.
+\end{proof}
+
+\begin{lemma}[Integrated upper product]\label{res-B3.F19.L386}
+Suppose $b_2\nu_0=b_1$. Use $\gamma=a_1a_2$, $\beta=b_1$ in $\mathcal U_x$, and $w=v_{P_1\boxtimes P_2}$. If $\mathcal U_x(w)$ is integrable for $\mu_A$, then
+\begin{equation}\label{b3-square-upper-product-integral}
+ \int \mathcal U_x(w)d\mu_A
+ =\int_{[A]} (L_1(P_1,\delta_{x_1})f_1)(h)
+              (L_2(P_2,\delta_{x_2})f_2)(h)\,dh,
+\end{equation}
+where $L_j$ is the untyped theta lift for $(U_j,A)$ with characters $(a_j,b_j)$.
+\end{lemma}
+\begin{proof}
+By Lemma~\ref{res-B3.F19.L228}, the integrand, for each fixed $h$, is the product of the two separate kernels times the two separate functions of $g_j$. Fubini for the assumed integrable full integrand allows integration first in $g_1,g_2$. The product integral of separated factors is the product of their integrals. At the unrestricted function scope of this lemma this last identity uses the zero-on-nonintegrable convention: for a product-integrable separated function $F(g_1)G(g_2)$, if neither factor is zero almost everywhere, Fubini gives integrable sections at points where the other factor is nonzero, proving integrability of each factor by division by that fixed nonzero value. If a factor is zero almost everywhere, the product integral and that factor's integral are zero. Thus the identity holds for almost every $h$, even without separate rapidness hypotheses. In the subsequent form applications each factor is absolutely integrable by the two-sided moderate bound. This proves \eqref{b3-square-upper-product-integral}.
+\end{proof}
+
+\begin{lemma}[Integrated lower product]\label{res-B3.F19.L417}
+Suppose $b_1\nu_0=b_2$. Use $\gamma=a_1a_2$, $\beta=b_1$ in $\mathcal D_y$, and $v=v_{P_1'\boxtimes P_2'}$. If $\mathcal D_y(v)$ is integrable for $\mu_{A'}$, its integral is
+\[
+ \int_{[A']} (L_1^{\prime t}(P'_1,\delta_{y_1})f_1)(h)
+                (L_2^{\prime t}(P'_2,\delta_{y_2})f_2)(h)\,dh,
+\]
+where $L'_j$ is the untyped lift for $(A',U_j)$ with characters $(b_j,a_j)$ and $t$ exchanges the two group variables, without conjugation.
+\end{lemma}
+\begin{proof}
+Use Lemma~\ref{res-B3.F19.L251} to factor the integrand into separate endpoint variables. Apply Fubini and the separated-product argument of the preceding proof. The intermediate group now occupies the source variable of each kernel, so integrating over the two endpoint groups gives the two transposed lifts, with the stated characters. This is again an equality at the exact integrability scope of the hypothesis.
+\end{proof}
+
+\begin{lemma}[Exchange of the summed integrands at a point]\label{res-B3.F19.L448}
+Fix $g=(g_1,g_2)$, arbitrary characters $a,b_0,b'_0,\nu_0$, real vectors $w,v$, modular functions $\Psi,\Psi'$, and $c\in\mathbb C$. If
+\[
+ \int_{[A]}K_{W,A}^{a,b_0}[\Psi,w](g_1\oplus g_2,h)\,dh
+ =c\int_{[A']}K_{A',W}^{b'_0,a}[\Psi',v](h,g_1\oplus g_2)\,dh,
+\]
+then, with $(\gamma,\beta)=(a,b_0)$ upstairs and $(a,b'_0)$ downstairs,
+\[
+ \int_{[A]}\sum_x\Psi(x)\mathcal U_x(w;g,h)\,dh
+ =c\int_{[A']}\sum_y\Psi'(y)\mathcal D_y(v;g,h)\,dh.
+\]
+\end{lemma}
+\begin{proof}
+The equality $\Psi=\sum_x\Psi(x)\delta_x$ is a finite function identity, so linearity of the datum, action and theta functional gives the corresponding equality of full integrands at each intermediate point. Do this separately on the two sides. The common scalar $f_1(g_1)f_2(g_2)\nu_0(\det g_2)$ can be moved through either integral by homogeneity, including its zero case. This proves the claimed identity without separating any potentially nonintegrable unweighted summands.
+\end{proof}
+
+\subsection{Edges and uniform scalar comparison}
+An edge in the following statements has precisely the analytic contract of the two-direction edge theorem in Unit~13: the real representation has fixed weights; the source type $e$ is a cusp kernel of order zero; the prescribed real polynomial vector has nonzero normalized source coefficient integral; its lifts have the target type once they have an open finite level; every polynomial replacement of this vector gives a lift obtained by one compactly supported continuous real convolution of the prescribed lift, uniformly for all theta kernels with that real action, all finite data and all source forms. The same half-edge contract holds in the swapped direction for conjugate types. For a pair edge over a set $I$, the two character weights are fixed, but the tame parts of the two characters may differ, and may vary with $i$. The real action of the actual paired representation on inserted data depends only on those two weights (the real insertion identity of Unit~4), so the uniform convolution clause applies. An arbitrary finite modular function is fixed by the principal congruence subgroup on each relevant side, except for the determinant twist; intersect with the open kernels of the two finite character restrictions. These restrictions on the integral finite group have open kernels because the characters have a tame part and the splitting character has the stated integral-level law. Thus the lift has an open level by kernel covariance. The half-edge contract consequently gives typed direct and swapped lifts for every modular datum, not only those of full rank. Finite-level translates preserve the type, since finite translations commute with real convolution.
+
+We record two details about the abstract analytic contract. A cusp kernel $e$ of order zero, in the sense used here, is continuous and integrable, satisfies $e(x^{-1})=\overline{e(x)}$, $e(1)\ne0$, and
+\begin{equation}\label{b3-square-rank-one}
+ \int e(z)e(x^{-1}z^{-1}y)\,dz=e(x^{-1})e(y)/e(1).
+\end{equation}
+It has a finite first operator-norm moment, a compactly supported continuous reproducing convolution $b*e=e$, and is bounded. Unit~13's radical annihilation proof used only integrability, $e*e=e$ from \eqref{b3-square-rank-one}, and that first weighted moment. Its oscillation proof uses $b*e=e$ and the fixed-kernel condition. The uniform radical covering is independent of the kernel. Hence the proofs of radical vanishing and rapid decay in Unit~13 apply to every abstract cusp kernel of order zero with these properties, not just the product kernels of the grid; rank zero is immediate. Conjugation preserves the properties by conjugating the equations. In particular forms of the source and conjugate target types in any pair edge are rapid, as are their conjugates. No assertion is made that an arbitrary collection of numerical parameters gives such an edge.
+
+Write $R(u)F(g)=F(g(u,1))$ for real right translation. With $B(F,G)=\int FG$ on a unitary quotient, the bilinear adjoint of $R(u)$ is $R(u^{-1})$ by right Haar invariance. This holds for bounded forms and translates by finite volume. For arbitrary modular data the theta lift and its transpose satisfy $B(Lf,F)=B(f,L^tF)$ when the two forms have rapid decay: the moderate estimate in both variables of the uniform-bound lemma, and the finite moments of the polynomial, give an absolutely integrable kernel multiplied by the two rapid forms, so Fubini proves this identity. The same moderate estimate at a fixed point proves existence of each separate integral. For finite translations at a point with $\omega(k,k')D=cD'$, covariance of the kernel and substitution in the source quotient give
+\[
+ R(k')L_D f=cL_{D'}R(k)f.
+\]
+Here the finite points are placed in the appropriate adelic groups. The exchanged formula holds for the transposed kernel. The inverse in the substitution follows from moving $R(k)$ from the kernel to the source function. All statements hold for the typed maps by their definition as the same integral, now known to be a form.
+
+\begin{auxlemma}[Scalar pairing of compact real convolutions]\label{b3-square-scalar-pair}
+For forms $F$ of type $e$ and $G$ of type $\bar e$ on a fixed space, with $\bar e$ a cusp kernel of order zero, and continuous compactly supported functions $\alpha_1,\alpha_2$ on its real group, there is a scalar $r$ depending only on $e,\alpha_1,\alpha_2$ such that
+\[
+ B(R(\alpha_1)F,R(\alpha_2)G)=r B(F,G),\qquad
+ r=\int\!\int\alpha_1(u)\alpha_2(v)
+       \frac{e(u^{-1}v)}{\overline{e(1)}}\,du\,dv.
+\]
+Here $R(\alpha)F=\int\alpha(u)R(u)F\,du$.
+\end{auxlemma}
+\begin{proof}
+Since $e(u^{-1})=\overline{e(u)}$, $e(1)$ is real and nonzero. With $P=R(e)$ and $P'=R(\bar e)$, equation \eqref{b3-square-rank-one} gives $P^2=P$ and $(P')^2=P'$. These are bounded operators on the square-integrable quotient space by the $L^1$ norm bound for integrated unitary translations. The bilinear adjoint of $P$ is $P'$ by change of variable $u\mapsto u^{-1}$ in the unimodular real group. Moreover $P'R(a)P'$ has convolution density $\int\bar e(z)\bar e(a^{-1}z^{-1}y)\,dz$ at $y$, and hence equals $\bar e(a^{-1})P'/\overline{e(1)}$. For $PF=F$, $P'G=G$ it follows that
+\begin{align*}
+ B(R(u)F,R(v)G)&=B(F,R(u^{-1}v)G)\\
+ &=B(F,P'R(u^{-1}v)P'G)\\
+ &=\frac{e(u^{-1}v)}{\overline{e(1)}}B(F,G).
+\end{align*}
+All substitutions are legitimate: bounded automorphic forms lie in the square-integrable space, and integrated translations of $L^1$ kernels are norm-bounded. Integrate the last identity against the two compactly supported convolvers. The integrals of the products of translated forms are absolutely integrable by the product of their square-integrable norms and the $L^1$ norms of the convolvers. Fubini gives the formula. This proves the needed scalar assertion directly from the minimal-idempotent law, without assuming that the automorphic form space has multiplicity one.
+\end{proof}
+
+Fix four types $e_1,e_2,e,e'$ on $U_1,U_2,A,A'$. For a family parameter $i\in I$, take the upper pair edges $(U_1,A)$ of type $e_1\to e$ and $(U_2,A)$ of type $\bar e_2\to\bar e$ with characters $(a_j(i),b_j(i))$ and fixed polynomials $P_j$. The lower pair edges $(A',U_1)$ of type $\bar e'\to\bar e_1$ and $(A',U_2)$ of type $e'\to e_2$ have characters $(b'_j(i),a'_j(i))$ and fixed polynomials $P'_j$. Use $L_j,L'_j$ for their direct typed lifts and $L_j^t,L_j^{\prime t}$ for the required transposes; the types and member $i$ are understood. For $R_i=\mathcal O_E/\mathfrak m_i$ define the maps between the endpoint form spaces by
+\begin{align}\label{b3-square-paths}
+ T_i(x)&=L_2^t(P_2,\delta_{x_2})L_1(P_1,\delta_{x_1}),\\
+ T'_i(y)&=L'_2(P'_2,\delta_{y_2})L_1^{\prime t}(P'_1,\delta_{y_1}).\notag
+\end{align}
+For clarity the notation for a transpose here means the integral of the same kernel with exchanged variables, not its complex conjugate. Put $B_2(f_2,F)=\int_{[U_2]} f_2 F$ for $f_2$ of type $\bar e_2$ and $F$ of type $e_2$.
+
+\begin{lemma}[One scalar for all upper periods]\label{res-B3.F19.L482}
+Suppose the upper two pairs are the pair edges just specified, $b_2(i)\nu_0(i)=b_1(i)$, and every modulus has nonempty prime support. For every Schwartz vector $w$ on $(W,A)$ there exists one $\kappa\in\mathbb C$ such that for every $i$, every $x$ over $R_i$ with $x^t$ left-invertible, and all $f_1,f_2$ of types $e_1,\bar e_2$,
+\[
+ \int\mathcal U_x(w)d\mu_A=\kappa B_2(f_2,T_i(x)f_1),
+\]
+where the upper integrand has characters $\nu_0(i),a_1(i)a_2(i),b_1(i)$.
+\end{lemma}
+\begin{proof}
+Take as the case set all $(i,x,f_1,f_2)$ with the stated rank and form conditions. Both forms are rapid by the edge contract and cusp estimate. For each case let $\Lambda_j(w)$ be the full upper integral and $\rho(j)=B_A(L_1(P_1,\delta_{x_1})f_1,L_2(P_2,\delta_{x_2})f_2)$, where $B_A$ is the bilinear quotient integral on $A$. These two lifted forms have conjugate types. For a product polynomial $Q_1\boxtimes Q_2$, integrability holds by Lemma~\ref{res-B3.F19.L328}. Apply Lemma~\ref{res-B3.F19.L386} with $Q_1,Q_2$. The two resulting lifts are the compact real convolutions of the prescribed lifts by functions $\alpha_1,\alpha_2$ given by the pair-edge contracts. They are the same convolvers in every case, because the weights and types are fixed, and the actual theta actions have the same real insertion action. Apply the auxiliary scalar-pairing lemma to obtain $\Lambda_j(v_{Q_1\boxtimes Q_2})=r\rho(j)$, with $r$ independent of $j$. Each polynomial in all variables is a finite sum of scalar multiples of such products, by factoring each monomial along the disjoint blocks. The integral is complex-linear in the vector for these polynomials (all their moments are finite), and hence for every polynomial $Q$ there is one $r_Q$ with $\Lambda_j(v_Q)=r_Q\rho(j)$.
+
+Lemma~\ref{res-B3.F19.L343} gives exactly the moment Lipschitz bound required by Lemma~\ref{res-B3.F19.L193} at each case. Apply that lemma to $w$; its moment order and constant may vary with the case, but the resulting $\kappa$ does not. Finally use the bilinear lift--transpose identity for the second upper edge, pairing the first lift of type $e$ with the second lift of $f_2$. Moving the latter lift through the pairing gives $\rho(j)=B_2(f_2,T_i(x)f_1)$. The transpose is typed $e\to e_2$ by the swapped half-edge. This completes the proof, including the case of identically zero pairings.
+\end{proof}
+
+\begin{lemma}[Upper change of intermediate basis]\label{res-B3.F19.L549}
+With the upper pair edges as above, fix $i$ and a modulus $\mathfrak m$ such that $(a_1(i)a_2(i))^{-1}$ is tame for $(\mathfrak m,\chi)$ at some weight. Then $T_i(gx)=\chi(\det g)T_i(x)$ for every $g\in\mathrm{GL}_a(R)$ and every $x$.
+\end{lemma}
+\begin{proof}
+Take the integral lift $k$ of $g$ in $A$. For any $f_1$, put $F=L_1(P_1,\delta_{gx_1})f_1$. The target point law and lift covariance give $R(k^{-1})F=a_1(i)(\det_f k)^{-1}L_1(P_1,\delta_{x_1})f_1$. For the second upper edge, its transpose and the same target point law give
+\[
+ L_2^t(P_2,\delta_{gx_2})F
+ =a_2(i)(\det_f k)^{-1}L_2^t(P_2,\delta_{x_2})R(k^{-1})F.
+\]
+Substitute the first identity. The product scalar equals $(a_1(i)a_2(i))^{-1}(\det_f k)=\chi(\det g)$ by the tame determinant evaluation of Unit~5. Since $f_1$ was arbitrary, this is the claimed map identity. Neither point datum is required to have full rank.
+\end{proof}
+
+\begin{lemma}[Lower change of intermediate basis]\label{res-B3.F19.L588}
+With the lower pair edges, if $(a'_1(i)a'_2(i))^{-1}$ is tame for $(\mathfrak m,\chi)$ at some weight, then $T'_i(yg)=\chi(\det g)T'_i(y)$ for every $g\in\mathrm{GL}_b(R)$ and every $y$.
+\end{lemma}
+\begin{proof}
+Let $k$ be the integral lift of $g$ in $A'$. Put $F=L_1^{\prime t}(P'_1,\delta_{y_1g})f_1$. By the source point law and transposed-lift covariance, $R(k)F=a'_1(i)(\det_f k)^{-1}L_1^{\prime t}(P'_1,\delta_{y_1})f_1$. The direct second lower lift satisfies
+\[
+ L'_2(P'_2,\delta_{y_2g})F
+ =a'_2(i)(\det_f k)^{-1}L'_2(P'_2,\delta_{y_2})R(k)F.
+\]
+Substitute and use the same tame determinant evaluation for the product of the two inverse characters. Notice that the intermediate translation is now by $k$, rather than $k^{-1}$. All identities hold for arbitrary matrices $y$.
+\end{proof}
+
+\begin{lemma}[Moving the lower pairing to the endpoint]\label{res-B3.F19.L624}
+For the two lower edges, arbitrary residue-matrix functions $\Psi_1,\Psi_2$, fixed $i$ and forms $f_1,f_2$ of types $e_1,\bar e_2$ respectively, one has
+\begin{align*}
+ &\int_{[A']} (L_1^{\prime t}(P'_1,\Psi_1)f_1)(h)
+                 (L_2^{\prime t}(P'_2,\Psi_2)f_2)(h)\,dh\\
+ &\quad=B_2(f_2,L'_2(P'_2,\Psi_2)L_1^{\prime t}(P'_1,\Psi_1)f_1).
+\end{align*}
+\end{lemma}
+\begin{proof}
+The first transposed lift is of type $e'$; the second transpose has type $\bar e'$. By the half-edge and conjugate cusp conditions both are rapid. The bilinear lift--transpose identity above, applied to the second lower pair and to the first transposed lift as its source form, moves the second transpose to the direct lift of that source form. Its target type is $e_2$. Absolute integrability follows from the moderate bound and rapid forms, and the equality uses no conjugation of either finite function.
+\end{proof}
+
+\begin{lemma}[Summing the lower periods]\label{res-B3.F19.L647}
+Assume the two lower edges, a fixed $i$, $b'_1(i)\nu_0=b'_2(i)$, a modulus of nonempty prime support and $\Psi'$ supported on left-invertible matrices. Let $f_1,f_2$ be forms of types $e_1,\bar e_2$ whose functions are rapid. With $v=v_{P'_1\boxtimes P'_2}$, $\gamma=a'_1(i)a'_2(i)$ and $\beta=b'_1(i)$,
+\[
+ \int\!\int_{[A']}\sum_y\Psi'(y)\mathcal D_y(v;g,h)\,dh\,d\mu_U
+ =\sum_y\Psi'(y)B_2(f_2,T'_i(y)f_1).
+\]
+\end{lemma}
+\begin{proof}
+The polynomial $v$ has all moments finite. For every nonzero coefficient the point matrix has a left inverse, so Lemma~\ref{res-B3.F19.L366} proves integrability of the corresponding lower term. Apply Lemma~\ref{res-B3.F19.L124}, followed by Lemma~\ref{res-B3.F19.L417} with the two lower polynomials and Lemma~\ref{res-B3.F19.L624} for each nonzero coefficient. This gives the exact finite sum on the right, including zero terms without needing their unweighted integrability.
+\end{proof}
+
+\begin{lemma}[Nonzero norm square]\label{res-B3.F19.L672}
+If $c\in\mathbb C$, $r\in\mathbb R$, $|c|^2=r$ and $r\ne0$, then $c\ne0$.
+\end{lemma}
+\begin{proof}
+If $c=0$, its squared norm is zero, contradicting $r\ne0$.
+\end{proof}
+
+\subsection{The square theorem}
+Let $\sigma$ be a bijection ordering the $N=n_1+n_2$ indices of $W$ as the $b$ indices of $A'$ followed by the $a$ indices of $A$. A square family consists of the four pair edges already specified, the characters $\nu_i$ tame of fixed integral weight $\mu$ for $(\mathfrak m_i,\chi_i)$, and the conditions
+\begin{gather*}
+ a=b+2t,\quad t\in\mathbb N,\qquad q=q(W)=q(A)+q(A'),\\
+ 2q+2\le N\le2\mu_\tau+2q\qquad(\text{every infinite place }\tau),
+\end{gather*}
+where $q$ is the number of negative signs. Write $\alpha[d]=\alpha^{\rm bc}\upsilon^{-d}$ for the space character of rank $d$, with $\upsilon$ the splitting Hecke character. The four character conditions (at every $i$) are
+\begin{align*}
+ a_1[n_1]a_2[n_2]&=(\nu_i^{\rm bc})^{-1},&
+ a'_1[n_1]a'_2[n_2]&=(\nu_i^{\rm bc})^{-1},\\
+ b_1[a]b'_1[b]&=(\nu_i^{\rm bc})^{-1},&
+ b_2[a]b'_2[b]&=(\nu_i^{\rm bc})^{-1}.
+\end{align*}
+Here the indicated characters vary with $i$; the polynomials, types and real weights of the pair edges do not. These are all the square hypotheses; no geometric rank conditions are substituted for the edge assumptions.
+
+\begin{lemma}[Matched operator exchange]\label{res-B3.F19.L740}
+For any such square family indexed by a set $I$, there exist $C>0$ and $\kappa\in\mathbb C$, chosen before the member $i$, such that for every $i$ there is $c_i\in\mathbb C$ with
+\begin{equation}\label{b3-square-exchange-size}
+ |c_i|^2=C\,L_*(t;\nu_i,S_i)\ne0,
+ \qquad L_*(t;\nu_i,S_i)=\Bigl(\prod_{w\in S_i}q_w\Bigr)^{t^2}
+           \prod_{j=1}^t|L^{S_i}(j,\nu_i)|^2,
+\end{equation}
+where $S_i$ is the set of primes of $\mathfrak m_i$. For all matched functions $(\Psi,\Psi')$ over $R_i$ with $\sigma,\chi_i$, the maps in \eqref{b3-square-paths} satisfy
+\begin{equation}\label{b3-square-map-law}
+ \sum_y\Psi'(y)T'_i(y)=\frac{\kappa}{c_i}\sum_x\Psi(x)T_i(x).
+\end{equation}
+The constant $\kappa$ is allowed to vanish.
+\end{lemma}
+\begin{proof}
+Since $N=a+b=2(b+t)$, the even-rank space-character equivalence of Unit~18, Lemma~\ref{res-B3.F18.L862}, gives
+\[
+ a_1a_2=a'_1a'_2=b_1b'_1=b_2b'_2=\gamma_i:=\operatorname{rt}_{N}(\nu_i^{-1}).
+\]
+Thus the character $\nu_0(i)=b_1(i)/b_2(i)$ satisfies $b_2\nu_0=b_1$ and $b'_1\nu_0=b'_2$. The prescribed tame condition gives nonempty prime support of each modulus. Apply the nonzero exchange theorem of Unit~18, Lemma~\ref{res-B3.F18.L1051}, with the fixed real vector $v=v_{P'_1\boxtimes P'_2}$ on $(A',W)$. The ordering, signs, rank difference and both weight bounds above are exactly its hypotheses, and the vector is Schwartz. It supplies one $C>0$ and one Schwartz $w$ on $(W,A)$, independently of all moduli and characters in the family. Specializing its scalar to each member gives \eqref{b3-square-exchange-size}. In the two kernel integrals choose the compatible characters $b_1,b'_1$; their space-character product was assumed and their product is $\gamma_i$. The other characters are $\gamma_i$ on both sides, agreeing with the respective products of the $a$'s. This gives, at every $g_1\oplus g_2$, the hypothesis of Lemma~\ref{res-B3.F19.L448} for this $w,v,c_i$ and all matched pairs.
+
+For this single $w$ apply Lemma~\ref{res-B3.F19.L482} to the entire upper family with $\nu_0(i)$, obtaining $\kappa$ independently of $i$ and of any forms and matched data. Fix $i$ and a matched pair. Let $f_1$ have type $e_1$ and $z$ have type $e_2$; take $f_2=\bar z$, a form of type $\bar e_2$. Their rapidness is supplied by the upper edges. Multiply the pointwise exchange by $f_1(g_1)f_2(g_2)\nu_0(i)(\det g_2)$ and expand the finite functions, precisely as in Lemma~\ref{res-B3.F19.L448}. Integrate the identity there over $g_1,g_2$. On the upper side every nonzero $\Psi(x)$ implies right-invertibility of $x$ (Lemma~\ref{res-B3.F19.L90}), and Lemma~\ref{res-B3.F19.L328} gives absolute integrability of its term. By Lemmas~\ref{res-B3.F19.L124} and \ref{res-B3.F19.L482} the integrated side is $\kappa\sum_x\Psi(x)B_2(f_2,T_i(x)f_1)$. On the lower side, nonzero $\Psi'(y)$ implies left-invertibility by Lemma~\ref{res-B3.F19.L101}, and Lemma~\ref{res-B3.F19.L647} gives the integrated expression. Therefore
+\[
+ \kappa\sum_x\Psi(x)B_2(f_2,T_i(x)f_1)
+ =c_i\sum_y\Psi'(y)B_2(f_2,T'_i(y)f_1).
+\]
+Lemma~\ref{res-B3.F19.L672} gives $c_i\ne0$. Dividing by it and using complex linearity in the second argument of $\langle z,F\rangle=B_2(\bar z,F)$ yields equality of the pairings of both sides of \eqref{b3-square-map-law} applied to $f_1$ with every $z$. The pairing separates the forms: if the difference is a nonzero continuous form, its pairing with itself is its positive squared norm on a finite-volume quotient of full support. Thus the difference vanishes. This holds for every $f_1$, establishing the equality of maps. The quantifier order follows from the two uniform choices above, and no division by $\kappa$ or by an individual form pairing occurs.
+\end{proof}
+
+\begin{lemma}[Equivariance together with matched exchange]\label{res-B3.F19.L889}
+Under the same square hypotheses, in addition to all the conclusions of Lemma~\ref{res-B3.F19.L740}, for every $i$,
+\[
+ T_i(gx)=\chi_i(\det g)T_i(x),\qquad
+ T'_i(yg')=\chi_i(\det g')T'_i(y)
+\]
+for arbitrary point matrices $x,y$ and $g\in\mathrm{GL}_a(R_i)$, $g'\in\mathrm{GL}_b(R_i)$.
+\end{lemma}
+\begin{proof}
+The preceding even-rank calculation gives $a_1a_2=a'_1a'_2=\gamma_i$. Lemma~\ref{res-B3.F19.L112} says their common inverse is tame for the same $(\mathfrak m_i,\chi_i)$, at a possibly changed weight. Apply Lemmas~\ref{res-B3.F19.L549} and \ref{res-B3.F19.L588} at this modulus to get both transformation laws with exactly the same character. The independent matched sum comparison and its nonzero normalization follow from Lemma~\ref{res-B3.F19.L740}.
+\end{proof}
+
+\begin{lemma}[Scalar square law for two edge families]\label{res-B3.F19.L965}
+Let $k_1,k_2,k,k'$ be pairs of conjugate cuspidal types on $U_1,U_2,A,A'$, indexed by $d\in\{0,1\}$. Fix $d$ and character families $a_i(p),b_i(p)$ on finite index types $p$. Suppose $(U_2,A)$ and $(A',U_1)$ with family $b$ are edges at $d$, while $(U_1,A)$ and $(A',U_2)$ with family $a$ are edges at $1-d$, with fixed respective polynomials $P_2,P'_1,P_1,P'_2$. Each edge-family condition has fixed weights on its two ranks and a common tame part at each member. Assume the same ordering, numerical rank and negative-count conditions, weight bounds and tame hypotheses as in the square family, and in place of its space-character products assume, for every $i$ and arbitrary finite index types $p,q$ with $|p|+|q|=N$,
+\[
+ a_i(p)b_i(q)=\operatorname{rt}_N(\nu_i^{-1}).
+\]
+Use the corresponding modular lifts and transposes in \eqref{b3-square-paths}, with endpoint types $k_1(1-d),k_2(1-d)$ and intermediate types $k(1-d),k'(1-d)$. There exist $C\in\mathbb R,\kappa\in\mathbb C$ such that for each $i$ some $c_i\ne0$ satisfies $|c_i|^2=C L_*(t;\nu_i,S_i)$, and for every endpoint form $f$ and complex-linear functional $\lambda$ on the final form space the two functions
+\[
+ x\longmapsto \lambda(T_i(x)f),\qquad y\longmapsto\lambda(T'_i(y)f)
+\]
+satisfy the square law of Unit~9 with character $\chi_i$, ordering $\sigma$ and scalar $\kappa/c_i$.
+\end{lemma}
+\begin{proof}
+Set $(e_1,e_2,e,e')=(k_1(1-d),k_2(1-d),k(1-d),k'(1-d))$. The conjugacy condition identifies the two edges of the $b$-family at $d$ with the conjugate upper second and lower first pair edges. The edges of the $a$-family at $1-d$ are the direct upper first and lower second pair edges. In each pair the first kernel character is the family's character attached to the source index type, the second to the target type. The two fixed weight clauses of an edge family imply those of a pair edge (the latter allows unequal tame parts). Each required product of space characters uses one $a$-family and one $b$-family member whose index types have combined rank $N$: for the products at the intermediate groups these are the two endpoint index types, and for the products at an endpoint these are the two intermediate index types. The assumed product law, also in reversed order by commutativity, and Lemma~\ref{res-B3.F18.L862} yield exactly the four space-character products. All square-family hypotheses are now checked. Apply Lemma~\ref{res-B3.F19.L889}. Its $c_i$ is nonzero by Lemma~\ref{res-B3.F19.L672} and its positive $C$ is a fortiori real. Evaluating its two transformation equations and its matched-sum map equation on $f$ and then applying $\lambda$ gives the two character covariance equations and the weighted matched-sum equation of the scalar square law. Linearity suffices; no topology, nonzero hypothesis, or bound on $\lambda$ is required.
+\end{proof}
+
+The chapter therefore supplies the exact local square comparison needed for the subsequent finite matching constructions. The arithmetic normalization is the squared half-rank-difference exponent in \eqref{b3-square-exchange-size}; it uses the ramified prime set, not the powers occurring in the modulus. Its remaining real scalar may be zero. No nonzero determinant or invertibility statement for an entire chain has been deduced at this stage.

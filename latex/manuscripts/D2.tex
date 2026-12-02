@@ -1,0 +1,1623 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,microtype,booktabs,needspace,xcolor,hyperref,fancyhdr}
+\usepackage{mathrsfs}
+\hypersetup{colorlinks=true,linkcolor=blue!45!black}
+\pagestyle{fancy}\fancyhf{}\lhead{\small D2 --- False lifts}\rhead{\small Reading edition}\cfoot{\thepage}
+\newtheorem{result}{Result}[section]
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}\emergencystretch=2em
+\title{False lifts and vanishing of periods\\\large Tome D, manuscript D2 --- reading edition}
+\author{}\date{1 December 2026}
+\begin{document}\maketitle
+\begin{abstract}
+We establish a vanishing criterion for false theta lifts on a definite unitary group. Under specified finite hyperplane-sum, normalized descent and split-place Hecke annihilation hypotheses, their block periods vanish in a strict rank range. The proof first enlarges the finite test data, using a dichotomy between matrices admitting an integral block ratio and those admitting a nonzero annihilating row. It then propagates descent vanishing through hyperbolic planes: the zero term vanishes, the remaining descent is bounded, and its transferred Hecke equation forces it to vanish. Finally, a product of theta kernels converts the higher descent criterion into block-period orthogonality, including point forms and divided-lattice product forms. The 113 results and constructions are proved relative to the stated mathematical inputs.
+\end{abstract}
+{\small\setlength{\parskip}{0pt}\tableofcontents}
+\clearpage
+\section{Role in the comparison of a single lift}
+Let $E$ be a CM field with the fixed Weil data, and let $O$ be a descent pair with source $W$ and standard definite target $I_n$. Write $r$ and $n$ for the respective ranks. The finite level is described by two conjugation-disjoint families of split places, the chosen places and the twist places. The block datum has an identity-column restriction at the chosen places and a determinant character on the included square block at twist places. The test family is to be enlarged from that datum to all vectors that are vacuum away from the level and its conjugate. The finite obstruction is a nonintegral block ratio: a local row annihilates the given matrix and produces rank-one shears fixing its local components. At twist places a nontrivial determinant-character sum is zero; at chosen places the hyperplane-sum annihilation of the form supplies the vanishing. These two mechanisms must not be interchanged.
+
+The next unit adds hyperbolic planes to $W$, multiplying the twisting character by the splitting character for each plane. Its proof must bound the nonconstant term and pass a Hecke equation to the lifted function. A bounded spherical function on a unitary group of rank $a$ killed at $X$ by a split-place Hecke polynomial with $q^{a+1}|X|\le1$ is zero. This numerical condition and the actual polynomial must be checked at each step. The last unit deduces block period vanishing for a parameter fit, nontrivial twist characters, the prescribed hyperplane-sum and descent annihilation, and a Hecke relation at a split place off the level and its conjugate. Its rank inequality is $2r+2N+3<n$, where $N$ is the rank of the designated block. The final section specifies the additional coordinate and equivariance hypotheses of each period identity. The resulting periods will be used to separate the false-lift contribution from the genuine lift contribution in the later comparison operator.
+
+\section{Matrix identities and hyperplane annihilation at the bottom of the tower}
+The first task is elementary but essential. We must construct integral transformations fixing a test matrix while controlling their action on the included block. The next identities isolate precisely the entries needed later at chosen and twist places.
+
+
+Fix finite coordinate sets $A,B$ and an injection $\iota:A\hookrightarrow B$. For commutative rings with identity write $E_\iota\in M_{B,A}(R)$ for the matrix with $a$-th column the coordinate vector at $\iota(a)$. Transpose is denoted by $t$, without complex conjugation. For a column $v\in R^A$ and row $\ell\in R^{1\times B}$, use outer products with the indicated row orientation. All finite sums are taken over the actual coordinate sets. The statements also apply to empty coordinate sets with the usual identity and determinant conventions.
+
+Define the column completion and the rank-one shear by
+\[
+ C(U)=I_B+(U-E_\iota)E_\iota^t,\qquad H(v,\ell)=I_B+(E_\iota v)\ell.
+\]
+Write $\lambda=\ell E_\iota$ for the restricted row. The inclusion and completion are defined over arbitrary commutative rings; invertibility is required only when passing to a general linear group.
+\paragraph{A two-dimensional example.} Let $A$ have one index, with inclusion into the first coordinate of a two-dimensional space. If $U=(a,b)^t$, then
+\[
+ C(U)=\begin{pmatrix}a&0\\b&1\end{pmatrix},\qquad \det C(U)=a.
+\]
+Thus the lower entry of a prescribed column imposes no new invertibility condition. If $X=(a,b)^t$ and $\ell=(b,-a)$, then $\ell X=0$ and $H(v,\ell)X=X$ for each scalar $v$. The determinant is $1+vb$. This illustrates why the restriction of the annihilating row to the included coordinate matters: when $b\ne0$ over a field, the determinant can take any prescribed nonzero value.
+
+\needspace{5\baselineskip}
+\begin{result}[Selected rows of an inclusion]\label{res:f01-63}
+$E_{\iota}$ restricted to its rows $\iota(A)$, in the order indexed by $A$, is $I_A$.
+\end{result}
+\begin{proof}
+By definition $(E_\iota)_{xa}=\delta_{x,\iota(a)}$. Hence $(E_\iota)_{\iota(b),a}=\delta_{\iota(b),\iota(a)}=\delta_{b,a}$, the last equality using injectivity. These are exactly the entries of $I_A$. In particular, summing the products of two columns gives $E_\iota^tE_\iota=I_A$.
+\end{proof}
+
+\needspace{5\baselineskip}
+\begin{result}[Entries outside the inclusion]\label{res:f01-67}
+If $x\in B\setminus\iota(A)$ and $b\in A$, then $(E_{\iota})_{xb}=0$.
+\end{result}
+\begin{proof}
+Since $x\notin\iota(A)$, in particular $x\ne\iota(b)$. The entry $\delta_{x,\iota(b)}$ is therefore zero.
+\end{proof}
+
+\needspace{5\baselineskip}
+\begin{result}[Coordinates on the included set]\label{res:f01-72}
+For $\mu\in R^A$ and $b\in A$, $(E_{\iota}\mu)_{\iota(b)}=\mu_b$.
+\end{result}
+\begin{proof}
+The $\iota(b)$ coordinate is $\sum_{a\in A}\delta_{\iota(b),\iota(a)}\mu_a$. By injectivity the coefficient is $1$ for $a=b$ and $0$ otherwise. Thus the sum equals $\mu_b$.
+\end{proof}
+
+\needspace{5\baselineskip}
+\begin{result}[Zero coordinates off the included set]\label{res:f01-76}
+For $\mu\in R^A$ and $x\in B\setminus\iota(A)$, $(E_{\iota}\mu)_x=0$.
+\end{result}
+\begin{proof}
+The coordinate is $\sum_{a\in A}(E_\iota)_{xa}\mu_a$. Each coefficient vanishes by Result~\ref{res:f01-67}; the sum is zero.
+\end{proof}
+
+\needspace{5\baselineskip}
+\begin{result}[Product with an embedded row]\label{res:f01-82}
+For $\mu\in R^A$ and $X\in M_{B,A}(R)$, $(E_{\iota}\mu)^tX=\mu^tX_{\iota(A),A}$.
+\end{result}
+\begin{proof}
+For each column index $b\in A$, Results~\ref{res:f01-72} and~\ref{res:f01-76} give
+\[
+ \sum_{x\in B}(E_\iota\mu)_x X_{xb}=\sum_{a\in A}\mu_a X_{\iota(a),b}.
+\]
+These are the corresponding coordinates of the two row vectors. This computation also shows that $E_\iota^t X=X_{\iota(A),A}$.
+\end{proof}
+
+\needspace{5\baselineskip}
+\begin{result}[Recover the prescribed columns]\label{res:f01-92}
+For $U\in M_{B,A}(R)$, $C(U)E_{\iota}=U$.
+\end{result}
+\begin{proof}
+By the inclusion identity from Result~\ref{res:f01-63},
+\[
+ C(U)E_\iota=E_\iota+(U-E_\iota)E_\iota^tE_\iota=U.
+\]
+No invertibility of $U$ or $C(U)$ is needed.
+\end{proof}
+
+\needspace{5\baselineskip}
+\begin{result}[Determinant of completed columns]\label{res:f01-98}
+For $U\in M_{B,A}(R)$, $\det C(U)=\det U_{\iota(A),A}$.
+\end{result}
+\begin{proof}
+By Result~\ref{res:f01-92}, the columns of $C(U)$ indexed by $\iota(A)$ are $U$. Every other column is the corresponding identity column, since the corresponding column of $E_\iota^t$ is zero. Reorder rows and columns simultaneously with $\iota(A)$ first (in the order of $A$). The matrix becomes
+\[
+ \begin{pmatrix}U_{\iota(A),A}&0\\ U_{B\setminus\iota(A),A}&I\end{pmatrix}.
+\]
+Simultaneous reordering preserves the determinant. In its Leibniz expansion the complementary identity columns force their respective rows; the remaining terms form precisely the determinant of the included block. The same computation holds for an empty block, with determinant one.
+\end{proof}
+
+\needspace{5\baselineskip}
+\begin{result}[Upper-right completion entries]\label{res:f01-105}
+For $a\in A$ and $x\notin\iota(A)$, $C(U)_{\iota(a),x}=0$.
+\end{result}
+\begin{proof}
+The $x$-th column of $E_\iota^t$ is zero by Result~\ref{res:f01-67}. The definition of $C(U)$ then shows that its $x$-th column is the $x$-th identity column. Since $x\ne\iota(a)$, the indicated entry is zero.
+\end{proof}
+
+\needspace{5\baselineskip}
+\begin{result}[Completion under a ring map]\label{res:f01-111}
+For a unital homomorphism $f:R\to R'$, entrywise application satisfies $f(C(U))=C(f(U))$.
+\end{result}
+\begin{proof}
+Entrywise application of a unital ring homomorphism commutes with matrix addition, products and transposition: for products this follows by applying it to the finite entry sums. It preserves the zero and one entries of $I_B$ and $E_\iota$. Applying it to the definition of $C(U)$ therefore gives $I_B+(f(U)-E_\iota)E_\iota^t=C(f(U))$.
+\end{proof}
+
+\needspace{5\baselineskip}
+\begin{result}[Restriction of a row]\label{res:f01-119}
+For a row $\ell\in R^{1\times B}$, $\ell E_{\iota}=\ell\circ\iota$.
+\end{result}
+\begin{proof}
+For $a\in A$ the $a$-th entry of $\ell E_\iota$ is $\sum_{x\in B}\ell_x\delta_{x,\iota(a)}=\ell_{\iota(a)}$.
+\end{proof}
+
+\needspace{5\baselineskip}
+\begin{result}[Annihilating row fixes a matrix]\label{res:f01-127}
+If $\ell X=0$ for $X\in M_{B,A}(R)$, then $H(v,\ell)X=X$ for every $v\in R^A$.
+\end{result}
+\begin{proof}
+Associativity gives $H(v,\ell)X=X+(E_\iota v)(\ell X)$. The second summand vanishes under the hypothesis. This is an equality of matrices even when the shear is not invertible.
+\end{proof}
+
+\needspace{5\baselineskip}
+\begin{result}[Shear on the included columns]\label{res:f01-135}
+For any $v\in R^A$ and row $\ell$, put $\lambda=\ell E_{\iota}$. Then $H(v,\ell)E_{\iota}=E_{\iota}(I_A+v\lambda)$.
+\end{result}
+\begin{proof}
+Expanding and using Result~\ref{res:f01-119}, we obtain
+\[
+ H(v,\ell)E_\iota=E_\iota+E_\iota v(\ell E_\iota)=E_\iota(I_A+v\lambda).
+\]
+\end{proof}
+
+\needspace{5\baselineskip}
+\begin{result}[Transposed shear on the included columns]\label{res:f01-142}
+Assume $\ell_x=0$ for $x\notin\iota(A)$ and put $\lambda=\ell E_{\iota}$. Then $H(v,\ell)^tE_{\iota}=E_{\iota}(I_A+v\lambda)^t$.
+\end{result}
+\begin{proof}
+The support hypothesis and Results~\ref{res:f01-72},~\ref{res:f01-76} and~\ref{res:f01-119} imply $\ell^t=E_\iota\lambda^t$ entrywise. Using $E_\iota^tE_\iota=I_A$,
+\[
+ H(v,\ell)^tE_\iota=E_\iota+\ell^tv^t E_\iota^tE_\iota
+ =E_\iota(I_A+\lambda^tv^t),
+\]
+which is the asserted transpose.
+\end{proof}
+
+\needspace{5\baselineskip}
+\begin{result}[Shear determinant]\label{res:f01-157}
+For every $v$ and $\ell$, $\det H(v,\ell)=\det(I_A+v\lambda)$, where $\lambda=\ell E_{\iota}$.
+\end{result}
+\begin{proof}
+For any finite square identity matrix and compatible column $a$ and row $b$, expand $\det(I+ab)$ by multilinearity in columns. The term using only identity columns equals $1$. Terms using at least two columns of $ab$ vanish: their scalar factors can be pulled out, leaving two identical columns $a$. The term using only column $i$ from $ab$ equals $b_i a_i$, by expansion along the unchanged identity columns. Thus $\det(I+ab)=1+ba$ over any commutative ring, including in size zero. Apply this first with $a=E_\iota v$, $b=\ell$, and then with $a=v$, $b=\lambda$. Both values equal $1+\lambda v$.
+\end{proof}
+
+\needspace{5\baselineskip}
+\begin{result}[Shears under coefficient maps]\label{res:f01-163}
+For every unital ring homomorphism $f:R\to R'$, $f(H(v,\ell))=H(f(v),f(\ell))$, with entries mapped individually.
+\end{result}
+\begin{proof}
+A unital ring map preserves the entries of the identity and inclusion matrices and commutes with the entry sums of matrix multiplication. Applying it to $I_B+(E_\iota v)\ell$ yields $I_B+(E_\iota f(v))f(\ell)$, the asserted shear.
+\end{proof}
+
+\needspace{5\baselineskip}
+\begin{result}[Recover the square block from a transpose equation]\label{res:f01-169}
+If $T^tE_{\iota}=E_{\iota}S^t$ for $T\in M_B(R)$ and $S\in M_A(R)$, then $T_{\iota(A),\iota(A)}=S$.
+\end{result}
+\begin{proof}
+Multiplication of the given equality on the left by $E_\iota^t$ yields $E_\iota^tT^tE_\iota=S^t$ by Result~\ref{res:f01-63}. Taking transposes gives $E_\iota^tTE_\iota=S$. Its $(a,b)$ entry on the left is $T_{\iota(a),\iota(b)}$, proving the assertion.
+\end{proof}
+
+\needspace{5\baselineskip}
+\begin{result}[Complementary block vanishes]\label{res:f01-177}
+Under the same matrix equation $T^tE_{\iota}=E_{\iota}S^t$, one has $T_{\iota(a),x}=0$ whenever $a\in A$ and $x\notin\iota(A)$.
+\end{result}
+\begin{proof}
+At entry $(x,a)$ the left side is $T_{\iota(a),x}$ because the inclusion column selects $\iota(a)$. The right side is $\sum_{b\in A}(E_\iota)_{xb}(S^t)_{ba}=0$ by Result~\ref{res:f01-67}.
+\end{proof}
+
+\subsection{Hyperplane subgroups over finite fields}
+The shear identities now have a representation-theoretic consequence. Over a finite field, the invertible rank-one updates form a subgroup. Its determinant ranges over all nonzero scalars when the restricted row is nonzero. Thus the inverse determinant character gives a cancellation mechanism at twist places. At chosen places the analogous cancellation is an assumption on the form rather than on its character.
+
+
+Now let $k$ be a field. We use the hyperplane subgroup with a row $\lambda$. If $k$ is finite and $\chi:k^\times\to\mathbb C^\times$ is a multiplicative character, extend it by zero to nonunits, and denote by $\mathcal H(\chi,\lambda)$ the group algebra element whose coefficient at $g\in\mathrm{GL}_A(k)$ is $\chi(\det g)^{-1}$ if $g=I+v\lambda$ for some $v$, and zero otherwise. Inverse character notation on invertible matrices means the reciprocal. This definition sums distinct matrices, not the columns that name them.
+\needspace{5\baselineskip}
+\begin{result}[Construction of the hyperplane subgroup]\label{res:f01-190}
+For a field $k$ and row $\lambda\in k^{1\times A}$, the set $H_\lambda=\{g\in\mathrm{GL}_A(k):g=I_A+v\lambda\text{ for some }v\in k^A\}$ is a subgroup.
+\end{result}
+\begin{proof}
+The identity belongs to the set by choosing $v=0$. For $g=I_A+v\lambda$ and $h=I_A+w\lambda$ in the set, $gh=g+gw\lambda=I_A+(v+gw)\lambda$ and the product is invertible. Moreover $g^{-1}(I_A+v\lambda)=I_A$ implies $g^{-1}=I_A-(g^{-1}v)\lambda$, an invertible matrix of the required form. Hence the set is a subgroup. These verifications do not require $\lambda\ne0$.
+\end{proof}
+
+\needspace{5\baselineskip}
+\begin{result}[Hyperplane subgroup membership]\label{res:f01-202}
+For $g\in\mathrm{GL}_A(k)$, membership in $H_\lambda$ is equivalent to the existence of $v\in k^A$ with $g=I_A+v\lambda$.
+\end{result}
+\begin{proof}
+By Result~\ref{res:f01-190} the subgroup has exactly the carrier specified in that construction. Its defining membership condition is the stated existential equality, with no restriction on the row.
+\end{proof}
+
+\needspace{5\baselineskip}
+\begin{result}[Vanishing of a nontrivial determinant-character sum]\label{res:f01-210}
+Let $k$ be finite, let $\chi$ be a multiplicative character of $k^\times$ (extended by zero to nonunits), and suppose $\chi\ne1$ and $\lambda\ne0$. Then \[\sum_{s\in H_\lambda}\chi(\det s)^{-1}=0.\]
+\end{result}
+\begin{proof}
+Choose $b\in A$ with $\lambda_b\ne0$. For any $t\in k^\times$ choose a column $v$ supported at $b$, with $v_b=(t-1)/\lambda_b$. The rank-one determinant calculation of Result~\ref{res:f01-157} gives $\det(I_A+v\lambda)=1+\lambda v=t$. This matrix is invertible, so it lies in $H_\lambda$ and the determinant map onto $k^\times$ is surjective.
+
+Since $\chi$ is nontrivial, there exists $g\in H_\lambda$ such that $\chi(\det g)^{-1}\ne1$. Let $S$ be the sum in the assertion. The subgroup is finite, and $s\mapsto gs$ is a permutation of it. By multiplicativity, $S=\chi(\det g)^{-1}S$. The scalar $1-\chi(\det g)^{-1}$ is nonzero in $\mathbb C$, so $S=0$.
+\end{proof}
+
+\needspace{5\baselineskip}
+\begin{result}[Coefficients of the hyperplane sum]\label{res:f01-229}
+Let $k$ be finite and $s\in\mathrm{GL}_A(k)$. The coefficient of $s$ in $\mathcal H(\chi,\lambda)$ is $\chi(\det s)^{-1}$ when $s\in H_\lambda$, and zero otherwise.
+\end{result}
+\begin{proof}
+The group algebra has the distinct invertible matrices as its basis. By the definition of $\mathcal H(\chi,\lambda)$ its coefficient at $s$ is the inverse character of the determinant exactly when $s=I_A+v\lambda$ for some $v$, and is zero otherwise. Result~\ref{res:f01-202} identifies this condition with subgroup membership. There is one coefficient per basis element, even if more than one $v$ represents it.
+\end{proof}
+
+\needspace{5\baselineskip}
+\begin{result}[The hyperplane sum at the zero row]\label{res:f01-236}
+For finite $k$ and every multiplicative character $\chi$, $\mathcal H(\chi,0)=1$ in $\mathbb C[\mathrm{GL}_A(k)]$.
+\end{result}
+\begin{proof}
+For $\lambda=0$, the defining matrices are all $I_A$, so $H_0=\{I_A\}$. Result~\ref{res:f01-229} gives coefficient $\chi(1)^{-1}=1$ at the identity and zero elsewhere. This is the unit of the group algebra, also for $A=\varnothing$.
+\end{proof}
+
+\needspace{5\baselineskip}
+\begin{result}[Hyperplane sum acting on a representation]\label{res:f01-244}
+Let $k$ be finite and $\sigma:\mathrm{GL}_A(k)\to\mathrm{GL}(V)$ a complex representation. For every $y\in V$, \[\sigma(\mathcal H(\chi,\lambda))y=\sum_{s\in H_\lambda}\chi(\det s)^{-1}\sigma(s)y,\] where the action on the left is the linear extension to the group algebra.
+\end{result}
+\begin{proof}
+Extend $\sigma$ linearly from the distinct group elements to the group algebra. The image of a finite linear combination acts on $y$ as the corresponding combination of the vectors $\sigma(s)y$. Applying Result~\ref{res:f01-229} to the coefficients of $\mathcal H(\chi,\lambda)$ restricts that combination precisely to $H_\lambda$, giving the formula.
+\end{proof}
+
+\subsection{Integral block ratios and local annihilating rows}
+A local matrix has two qualitatively different behaviors. When its included square block is invertible and its complementary block ratio is integral with the required reduction, it can be put into the block datum's support. Otherwise a row can be normalized to be integral, with a unit coordinate in the included block. The associated shear then fixes the original matrix.
+
+
+At a finite place $w$, write $K_w$ for the completion of $E$, $\mathcal O_w$ for its valuation ring and $k_w$ for the residue field. Use the multiplicative valuation $v_w$ with $v_w(0)=0$, $v_w(1)=1$ and $\mathcal O_w=\{a:v_w(a)\le1\}$. The residue of an integral element vanishes precisely when $v_w(a)<1$.
+
+For $X\in M_{B,A}(K_w)$, put $X'=E_\iota^tX$ and let $X''$ be the remaining rows. Say that $X$ has an \emph{integral block ratio} if $X'$ is invertible and all complementary entries of $Y=X(X')^{-1}$ have valuation at most one, with valuation strictly less than one if $w$ is chosen. An \emph{annihilating row} is a row $\ell\in\mathcal O_w^{1\times B}$ satisfying $\ell X=0$ such that $\overline{\ell E_\iota}\ne0$, and such that $\overline{\ell_x}=0$ for every complementary coordinate $x$ at a nonchosen place. These are separate predicates; the following results construct a row when the ratio predicate fails.
+
+\needspace{5\baselineskip}
+\begin{result}[Normalize a maximal annihilating row]\label{res:f01-293}
+Let $K_w$ be the local field, $\mathcal O_w$ its integers, and $v_w$ its multiplicative valuation, normalized so that integral elements have $v_w\le1$. Let $X\in M_{B,A}(K_w)$ and let $\mu\in K_w^{1\times B}$ satisfy $\mu X=0$. Suppose some $b\in A$ has $\mu_{\iota(b)}\ne0$ and $v_w(\mu_x)\le v_w(\mu_{\iota(b)})$ for every $x\in B$. If the place is not chosen, additionally suppose the inequality is strict for every $x\notin\iota(A)$. Then an annihilating row in the sense defined above exists.
+\end{result}
+\begin{proof}
+Let $d=\mu_{\iota(b)}\ne0$ and define $\ell=d^{-1}\mu$. The valuation inequalities and multiplicativity imply $v_w(\ell_x)=v_w(\mu_x)/v_w(d)\le1$ for all $x$, so the row is integral. Also $\ell X=d^{-1}(\mu X)=0$. The $b$-th entry of $\ell E_\iota$ equals one, so its residue is nonzero. At a nonchosen place the strict inequalities on complementary coordinates imply $v_w(\ell_x)<1$ there; these coordinates reduce to zero. These are all conditions in the annihilating-row predicate.
+\end{proof}
+
+\needspace{5\baselineskip}
+\begin{result}[Singular included block]\label{res:f01-310}
+If $\det X'=0$, where $X'=E_\iota^tX$, there exists an annihilating row for $X$, whether or not the place is chosen.
+\end{result}
+\begin{proof}
+A singular square matrix over the field $K_w$ has a nonzero left-null row $\lambda$, so $\lambda X'=0$. The empty square block has determinant one and cannot be singular. Put $\mu=\lambda E_\iota^t$. By the inclusion identities, its included entries are $\lambda_a$, its complementary entries zero, and $\mu X=\lambda X'=0$. Choose $b\in A$ where the finitely many valuations $v_w(\lambda_a)$ attain their maximum. Since the row is nonzero, this maximum is positive, and $\mu_{\iota(b)}\ne0$. All complementary valuations equal zero and are strictly smaller. Result~\ref{res:f01-293} therefore supplies the row at either kind of place.
+\end{proof}
+
+\needspace{5\baselineskip}
+\begin{result}[Failure of a local ratio bound]\label{res:f01-334}
+Assume $X'$ is invertible. Write $Y=X(X')^{-1}$. Suppose some $a\notin\iota(A)$ and $b_0\in A$ satisfy $v_w(Y_{a b_0})\ge1$, with $v_w(Y_{a b_0})>1$ if the place is not chosen. Then there exists an annihilating row for $X$.
+\end{result}
+\begin{proof}
+Choose $b\in A$ maximizing $v_w(Y_{ac})$ over $c\in A$. This maximum is at least $v_w(Y_{ab_0})\ge1$, hence $Y_{ab}\ne0$. Let $e_a$ be the coordinate column at $a$ in $K_w^B$ and put $\mu=Y_{a,*}E_\iota^t-e_a^t$. Then
+\[
+ \mu X=Y_{a,*}X'-X_{a,*}=0,
+\]
+since $YX'=X$. Its included coordinates are $Y_{ac}$, and its complementary coordinates are $-1$ at $a$ and zero elsewhere, because $a$ is outside the included set. Their valuations are at most one. Thus the entry $\mu_{\iota(b)}$ dominates all entries, strictly dominates every complementary entry if the place is nonchosen, and is nonzero. Apply Result~\ref{res:f01-293}.
+\end{proof}
+
+\needspace{5\baselineskip}
+\begin{result}[The local obstruction alternative]\label{res:f01-365}
+If $X$ does not have an integral block ratio at $w$ (with the chosen-place flag fixed), then there exists an annihilating row.
+\end{result}
+\begin{proof}
+If $X'$ is singular, Result~\ref{res:f01-310} gives the required row. Suppose it is invertible and put $Y=X(X')^{-1}$. If any complementary entry of $Y$ has valuation greater than one, Result~\ref{res:f01-334} applies with that entry at either kind of place. Otherwise every complementary entry has valuation at most one. If the place is nonchosen, this already implies the integral block ratio, contrary to the hypothesis. Hence it is chosen, and failure of the strict inequality in the definition yields a complementary entry of valuation one. Result~\ref{res:f01-334} applies again. These cases exhaust failure of the ratio condition; if there are no complementary entries, only the singular case can occur.
+\end{proof}
+
+\subsection{Finite coset decompositions and invariant averages}
+To pass from the two local alternatives to arbitrary finite test functions, we need finite linear combinations of indicators, not a limiting interchange of integrals. Nested subgroups yield a finite disjoint refinement after discarding redundant cosets; averaging a finite group orbit preserves every linear functional constant on that orbit.
+
+
+\needspace{5\baselineskip}
+\begin{result}[Nested cosets generate their locally constant functions]\label{res:f01-387}
+Let $G$ be an abelian group, $U_i$ a decreasing sequence of additive subgroups, $P\subseteq\mathbb C^G$ a complex linear subspace, $F\subset G$ finite, and $i:G\to\mathbb N$. Suppose $1_{x+U_{i(x)}}\in P$ for every $x\in F$. If $\Psi$ is constant on each such coset and vanishes outside their union, then $\Psi\in P$.
+\end{result}
+\begin{proof}
+Put $C_x=x+U_{i(x)}$. We induct on the number of centers. If there are none, the support premise forces $\Psi=0\in P$. Otherwise choose $a\in F$ with $i(a)$ minimal. For every $x\in F\setminus\{a\}$, $U_{i(x)}\subseteq U_{i(a)}$. If $y\in C_x$, the difference $y-x$ lies in $U_{i(a)}$, so $y\in C_a$ if and only if $x\in C_a$. Thus $1_{C_a}$ is constant on every $C_x$. Set
+\[
+ \Psi_1=\Psi-\Psi(a)1_{C_a}.
+\]
+It vanishes on $C_a$ by constancy of $\Psi$ there. On every other $C_x$ it is constant, because both terms are. If $\Psi_1(y)\ne0$, then $y\notin C_a$ and $\Psi(y)=\Psi_1(y)\ne0$; the support hypothesis places $y$ in one of the remaining cosets. Their indicators are still in $P$. Induction gives $\Psi_1\in P$, and adding $\Psi(a)1_{C_a}\in P$ proves the claim. The argument does not require distinct cosets or any closure of $P$.
+\end{proof}
+
+
+\needspace{5\baselineskip}
+\begin{result}[Finite orbit average]\label{res:f01-418}
+Let a group $J$ act through a complex linear representation $\rho$ on a vector space $V$, and suppose the orbit $T=\{\rho(h)f:h\in J\}$ of $f\in V$ is finite. There exists $f_1\in V$ fixed by all of $J$ such that, for every complex linear functional $L$ and $c\in\mathbb C$, if $L(\rho(h)f)=c$ for every $h\in J$ then $L(f_1)=c$.
+\end{result}
+\begin{proof}
+Since $\rho(1)f=f$, the finite set $T$ is nonempty. Set
+\[
+ f_1=\frac1{|T|}\sum_{u\in T}u.
+\]
+For $h\in J$, multiplication by $\rho(h)$ sends $\rho(k)f$ to $\rho(hk)f$. Its inverse on $T$ is multiplication by $\rho(h^{-1})$, hence it permutes $T$. Applying the linear map $\rho(h)$ to the displayed sum proves $\rho(h)f_1=f_1$. If $L(\rho(k)f)=c$ for every $k$, then $L(u)=c$ for every distinct $u\in T$. Thus $L(f_1)=|T|^{-1}|T|c=c$. Only the orbit, not the acting group, needs to be finite.
+\end{proof}
+
+
+\subsection{Shrinking factorial cosets}
+The factorial ideals provide a single directed family of neighborhoods at all selected finite places. A Schwartz--Bruhat function is locally constant on these neighborhoods and has compact support in the relevant coordinates. A finite subcover therefore suffices for the preceding algebraic argument.
+
+
+Let $M$ be a finite coordinate set, $S$ a set of finite places of $E$, and $\mathbb A_{E,f}$ the finite adele ring. The integer $i!$ represents a finite idele $t_i$. The integral box at $S$ consists of the vectors integral at all places in $S$. Define the factorial box $U_i(S)$ as the inverse image of the integral box under multiplication by $t_i^{-1}$. It is an additive subgroup. Write $e_S$ for the idempotent adele equal to one at $S$ and zero elsewhere. Here a Schwartz--Bruhat function at $S$ means a locally constant complex function $\Psi$ satisfying $\Psi(e_Sx)=\Psi(x)$ and for which the projected nonzero set is contained in a compact set. This last condition concerns only the projection to $S$, not the entire adelic support.
+
+\needspace{5\baselineskip}
+\begin{result}[Value of the factorial idele]\label{res:f01-445}
+For each $i\in\mathbb N$, the underlying finite adele of the idele $t_i$ is $i!$.
+\end{result}
+\begin{proof}
+The nonzero rational integer $i!$ is invertible in the finite adele ring: its rational reciprocal is a finite adele. The idele $t_i$ is the resulting unit with that underlying element, so its image in the ring is precisely $i!$. This includes $0!=1$.
+\end{proof}
+
+
+\needspace{5\baselineskip}
+\begin{result}[Membership in a factorial box]\label{res:f01-455}
+For every finite adelic vector $x$, $x\in U_i(S)$ if and only if $t_i^{-1}x$ is integral at every place of $S$.
+\end{result}
+\begin{proof}
+By construction $U_i(S)$ is the inverse image of the integral box at $S$ under the additive automorphism $x\mapsto t_i^{-1}x$. Membership in that integral box means each coordinate is integral at every place in $S$, and imposes no condition at other places. This is exactly the asserted equivalence.
+\end{proof}
+
+
+\needspace{5\baselineskip}
+\begin{result}[Global integral representative of a factorial box]\label{res:f01-461}
+Let $e_S$ be the finite adelic idempotent equal to one on $S$ and zero elsewhere, and let $\widehat{\mathcal O}_E^{\,M}$ denote the globally integral lattice for the finite coordinate set $M$. Then $x\in U_i(S)$ if and only if there is $y\in\widehat{\mathcal O}_E^{\,M}$ with $e_Sx=i!y$.
+\end{result}
+\begin{proof}
+Write $\Lambda=\widehat{\mathcal O}_E^{\,M}$. An adelic vector $u$ is integral at $S$ precisely when $e_Su\in\Lambda$, since its components outside $S$ become zero. By Results~\ref{res:f01-445} and~\ref{res:f01-455}, membership in $U_i(S)$ is equivalent to $(i!)^{-1}e_Sx\in\Lambda$. If it holds, take $y=(i!)^{-1}e_Sx$. Conversely, from $e_Sx=i!y$ with $y\in\Lambda$, multiplication by $(i!)^{-1}$ gives the required integrality. No condition on the components of $x$ outside $S$ is used.
+\end{proof}
+
+
+\needspace{5\baselineskip}
+\begin{result}[Openness of the factorial box]\label{res:f01-470}
+For a finite coordinate set $M$ and each $i$, the additive subgroup $U_i(S)$ is open in the finite adelic topology.
+\end{result}
+\begin{proof}
+The integral box is $\{x:e_Sx\in\widehat{\mathcal O}_E^{\,M}\}$. The standard integral adeles form an open subgroup of the restricted product; its product over the finite coordinate set $M$ is open. Multiplication by $e_S$ is continuous. Consequently the integral box is open, and its inverse image under the continuous scalar multiplication by $t_i^{-1}$ is open as well.
+\end{proof}
+
+
+\needspace{5\baselineskip}
+\begin{result}[Indicator of a factorial coset]\label{res:f01-476}
+For $x,y\in\mathbb A_{E,f}^{M}$ and each $i$, the coset indicator at $S$ with idele $t_i$ and center $x$ is $1$ when $y-x\in U_i(S)$ and zero otherwise.
+\end{result}
+\begin{proof}
+The local coset indicator is defined to be one exactly when $t_i^{-1}(y-x)$ is integral at all the places in $S$. By Result~\ref{res:f01-455} this occurs exactly when $y-x\in U_i(S)$. The other case gives zero by definition.
+\end{proof}
+
+
+\needspace{5\baselineskip}
+\begin{result}[Local constancy in the coset center]\label{res:f01-483}
+For a finite coordinate set $M$ and fixed $i$, the function of the center $x\mapsto 1_{x+U_i(S)}$ is locally constant (as a function into the space of complex-valued functions).
+\end{result}
+\begin{proof}
+Fix $x$. By Result~\ref{res:f01-470} its coset $x+U_i(S)$ is an open neighbourhood. If $x'\in x+U_i(S)$, then $x'-x\in U_i(S)$. For every $y$, the difference of $y-x$ and $y-x'$ lies in this additive subgroup, so membership of these two differences in it is equivalent. The two indicator functions agree pointwise. Hence the map of centers is constant on the stated neighbourhood of every $x$.
+\end{proof}
+
+
+\needspace{5\baselineskip}
+\begin{result}[The factorial boxes decrease]\label{res:f01-495}
+If $i\le j$, then $U_j(S)\subseteq U_i(S)$.
+\end{result}
+\begin{proof}
+Suppose $x\in U_j(S)$ and $i\le j$. By Result~\ref{res:f01-461}, write $e_Sx=j!y$ with $y$ in the standard integral lattice. The quotient $c=j!/i!$ is a positive integer, so $cy$ is in the same lattice. Now $e_Sx=i!(cy)$, and the converse implication of that result places $x$ in $U_i(S)$.
+\end{proof}
+
+
+\needspace{5\baselineskip}
+\begin{result}[Eventual constancy on factorial cosets]\label{res:f01-511}
+Let $\Psi:\mathbb A_{E,f}^{M}\to\mathbb C$ be Schwartz--Bruhat at $S$, for a finite set of coordinates $M$. For every center $x$ there exists $i_0$ such that, for every $i\ge i_0$ and every $y$ with $y-x\in U_i(S)$, one has $\Psi(y)=\Psi(x)$.
+\end{result}
+\begin{proof}
+Let $\Lambda=\widehat{\mathcal O}_E^{\,M}$. By local constancy, there exists a zero neighbourhood $V$ such that $\Psi(e_Sx+u)=\Psi(e_Sx)$ for all $u\in V$. There is a positive integer $N$ with $N\Lambda\subseteq V$. Indeed, a basic zero neighbourhood in the finite adelic product contained in $V$ imposes the standard integral condition off finitely many finite places, and can be taken to require specified powers of the local maximal ideals at the exceptional places. Taking a rational integer divisible by sufficiently high powers of the rational primes below those places meets all these conditions simultaneously for every coordinate of $\Lambda$.
+
+For $i\ge N$, write $i!=Nc$ with $c\in\mathbb N$. If $y-x\in U_i(S)$, Result~\ref{res:f01-461} supplies $z\in\Lambda$ with $e_S(y-x)=i!z$. Then $cz\in\Lambda$ and
+\[
+ e_Sy=e_Sx+N(cz)\in e_Sx+V.
+\]
+The defining projected dependence of $\Psi$ gives $\Psi(y)=\Psi(e_Sy)=\Psi(e_Sx)=\Psi(x)$. Thus the threshold $N$ works for every point of each sufficiently small coset, even when $S$ is infinite.
+\end{proof}
+
+
+\needspace{5\baselineskip}
+\begin{result}[Indicator tests suffice for all Schwartz--Bruhat data]\label{res:f01-534}
+Let $P$ be a complex linear subspace of the functions on $\mathbb A_{E,f}^{M}$, and let $\Psi$ be Schwartz--Bruhat at $S$. Suppose that for every center $x$ there exists a threshold beyond which all indicators $1_{x+U_i(S)}$ belong to $P$. Then $\Psi\in P$.
+\end{result}
+\begin{proof}
+For each $x$ choose $i(x)$ large enough that the indicator of $C_x=x+U_{i(x)}(S)$ belongs to $P$ and that $\Psi$ is constant on $C_x$, using Result~\ref{res:f01-511}. The sets $C_x$ are open by Result~\ref{res:f01-470}, and they cover the whole vector space since $x\in C_x$. By the Schwartz--Bruhat hypothesis a compact set $K$ contains $e_S\{y:\Psi(y)\ne0\}$. Choose finitely many centers $F$ whose cosets cover $K$.
+
+If $\Psi(y)\ne0$, some $x\in F$ satisfies $e_Sy-x\in U_{i(x)}(S)$. Since $e_S(y-e_Sy)=0$, Result~\ref{res:f01-461} (with integral witness zero) implies $y-e_Sy\in U_{i(x)}(S)$. Adding these two differences gives $y-x\in U_{i(x)}(S)$. Thus $\Psi$ vanishes off $\bigcup_{x\in F}C_x$. The subgroups decrease by Result~\ref{res:f01-495}; the indicators lie in $P$ and the required constancy holds. Result~\ref{res:f01-387} now gives $\Psi\in P$. This uses a finite subcover of the projected nonzero set's compact container, not compactness of the global support.
+\end{proof}
+
+
+\subsection{Local components and translations}
+The block datum records exactly which columns are fixed at chosen places and which determinant characters occur at twist places. Integral adelic transformations preserve the local integrality conditions, and their reductions give the residue transformation law. The support is one orbit in the selected coordinates; this permits invariant averaging in the good-ratio case.
+
+
+For the remainder of this unit use the source and target coordinate sets $A,B$ of the descent pair $O$, of sizes $r,n$. Write $G_a(\mathbb A_f)$ for the finite adelic unitary group of the standard rank-$a$ space. An adelic matrix is identified with its array of entries; $X_w$ is its component at a finite place $w$, and $k_w$ denotes the corresponding matrix component of a unitary element. Put $S_O=M\sqcup Q$ for the finite union of the chosen and twist place families, with distinct, split, mutually nonconjugate places. Write $\kappa_w=\mathcal O_w/\mathfrak p_w$ for the residue field. Let $K_0$ be the standard integral subgroup and $K_O$ the inverse image under reduction of the residue subgroup $H$: its chosen-place matrices fix the columns of $E_\iota$, and its twist-place matrices preserve the complementary coordinate subspace. For a matrix $X$ denote the included rows by $X_0$, and for square matrices use the two included index sets for the block $00$.
+
+Write $\chi_H(\tau)=\prod_{w\in Q}\psi_w^{-1}(\det\tau_{w,00})$, $\chi_K=\chi_H\circ\mathrm{red}$. For residue matrices define $B((X_w))$ to be $\prod_{w\in Q}\psi_w(\det X_{w,0})$ if every chosen-place matrix is $E_\iota$, and zero otherwise. Multiplicative residue characters are extended by zero at nonunits. For a function $f$ of residue families, $\operatorname{Res}(f)$ reads the reductions when all components at $S_O$ are integral, and vanishes otherwise. Define $\Psi_{\rm bl}=\operatorname{Res}(B)$, and for $A\in G_r(\mathbb A_f)$ (here $A$ denotes a matrix, not the source coordinate set) set $\Psi_A(X)=\Psi_{\rm bl}(XA)$. The character and the two different block-triangular conditions are those of the earlier descent-level construction. For an idele $t$ the notation $C_{S,t,Z}$ denotes the local coset indicator already defined by the integral-box test.
+
+\needspace{5\baselineskip}
+\begin{result}[Local matrix entries]\label{res:f01-569}
+For a finite adelic matrix $X=(X_{ab})$ and place $w$, its component satisfies $(X_w)_{ab}=X_{ab,w}$.
+\end{result}
+\begin{proof}
+The local component is defined by applying the place projection $\operatorname{ev}_w:\mathbb A_{E,f}\to E_w$ to every entry. Its $(a,b)$ entry is therefore $\operatorname{ev}_w(X_{ab})=X_{ab,w}$.
+\end{proof}
+
+
+\needspace{5\baselineskip}
+\begin{result}[Right multiplication at a place]\label{res:f01-573}
+For $A\in G_r(\mathbb A_f)$ and an adelic $n\times r$ matrix $X$, $(XA)_w=X_wA_w$.
+\end{result}
+\begin{proof}
+The projection $\operatorname{ev}_w$ is a ring homomorphism. For each row $a$ and column $b$,
+\[
+ (XA)_{ab,w}=\sum_c X_{ac,w}A_{cb,w}=(X_w A_w)_{ab}.
+\]
+The equalities use only finite sums and products. They prove the matrix identity.
+\end{proof}
+
+
+\needspace{5\baselineskip}
+\begin{result}[Included columns at a place]\label{res:f01-581}
+For the inclusion $E_\iota$ and $A\in G_r(\mathbb A_f)$, $(E_\iota A)_w=E_{\iota,w}A_w$.
+\end{result}
+\begin{proof}
+The entries of $E_\iota$ are zero or one, so projecting them to $E_w$ gives $E_{\iota,w}$. Taking $X=E_\iota$ in Result~\ref{res:f01-573} proves the assertion.
+\end{proof}
+
+
+\needspace{5\baselineskip}
+\begin{result}[Left multiplication representation]\label{res:f01-592}
+The assignment $h\mapsto L_h$, $L_h(X)=hX$, is a representation of $G_n(\mathbb A_f)$ on $M_{n,r}(\mathbb A_{E,f})$ over $\mathbb A_{E,f}$.
+\end{result}
+\begin{proof}
+For a fixed $h$, left matrix multiplication distributes over sums and commutes with multiplication by any finite adelic scalar, so $L_h$ is linear over $\mathbb A_{E,f}$. Associativity gives
+\[
+ L_h(L_k(X))=h(kX)=(hk)X=L_{hk}(X),\qquad L_1(X)=X.
+\]
+In particular $L_{h^{-1}}$ is a two-sided inverse of $L_h$. These equalities give a representation by invertible linear maps. Identifying matrices with their entry arrays does not change any of these identities.
+\end{proof}
+
+
+\needspace{5\baselineskip}
+\begin{result}[Evaluation of left multiplication]\label{res:f01-601}
+For all $h\in G_n(\mathbb A_f)$ and $X$, one has $L_h(X)=hX$ with the ordinary matrix product.
+\end{result}
+\begin{proof}
+By Result~\ref{res:f01-592}, the operator associated with $h$ is defined by left matrix multiplication. Hence on every $X$ it is exactly $hX$.
+\end{proof}
+
+
+\needspace{5\baselineskip}
+\begin{result}[Left multiplication at a place]\label{res:f01-605}
+For every $w$, $(L_h X)_w=h_wX_w$.
+\end{result}
+\begin{proof}
+Using Result~\ref{res:f01-601}, each entry of $L_hX$ is a finite sum $\sum_c h_{ac}X_{cb}$. Projecting to $w$ gives $\sum_c h_{ac,w}X_{cb,w}$, the $(a,b)$ entry of $h_wX_w$. This proves the equality using the entry identification of Result~\ref{res:f01-569}.
+\end{proof}
+
+
+\needspace{5\baselineskip}
+\begin{result}[Preservation of the local integral box]\label{res:f01-609}
+For any set $S$ of finite places and $k\in K_0$, the standard integral unitary subgroup, $kX$ is integral at $S$ if and only if $X$ is integral at $S$.
+\end{result}
+\begin{proof}
+For each $w\in S$, the matrix $k_w$ belongs to $\mathrm{GL}_n(\mathcal O_w)$, since $k$ lies in the standard integral subgroup. Both $k_w$ and $k_w^{-1}$ consequently have integral entries. If $X$ is integral at $S$, Result~\ref{res:f01-605} gives $(kX)_w=k_wX_w$, whose entries are sums of integral products. Conversely if $kX$ is integral at $S$, the same reasoning with $k^{-1}\in K_0$ proves that $X=k^{-1}(kX)$ is integral there. The conclusion concerns only $S$.
+\end{proof}
+
+
+\needspace{5\baselineskip}
+\begin{result}[Translation of a local coset indicator]\label{res:f01-624}
+For a finite idele $t$, $k\in K_0$, and matrices $Z,X$, the indicator $C_{S,t,Z}$ satisfies $C_{S,t,Z}(k^{-1}X)=C_{S,t,kZ}(X)$.
+\end{result}
+\begin{proof}
+The left indicator is one if and only if $t^{-1}(k^{-1}X-Z)$ is integral at $S$. By Result~\ref{res:f01-609}, this is equivalent to integrality at $S$ of
+\[
+ k\bigl(t^{-1}(k^{-1}X-Z)\bigr)=t^{-1}(X-kZ).
+\]
+The idele acts as a scalar, so it commutes with $k$. The last condition is exactly the test defining the right indicator. Both indicators are zero when that condition fails.
+\end{proof}
+
+
+\needspace{5\baselineskip}
+\begin{result}[Invariance at a fixed local center]\label{res:f01-634}
+If $k\in K_0$ and $e_SkZ=e_SZ$, then $C_{S,t,Z}(k^{-1}X)=C_{S,t,Z}(X)$ for every $X$ and every finite idele $t$.
+\end{result}
+\begin{proof}
+By Result~\ref{res:f01-624} the left side equals $C_{S,t,kZ}(X)$. The assumed equality $e_SkZ=e_SZ$ means the two centers have the same components at every $w\in S$. Hence the components at $S$ of $t^{-1}(X-kZ)$ and $t^{-1}(X-Z)$ agree, and their integrality tests have the same truth value. The indicators therefore agree at every $X$.
+\end{proof}
+
+
+\needspace{5\baselineskip}
+\begin{result}[Simultaneous split-place realization]\label{res:f01-651}
+Let $O$ have the two prescribed finite, mutually conjugation-disjoint families of split places $w_j$ with union $S_O$. For every finite rank $a$ and family $g_j\in\mathrm{GL}_a(E_{w_j})$, there exists $k\in G_a(\mathbb A_f)$ supported on $S_O\cup\overline{S_O}$ with $k_{w_j}=g_j$ for all $j$.
+\end{result}
+\begin{proof}
+For each selected split place $w_j$ take the local unitary element with matrix $g_j$ at $w_j$, its forced inverse conjugate transpose at $\overline{w_j}$, and identity at all other places. This satisfies the unitary equation: the two conjugate components pair to the identity. It is an adelic point since only finitely many components differ from the identity. The two places of any such pair are distinct, and no pair intersects the pair of another selected place, by the apartness hypothesis. Therefore the product of these local unitary elements is supported on $S_O\cup\overline{S_O}$ and has component $g_j$ at each $w_j$. An empty family gives the identity. This is the split-place realization of the finite adelic group, not a rational approximation statement.
+\end{proof}
+
+
+\needspace{5\baselineskip}
+\begin{result}[Simultaneous integral realization]\label{res:f01-672}
+For every family $\tau_j\in\mathrm{GL}_n(\mathcal O_{w_j})$, there exists $k\in K_0$ whose component at each $w_j$ is the image of $\tau_j$ in $\mathrm{GL}_n(E_{w_j})$.
+\end{result}
+\begin{proof}
+Apply Result~\ref{res:f01-651} to the images of the matrices $\tau_j$ in the corresponding local fields. Each selected component and its inverse are integral because $\tau_j$ is invertible over $\mathcal O_{w_j}$. The conjugate component is the inverse conjugate transpose and is therefore also integral invertible at the conjugate place. Off these pairs the component is the identity. Thus the constructed point is in $K_0$, and its selected components are the required images.
+\end{proof}
+
+
+\needspace{5\baselineskip}
+\begin{result}[Membership in the descent level]\label{res:f01-684}
+For $k\in K_0$, suppose its reduction $\bar k_w$ fixes $E_\iota$ at every chosen place, and at every twist place its entries in rows $\iota(A)$ and columns outside $\iota(A)$ are zero. Then $k\in K_O$.
+\end{result}
+\begin{proof}
+The residue subgroup $H$ defining $K_O$ is a product: at a chosen place its factor consists of the invertible matrices fixing $E_\iota$, and at a twist place its factor preserves the complementary coordinate subspace. In coordinates with the included indices first, preservation of the latter subspace is equivalent to zero upper-right block: each complementary coordinate vector must map into the complementary subspace. Since the matrix is invertible, inclusion of this subspace in itself implies equality. The two hypotheses put every component of the reduction of $k$ in its corresponding factor of $H$. As $K_O$ is the inverse image of $H$ inside $K_0$, $k\in K_O$.
+\end{proof}
+
+
+\needspace{5\baselineskip}
+\begin{result}[Schwartz--Bruhat property of block data]\label{res:f01-703}
+The finite adelic block function $\Psi_{\rm bl}(X)$, obtained from the residue datum by reading the components at $S_O$ and setting it to zero if any is nonintegral, is Schwartz--Bruhat at $S_O$.
+\end{result}
+\begin{proof}
+For the finite, mutually nonconjugate places of $S_O$, the function is obtained from the components at those places only, so $\Psi_{\rm bl}(e_{S_O}X)=\Psi_{\rm bl}(X)$. At a point with a nonintegral selected entry, that entry stays outside the open and closed local integer ring on a neighbourhood; the datum is zero there. At a point integral at all selected places, fixing the residues of every selected entry defines an open neighbourhood on which the datum is the same fixed value of $B$. Thus it is locally constant. Its projected nonzero set is contained in the finite product of the compact local integer matrix spaces, embedded with zero elsewhere. That product is compact in the finite adelic topology. These are exactly the three Schwartz--Bruhat conditions at $S_O$.
+\end{proof}
+
+
+\needspace{5\baselineskip}
+\begin{result}[Schwartz--Bruhat property of translated block data]\label{res:f01-707}
+For every $A\in G_r(\mathbb A_f)$ the function $\Psi_A(X)=\Psi_{\rm bl}(XA)$ is Schwartz--Bruhat at $S_O$.
+\end{result}
+\begin{proof}
+The map $T_A:X\mapsto XA$ is a continuous linear automorphism of the finite adelic matrix space: its inverse is $T_{A^{-1}}$, which is continuous as well. It commutes with multiplication by $e_{S_O}$, since the latter is scalar. By Result~\ref{res:f01-703}, $\Psi_{\rm bl}$ is locally constant and depends only on the projection to $S_O$. These two properties are preserved under composition with $T_A$. If $K$ is a compact container for the projected nonzero set of $\Psi_{\rm bl}$, then for $\Psi_A(X)\ne0$ we have $T_A(e_{S_O}X)=e_{S_O}T_A(X)\in K$. Thus the projected nonzero set of $\Psi_A$ lies in $T_A^{-1}(K)$, compact because $T_A^{-1}$ is continuous. All three conditions hold, without requiring $A$ to be integral at $S_O$.
+\end{proof}
+
+
+\needspace{5\baselineskip}
+\begin{result}[Residue block transformation rule]\label{res:f01-721}
+For $\tau$ in the descent residue subgroup and a family $X_w$ of residue matrices, $B((\tau_wX_w)_w)=\overline{\chi_H(\tau)}B((X_w)_w)$, where $B$ is the residue block function and $\chi_H(\tau)=\prod_{w\in Q}\psi_w^{-1}(\det \tau_{w,00})$.
+\end{result}
+\begin{proof}
+At a chosen place $\tau_w$ is invertible and fixes $E_\iota$, so $\tau_wX_w=E_\iota$ if and only if $X_w=E_\iota$. Thus both sides vanish if any chosen-place condition fails. If these conditions all hold, at a twist place write the blocks in the included and complementary order. The upper-right block of $\tau_w$ is zero. Hence $(\tau_wX_w)_0=\tau_{w,00}X_{w,0}$, and the included square block of $\tau_w$ is invertible, since $\tau_w$ is block triangular and invertible over a field. Multiplicativity, including the extension of the characters by zero at nonunits, gives
+\[
+ B((\tau_wX_w)_w)=\left(\prod_{w\in Q}\psi_w(\det\tau_{w,00})\right)B((X_w)_w).
+\]
+Each character value in the prefactor is a root of unity, since the determinant lies in the finite multiplicative residue group. Its inverse equals its complex conjugate. By the definition of $\chi_H$ the prefactor is exactly $\overline{\chi_H(\tau)}$, as claimed, also when the twist product in $B$ vanishes.
+\end{proof}
+
+
+\needspace{5\baselineskip}
+\begin{result}[Evaluation on integral local matrices]\label{res:f01-750}
+Let $f$ be any complex function of the residue matrix family at $S_O$. If each $X_w$ is the image of $Z_w\in M_{n,r}(\mathcal O_w)$, then the lifted residue datum satisfies $\operatorname{Res}(f)(X)=f((\overline{Z_w})_w)$.
+\end{result}
+\begin{proof}
+Every component of $X$ at $S_O$ is integral by the hypothesis on $Z_w$, so the zero-extension condition of the lifted residue datum succeeds. For each selected place, each entry $X_{ab,w}$ is the image of $(Z_w)_{ab}$ in the local field. Its residue is the ordinary reduction of that integral entry. Consequently the residue matrix family read by the datum is $(\overline{Z_w})_w$. Applying $f$ to this family gives the stated value.
+\end{proof}
+
+
+\needspace{5\baselineskip}
+\begin{result}[Equality of projected adelic matrices]\label{res:f01-767}
+If $X_w=Y_w$ for every $w\in S_O$, then $e_{S_O}X=e_{S_O}Y$.
+\end{result}
+\begin{proof}
+At every $w\in S_O$ the component of $e_{S_O}$ is one, so the two projected matrices have equal components by the hypothesis. At every other place it is zero, so both projected components are zero. Finite adeles are determined by their local components; hence every entry of the two matrices agrees.
+\end{proof}
+
+
+\needspace{5\baselineskip}
+\begin{result}[Local integer representatives]\label{res:f01-778}
+If $X$ is integral at $S_O$, then for each $w\in S_O$ there exists $Z_w\in M_{n,r}(\mathcal O_w)$ mapping to $X_w$.
+\end{result}
+\begin{proof}
+Integrality at $S_O$ says that each $X_{ab,w}$ belongs to $\mathcal O_w$ for each $w\in S_O$. Form $Z_w$ from these entries, viewed in $\mathcal O_w$. The natural inclusion $\mathcal O_w\hookrightarrow E_w$ is injective and its entrywise application to $Z_w$ yields $X_w$. This supplies the family simultaneously.
+\end{proof}
+
+
+\needspace{5\baselineskip}
+\begin{result}[Residue datum outside the integral box]\label{res:f01-786}
+For any residue-family function $f$, if $X$ is not integral at $S_O$, then $\operatorname{Res}(f)(X)=0$.
+\end{result}
+\begin{proof}
+The defining residue datum first tests integrality of every entry at every selected place. Under the stated hypothesis this condition fails. Its value is then zero, independently of the values of $f$ on the residue families.
+\end{proof}
+
+
+\needspace{5\baselineskip}
+\begin{result}[Equivariance of right-translated block data]\label{res:f01-797}
+For every $A\in G_r(\mathbb A_f)$, $h\in K_O$, and adelic matrix $X$, $\Psi_A(hX)=\overline{\chi_K(h)}\Psi_A(X)$.
+\end{result}
+\begin{proof}
+Set $U=XA$. By associativity $(hX)A=hU$. Since $h\in K_O\subseteq K_0$, Result~\ref{res:f01-609} shows that $U$ and $hU$ are integral at $S_O$ simultaneously. If not, Result~\ref{res:f01-786} makes both sides zero. Otherwise choose the local integer matrices $Z_w$ for $U$ from Result~\ref{res:f01-778}. Each $h_w$ is integral invertible and its reduction $\overline h_w$ belongs to the residue family $\tau=\mathrm{red}(h)\in H$. Reduction is a ring homomorphism, so the local residue matrices of $hU$ are $\overline h_w\overline Z_w$. By Result~\ref{res:f01-750} and the residue transformation law of Result~\ref{res:f01-721},
+\[
+ \Psi_A(hX)=B((\overline h_w\overline Z_w)_w)
+ =\overline{\chi_H(\tau)}B((\overline Z_w)_w)
+ =\overline{\chi_K(h)}\Psi_A(X).
+\]
+This uses the pullback character $\chi_K=\chi_H\circ\mathrm{red}$, not a character of an unreduced local field matrix.
+\end{proof}
+
+
+\needspace{5\baselineskip}
+\begin{result}[Support orbit of translated block data]\label{res:f01-833}
+If $\Psi_A(X)\ne0$, there is $h\in K_O$ such that $e_{S_O}X=e_{S_O}hE_\iota A^{-1}$.
+\end{result}
+\begin{proof}
+Put $U=XA$. By Result~\ref{res:f01-786} it is integral at $S_O$, so use Result~\ref{res:f01-778} to view $U_w$ as a local integer matrix. The evaluation rule of Result~\ref{res:f01-750} and $\Psi_A(X)\ne0$ imply that $\overline U_w=E_\iota$ at each chosen place and that $\psi_w(\det\overline U_{w,0})\ne0$ at each twist place. In particular the included block of $\overline U_w$ is invertible at every selected place: it is the identity at a chosen place (Result~\ref{res:f01-63}), and at a twist place nonvanishing of the extended character implies a nonzero determinant.
+
+By Result~\ref{res:f01-98} the integral completion $C(U_w)$ has determinant $\det U_{w,0}$, which is a local unit because its reduction is nonzero. Thus $C(U_w)\in\mathrm{GL}_n(\mathcal O_w)$. Result~\ref{res:f01-672} supplies $h\in K_0$ realizing these completions at all selected places. By Result~\ref{res:f01-111} their reductions are $C(\overline U_w)$. At a chosen place the reduced matrix is $C(E_\iota)=I_n$; in particular it fixes the inclusion. At every twist place its upper-right block is zero by Result~\ref{res:f01-105}. Thus $h\in K_O$ by Result~\ref{res:f01-684}.
+
+Finally, Result~\ref{res:f01-92} gives $h_w E_{\iota,w}=U_w=X_wA_w$, where the last identity is Result~\ref{res:f01-573}. Multiply on the right by $A_w^{-1}$ to obtain $X_w=h_w E_{\iota,w} A_w^{-1}$ for every selected $w$. By Result~\ref{res:f01-767} this is the desired equality after projection with $e_{S_O}$. It is not an assertion about components outside $S_O$.
+\end{proof}
+
+
+\needspace{5\baselineskip}
+\begin{result}[Twisted translation representation]\label{res:f01-886}
+The operators $T_h\Psi(X)=\overline{\chi_K(h)}\Psi(h^{-1}X)$, $h\in K_O$, give a complex-linear representation on all functions $M_{n,r}(\mathbb A_{E,f})\to\mathbb C$.
+\end{result}
+\begin{proof}
+For fixed $h$, pullback by $X\mapsto h^{-1}X$ and multiplication by the scalar $\overline{\chi_K(h)}$ are complex-linear. For $h,k\in K_O$, multiplicativity of the level character gives
+\[
+ T_h(T_k\Psi)(X)=\overline{\chi_K(hk)}\Psi(k^{-1}h^{-1}X)
+ =T_{hk}\Psi(X).
+\]
+Here the action on matrices is the representation of Result~\ref{res:f01-592}, so $k^{-1}h^{-1}X=(hk)^{-1}X$. Also $T_1\Psi=\Psi$, and consequently $T_{h^{-1}}$ is the inverse of $T_h$. This proves the representation laws on the full space of functions.
+\end{proof}
+
+
+\needspace{5\baselineskip}
+\begin{result}[Evaluation of a twisted translate]\label{res:f01-892}
+For every $h\in K_O$, function $\Psi$ and matrix $X$, $(T_h\Psi)(X)=\overline{\chi_K(h)}\Psi(h^{-1}X)$.
+\end{result}
+\begin{proof}
+The linear operator constructed in Result~\ref{res:f01-886} is scalar multiplication by $\overline{\chi_K(h)}$ after precomposition by left multiplication by $h^{-1}$. Evaluation at $X$ gives the stated formula.
+\end{proof}
+
+
+\needspace{5\baselineskip}
+\begin{result}[Finite orbit of a factorial-coset test]\label{res:f01-897}
+For every $i\in\mathbb N$ and center $Z$, the orbit $\{T_h C_{S_O,i!,Z}:h\in K_O\}$ is finite.
+\end{result}
+\begin{proof}
+Write $C_Z=C_{S_O,i!,Z}$. The level character factors through the finite group of residue matrices of the selected places. Its range and the range of its complex conjugate are therefore finite. The map $K_0\to M_{n,r}(\mathbb A_{E,f})$, $k\mapsto kZ$, is continuous, by the entrywise finite sums of products. The standard integral group $K_0$ is compact: it is the group of integral unitary matrices with integral inverse, a closed subset of the compact standard integral matrix ring. Equivalently, it is the product of its compact local integral groups. By Result~\ref{res:f01-483}, the function-valued map $X\mapsto C_X$ is locally constant. The composite $k\mapsto C_{kZ}$ is locally constant on a compact space, so its constant neighbourhoods have a finite subcover and its image is finite.
+
+For $h\in K_O\subseteq K_0$, Results~\ref{res:f01-624} and~\ref{res:f01-892} give $T_hC_Z=\overline{\chi_K(h)}C_{hZ}$. The orbit is contained in the products of the two finite sets just obtained. No finiteness assumption on the adelic group itself is needed.
+\end{proof}
+
+
+\needspace{5\baselineskip}
+\begin{result}[Uniqueness of equivariant data on the support orbit]\label{res:f01-923}
+Suppose $\Psi_A(Z)=1$. Let a function $\Psi$ depend only on $S_O$-components, be fixed by every $T_h$ with $h\in K_O$, and vanish wherever $\Psi_A$ vanishes. Then $\Psi=\Psi(Z)\Psi_A$.
+\end{result}
+\begin{proof}
+Put $X_0=E_\iota A^{-1}$. Suppose $\Psi_A(X)\ne0$. Result~\ref{res:f01-833} supplies $h\in K_O$ with $e_{S_O}X=e_{S_O}hX_0$. Write $c_X=\overline{\chi_K(h)}$. The projected dependence of $\Psi$, its $T_h$-invariance, and Result~\ref{res:f01-892} yield
+\[
+ \Psi(X)=\Psi(hX_0)=T_h\Psi(hX_0)=c_X\Psi(X_0).
+\]
+The projected dependence of $\Psi_A$ (Result~\ref{res:f01-707}) and its transformation law (Result~\ref{res:f01-797}) likewise give $\Psi_A(X)=c_X\Psi_A(X_0)$. Applying these identities at $Z$, where $\Psi_A(Z)=1$, produces $c_Z$ with $\Psi(Z)=c_Z\Psi(X_0)$ and $c_Z\Psi_A(X_0)=1$. Thus
+\[
+ \Psi(Z)\Psi_A(X)=c_Z\Psi(X_0)c_X\Psi_A(X_0)
+ =c_X\Psi(X_0)=\Psi(X).
+\]
+If $\Psi_A(X)=0$, the required equality is exactly the vanishing premise. The identity follows on the whole domain; no division by the value of $\Psi$ is used.
+\end{proof}
+
+
+\needspace{5\baselineskip}
+\begin{result}[Normalization at an integral block ratio]\label{res:f01-955}
+Assume that $Z_w$ has integral block ratio at every $w\in S_O$, with the stricter zero-residue condition at chosen places. If $A_w=(Z_{w,0})^{-1}$ for every $w\in S_O$, where $Z_{w,0}$ is the included square block, then $\Psi_A(Z)=1$.
+\end{result}
+\begin{proof}
+At each $w\in S_O$ set $U_w=Z_w(Z_{w,0})^{-1}$. Its included block is $I_r$. The other entries are integral by the ratio assumption, so the entire matrix is integral. At a chosen place their valuations are strictly less than one in the multiplicative valuation convention; their residues are zero. Hence the reduction of $U_w$ is exactly $E_\iota$ at a chosen place. At every twist place the included block of the reduction is $I_r$, whose determinant has character value one. Result~\ref{res:f01-573} identifies the selected components of $ZA$ with these $U_w$. Evaluate by Result~\ref{res:f01-750}: all chosen-place tests pass and all twist factors are one. Therefore $\Psi_A(Z)=\Psi_{\rm bl}(ZA)=1$.
+\end{proof}
+
+
+\needspace{5\baselineskip}
+\begin{result}[Action of triangular residue families]\label{res:f01-998}
+Let $\pi$ be a complex representation of $G_n(\mathbb A_f)$, and let $y$ satisfy $\pi(h)y=\chi_K(h)y$ for all $h\in K_O$. Let $k\in K_0$, and let $s_w\in\mathrm{GL}_r(\kappa_w)$ be a family such that $\bar k_wE_\iota=E_\iota s_w$ at chosen places and $\bar k_w^tE_\iota=E_\iota s_w^t$ at twist places. For the determinant-twisted chosen-place representation $\rho_\pi$ one has \[\pi(k)y=\left(\prod_{w\in S_O}\psi_w^{-1}(\det s_w)\right)\rho_\pi((s_w)_{w\in M})y.\]
+\end{result}
+\begin{proof}
+Write $\tau_w=\bar k_w$. Let $\sigma_w=\operatorname{diag}(s_w,I)$ at a chosen place, in the included and complementary coordinate order, and $\sigma_w=I$ at a twist place. Each of these invertible residue matrices has an integral invertible lift: lift its entries to the local integers, and the determinant remains a unit since its residue is nonzero. By Result~\ref{res:f01-672} realize the lifted family by $k_0\in K_0$. At a chosen place $\tau_wE_\iota=\sigma_wE_\iota$, so $\sigma_w^{-1}\tau_wE_\iota=E_\iota$. At a twist place $\sigma_w^{-1}\tau_w=\tau_w$; the transpose equation gives its included block $s_w$ and its zero upper-right block by Results~\ref{res:f01-169} and~\ref{res:f01-177}. Result~\ref{res:f01-684} puts $k_0^{-1}k$ in $K_O$, with character value $c=\prod_{w\in Q}\psi_w^{-1}(\det s_w)$.
+
+Set $d=\prod_{w\in M}\psi_w(\det s_w)$. By the determinant-twisted chosen-place action of B1.8.9, $\rho_\pi((s_w)_{w\in M})y=d\,\pi(k_0)y$. Every determinant in $d$ is a unit and every character value is nonzero. Thus the product of all inverse determinant characters times $d$ is $c$. Since $\pi(k_0^{-1}k)y=cy$, we obtain
+\[
+ \left(\prod_{w\in S_O}\psi_w^{-1}(\det s_w)\right)
+ \rho_\pi((s_w)_{w\in M})y=c\pi(k_0)y=\pi(k)y.
+\]
+The scalar from chosen places cancels exactly; the twist-place scalar does not.
+\end{proof}
+
+
+\subsection{Descent pairing and the two local vanishing alternatives}
+We now use the conjugate-linear dependence on the target form and linear dependence on the finite datum. Good ratios allow an averaged indicator to be identified with a scalar multiple of a translated block datum. A failed ratio supplies a stabilizing shear, so the hyperplane sum instead annihilates the pairing. These exhaust the local alternatives and prove the bottom-of-tower criterion.
+
+
+Write $\mathcal F_O$ for the space of algebraic forms of the descent pair on the standard definite space $I_n$, with prescribed weight and level character. Write $\pi$ for right translation on the underlying algebraic form space and $\rho$ for its determinant-twisted chosen-family action on $\mathcal F_O$. The notation $a_u(y)(h)$ means $u(\rho_\infty(h_\infty^{-1})y(h_f))$, with $\rho_\infty$ the conjugate Weyl weight representation (not the finite action $\rho$). Use $\alpha=\upsilon^{n_-(W)}$ for the source character of the descent pair on $U(1)$, and $Y_y=\overline{a_u(y)}$. In the original ordering of $(W,I_n)$ the two characters are $(\alpha,1)$; the swapped lift uses the same Weil representation with its two group arguments exchanged. The real component $v_P$ is obtained from the polynomial $P$; $\operatorname{Sch}_{S_O}(\Psi)$ is the linear Schr\"odinger naming operator at the selected places, applied to the finite vacuum $v_{\rm vac}$. The tensor notation includes the integrated real component. The block-descent-vanishing predicate for fixed $u,P$ is that the lift of $Y_y$ by $v_P\otimes d_{\rm bl}$ is identically zero.
+
+For a residue family $s=(s_w)_{w\in S_O}$ put
+\[
+ D(s)y=\left(\prod_{w\in S_O}\psi_w^{-1}(\det s_w)\right)\rho((s_w)_{w\in M})y.
+\]
+Here $M$ is the chosen family; $s^{(w)}$ denotes the family supported at one component. For a row $\lambda$ over a residue field let $H_\lambda$ be the earlier hyperplane group of invertible matrices $I+v\lambda$. The chosen-place hyperplane-sum annihilation hypothesis means that every product-group tensor of the hyperplane sums with at least one nonzero chosen-place row kills $y$ under the group-algebra extension of $\rho$. This is an assumption on $y$, not a consequence of being a form of its level. At twist places the nontriviality assumption concerns the individual residue characters. In the following proof all theta-lift measures and local vacuum normalizations are those of the fixed Weil data.
+
+\needspace{5\baselineskip}
+\begin{result}[Automorphic conjugate coefficient]\label{res:f01-1053}
+For an algebraic form $y\in\mathcal F_O$ on $I_n$ and a complex-linear functional $u$ on its weight space, the function $Y_y=\overline{a_u(y)}$, where $a_u(y)$ is the adelic matrix coefficient, is automorphic on $U(I_n)(\mathbb A)$.
+\end{result}
+\begin{proof}
+An algebraic form on the standard definite space is a finite-adelic vector-valued function $y$ with open right stabilizer and rational equivariance through its weight representation. The coefficient is $a_u(y)(h)=u(\rho_\infty(h_\infty^{-1})y(h_f))$. The open right stabilizer makes $y$ locally constant; the continuous finite-dimensional real representation and linear functional make $a_u(y)$ continuous. For a rational point $\gamma$, the equivariance reads $y(\gamma_f h_f)=\rho_\infty(\gamma_\infty)y(h_f)$ in the standard coordinates. Consequently
+\[
+ a_u(y)(\gamma h)=u(\rho_\infty(h_\infty^{-1}\gamma_\infty^{-1})
+ \rho_\infty(\gamma_\infty)y(h_f))=a_u(y)(h).
+\]
+The same open finite right stabilizer fixes the coefficient. This is precisely the assigned algebraic-to-automorphic coefficient theorem for standard spaces. Taking complex conjugates preserves these three properties, proving automorphy of $Y_y$.
+\end{proof}
+
+
+\needspace{5\baselineskip}
+\begin{result}[Construction of the descent pairing]\label{res:f01-1063}
+Fix $u$, a polynomial $P$ in the Fock variables of $\operatorname{Hom}(W,I_n)$, and $g\in U(W)(\mathbb A)$. There is a pairing $B_{u,P,g}(\Psi,y)$ on all complex functions of finite adelic $n\times r$ matrices and $y\in\mathcal F_O$, linear in $\Psi$ and conjugate-linear in $y$, given by the theta lift with swapped pair $(I_n,W)$, characters inherited from $(W,I_n;\alpha,1)$, and datum $v_P\otimes\operatorname{Sch}_{S_O}(\Psi)v_{\rm vac}$, of $Y_y$, evaluated at $g$. Here $\alpha$ is the descent character and $\operatorname{Sch}_{S_O}$ is the assigned linear naming operator (defined on all functions).
+\end{result}
+\begin{proof}
+Let $V=I_n$ and put $F_\Psi=\operatorname{Sch}_{S_O}(\Psi)v_{\rm vac}$. The assigned naming operator on the space of all functions is linear, and so is its evaluation at $v_{\rm vac}$. For fixed $P$, the integrated real component $\Psi\mapsto v_P\otimes F_\Psi$ is linear as well. The map $y\mapsto a_u(y)$ is linear, because the weight action and $u$ are linear, so $y\mapsto Y_y$ is conjugate-linear. By Result~\ref{res:f01-1053}, $Y_y$ is automorphic. The target of the original pair is definite, hence its automorphic quotient is compact and its height is one. The assigned rapid-decay theorem puts $Y_y$ in the space of rapidly decreasing automorphic functions on $V$.
+
+Use the assigned bilinear theta lift on the swapped pair with this rapid-function codomain and the fixed characters, and then evaluate at $g$. Explicitly, the pairing is
+\[
+ B_{u,P,g}(\Psi,y)=\int_{[U(V)]}
+ \theta_{W,V}\bigl(\omega_{\alpha,1}(g,h)(v_P\otimes F_\Psi)\bigr)
+ Y_y(h)\,dh .
+\]
+The lift convergence theorem gives this integral and its bilinearity in the datum and the rapid input. Composing the two maps just constructed and evaluation yields linearity in $\Psi$ and conjugate-linearity in $y$. This construction does not require the input function of finite matrices to be Schwartz--Bruhat: that hypothesis is needed below to use the naming operator's translation laws, not to form the linear pairing.
+\end{proof}
+
+
+\needspace{5\baselineskip}
+\begin{result}[Evaluation of the descent pairing]\label{res:f01-1077}
+With the preceding notation, $B_{u,P,g}(\Psi,y)=\mathcal L(v_P\otimes\operatorname{Sch}_{S_O}(\Psi)v_{\rm vac},Y_y)(g)$, where $\mathcal L$ denotes the swapped theta lift with the fixed characters.
+\end{result}
+\begin{proof}
+Result~\ref{res:f01-1063} constructs the pairing by first naming the finite function on the vacuum, integrating the fixed real vector, taking the bilinear lift with rapid input $Y_y$, and evaluating at $g$. Thus its value is exactly $\mathcal L(v_P\otimes\operatorname{Sch}_{S_O}(\Psi)v_{\rm vac},Y_y)(g)$ with the fixed swapped kernel. There is no further complex conjugation or scalar.
+\end{proof}
+
+
+\needspace{5\baselineskip}
+\begin{result}[Conjugation-disjoint level support]\label{res:f01-1092}
+The level support $S_O$ is disjoint from its conjugate $\overline{S_O}$.
+\end{result}
+\begin{proof}
+If $w\in S_O\cap\overline{S_O}$, then $w=w_i=\overline{w_j}$ for two indices of the combined chosen and twist families. This contradicts their defining conjugation-disjoint apartness, which includes the case $i=j$. Therefore the intersection is empty, also when the selected family is empty.
+\end{proof}
+
+
+\needspace{5\baselineskip}
+\begin{result}[Simultaneous translation of datum and form]\label{res:f01-1103}
+Let $k\in K_0$, let $\Psi$ be Schwartz--Bruhat at $S_O$, and let $y,y'\in\mathcal F_O$ satisfy $y'=\pi(k)y$ as underlying algebraic forms, where $\pi$ is the finite right action. Then \[B_{u,P,g}(\Psi(k^{-1}\,\cdot),y')=B_{u,P,g}(\Psi,y).\]
+\end{result}
+\begin{proof}
+Write $d=v_P\otimes\operatorname{Sch}_{S_O}(\Psi)v_{\rm vac}$, $k_f=(1,k)$, and $\Psi'(X)=\Psi(k^{-1}X)$. The coefficient formula of Result~\ref{res:f01-1053}, with the finite right action $y'(h_f)=y(h_fk)$, gives $Y_{y'}(h)=Y_y(hk_f)$. We verify the datum translation in the original order $(W,V)$. For the integral element $(1,k_f)$ the assigned vacuum action is multiplication by $\alpha(\det k_f)$ on the vacuum. The source character is $\alpha=\upsilon^{n_-(W)}$; the splitting character is one on determinants of the standard integral level. Hence this scalar is one. By Result~\ref{res:f01-1092} the selected places are conjugation-disjoint, and $\Psi$ is Schwartz--Bruhat there. The assigned integral naming-operator covariance thus sends $\operatorname{Sch}_{S_O}(\Psi)v_{\rm vac}$ to $\operatorname{Sch}_{S_O}(\Psi')v_{\rm vac}$, since the source matrix is the identity and the target matrix is $k$. Finite actions commute with integration of the fixed real component. We have proved
+\[
+ \omega_{\alpha,1}(1,k_f)d
+   =v_P\otimes\operatorname{Sch}_{S_O}(\Psi')v_{\rm vac}.
+\]
+The translated function remains Schwartz--Bruhat by the continuous inverse matrix action commuting with projection. In the swapped lift, this action is on the integration group. The assigned adelic lift equivariance, or the substitution $h\mapsto hk_f$ in the quotient integral of Result~\ref{res:f01-1063}, gives
+\[
+ \mathcal L(\omega_{\alpha,1}(1,k_f)d,Y_y(\,\cdot\,k_f))(g)
+ =\mathcal L(d,Y_y)(g).
+\]
+The substitution uses right invariance of the quotient measure and automorphy of $Y_y$; lift integrability follows from the definite rapid input. By Result~\ref{res:f01-1077} this is the desired identity. We used the stated assumption that the two forms are in $\mathcal F_O$, not invariance of that space under all of $K_0$.
+\end{proof}
+
+
+\needspace{5\baselineskip}
+\begin{result}[Invariance under twisted level translations]\label{res:f01-1133}
+For $h\in K_O$, $\Psi$ Schwartz--Bruhat at $S_O$, and $y\in\mathcal F_O$, one has $B_{u,P,g}(T_h\Psi,y)=B_{u,P,g}(\Psi,y)$.
+\end{result}
+\begin{proof}
+Let $\Psi'(X)=\Psi(h^{-1}X)$. The prescribed level eigenspace gives $\pi(h)y=\chi_K(h)y$, which is again a member of $\mathcal F_O$. The pairing is linear in its first argument and conjugate-linear in its second (Result~\ref{res:f01-1063}). Thus, by Result~\ref{res:f01-886},
+\[
+ B(T_h\Psi,y)=\overline{\chi_K(h)}B(\Psi',y)
+ =B(\Psi',\chi_K(h)y).
+\]
+Since $h\in K_O\subset K_0$, Result~\ref{res:f01-1103} gives $B(\Psi',\chi_K(h)y)=B(\Psi,y)$. This is why the scalar in $T_h$ is the conjugate of the level character.
+\end{proof}
+
+
+\needspace{5\baselineskip}
+\begin{result}[The finite block datum as a named vacuum]\label{res:f01-1147}
+The finite block datum $d_{\rm bl}$ of $O$ is exactly $\operatorname{Sch}_{S_O}(\Psi_{\rm bl})v_{\rm vac}$, with $\Psi_{\rm bl}=\operatorname{Res}(B)$ the residue block function of the preceding subsection.
+\end{result}
+\begin{proof}
+The defining block datum uses the modulus of the descent pair with exponent two at the chosen places, and support $S_O$. Its finite naming function is the lift of the function on residue matrices obtained by applying $B$ to their first residue reductions. If a finite adelic matrix is not integral at some selected place, its lift and $\operatorname{Res}(B)$ are both zero. If it is integral there, reduction through the modulus and then through the residue field at each selected place equals the reduction of the local matrix itself. Therefore both functions take the value $B((\bar X_w)_{w\in S_O})$, by the residue-lift identity at these places. This is the same local naming equality used in the accepted squarefree-datum theorem B2.5.19. The naming operator and vacuum vector in the definition of $d_{\rm bl}$ are precisely the ones for $S_O$. Applying them to the equal functions proves the vector identity, before taking any theta lift.
+\end{proof}
+
+
+\needspace{5\baselineskip}
+\begin{result}[Translation of the block datum on the source]\label{res:f01-1161}
+For $A\in U(W)(\mathbb A_f)$ supported on $S_O\cup\overline{S_O}$ there exists $c_A\ne0$ such that \[\omega((1,A),1)d_{\rm bl}=c_A\operatorname{Sch}_{S_O}(\Psi_A)v_{\rm vac},\qquad \Psi_A(X)=\Psi_{\rm bl}(XA).\]
+\end{result}
+\begin{proof}
+The function $\Psi_{\rm bl}$ is Schwartz--Bruhat at $S_O$ by Result~\ref{res:f01-703}; the support is conjugation-disjoint by Result~\ref{res:f01-1092}. Result~\ref{res:f01-1147} expresses $d_{\rm bl}$ as its named vacuum. Apply the assigned supported-place Weil action to the pair with characters $(\alpha,1)$, with source component $A$ and target component the identity. Its pullback of a matrix is $X\mapsto XA$, and the determinant and idele norm of the identity target are both one. The explicit scalar therefore is
+\[
+ c_A=\chi_{1,n}(\det_{S_O} A)^{-1}
+        \lvert\det_{S_O} A\rvert_{\mathbb A}^{n/2},
+\]
+where $\chi_{1,n}$ is the rank-$n$ space character of the trivial unitary character. Its character factor is nonzero and the idele norm is positive, since the determinant is an idele. The covariance formula gives
+\[
+ \omega((1,A),1)d_{\rm bl}=c_A\operatorname{Sch}_{S_O}(\Psi_A)v_{\rm vac}.
+\]
+Only the stated support hypothesis on $A$ is needed for this formula. It would not be legitimate to replace $c_A$ by one for a general nonintegral $A$.
+\end{proof}
+
+
+\needspace{5\baselineskip}
+\begin{result}[Vanishing of translated block tests]\label{res:f01-1185}
+Assume that the swapped theta lift of $Y_y$ by $v_P\otimes d_{\rm bl}$ vanishes identically on $U(W)(\mathbb A)$. For every $A\in U(W)(\mathbb A_f)$ supported on $S_O\cup\overline{S_O}$, $B_{u,P,g}(\Psi_A,y)=0$ for every $g$.
+\end{result}
+\begin{proof}
+Let $d=v_P\otimes d_{\rm bl}$. The finite action of $(1,A)$ on the source leaves the real Fock factor unchanged. By Result~\ref{res:f01-1161}, it sends $d$ to $c_A d_A$ with $c_A\ne0$ and $d_A=v_P\otimes\operatorname{Sch}_{S_O}(\Psi_A)v_{\rm vac}$. The source of the original pair is the output group of the swapped lift. Hence the assigned target-translation law gives
+\[
+ \mathcal L(\omega((1,A),1)d,Y_y)(g)
+   =\mathcal L(d,Y_y)(g(1,A))=0.
+\]
+The last equality is the assumed identical vanishing, at the translated point. The lift is linear in the datum by the rapid-input construction of Result~\ref{res:f01-1063}; $Y_y$ is rapid since $I_n$ is definite. By Result~\ref{res:f01-1077} the left hand side is $c_A B_{u,P,g}(\Psi_A,y)$. Cancel $c_A$ to obtain zero for every $g$.
+\end{proof}
+
+
+\needspace{5\baselineskip}
+\begin{result}[Dependence of twisted translates on local components]\label{res:f01-1211}
+For $h\in K_O$ and $\Psi$ Schwartz--Bruhat at $S_O$, $(T_h\Psi)(e_{S_O}X)=(T_h\Psi)(X)$ for every $X$.
+\end{result}
+\begin{proof}
+By Result~\ref{res:f01-892},
+\[
+ (T_h\Psi)(e_{S_O}X)=\overline{\chi_K(h)}\Psi(h^{-1}e_{S_O}X)
+ =\overline{\chi_K(h)}\Psi(e_{S_O}h^{-1}X).
+\]
+The equality uses scalar commutation with matrix multiplication. Projected dependence, a defining condition of a Schwartz--Bruhat function above $S_O$, replaces the final argument by $h^{-1}X$. This is $(T_h\Psi)(X)$.
+\end{proof}
+
+
+\needspace{5\baselineskip}
+\begin{result}[Vanishing of small cosets with integral block ratios]\label{res:f01-1226}
+Assume the block descent by $P$ vanishes identically for $y$. If $Z$ has an integral block ratio at every place of $S_O$, including zero residue of the complementary ratio at chosen places, then for all sufficiently large integers $i$, \[B_{u,P,g}(C_{S_O,i!,Z},y)=0.\]
+\end{result}
+\begin{proof}
+Use Result~\ref{res:f01-651} to realize the invertible local blocks $Z_{w,0}^{-1}$ as a single point $A$ supported on $S_O\cup\overline{S_O}$. By Result~\ref{res:f01-955}, $\Psi_A(Z)=1$. Result~\ref{res:f01-707} gives its Schwartz--Bruhat property. Apply Result~\ref{res:f01-511} at $Z$ and choose $i$ above the resulting threshold, so $\Psi_A=1$ on $C=Z+U_i(S_O)$. Write $C_Z=1_C$. This indicator is Schwartz--Bruhat above $S_O$: its defining coset is clopen, it depends only on the selected components, and its projected support is contained in the compact translate $e_{S_O}Z+i!e_{S_O}\widehat{\mathcal O}_E^{\,n\times r}$.
+
+By Result~\ref{res:f01-897} the twisted orbit of $C_Z$ is finite. Take its invariant mean $\Psi_1$ as in Result~\ref{res:f01-418}. For fixed $y$, the linear functional $B(\,\cdot\,,y)$ is constant on this orbit by Result~\ref{res:f01-1133}, so
+\[
+ B(\Psi_1,y)=B(C_Z,y).
+\]
+Every orbit element depends only on $S_O$ by Result~\ref{res:f01-1211}, and the same is true of the finite mean. If $\Psi_A(X)=0$, then $\Psi_A(h^{-1}X)=0$ for every $h\in K_O$ by Result~\ref{res:f01-797}. Since $\Psi_A=1$ on $C$, the point $h^{-1}X$ is outside $C$. Thus $T_h C_Z(X)=0$ for all $h$, and $\Psi_1(X)=0$. The hypotheses of Result~\ref{res:f01-923} now hold: $\Psi_1$ is invariant, projected, supported on the nonzero set of $\Psi_A$, and $\Psi_A(Z)=1$. It follows that $\Psi_1=\Psi_1(Z)\Psi_A$.
+
+Result~\ref{res:f01-1185} applies to the supported point $A$ and the assumed block-descent vanishing for $P$. Therefore
+\[
+ B(C_Z,y)=B(\Psi_1,y)=\Psi_1(Z)B(\Psi_A,y)=0.
+\]
+The threshold came only from local constancy of the normalized translated datum; the conclusion holds for every $i$ beyond it.
+\end{proof}
+
+
+\needspace{5\baselineskip}
+\begin{result}[One-place hyperplane annihilation]\label{res:f01-1296}
+Assume the hyperplane-sum annihilation hypothesis for $y$ in all chosen-place factors. For a chosen place $w$ and a nonzero row $\lambda\in\kappa_w^{1\times r}$, \[\sum_{s\in H_\lambda}\psi_w^{-1}(\det s)\rho(s^{(w)})y=0,\] where $s^{(w)}$ is the chosen-family element with $s$ at $w$ and identity elsewhere.
+\end{result}
+\begin{proof}
+Choose the row family with $\lambda$ at $w$ and zero rows at all other chosen places. By hypothesis its tensor hyperplane sum kills $y$, since the row at $w$ is nonzero. For every other component, Result~\ref{res:f01-236} identifies the zero-row hyperplane sum with the group-algebra identity. Thus the tensor element is exactly the group-algebra image of the one factor at $w$: indeed its coefficients vanish on every family not equal to the identity away from $w$, and otherwise are the coefficients of the $w$-factor. Its action is the action of the restriction $s\mapsto\rho(s^{(w)})$. Expanding this hyperplane sum by Result~\ref{res:f01-244} gives the required weighted sum equal to zero.
+\end{proof}
+
+
+\needspace{5\baselineskip}
+\begin{result}[Single-component block action]\label{res:f01-1316}
+For a place $w\in S_O$ and $s\in\mathrm{GL}_r(\kappa_w)$, the block action $D(s^{(w)})y$ is $\psi_w^{-1}(\det s)\rho((s^{(w)})|_M)y$.
+\end{result}
+\begin{proof}
+In the defining product for $D(s^{(w)})$, every component except $w$ has determinant one, hence inverse character value one. The product reduces to $\psi_w^{-1}(\det s)$. The representation factor is, by definition, $\rho$ of the restriction of the family to $M$. These give the asserted identity.
+\end{proof}
+
+
+\needspace{5\baselineskip}
+\begin{result}[Chosen-place block action]\label{res:f01-1328}
+For $w\in M$ and $s\in\mathrm{GL}_r(\kappa_w)$, $D(s^{(w)})y=\psi_w^{-1}(\det s)\rho(s^{(w)}|_M)y$, where the restriction is the same one-place element in the chosen family.
+\end{result}
+\begin{proof}
+Apply Result~\ref{res:f01-1316}. When $w\in M$, restriction of $s^{(w)}$ to $M$ has exactly the component $s$ at $w$ and the identity at the other chosen places, giving the displayed chosen-place action.
+\end{proof}
+
+
+\needspace{5\baselineskip}
+\begin{result}[Twist-place block action]\label{res:f01-1342}
+For $w\in Q$ and $s\in\mathrm{GL}_r(\kappa_w)$, $D(s^{(w)})y=\psi_w^{-1}(\det s)y$.
+\end{result}
+\begin{proof}
+When $w\in Q$, the restriction of $s^{(w)}$ to $M$ is the identity family. Its representation is the identity operator. Hence Result~\ref{res:f01-1316} gives $D(s^{(w)})y=\psi_w^{-1}(\det s)y$.
+\end{proof}
+
+
+\needspace{5\baselineskip}
+\begin{result}[Hyperplane cancellation in both families]\label{res:f01-1356}
+Assume all twist-place characters $\psi_w$ are nontrivial and the chosen-place hyperplane sums annihilate $y$. For every $w\in S_O$ and nonzero row $\lambda$ over $\kappa_w$, \[\sum_{s\in H_\lambda}D(s^{(w)})y=0.\]
+\end{result}
+\begin{proof}
+If $w\in M$, apply Result~\ref{res:f01-1328} and the one-place annihilation of Result~\ref{res:f01-1296} to obtain zero. If $w\in Q$, Result~\ref{res:f01-1342} instead gives
+\[
+ \sum_{s\in H_\lambda}D(s^{(w)})y=
+ \left(\sum_{s\in H_\lambda}\psi_w^{-1}(\det s)\right)y=0.
+\]
+The last equality follows from Result~\ref{res:f01-210}, since $\lambda\ne0$ and $\psi_w$ is nontrivial. The distinct hypotheses are needed for their respective families.
+\end{proof}
+
+
+\needspace{5\baselineskip}
+\begin{result}[Lifting a hyperplane shear that fixes the center]\label{res:f01-1376}
+Let $Z$ be a finite adelic matrix, and suppose $\ell\in\mathcal O_w^{1\times n}$ is an annihilating row at $w\in S_O$ for $Z_w$ in the sense of the earlier local conditions. Let $\lambda$ be the residue of its included row, and $s\in H_\lambda$. For any $y\in\mathcal F_O$ there exists $h\in K_0$ with $e_{S_O}hZ=e_{S_O}Z$ and $\pi(h)y=D(s^{(w)})y$ as underlying algebraic forms.
+\end{result}
+\begin{proof}
+By membership in $H_\lambda$, write $s=I_r+v_0\lambda$ for a residue column $v_0$. Choose an integral lift $v$ of this column. Set $T_w=H(v,\ell)$, the integral rank-one shear. Results~\ref{res:f01-157} and~\ref{res:f01-163} show that reduction commutes with formation of the shear and that its determinant reduces to $\det(I_r+v_0\lambda)=\det s\ne0$. Thus $T_w$ is invertible over $\mathcal O_w$. Set $T_{w'}=I_n$ at every other selected place. Result~\ref{res:f01-672} produces $h\in K_0$ with these local components. Since $\ell Z_w=0$, Result~\ref{res:f01-127} gives $T_w Z_w=Z_w$. Every other selected component is fixed by the identity, so Result~\ref{res:f01-767} gives $e_{S_O}hZ=e_{S_O}Z$.
+
+For the action on $y$, consider the residue family $s^{(w)}$. At all places except $w$, the reduction of $h$ is the identity, giving both requisite triangular equations there. If $w$ is chosen, the reduced shear satisfies $\bar h_w E_\iota=E_\iota s$ by Result~\ref{res:f01-135}. If $w\in Q$, the residue of $\ell$ vanishes outside the included rows by the annihilating-row condition, so Result~\ref{res:f01-142} gives $\bar h_w^t E_\iota=E_\iota s^t$. Thus the appropriate triangular condition holds at each selected place. Result~\ref{res:f01-998}, applied to the right-translation representation on the ambient algebraic forms and its level eigenspace, identifies $\pi(h)y$ with the defining scalar times chosen-family action, namely $D(s^{(w)})y$. In particular the translated form belongs to $\mathcal F_O$. This constructs the required $h$ for each $s$, without asserting that these lifts form a group homomorphism.
+\end{proof}
+
+
+\needspace{5\baselineskip}
+\begin{result}[Vanishing at a failed integral block ratio]\label{res:f01-1437}
+Assume all twist-place characters are nontrivial and the chosen-place hyperplane sums annihilate $y$. If $Z$ fails the integral-block-ratio condition at any $w\in S_O$, then for every finite idele $t$ one has $B_{u,P,g}(C_{S_O,t,Z},y)=0$.
+\end{result}
+\begin{proof}
+Choose a place $w$ with failed ratio condition. Result~\ref{res:f01-365} supplies an integral annihilating row $\ell$ whose included residue $\lambda$ is nonzero and whose complementary residue is zero if $w\in Q$. Let $C_Z=C_{S_O,t,Z}$. Its projected support is contained in the compact set $e_{S_O}Z+t e_{S_O}\widehat{\mathcal O}_E^{\,n\times r}$, and it is locally constant and projected, since the standard integral box is clopen. Hence it is a Schwartz--Bruhat test above $S_O$.
+
+For each $s\in H_\lambda$, choose $h\in K_0$ from Result~\ref{res:f01-1376}, so $e_{S_O}hZ=e_{S_O}Z$ and $\pi(h)y=D(s^{(w)})y\in\mathcal F_O$. Result~\ref{res:f01-634} gives $C_Z(h^{-1}X)=C_Z(X)$ for every $X$, with this arbitrary idele $t$. By Result~\ref{res:f01-1103},
+\[
+ B(C_Z,D(s^{(w)})y)=B(C_Z,y).
+\]
+Summing these equalities, the additivity of the conjugate-linear second argument gives
+\[
+ |H_\lambda| B(C_Z,y)=B\left(C_Z,\sum_{s\in H_\lambda}D(s^{(w)})y\right)=0
+\]
+by Result~\ref{res:f01-1356}. The finite group contains the identity, so its cardinality is a positive integer and hence a nonzero complex scalar. Cancellation proves the vanishing. No shrinking of the coset was used.
+\end{proof}
+
+
+\needspace{5\baselineskip}
+\begin{result}[Bottom of the descent tower]\label{res:f01-1466}
+Let $y\in\mathcal F_O$ and fix $u$. Assume every twist-place character is nontrivial, the chosen-place hyperplane sums annihilate $y$, and the swapped lift of $Y_y$ by $v_P\otimes d_{\rm bl}$ vanishes identically for every polynomial $P$. Then for every datum $f\in\mathcal S(\operatorname{Hom}(W,I_n))$ fixed by the vacuum projection at $(S_O\cup\overline{S_O})^c$, its swapped lift of $Y_y$ vanishes identically. The twisting character on $W$ is $\alpha$, and the other character is one.
+\end{result}
+\begin{proof}
+The target $I_n$ is standard definite. By Results~\ref{res:f01-1053} and~\ref{res:f01-1092}, $Y_y$ is automorphic and the selected set $S_O$ is disjoint from its conjugate. The assigned vacuum-projection test-generation theorem for the swapped theta lift therefore applies: to prove the claimed vanishing for data fixed by projection at $(S_O\cup\overline{S_O})^c$, it suffices to prove identical vanishing for
+\[
+ d_{P,\Psi}=v_P\otimes\operatorname{Sch}_{S_O}(\Psi)v_{\rm vac}
+\]
+for all polynomials $P$ and all Schwartz--Bruhat functions $\Psi$ at $S_O$. This theorem uses continuity in the datum for the definite rapid input, and generation of the indicated projection-fixed subspace by real polynomial vectors and finite vacuum translates supported at the selected places and their conjugates. Its conclusion is restricted to that projection-fixed subspace.
+
+Fix $P$ and an arbitrary output point $g$. Let $\mathcal N=\ker B_{u,P,g}(\,\cdot\,,y)$, a complex subspace by Result~\ref{res:f01-1063}. For each center $Z$, either every selected local block ratio satisfies the integral condition, or at least one fails. In the first case Result~\ref{res:f01-1226}, using the assumed block vanishing for this $P$, puts $C_{S_O,i!,Z}$ in $\mathcal N$ for all sufficiently large $i$. In the second case Result~\ref{res:f01-1437}, using the two hyperplane hypotheses, puts these indicators in $\mathcal N$ for every $i$. Consequently every center has the eventual indicator property. Result~\ref{res:f01-534} puts every Schwartz--Bruhat function at $S_O$ in $\mathcal N$. By Result~\ref{res:f01-1077}, this proves $\mathcal L(d_{P,\Psi},Y_y)(g)=0$. Since both $P$ and $g$ were arbitrary, the special-data vanishing holds identically. The assigned projection theorem yields the claimed bottom-of-tower vanishing with the characters $(\alpha,1)$ in their original order. No conclusion for data not fixed by the specified vacuum projection follows from this argument.
+\end{proof}
+
+
+\section{Vanishing through hyperbolic planes}
+The bottom-of-tower criterion applies to the original source space. To enlarge it by one hyperbolic plane, we decompose the kernel into its zero term and remainder. The lower descent kills the former. A short isotropic vector and a uniform decay estimate bound the latter, after a rational translation. The transferred Hecke polynomial has a parameter small enough to exclude a nonzero bounded spherical descent.
+
+
+Use the same CM field and fixed Weil data. Let $W$ be a source hermitian space of rank $r$, let $W'$ be a larger space of rank $d$, and let $V=I_n$ be standard definite. For any datum $f$ on $\operatorname{Hom}(W,V)$ write $\omega_{a,b}(g,h)$ for the Weil action with characters $a,b$ on the norm-one ideles and $\theta_{W,V}$ for the theta functional. Write $\mathcal L^{W,V}_{a,b}(f,Y)$ for the swapped lift of the function $Y$ on $U(V)(\mathbb A)$. For a finite-place set $S$, $\Pi_S$ is the projection onto the local vacua at $S$ and its conjugate. The predicate $\mathscr D(W,V,a,S;Y)$ means that $\mathcal L^{W,V}_{a,1}(f,Y)$ vanishes identically for every datum $f$ with $\Pi_S f=f$. For conjugation-disjoint $A$ write $f_P=v_P\otimes\operatorname{Sch}_A(\Psi)v_{\rm vac}$ for the integrated Fock vector of a polynomial and the named Schwartz--Bruhat datum. The notation $H(g)$ denotes the height (inverse of the first minimum cut off at one) of the relevant moved hermitian space. It is always at least one, and for $V$ it equals one. All quotient measures are those of the fixed Weil data; additive means are probability means.
+
+At a split place $w$ of norm $q$, write $\mathcal H_w(X)$ for the Hecke polynomial operator in rank $d$, with coefficient $(-X)^i q^{\binom i2}$ for the $i$-dimensional residue subspaces in the spherical coset sum. The representative at $w$ is the transpose of the basic coset representative. Let $\upsilon$ denote the splitting character restricted to the norm-one ideles, and let $\chi_{a,d}$ be the associated Hecke space character in rank $d$ (base change of $a$ times the inverse $d$-th power of the original Hecke splitting character). These definitions keep the norm $q$ and the power of $\sqrt q$ distinct.
+
+A splitting $D$ expresses $W'$ as $W$ plus a hyperbolic summand. It is adapted when the associated adelic frames are orthonormal at infinity and integral at the finite places in the specified standard coordinates. Its induced splitting of the homomorphism space has isotropic frame $k_H$, zero slice $D_V[0]$ and corresponding theta zero term. The symbol $\rho$ in this section denotes the Heisenberg translation action, not the chosen-place representation of the preceding section. In the one-plane case, $k$ is a rational isotropic column of the splitting and $k^*$ is its conjugate transpose.
+
+\paragraph{The small-root mechanism.} At rank one, the polynomial sum has just the zero subspace and the full line. After translating to isolate the coefficient-one term, it gives $|F(g)|\le |X|\sup |F|$. If $q^2|X|\le1$, then $|X|<1$, and boundedness forces $F=0$. The higher-rank proof uses the finite $q$-binomial theorem to control all the nonzero-subspace coefficients simultaneously.
+
+\needspace{5\baselineskip}
+\begin{result}[Small-root annihilation of bounded spherical functions]\label{res:f02-64}
+Let $w$ be a split finite place of norm $q$ and let $F$ be a bounded complex-valued function on an adelic unitary group of rank $d$, spherical at $w$. If $\mathcal H_w(X)F=0$ and $q^{d+1}|X|\le1$, then $F=0$.
+\end{result}
+\begin{proof}
+Write $\mathcal U$ for the subspaces of the $d$-dimensional vector space over the residue field $\kappa_w$. For $U\in\mathcal U$ of dimension $i$, set $a_U=(-X)^i q^{i(i-1)/2}$. The spherical coset formula for the assigned Hecke operator, using the transposed representatives $t_U$ at $w$, gives
+\[
+ \sum_{U\in\mathcal U} a_U F(gt_U)=0\qquad(g\in U(W')(\mathbb A)).
+\]
+Here the notation $U(W')$ can stand for the group of the given rank-$d$ space. The zero subspace occurs once, with coefficient $1$. The finite-field $q$-binomial theorem, applied to the entire residue vector space with argument $-|X|$, gives the total absolute weight
+\[
+ A_0=\sum_{U\in\mathcal U}|a_U|=\prod_{j=0}^{d-1}(1+q^j|X|).
+\]
+Indeed $|-X|^i q^{i(i-1)/2}=|X|^i q^{i(i-1)/2}$. Since $q\ge2$, $\sum_{j<d}q^j=(q^d-1)/(q-1)\le q^d$, also for $d=0$. The premise implies $q^d|X|\le1/q\le1/2$. From $1+t\le e^t$ for $t\ge0$ we get
+\[
+ A_0\le \exp\bigl(|X|\sum_{j<d}q^j\bigr)\le e^{1/2}<2.
+\]
+For the strict inequality one may use $\log 2=\int_1^2 dt/t>1/2$.
+
+Let $M=\sup_g |F(g)|$, which is finite and nonnegative since the group is nonempty. At the point $gt_{\{0\}}^{-1}$ the zero-subspace term equals $F(g)$. The other terms therefore give
+\[
+ |F(g)|\le\sum_{U\ne\{0\}} |a_U|\,|F(gt_{\{0\}}^{-1}t_U)|\le(A_0-1)M.
+\]
+Taking the supremum gives $(2-A_0)M\le0$. As $2-A_0>0$, we have $M=0$ and hence $F=0$. No attainment of the supremum or identification of a particular representative with the identity is necessary. The argument includes rank zero, where the other sum is empty.
+\end{proof}
+
+
+\needspace{5\baselineskip}
+\begin{result}[Integral expression for the swapped lift]\label{res:f02-99}
+For hermitian spaces $S,T$, characters $a,b$, datum $f\in\mathcal S(\operatorname{Hom}(S,T))$ and a function $Y$ on $U(T)(\mathbb A)$, the swapped theta lift satisfies \[\mathcal L^{S,T}_{a,b}(f,Y)(g)=\int_{[U(T)]}\theta_{S,T}(\omega_{a,b}(g,h)f)Y(h)\,dh.\] Here the same quotient measure and the same totalized integral convention as for the fixed theta lift are used.
+\end{result}
+\begin{proof}
+The kernel of the pair is the map $(g,h)\mapsto\theta_{S,T}(\omega_{a,b}(g,h)f)$. Swapping the groups changes the order of the pair of arguments, not the datum or the theta functional: the kernel of the swapped pair at $(h,g)$ is this same expression. The definition of the lift integrates the input function at the source point of the swapped pair, here $h\in[U(T)]$, against that kernel. Thus substitution gives exactly the asserted integral, with the quotient measure of $T$ and no conjugation of either factor. As both sides are the same defining integral, the equality uses the stated totalized convention even if $Y$ does not satisfy an integrability condition. Later applications establish the necessary integrability separately.
+\end{proof}
+
+
+\needspace{5\baselineskip}
+\begin{result}[Zero slice preserves the vacuum condition]\label{res:f02-109}
+Let $D$ be an adapted splitting of $W'$ over $W$ with hyperbolic-plane index set $p$. For every set $S$ of finite places and every $f\in\mathcal S(\operatorname{Hom}(W',V))$ satisfying $\Pi_Sf=f$, the zero slice $D_V[0]f$ satisfies $\Pi_S(D_V[0]f)=D_V[0]f$.
+\end{result}
+\begin{proof}
+Let $\widetilde D$ be the induced splitting of $\operatorname{Hom}(W',V)$ over $\operatorname{Hom}(W,V)$. The induced-frame theorem for an adapted source splitting gives $\widetilde D$ adapted at the identity group point, with invertible change of frame $t$ on the hyperbolic coordinates. The assigned mixed-model projection identity says that for the slice map $T(y)$,
+\begin{multline*}
+ T((t^{-1})^*y)\Pi_S f=\mathbf 1_{\mathrm{int},S\cup\bar S}(y_f)\\
+ \cdot\Pi_S\!\left(T((t^{-1})^*(y-y_{f,S\cup\bar S}))\Pi_S f\right).
+\end{multline*}
+Here $y_f$ is in the specified finite coordinate system and $y_{f,S\cup\bar S}$ is its embedded component at these places. This identity is applied to the slice on the induced homomorphism splitting, not the original hermitian space. At $y=0$ its finite coordinate is integral, its box factor is $1$, and the subtracted component is $0$. Both slice arguments are therefore zero. Using $\Pi_S f=f$ and the zero-slice/zero-term identity gives $D_V[0]f=\Pi_S D_V[0]f$. The projection on the right is the one for the smaller homomorphism space.
+\end{proof}
+
+
+\needspace{5\baselineskip}
+\begin{result}[The zero-term descent vanishes]\label{res:f02-123}
+Assume $\mathscr D(W,V,a,S;Y)$, and let $D$ be an adapted splitting of $W'$ over $W$ with $l=|p|$ planes. If $\Pi_S f=f$, then for every $g\in U(W')(\mathbb A)$, \[\int_{[U(V)]}\theta_{W,V}\bigl(D_V[0]\omega_{a\upsilon^l,1}(g,h)f\bigr)Y(h)\,dh=0.\]
+\end{result}
+\begin{proof}
+The adapted adelic Iwasawa theorem gives, for the prescribed $g$, a maximal compact point $\kappa$, a radical element $R$ of the splitting and a Levi point $L(b,g_0)$, with $b\in\mathrm{GL}_l(\mathbb A_E)$ and $g_0\in U(W)(\mathbb A)$, such that $g\kappa=R L(b,g_0)$. Consequently the pair factors as
+\[
+ (g,h)=(R,1)(L(b,g_0),h)(\kappa^{-1},1).
+\]
+Put $f'=\omega_{a\upsilon^l,1}(\kappa^{-1},1)f$. The finite part of $\kappa^{-1}$ is integral with integral inverse, so the induced homomorphism action at each place of $S$ is integral. The projection-preservation law for the pair action gives $\Pi_S f'=f'$. Result~\ref{res:f02-109} then shows that $f_0=D_V[0]f'$ is an admissible smaller datum.
+
+In the radical slice formula at zero the additive phase is the character evaluated at zero, hence $1$, and the translation vector is zero. In the Levi slice law the argument changes from $x$ to $h^{-1}xb$, so $x=0$ remains zero. The exact scalar in this law for second character $1$ and target rank $n$ is
+\[
+ \nu=\chi_{1,n}(\det b)^{-1}|\det b|_{\mathbb A}^{n/2}.
+\]
+Thus for every $h$,
+\[
+ D_V[0]\omega_{a\upsilon^l,1}(g,h)f
+ =\nu\,\omega_{a,1}(g_0,h)f_0.
+\]
+The twist $a\upsilon^l$ reduces to $a$ under this slice, and $\nu$ is independent of $h$. Applying the smaller theta functional and integrating yields $\nu\,\mathcal L^{W,V}_{a,1}(f_0,Y)(g_0)$ by Result~\ref{res:f02-99}. Scalar extraction also holds for the fixed totalized integral convention. The premise $\mathscr D$ annihilates this descent because $f_0$ is projection-fixed. This proves the claimed zero integral.
+\end{proof}
+
+
+\needspace{5\baselineskip}
+\begin{result}[Bounding the difference from the zero term]\label{res:f02-158}
+Let $D$ split one hyperbolic plane off $W'$. Set $\ell_D=\theta_{W',V}-\theta_{W,V}\circ D_V[0]$ and let $k_H$ denote the adelic isotropic frame of the induced splitting of $\operatorname{Hom}(W',V)$. If $|\theta_{W',V}(f)-\theta_{W',V}(\rho(k_H b)f)|\le B$ for every adelic frame coefficient $b\in\mathbb A_E^n$, then $|\ell_D(f)|\le B$. No adaptedness hypothesis is needed in this statement.
+\end{result}
+\begin{proof}
+In the induced splitting of the homomorphism space, the zero slice is the zero term along its isotropic frame. The defining mean evaluated at zero is
+\[
+ \theta_{W,V}(D_V[0]f)=\int_{\mathbb A_E^n/E^n}\theta_{W',V}(\rho(k_H b)f)\,db,
+ \qquad \int db=1.
+\]
+The zero-term construction supplies continuity and rational periodicity of the integrand. Its domain is a compact additive quotient, so it is integrable; the constant $\theta_{W',V}(f)$ is integrable as well. It follows by linearity that
+\[
+ \ell_D(f)=\int_{\mathbb A_E^n/E^n}\bigl(\theta_{W',V}(f)-\theta_{W',V}(\rho(k_H b)f)\bigr)\,db.
+\]
+Using the hypothesis inside the integral and the triangle inequality for the probability mean gives $|\ell_D(f)|\le B$. The defining mean does not require the splitting to be adapted.
+\end{proof}
+
+
+\needspace{5\baselineskip}
+\begin{result}[Rational isotropic translations preserve the remainder]\label{res:f02-174}
+For a one-plane splitting $D$ with rational isotropic column $k$ and hermitian matrix $J$ of $W'$, let $z\in E^{n\times1}$. Under the standard adelic coordinates of $\operatorname{Hom}(W',V)$, let $t_z$ be the rational map $zk^*J$. Then $\ell_D(\rho(t_z)f)=\ell_D(f)$ for every datum $f$.
+\end{result}
+\begin{proof}
+The rational matrix $zk^*J$ gives a rational homomorphism. The rational Heisenberg translation law of the theta functional therefore leaves $\theta_{W',V}(f)$ unchanged by $\rho(t_z)$. To identify the same translation in the zero-term frame, write $J_V$ for the target hermitian matrix. The induced rational isotropic frame of the homomorphism splitting is $J_V^{-1}\otimes(k^*J)^t$ in the matrix-entry coordinates. Its columns are precisely the maps $(J_V^{-1}e_i)k^*J$; here $e_i$ ranges through the standard target coordinate vectors. Thus
+\[
+ zk^*J=\sum_i (J_Vz)_i\,(J_V^{-1}e_i)k^*J.
+\]
+Passing to standard adelic coordinates expresses $t_z$ as $k_H b_z$ for the corresponding coefficients. This also follows directly from the induced-frame identity with the dual target frame. The zero-term map itself, not just its evaluation at zero, satisfies $D_V[0]\rho(k_H b)=D_V[0]$ for every adelic coefficient vector $b$: translation in the isotropic variable shifts its probability mean, leaving that mean unchanged. Apply this with $b=b_z$, then apply the smaller theta functional. Both terms defining $\ell_D$ are unchanged, so their difference is unchanged as asserted.
+\end{proof}
+
+
+\needspace{5\baselineskip}
+\begin{result}[Rationally positioning a short isotropic column]\label{res:f02-194}
+For a one-plane splitting $D$ with isotropic column $k$, and any $g\in U(W')(\mathbb A)$, there exists a rational unitary point $\gamma$ such that if $H(g)>2$, the column $k$ belongs to the moved lattice at $\gamma g$ and has length at most $2/H(g)$.
+\end{result}
+\begin{proof}
+If $H(g)\le2$, choose the rational identity; there is nothing to prove under the conditional hypothesis. Otherwise the assigned short-isotropic-vector theorem for the moved space supplies $0\ne\xi\in E^{d\times1}$ with $\xi^*J\xi=0$, $\xi\in L_g$ and $\|\xi\|_g\le2/H(g)$, where $L_g$ and $\|\cdot\|_g$ are the moved base lattice and the norm of the archimedean coordinates. The column $k$ has a rational dual column in the splitting, so is nonzero and left invertible. Since $E$ is a field, $\xi\ne0$ also gives a left inverse. The two columns have the same zero Gram matrix. Witt extension for left-invertible equal-Gram matrices yields $\gamma\in U(W')(E)$ with $\gamma\xi=k$.
+
+Rational lattice transport gives $L_{\gamma g}=\gamma L_g$, with the rational element embedded into the standard adelic coordinates. The coordinate identity $\|\gamma\xi\|_{\gamma g}=\|\xi\|_g$ holds because the moving point is $\gamma$ times the original point in rational coordinates. It follows that $k\in L_{\gamma g}$ and $\|k\|_{\gamma g}\le2/H(g)$. The bound uses the original height, as required.
+\end{proof}
+
+
+\needspace{5\baselineskip}
+\begin{result}[Zero mean of the theta remainder along rank-one maps]\label{res:f02-220}
+For a one-plane splitting $D$, any invertible rational basis matrix $d$ of $V$, and any datum $f$, let $L_d$ be the rational span of the maps $d_i k^*J$. The probability mean over the adelic points of $L_d$ modulo its rational points of $u\mapsto\ell_D(\rho(u)f)$ is zero.
+\end{result}
+\begin{proof}
+The invertibility of $d$ gives $L_d=\{zk^*J:z\in E^{n\times1}\}$, since its columns span all possible $z$. The same subspace is the span of the induced frame with columns $(J_V^{-1}e_i)k^*J$ identified in the proof of Result~\ref{res:f02-174}. This subspace is totally isotropic in the homomorphism hermitian form: the Gram matrix of the rank-one maps is the product of the target pairing with the source Gram factor $k^*Jk=0$ (equivalently use the rank-one isotropic-span identity). The functional $\ell_D$ is continuous, being a difference of continuous theta and zero-term maps. Result~\ref{res:f02-174} gives invariance under every rational point of $L_d$. Because the Heisenberg phase is trivial on the isotropic span, its translated functional is continuous and periodic under the rational points of that span. Thus the span-coordinate mean theorem applies without any choice of noncanonical measure factor: under the frame coordinates $u=k_H b$ it identifies the mean with the additive probability mean over $\mathbb A_E^n/E^n$.
+
+For such $b$, the zero term of $\rho(k_Hb)f$ is $D_V[0]f$ by isotropic translation invariance. Consequently
+\begin{multline*}
+ \int_{[L_d]}\ell_D(\rho(u)f)\,du\\
+ =\int_{\mathbb A_E^n/E^n}\theta_{W',V}(\rho(k_Hb)f)\,db
+   -\theta_{W,V}(D_V[0]f)=0,
+\end{multline*}
+where the last equality is the defining mean of the zero term as in Result~\ref{res:f02-158}. This proves the zero-mean alternative for every datum, independently of the chosen full rational target basis.
+\end{proof}
+
+
+\needspace{5\baselineskip}
+\begin{result}[Uniform bound for the nonconstant remainder after rational translation]\label{res:f02-267}
+Let $D$ split one hyperbolic plane off $W'$ (adaptedness is not required here), let $\chi$ be any automorphic character of the norm-one ideles and let $A$ be conjugation-disjoint. Fix a polynomial $P$ and a Schwartz--Bruhat function $\Psi$ at $A$. For $f_P=v_P\otimes\operatorname{Sch}_A(\Psi)v_{\rm vac}$ there exists $K\in\mathbb R$ such that for every $g\in U(W')(\mathbb A)$ some $\gamma\in U(W')(E)$ satisfies \[\bigl|\ell_D(\omega_{\chi,1}(\gamma g,h)f_P)\bigr|\le K\quad\text{for every }h\in U(V)(\mathbb A).\] The target $V$ is standard definite.
+\end{result}
+\begin{proof}
+For the swapped pair with characters $\chi,1$, moderate growth supplies a constant $C$ and a nonnegative integer $i$ such that for every datum $u$ and every pair $(g,h)$,
+\[
+ |\theta_{W',V}(\omega_{\chi,1}(g,h)u)|
+ \le C\|u\|\,(H(g)H_V(h))^i.
+\]
+We may increase $C$ to be nonnegative. Fix $g$ and choose $\gamma$ by Result~\ref{res:f02-194}, writing $g'=\gamma g$. Rational invariance of the theta kernel gives the same estimate at $(g',h)$ with the right-hand side still evaluated at $g$, for every $u$. For an adelic homomorphism translation $x$, the covariance identity reads $\rho(x)\omega(g',h)u=\omega(g',h)\rho(h^{-1}xg')u$ in standard matrix coordinates. Heisenberg translations act isometrically on the datum norm. Both theta values in the difference of Result~\ref{res:f02-158}, applied to $\omega(g',h)u$, thus have the same bound. We conclude
+\[
+ |\ell_D(\omega_{\chi,1}(g',h)u)|\le2C\|u\|(H_V(h)H(g))^i.
+\]
+This is a uniform operator bound in $u$.
+
+Choose the short-basis constant $c$ of the target: for every $h$ there is an invertible rational matrix $d$ whose columns are in the moved lattice at $h$ and have lengths at most $cH_V(h)$. When $H(g)>2$, the single source column $k$ belongs to the moved lattice at $g'$ and has length at most $2/H(g)$. Use this $d,k$ in the assigned short-pair decay theorem. The length product is at most $cH_V(h)(2/H(g))$. The source column is isotropic. The required rational translation invariance of $\ell_D$ is Result~\ref{res:f02-174}, and the required mean-zero alternative for all test data is Result~\ref{res:f02-220}. No nonvanishing condition on the support of $\Psi$ is invoked.
+
+In the decay theorem set target height parameter $\rho_0=H_V(h)\ge1$, source height parameter $H=H(g)>0$, desired exponent $N=0$, growth exponent $i$, and constants $Y_0=2C$, $Z_0=c$. The finite datum before naming is the vacuum and hence belongs to the specified finite part; $A$ is conjugation-disjoint and $\Psi$ is Schwartz--Bruhat there. The polynomial Fock vector $v_P$ has finite moment of order $i$, since the polynomial times its Gaussian is integrable against the prescribed polynomial weight. The theorem therefore gives a constant $C'$ independent of $g',h,\ell_D$ and the two height parameters, with
+\[
+ |\ell_D(\omega_{\chi,1}(g',h)f_P)|\le C'\operatorname{Moment}_i(v_P)\,H_V(h)^{2i}.
+\]
+In particular the theorem treats $H\le2$ without a short pair, as its hypothesis on the pair is conditional on $H>2$. Definiteness of $V$ gives cut-off first minimum $1$ for every moved target, hence $H_V(h)=1$. With $K=\max(0,C'\operatorname{Moment}_i(v_P))$ the asserted bound holds for all $h$ using the same rational $\gamma$ chosen for $g$. No adaptedness of $D$ was needed here.
+\end{proof}
+
+
+\needspace{5\baselineskip}
+\begin{result}[Boundedness of the next descent]\label{res:f02-325}
+Assume $A$ conjugation-disjoint, $Y$ automorphic on the standard definite $V$ and $\mathscr D(W,V,a,(A\cup\bar A)^c;Y)$. Let $D$ be an adapted one-plane splitting of $W'$ over $W$. For every polynomial $P$ and Schwartz--Bruhat $\Psi$ at $A$, the function $\mathcal L^{W',V}_{a\upsilon,1}(f_P,Y)$ is bounded on $U(W')(\mathbb A)$.
+\end{result}
+\begin{proof}
+Put $S=(A\cup\bar A)^c$, $f=f_P$, and $\chi=a\upsilon$. The finite vacuum-projection law away from the naming support and its conjugate gives $\Pi_S\operatorname{Sch}_A(\Psi)v_{\rm vac}=\operatorname{Sch}_A(\Psi)v_{\rm vac}$. Real integration against $v_P$ commutes with $\Pi_S$, so $\Pi_S f=f$. By Result~\ref{res:f02-267}, there is $K$ such that for each $g$ some rational $\gamma$ gives a remainder bounded in modulus by $K$ uniformly in $h$.
+
+The input $Y$ is automorphic on the definite target, hence rapid and bounded, say $|Y(h)|\le B$ with $B\ge0$. The assigned quotient measure has finite total mass. At $g'=\gamma g$ the function $h\mapsto\ell_D(\omega_{\chi,1}(g',h)f)Y(h)$ is continuous and has modulus at most $KB$, hence integrable. The full theta integrand at the same point is integrable by the rapid-input convergence theorem. Their difference, the zero-term integrand, is therefore also integrable. By Result~\ref{res:f02-123} with one plane its integral is zero. Rational left invariance of the lift gives equality of its values at $g$ and $g'$. Using Result~\ref{res:f02-99} and subtracting the zero integral we obtain
+\[
+ \mathcal L^{W',V}_{\chi,1}(f,Y)(g)
+ =\int_{[U(V)]}\ell_D(\omega_{\chi,1}(g',h)f)Y(h)\,dh.
+\]
+Thus its modulus is at most $KB\operatorname{vol}([U(V)])$ for every $g$. The rational point may depend on $g$, but this bound does not. The use of adaptedness is precisely in the zero-term vanishing, not in the preceding remainder bound.
+\end{proof}
+
+
+\needspace{5\baselineskip}
+\begin{result}[Magnitude of the normalized Frobenius value]\label{res:f02-366}
+For any unitary automorphic character $\chi$, any finite coordinate set of size $d$ and any finite place $w$ of norm $q$, let $\mathfrak f_{\chi,d}(w)$ be the normalized Frobenius value $\chi_{\chi,d}(\varpi_w)(\sqrt q)^d$, where $\chi_{\chi,d}$ is the rank-$d$ space character. Then $|\mathfrak f_{\chi,d}(w)|=(\sqrt q)^d$.
+\end{result}
+\begin{proof}
+By definition the rank-$d$ space character $\chi_{\chi,d}$ is the base change of the unitary character $\chi$ multiplied by the inverse $d$-th power of the fixed unitary Hecke splitting character. Its values are on the unit circle, including at the chosen uniformizer $\varpi_w$. The residue-field norm $q$ is a positive integer. Taking the modulus of the defining product gives
+\[
+ |\mathfrak f_{\chi,d}(w)|=|\chi_{\chi,d}(\varpi_w)|\,|\sqrt q|^d=(\sqrt q)^d.
+\]
+In particular this value is nonzero; the computation holds also in rank zero and does not presume unramifiedness.
+\end{proof}
+
+
+\needspace{5\baselineskip}
+\begin{result}[Nonvanishing of the finite Euler factor]\label{res:f02-371}
+For integers $q>1$ and $k\ge0$ and $X\in\mathbb C$, if $q^k|X|\le1$, then $\prod_{i=0}^{k-1}(1-q^iX)\ne0$.
+\end{result}
+\begin{proof}
+If $k=0$, the empty product is $1$. Otherwise a vanishing product over the field $\mathbb C$ would have a vanishing factor, so for some $0\le i<k$ we would have $q^iX=1$ and hence $q^i|X|=1$. In particular $|X|>0$, and because $q>1$ and $i<k$, we have $q^k|X|>q^i|X|=1$. This contradicts the hypothesis. All the factors are therefore nonzero, and so is their product.
+\end{proof}
+
+
+\needspace{5\baselineskip}
+\begin{result}[Hecke transfer forces the bounded descent to vanish]\label{res:f02-385}
+Let $W'$ have rank $d$ and the standard definite $V$ rank $n=d+k$, $k\ge0$. Suppose $Y$ is automorphic on $V$, spherical at a split place $w$ of norm $q$ and $\mathcal H_w(X)Y=0$. Suppose the base change of $\chi$ is unramified at $\bar w$, the datum $f$ is vacuum at $\bar w$, and $F=\mathcal L^{W',V}_{\chi,1}(f,Y)$ is bounded. If $(\sqrt q)^{d+2k}|X|\le1$ and $(\sqrt q)^{2(d+1)+k}|X|\le1$, then $F=0$.
+\end{result}
+\begin{proof}
+The target $V$ is definite and $Y$ automorphic, hence rapid. The hypotheses $n=d+k$, sphericity of $Y$ at the split $w$, unramified base changes of $\chi$ and the trivial character at $\bar w$, and the vacuum condition of $f$ at $\bar w$ are precisely those of the assigned swapped-lift transfer identity. It supplies sphericity of $F$ at $w$ and the equality
+\[
+ \mathcal L(f,\mathcal H_w(X)Y)=
+ \left(\prod_{i<k}(1-q^i X_0)\right)\mathcal H_w(X')F,
+\]
+with $X_0=\mathfrak f_{\chi,d}(\bar w)X$ and
+\[
+ X'=q^k\frac{\mathfrak f_{\chi,d}(\bar w)}{\mathfrak f_{1,n}(\bar w)}X.
+\]
+The left side is zero since the input is identically zero. This identity uses the Hecke polynomial at $w$ on the input and output; the Frobenius scalars are evaluated at its conjugate place. By Result~\ref{res:f02-366} and equality of the two residue norms,
+\[
+ |X_0|=(\sqrt q)^d|X|,\qquad
+ |X'|=\frac{(\sqrt q)^{2k+d}}{(\sqrt q)^n}|X|=(\sqrt q)^k|X|.
+\]
+The first assumed inequality is $q^k|X_0|\le1$, so the scalar polynomial factor is nonzero by Result~\ref{res:f02-371}. Cancel it in the equation of functions to get $\mathcal H_w(X')F=0$. The second inequality is $q^{d+1}|X'|\le1$. Sphericity, boundedness, and Result~\ref{res:f02-64} then give $F=0$. Neither an eigenvector decomposition of $Y$ nor an assumption that the transferred factor is nonzero without the size hypothesis is used.
+\end{proof}
+
+
+\needspace{5\baselineskip}
+\begin{result}[Empty hyperbolic frame]\label{res:f02-421}
+If $D$ is an adapted splitting of $W'$ over $W$ along an empty frame and $\mathscr D(W,V,a,S;Y)$ holds, then $\mathscr D(W',V,a,S;Y)$ holds.
+\end{result}
+\begin{proof}
+With an empty hyperbolic frame, its induced isotropic frame in the homomorphism space has no columns. The additive quotient for the zero-term mean consists of one point with probability mass $1$. Consequently, for every datum $u$,
+\[
+ \theta_{W,V}(D_V[0]u)=\theta_{W',V}(u),
+\]
+since the mean in the defining zero slice at zero evaluates $\rho(0)u=u$. Let $f$ be any datum on the larger homomorphism space fixed by $\Pi_S$, and $g$ any larger group point. Apply Result~\ref{res:f02-123} with $l=0$ and character $a\upsilon^0=a$. Its integrand, by the preceding equality for $u=\omega_{a,1}(g,h)f$, is exactly the swapped lift integrand of Result~\ref{res:f02-99}. The integral is zero for every $g$, hence the lift vanishes identically for this $f$. As $f$ was arbitrary, $\mathscr D(W',V,a,S;Y)$ holds.
+\end{proof}
+
+
+\needspace{5\baselineskip}
+\begin{result}[Hyperbolic-plane induction for vanishing descents]\label{res:f02-437}
+Let $A$ be conjugation-disjoint, $Y$ automorphic on the standard definite space $V$ of rank $n$, and $\mathscr D(W,V,a,(A\cup\bar A)^c;Y)$ with $\operatorname{rank}W=r$. Let $w$ be a split place outside $A\cup\bar A$ with norm $q$, the base change of $a$ unramified at $\bar w$, and $Y$ spherical at $w$. Suppose $\mathcal H_w(X)Y=0$ and $|X|=((\sqrt q)^r q^{n-r-1})^{-1}$. For any adapted splitting of $W'$ over $W$ with $l$ hyperbolic planes, if $2r+2l+3<n$, then \[\mathscr D(W',V,a\upsilon^l,(A\cup\bar A)^c;Y).\]
+\end{result}
+\begin{proof}
+Induct on the number $l$ of planes, with the larger space and its adapted splitting allowed to vary. Write $S=(A\cup\bar A)^c$. The case $l=0$ is Result~\ref{res:f02-421}, with unchanged character. Suppose $l\ge1$. Let $W_{l-1}$ be the tautological hyperbolic sum of $W$ with $l-1$ planes. Its tautological splitting is adapted. The adapted-splitting composition theorem, using a bijection from one plane together with $l-1$ planes to the original frame indices, gives an adapted one-plane splitting of $W'$ over $W_{l-1}$. The induction hypothesis applies to the tautological smaller splitting: the input character $a$, original ranks $r,n$, place $w$ and Hecke equation are unchanged, and $2r+2(l-1)+3<n$. Thus
+\[
+ \mathscr D(W_{l-1},V,a\upsilon^{l-1},S;Y)
+\]
+holds. For any polynomial $P$ and any Schwartz--Bruhat $\Psi$ at $A$, Result~\ref{res:f02-325} for the final plane now gives boundedness of the special-datum lift on $W'$ with character $\chi=a\upsilon^l$.
+
+The base change of $\upsilon$ on norm-one ideles is unramified at $\bar w$, by the fixed splitting-character local law. Products and powers of characters trivial on local units are trivial on those units, so the base change of $\chi$ is unramified there. Because $w\notin A\cup\bar A$, conjugation stability of the excluded union implies $\bar w\notin A\cup\bar A$. The vacuum away from the naming support is preserved by real integration, so each special datum is fixed by the projection at $\bar w$.
+
+Set $d=r+2l$, $k=n-d$. The strict integral rank inequality is $n\ge r+d+4$, so $k\ge0$ and $n-r-1\ge0$. With $D_0=r+2(n-r-1)=2n-r-2$, the specified root has $|X|=(\sqrt q)^{-D_0}$. The two differences in exponents needed in Result~\ref{res:f02-385} are
+\begin{align*}
+ D_0-(d+2k)&=(2n-r-2)-(2n-d)=2l-2\ge0,\\
+ D_0-(2(d+1)+k)&=(2n-r-2)-(n+d+2)\\
+ &=n-r-d-4\ge0.
+\end{align*}
+Since $\sqrt q>1$, both required products of a power of $\sqrt q$ with $|X|$ are at most one. All ranks and both exponents are those for the final larger space, whereas the root scale refers to the original $r$. Applying Result~\ref{res:f02-385} proves vanishing of every special-datum lift for $\chi$.
+
+Finally the assigned special-data sufficiency theorem for a definite target applies: $A$ is conjugation-disjoint, $Y$ is automorphic and all lifts with data $v_P\otimes\operatorname{Sch}_A(\Psi)v_{\rm vac}$ vanish. It extends this vanishing to the entire datum space fixed by $\Pi_S$ using continuity of the lift in the datum and generation by real polynomial vectors and finite vacuum translates supported on $A\cup\bar A$. This is exactly $\mathscr D(W',V,a\upsilon^l,S;Y)$. Induction closes, without changing the given Hecke parameter during the steps.
+\end{proof}
+
+
+\section{Vanishing of false-lift periods}
+\subsection{Notation and the common false-lift assumptions}
+Return to the descent pair $O=(W,I_n)$. Its prescribed level is determined by the chosen and twist places, whose union is $A$; write $S=(A\cup\bar A)^c$. We denote the target Weyl module with the mixed column counts and determinant exponent of $O$ by $E_O$ and its conjugate Weyl action by $\rho_O$. For general column counts $\kappa$, $E_\kappa$ denotes the coordinate space of the corresponding Weyl module and $\rho_{\kappa,0}$ its conjugate Weyl action with determinant exponent zero. The Hermitian Gram form $\langle\ ,\ \rangle_G$ is conjugate-linear in the first variable. At an adelic point $(u,h)$ of $I_n$, set
+\[
+ \operatorname{Coeff}_{\zeta}\Xi(u,h)=
+ \langle\zeta,\rho_O(u^{-1})\Xi(h)\rangle_G,
+ \qquad Y_\zeta=\overline{\operatorname{Coeff}_{\zeta}\Xi}.
+\]
+The rational left covariance and finite level make these scalar coefficients automorphic. In particular they are rapidly decreasing on the definite target. Write $a=\upsilon^{r_-}$, $b_O$ for the original second splitting character of $O$, $\mathcal N_O$ for normalized descent, and $v^+$ for the highest vector of the target weight. For a datum $f$, write $\Theta^{W,V}_{a,b}[f](g,h)=\theta_{W,V}(\omega_{a,b}(g,h)f)$.
+
+The false-lift hypotheses below always refer to the specified parameter fit, nontrivial twist residue characters, hyperplane annihilation at the chosen places, normalized descent zero, and annihilation by the particular Hecke polynomial at its designated lift root at a split place outside the level and its conjugate. The word ``false'' does not simply mean outside the image of a map. The block splitting will be indexed by $N\sqcup L$ (we also use $N,L$ for the sizes), with $\operatorname{diag}_\epsilon$ the reindexed block embedding on either the finite or full adelic group. Write $\operatorname{CS}_K$ for the class sum with inverse stabilizer weights. A level subgroup here is an open subgroup of the standard integral group of finite index. Support on a set of finite places includes the conjugates. The kernel vector $\mathcal K$ of a weight $\kappa$ is the vector of conjugated standard-target kernels, one for each negative-letter basis polynomial of $\kappa$, at archimedean target component one. This is the kernel vector of D1. All applications to divided lattices use the exact D1 definitions and its squared-modulus conjugation identity.
+
+\subsection{From normalized descent to class sums}
+The normalized descent initially tests one harmonic datum. The oscillator edge extends its vanishing to polynomial data, and the preceding tower theorem extends it to the larger source. The compact highest-vector span permits arbitrary matrix coefficients. For block periods, multiply by a complementary theta kernel which is nonzero at the fixed first-block point, apply the period criterion, and cancel that nonzero factor.
+
+
+\needspace{5\baselineskip}
+\begin{result}[From normalized descent to every polynomial block datum]\label{res:f03-81}
+Let $O=(W,I_n)$ be a descent pair with $r>0$ fitting the archimedean parameter $l_0$ in the sense of the local correspondence for $O$. If a form $\Xi$ in its prescribed level and weight space satisfies $\mathcal N_O\Xi=0$, then for every polynomial $P$ on the archimedean homomorphism coordinates,
+\[
+ \mathcal L^{W,I_n}_{a,1}(v_P\otimes f_{\rm bl},Y_{v^+})=0.
+\]
+Here $a=\upsilon^{r_-}$, $r_-$ is the number of negative signs of $W$, $f_{\rm bl}$ is the fixed block datum, $v^+$ is the specified highest vector of the target weight, and $Y_\zeta=\overline{\operatorname{Coeff}_{\zeta}\Xi}$.
+\end{result}
+\begin{proof}
+Write $P^+$ for the harmonic polynomial of the highest vector $v^+$, $d_\kappa$ for the dimension of the target Weyl module and $i_K$ for the index of the prescribed finite level in the standard integral level. The normalized-descent identity (B1.8.38) with the original characters $(a,b_O)$ gives
+\[
+ \mathcal N_O\Xi=d_\kappa i_K\,\overline{H},\qquad
+ H=\mathcal L^{W,I_n}_{a,b_O}(v_{P^+}\otimes f_{\rm bl},Y_{v^+}).
+\]
+The scalar coefficient in that theorem is exactly $\operatorname{Coeff}_{v^+}\Xi$; in particular $Y_{v^+}$ is its conjugate. Both integers are positive, since there is a highest vector and the level has finite index. Thus $H=0$ as a function.
+
+The parameter fit for positive source rank supplies the real oscillator edge of $v_{P^+}$ between the fitted types, with the real weights of $a,b_O$. Its swapped half edge has the conjugate target type as source. The compact coefficient theorem for the fitted target parameter makes $Y_{v^+}$ an automorphic form of that type, including the convolution equation of the half edge. The real action on integrated data is the prescribed oscillator action on the Fock vector and leaves the finite datum unchanged. These are the hypotheses of the assigned half-edge lift/convolution theorem. In particular, for each polynomial $P$ there exists a compactly supported real test function $\beta_P$ such that
+\[
+ \mathcal L^{W,I_n}_{a,b_O}(v_P\otimes f_{\rm bl},Y_{v^+})
+ =\operatorname{Conv}_{\mathbb R}(\beta_P,H).
+\]
+No claim that $v_P$ itself is a highest vector is required. The right side is identically zero.
+
+Finally, the twisting factor of the pair action for the second character $b_O$ is $b_O(\det g)^{-1}$, depending on the point $g$ of $W$ alone. Consequently the lift with second character $1$ equals the lift with second character $b_O$ multiplied at $g$ by $b_O(\det g)$. The input on $I_n$ and the datum are the same, and scalar extraction from the integral is valid. This gives the required zero for all $P$.
+\end{proof}
+
+
+\needspace{5\baselineskip}
+\begin{result}[Vanishing throughout the tower for arbitrary coefficient vectors]\label{res:f03-127}
+Assume $r>0$ and the parameter fit of Result~\ref{res:f03-81}. Suppose the residue character at each twist place is nontrivial, the chosen-place hyperplane sums annihilate $\Xi$, and $\mathcal N_O\Xi=0$. Let $w$ be split off the level and its conjugate. Suppose $\mathcal H_w(R_O(w))\Xi=0$ in the form representation, where
+\[
+ R_O(w)=\bigl(\mathfrak f_{a,r}(w)q^{n-r-1}\bigr)^{-1}
+\]
+is the specified lift root (with the natural-rank difference convention of $O$). For a finite plane index set of size $N$, if $2r+2N+3<n$, then for every target coefficient vector $\zeta$,
+\[
+ \mathscr D(\mathbb H^N\oplus W,I_n,a\upsilon^N,S;Y_\zeta),
+ \qquad S=(A\cup\bar A)^c.
+\]
+\end{result}
+\begin{proof}
+Write $Y_0=Y_{v^+}$ and $S=(A\cup\bar A)^c$. These conjugated coefficient functions are automorphic by rational covariance of the algebraic form, the real coefficient formula, and its open finite level; on the definite target they are rapid. Result~\ref{res:f03-81} supplies the block-datum hypothesis for every polynomial. By the bottom-of-tower theorem, Result~\ref{res:f01-1466}, the assumed twist nontriviality and hyperplane annihilation give $\mathscr D(W,I_n,a,S;Y_0)$.
+
+The form $\Xi$ is fixed by the integral subgroup supported at $w,\bar w$: these are outside $A\cup\bar A$, so its reductions at all level places are identity and the level character is one. For an element $k$ of this subgroup the scalar coefficient of the translated form is the right translate by $(1,k)$ of the scalar coefficient. Hence $Y_0$ is spherical at $w$. For fixed $v^+$ the map
+\[
+ L:\Xi'\longmapsto\overline{\operatorname{Coeff}_{v^+}\Xi'}
+\]
+is conjugate-linear in the form and intertwines every finite right translation, on the full algebraic-form space. The Hecke operators are finite sums of such translations with real rational coefficients, and the polynomial uses real powers of $q$ multiplying the complex parameter. The semilinear Hecke identity therefore gives
+\[
+ \mathcal H_w(\overline{R_O(w)})Y_0
+ =L(\mathcal H_w(R_O(w))\Xi)=0.
+\]
+The place is still $w$, not $\bar w$. By Result~\ref{res:f02-366} and the definition of $R_O(w)$,
+\[
+ |\overline{R_O(w)}|=((\sqrt q)^r q^{n-r-1})^{-1}.
+\]
+The rank inequality implies $n>r+1$, so the exponent $n-r-1$ is exact. The base change of $a=\upsilon^{r_-}$ is unramified at $\bar w$ by the splitting-character law. The tautological hyperbolic splitting of $\mathbb H^N\oplus W$ is adapted, and $A$ is conjugation-disjoint by the descent-pair conditions. All hypotheses of Result~\ref{res:f02-437} now hold. It proves the asserted vanishing for $Y_0$.
+
+For an admissible datum $f$ for the larger homomorphism space and a point $g$ of its source group, put
+\[
+ L_{f,g}(\zeta)=\mathcal L^{\mathbb H^N\oplus W,I_n}_{a\upsilon^N,1}(f,Y_\zeta)(g).
+\]
+This is linear in $\zeta$: the first Gram slot is conjugate-linear and the outer conjugation makes $Y_\zeta$ linear in it; the lift is linear on rapid input functions. For any real target point $u$, invariance of the Gram form under $\rho_O$ gives
+\begin{align*}
+ Y_{\rho_O(u)v^+}(v,h)
+ &=\overline{\langle\rho_O(u)v^+,\rho_O(v^{-1})\Xi(h)\rangle_G}\\
+ &=\overline{\langle v^+,\rho_O(u^{-1}v^{-1})\Xi(h)\rangle_G}
+ =Y_0(vu,h).
+\end{align*}
+The right translation by $(u,1)$ has integral finite component on $S$. By the assigned translation-stability law for projection-fixed descent vanishing, it preserves the vanishing proved for $Y_0$. Thus $L_{f,g}$ kills every $\rho_O(u)v^+$. The fitted Harish--Chandra target parameter is injective at every infinite place, so its compact highest-vector translates span the target Weyl module by the assigned highest-vector spanning theorem. It follows that $L_{f,g}=0$. As $f,g$ were arbitrary, this is the required assertion for every $\zeta$.
+\end{proof}
+
+
+\needspace{5\baselineskip}
+\begin{result}[A nonzero theta value with prescribed vacuum projections]\label{res:f03-194}
+For any two hermitian spaces $W,V$ with the fixed Weil data, any characters $a,b$, any set $T$ of finite places, and any adelic pair $p=(g,h)$, there exists a datum $f$ on $\operatorname{Hom}(W,V)$ with $\Pi_T f=f$ and $\Theta^{W,V}_{a,b}[f](p)\ne0$. No definiteness or positive-rank hypothesis is needed.
+\end{result}
+\begin{proof}
+Let $f_{\rm vac}$ be the nonzero vacuum, and set $f_0=\omega_{a,b}(g,h)f_{\rm vac}$. The representation of the pair is invertible, so $f_0\ne0$. The real-vector determination theorem for the adelic datum model states that if $f_0$ vanishes at all vectors with zero finite component, then $f_0=0$. Thus there is an adelic vector $u$ of the homomorphism coordinates with zero finite component and $f_0(u)\ne0$, where evaluation is $f_0(u)=\theta_{W,V}(\rho(u)f_0)$.
+
+Use matrix coordinates and put $u'=h^{-1}ug$, with the matrices of the group points in standard adelic coordinates. All finite components of this product are zero. Define $f=\rho(u')f_{\rm vac}$. Real translations commute with the finite projection $\Pi_T$ for any set $T$, and the vacuum is fixed by every such projection. Hence $\Pi_T f=f$. The Heisenberg covariance formula for the pair action is
+\[
+ \rho(u)\omega_{a,b}(g,h)=\omega_{a,b}(g,h)\rho(h^{-1}ug).
+\]
+It follows that $\Theta^{W,V}_{a,b}[f](g,h)=\theta_{W,V}(\rho(u)f_0)=f_0(u)\ne0$. The argument uses neither definiteness nor a nonempty coordinate set; for rank zero the determination theorem simply concerns the zero vector.
+\end{proof}
+
+
+\needspace{5\baselineskip}
+\begin{result}[Vanishing of the integral against a complementary-block kernel]\label{res:f03-223}
+Assume the false-lift and parameter-fit hypotheses of Result~\ref{res:f03-127}, including $r>0$. Choose a definite splitting $I_n=I_N\oplus I_L$ via a coordinate bijection $\epsilon$, with $2r+2N+3<n$. For every coefficient vector $\zeta$, every character $b$, $g\in U(W)(\mathbb A)$, $h_1\in U(I_N)(\mathbb A)$, every finite $\gamma$ supported on the level and its conjugate, and every datum $f$ on $\operatorname{Hom}(W,I_L)$ with $\Pi_S f=f$,
+\begin{multline*}
+ \int_{[U(I_L)]}\overline{\Theta^{W,I_L}_{a,b}[f](g,h_2)}\\
+ {}\cdot\operatorname{Coeff}_{\zeta}\Xi\bigl(\operatorname{diag}_{\epsilon}(h_1,h_2)(1,\gamma)\bigr)\,dh_2=0.
+\end{multline*}
+\end{result}
+\begin{proof}
+Let $\Delta=\operatorname{diag}_\epsilon$ and $S=(A\cup\bar A)^c$. Put $Y_1(h)=Y_\zeta(h(1,\gamma))$. It is automorphic by right translation. Result~\ref{res:f03-127} gives descent vanishing to $\mathbb H^N\oplus W$ with first character $a\upsilon^N$ for $Y_\zeta$. The finite point $\gamma$ is identity at all places of $S$ by its support condition, so the projection-preserving translation theorem gives the same vanishing for $Y_1$.
+
+By Result~\ref{res:f03-194} there is a datum $f_1$ on $(W,I_N)$ fixed by the projection at $S$ such that $c_1=\Theta_{a,b^{-1}}^{W,I_N}[f_1](g,h_1)\ne0$. The target splitting is compatible with the definite forms and the standard adelic frames. On $(W,I_n)$ form the product datum $F=f_1\boxtimes f$, reindexed along $\epsilon$. Projection on products is the product of the projections, hence $\Pi_S F=F$. Define
+\[
+ T(h)=\Theta_{a,1}^{W,I_n}[F](g,h),\qquad Y_2(h)=T(h)Y_1(h).
+\]
+Both factors are continuous and rationally left invariant. We verify the particular finite-level hypothesis of the assigned block-period theorem. Let $k$ be standard integral and supported on $S$ and its conjugate. The integral vacuum action on $F$ is scalar $a(\det k)=1$, since $a$ is a power of the splitting character, trivial on integral determinants. Therefore $T(h(1,k))=T(h)$. The point $k$ is identity at all level places and so acts trivially on $\Xi$. Also $k$ commutes with $\gamma$, since their supports are disjoint. The translation covariance of the coefficient then gives
+\begin{align*}
+ Y_1(h(1,k))&=Y_\zeta(h(1,k)(1,\gamma))\\
+ &=Y_\zeta(h(1,\gamma)(1,k))=Y_1(h).
+\end{align*}
+Thus $Y_2$ is fixed on the right by the standard integral group supported on $S$.
+
+For an arbitrary projection-fixed datum $F'$ on $(\mathbb H^N,I_n)$, consider its product with $F$ under the source splitting $\mathbb H^N\oplus W$. This product is again fixed by the projection at $S$. The source product law for Weil actions and theta functionals gives, for every $g'$ and $h$,
+\begin{multline*}
+ \Theta_{\upsilon^N,1}^{\mathbb H^N,I_n}[F'](g',h)\,T(h)\\
+ =\Theta_{a\upsilon^N,1}^{\mathbb H^N\oplus W,I_n}
+       [F'\boxtimes F]((g',g),h).
+\end{multline*}
+Multiplying by $Y_1(h)$ and integrating over the definite target gives zero by its already proved vanishing. This proves descent vanishing for $Y_2$ to the hyperbolic space of rank $2N$ with character $\upsilon^N$. The block-period theorem for the definite target requires continuity, rational left invariance, the integral supported level just checked, and this vanishing. It gives $\int_{[U(I_L)]}Y_2(\Delta(h_1,h_2))\,dh_2=0$.
+
+The target product law, now with second characters $b^{-1},b$ whose product is $1$, identifies
+\[
+ T(\Delta(h_1,h_2))=c_1\Theta_{a,b}^{W,I_L}[f](g,h_2).
+\]
+The factors in the integrals are continuous on the corresponding compact definite quotients (rational invariance follows from the theta and coefficient transformation laws). Cancel $c_1$ in the period, and conjugate the integral of the remaining product. Since $Y_1(\Delta(h_1,h_2))=\overline{\operatorname{Coeff}_{\zeta}\Xi(\Delta(h_1,h_2)(1,\gamma))}$, this is exactly the stated integral. All quotients retain their given measures; no change of class-sum normalization occurs here.
+\end{proof}
+
+
+\needspace{5\baselineskip}
+\begin{result}[General vanishing of the weighted Gram class sum]\label{res:f03-324}
+Retain all false-lift assumptions, the splitting $\epsilon$ and rank bound of Result~\ref{res:f03-223}, with $r>0$. Fix any Weyl column counts $\kappa$ on $I_L$ and a conjugate-linear map $C:E_\kappa\to E_O$ such that
+\[
+ \rho_O(\operatorname{diag}_\epsilon(1,u))C\zeta=C\rho_{\kappa,0}(u)\zeta
+\]
+for every real point $u$ of the second block and vector $\zeta$. Let $\vartheta:U(I_L)(\mathbb A_f)\to E_\kappa$ satisfy the following coordinate condition: for every Weyl coordinate $j$, there exist $c_j\in\mathbb C$, $g_j\in U(W)(\mathbb A)$, a character $b_j$ and datum $f_j$ on $(W,I_L)$ fixed by $\Pi_S$, such that for all real $u$ and finite $h$,
+\[
+ (\rho_{\kappa,0}(u^{-1})\vartheta(h))_j
+ =c_j\overline{\Theta_{a,b_j}^{W,I_L}[f_j](g_j,(u,h))}.
+\]
+For finite $h_1$ of the first block and finite $x$ supported on the level and its conjugate, define
+\[
+ f(h)=\langle C\vartheta(h),\Xi(\operatorname{diag}_\epsilon(h_1,h)x)\rangle_G.
+\]
+Then $f$ is left invariant under finite rational points of the second block. For every level subgroup $K$ of the standard integral group fixing $f$ on the right, its weighted class sum $\sum_{[h]}f(h)/|\operatorname{Aut}_K(h)|$ is zero.
+\end{result}
+\begin{proof}
+Write $e_j$ for the coordinate unit vectors of $E_\kappa$ and choose the witnesses $(c_j,g_j,b_j,f_j)$ in the coordinate hypothesis. For the full second-block point $h_2$ define
+\begin{multline*}
+ F_j(h_2)=\overline{\Theta_{a,b_j}^{W,I_L}[f_j](g_j,h_2)}\\
+ {}\cdot\operatorname{Coeff}_{Ce_j}\Xi(\operatorname{diag}_\epsilon((1,h_1),h_2)(1,x)).
+\end{multline*}
+Each $F_j$ is continuous. For a rational point $\delta$ in the second group, block embedding gives a rational point $\operatorname{diag}_\epsilon(1,\delta)$ of the full target. Left invariance of each theta factor and each full-group scalar coefficient then gives $F_j(\delta h_2)=F_j(h_2)$. The definite quotient is compact, so all $F_j$ are integrable. Result~\ref{res:f03-223}, applied with the vector $Ce_j$ and the witnesses for that $j$, gives $\int F_j=0$.
+
+For a real point $u$ and finite point $h$ of the second block, put $v=\rho_{\kappa,0}(u^{-1})\vartheta(h)$ and $b_u=\operatorname{diag}_\epsilon(1,u^{-1})$ in the full real group. Invariance of the Gram form and the equivariance of $C$ give
+\begin{align*}
+ f(h)&=\langle\rho_O(b_u)C\vartheta(h),
+          \rho_O(b_u)\Xi(\operatorname{diag}_\epsilon(h_1,h)x)\rangle_G\\
+ &=\langle C v,\rho_O(b_u)\Xi(\operatorname{diag}_\epsilon(h_1,h)x)\rangle_G.
+\end{align*}
+Expand $v=\sum_j v_j e_j$. The first Gram slot and $C$ are both conjugate-linear, so the expression equals $\sum_j v_j$ times the corresponding Gram coefficients with first argument $Ce_j$. By the coordinate condition this proves the pointwise identity
+\[
+ f(h)=\sum_j c_j F_j(u,h).
+\]
+In particular the sum on the right is independent of the real point. If $\delta=(\delta_\infty,\delta_f)$ is rational, take $u=\delta_\infty$ at $\delta_f h$; left invariance of each $F_j$ shows $f(\delta_f h)=\sum_j c_jF_j(1,h)=f(h)$. This proves the required finite rational invariance.
+
+Let $K$ be any level fixing $f$ on the right and $K_0$ the standard integral level. The real Haar measure is probability. Hence the real average of $\sum_j c_j F_j$ at $h$ is $f(h)$. By the definite quotient-to-class-sum formula for a continuous rationally invariant integrand with this real average and right-level-invariant finite function,
+\[
+ [K_0:K]^{-1}\operatorname{CS}_K(f)
+ =\int_{[U(I_L)]}\sum_j c_jF_j
+ =\sum_j c_j\int_{[U(I_L)]} F_j=0.
+\]
+Here the stabilizer denominators are exactly those of $\operatorname{CS}_K$. The finite index is positive. Multiplying by it proves the class-sum assertion. In particular no right-level invariance of the individual $F_j$ at $K$ was assumed.
+\end{proof}
+
+
+\needspace{5\baselineskip}
+\begin{result}[Class-sum vanishing for the complementary Weyl kernel vector]\label{res:f03-402}
+Assume the hypotheses of Result~\ref{res:f03-324} on the false lift, parameter, splitting, rank, and $C$. Let $b$ be a character, $\mathfrak a$ a modulus whose places are contained in $A$, $\Psi$ a function on the $L\times r$ matrices modulo $\mathfrak a$, and $g\in U(W)(\mathbb A)$. Take $\vartheta(h)=\mathcal K_{b,\mathfrak a,\Psi,\kappa}(g,h)$, the vector of conjugated kernels with negative-letter basis polynomials. Let $h_1$ be finite, $x$ supported on $A$ and its conjugate, and $K$ a level subgroup. Suppose every $k\in K$ fixes the finite datum by $\Psi(\bar k^{-1}T)=\Psi(T)$ (here $\bar k$ denotes reduction modulo $\mathfrak a$, not complex conjugation), and the right translate of $\Xi$ by $x^{-1}\operatorname{diag}_\epsilon(1,k)x$ equals $\Xi$. Then
+\[
+ \operatorname{CS}_K\!\left(h\mapsto\langle C\mathcal K(g,h),
+ \Xi(\operatorname{diag}_\epsilon(h_1,h)x)\rangle_G\right)=0.
+\]
+\end{result}
+\begin{proof}
+Let $P_j$ be the standard products-of-minors basis polynomials of weight $\kappa$, and $f_j$ the integrated datum with real polynomial $F_-(P_j)$ and finite residue function $\Psi$ modulo $\mathfrak a$. The naming support $\operatorname{places}(\mathfrak a)\cup\overline{\operatorname{places}(\mathfrak a)}$ is disjoint from $S$. Vacuum preservation by naming at disjoint places, followed by real integration, gives $\Pi_S f_j=f_j$. By definition $\mathcal K_j(g,h)=\overline{\Theta_{a,b}^{W,I_L}[f_j](g,(1,h))}$.
+
+For a real point $u=(u_\tau)_\tau$ of the definite group, the real target action on the integrated datum has first weight $r_-$ and no relevant second weight. In negative letters the assigned oscillator identity is substitution $X_\tau\mapsto u_\tau^{-1}X_\tau$ on $P_j$. Write $M(u^{-1})$ for the Schur substitution matrix in the basis $P_i$: the substituted $P_j$ is $\sum_i M(u^{-1})_{ji}P_i$. This is the row-substitution convention, and the conjugate Weyl action of determinant exponent zero on coordinate vectors at $u^{-1}$ is the matrix $\overline{M(u^{-1})}$. The substituted polynomial is still read in negative letters. Translation by the real point in the theta kernel acts on the datum in this manner, so linearity in the real polynomial and complex conjugation yield
+\[
+ \overline{\Theta_{a,b}^{W,I_L}[f_j](g,(u,h))}
+ =\sum_i\overline{M(u^{-1})_{ji}}\,\mathcal K_i(g,h).
+\]
+This is the coordinate condition of Result~\ref{res:f03-324} with $c_j=1$, and with $g_j=g$, $b_j=b$. It does not require a particular value of $b$.
+
+For $k\in K\subset K_0$, the integral right translation formula replaces the finite datum by $a(\det k)\Psi(\bar k^{-1}T)$, with the bar now denoting reduction. The power $a=\upsilon^{r_-}$ has value one at the integral determinant. The given residue invariance therefore gives $\mathcal K(g,hk)=\mathcal K(g,h)$. Also, writing $d_k=x^{-1}\operatorname{diag}_\epsilon(1,k)x$, we have
+\[
+ \operatorname{diag}_\epsilon(h_1,hk)x
+   =\operatorname{diag}_\epsilon(h_1,h)x d_k.
+\]
+The assumed right-translation equality for $\Xi$ makes its values at these two points equal. Consequently the Gram pairing is fixed by $K$. Apply Result~\ref{res:f03-324} with the given $C$ and these coordinates. This proves the class-sum vanishing.
+\end{proof}
+
+
+\subsection{The rank-one specialization}
+For a line, the trivial label of the finite general linear group is the group average. Nontrivial residue characters then give the hyperplane-sum condition directly. This reduces the assumptions required for the rank-one period theorem without dropping the descent or Hecke conditions.
+
+
+\needspace{5\baselineskip}
+\begin{result}[The rank-one trivial-label idempotent is the group mean]\label{res:f03-453}
+For any finite field $k$ and any $s\in\mathrm{GL}_1(k)$, the coefficient of $s$ in the label idempotent for the polynomial $X-1$ in $\mathbb C[\mathrm{GL}_1(k)]$ is $|\mathrm{GL}_1(k)|^{-1}$.
+\end{result}
+\begin{proof}
+Put $G=\mathrm{GL}_1(k)$. The polynomial $X-1$ is monic, has degree one, has no repeated irreducible factor and has nonzero constant coefficient in any characteristic. It is therefore an allowed rank-one label. The assigned rank-one Green label formula identifies the character $\Xi_{X-1}$ with the determinant character of the trivial multiplicative character of $k^\times$: the trivial character has name $1$. Each determinant of an element of $G$ is a unit, so $\Xi_{X-1}(s)=1$, including $s=1$. The defining label-idempotent coefficient is
+\[
+ [s]e_{X-1}=\frac{\Xi_{X-1}(1)}{|G|}\,\overline{\Xi_{X-1}(s)}=\frac{1}{|G|}.
+\]
+This includes the trivial group over the two-element field.
+\end{proof}
+
+
+\needspace{5\baselineskip}
+\begin{result}[Nontrivial rank-one hyperplane sum kills the group mean]\label{res:f03-472}
+For $k$ finite, $\chi:k^\times\to\mathbb C^\times$ nontrivial and a nonzero row $\lambda$ of length one, let $A_{\chi,\lambda}$ be the hyperplane group-algebra sum defined in Section 2. Then $A_{\chi,\lambda}e_{X-1}=0$ in $\mathbb C[\mathrm{GL}_1(k)]$.
+\end{result}
+\begin{proof}
+By Result~\ref{res:f03-453}, $e_{X-1}=|G|^{-1}\sum_{g\in G}g$. Left multiplication by any $s\in G$ permutes the summands, hence $s e_{X-1}=e_{X-1}$. Multiplying the hyperplane sum in the group algebra gives
+\[
+ A_{\chi,\lambda}e_{X-1}
+ =\left(\sum_{s\in H_\lambda}\chi(\det s)^{-1}\right)e_{X-1}=0.
+\]
+The coefficient sum vanishes by Result~\ref{res:f01-210} since both the row and the multiplicative character are nontrivial in the stated senses. The product is zero as a group-algebra element, not merely in one representation.
+\end{proof}
+
+
+\needspace{5\baselineskip}
+\begin{result}[Rank-one label range supplies hyperplane annihilation]\label{res:f03-494}
+Let $O$ be a descent pair with source indexed by a one-element set. Assume every chosen-place residue character $\chi_i$ is nontrivial, and $\Xi$ lies in the range of the action of the tensor idempotent $\bigotimes_i e_{X-1}$ on its form space. For any family of one-dimensional rows $\lambda_j$ with $\lambda_i\ne0$ at some chosen place $i$, the action of $\bigotimes_j A_{\chi_j,\lambda_j}$ annihilates $\Xi$.
+\end{result}
+\begin{proof}
+Denote the product-group representation on forms, extended linearly to its group algebra, by $\rho_{\rm alg}$. The range hypothesis gives $y$ such that $\Xi=\rho_{\rm alg}(E)y$, where $E=\bigotimes_j e_{X-1}$. Let $H=\bigotimes_j A_{\chi_j,\lambda_j}$ be the tensor of the specified hyperplane sums. Multiplication of pure tensors in the group algebra of the product is componentwise: $HE=\bigotimes_j(A_{\chi_j,\lambda_j}e_{X-1})$. At the selected index $i$ with $\lambda_i\ne0$, the character $\chi_i$ is nontrivial and Result~\ref{res:f03-472} gives a zero factor. Thus $HE=0$. Because $\rho_{\rm alg}$ is an algebra representation, $\rho_{\rm alg}(H)\Xi=\rho_{\rm alg}(HE)y=0$. This holds for every such family of rows, exactly the chosen-place hyperplane annihilation condition.
+\end{proof}
+
+
+\needspace{5\baselineskip}
+\begin{result}[Rank-one false lifts have zero Gram periods]\label{res:f03-522}
+Let $O$ have source rank one and fit the archimedean parameter. Assume nontrivial residue characters at all chosen and twist places. At a split place $w$ off the level and its conjugate, let $\Xi$ belong to the intersection of the trivial-label tensor-idempotent range, the kernel of $\mathcal H_w(R_O(w))$, and the kernel of $\mathcal N_O$. Choose $\epsilon:I_N\oplus I_L\simeq I_n$ with $2N+5<n$. Given exactly the map $C$, its equivariance, the function $\vartheta$, its coordinate kernel condition, the finite $h_1$, and supported translate $x$ of Result~\ref{res:f03-324}, the function
+\[
+ h\longmapsto\langle C\vartheta(h),\Xi(\operatorname{diag}_\epsilon(h_1,h)x)\rangle_G
+\]
+is rationally left invariant, and its class sum is zero at every level $K$ fixing it.
+\end{result}
+\begin{proof}
+The intersection assumption gives a form in the trivial-label tensor-idempotent range, with zero normalized descent and with the prescribed Hecke annihilation at the split off-level place. By Result~\ref{res:f03-494}, the assumed nontriviality at every chosen place converts that range condition into the hyperplane annihilation required in the general period theorem. The twist characters are nontrivial by hypothesis. Since $r=1$, the general rank condition $2r+2N+3<n$ becomes exactly $2N+5<n$. The source has positive rank, the parameter fits, and all remaining hypotheses (the coordinate condition, the equivariance of $C$, and the support of $x$) are precisely those of Result~\ref{res:f03-324}. Applying that result to these same data proves both the left invariance and the zero weighted class sum for every level fixing the pairing.
+\end{proof}
+
+
+\subsection{Level transport and product periods}
+The final results transport orthogonality from ordinary kernel vectors to the test forms used in the comparison. The crucial issue is whether conjugating a second-block level by the chosen point fixes the original algebraic form. The divided-lattice estimate controls the conjugation at the squared chosen modulus, and mixed-Cartan covariance supplies the exact second-block equivariance.
+
+
+\needspace{5\baselineskip}
+\begin{result}[Conjugation of a second-block integral point fixes the forms]\label{res:f03-558}
+Let $\Xi$ be any form of $O$ (no false-lift or nonzero source-rank assumption). Let $\epsilon$ split the definite target, $x$ be finite supported at the chosen places and their conjugates, and $e':\{1,\dots,r\}\hookrightarrow\{1,\dots,n\}$ land in the first block via a specified map $r\to N$. Let $A_0$ be an integral unitary point with reductions satisfying
+\[
+ (A_0)_i E_\iota=Y_i\quad(i\text{ chosen}),\qquad
+ (A_0)_v^tE_{e'}=E_\iota\quad(v\text{ twist}).
+\]
+For an integral point $k$ of the second block suppose $d=x^{-1}\operatorname{diag}_\epsilon(1,k)x$ is integral and its chosen-place reductions fix $Y_i$. Then right translation of $\Xi$ by $(xA_0)^{-1}\operatorname{diag}_\epsilon(1,k)(xA_0)$ fixes $\Xi$.
+\end{result}
+\begin{proof}
+Put $d=x^{-1}\operatorname{diag}_\epsilon(1,k)x$ and $c=A_0^{-1}dA_0$. Both are integral by hypothesis and the integral group property. Use subscript $v$ for reduction at a level place, including in this computation the reduction of $A_0$. At a chosen place $i$,
+\[
+ c_i E_\iota=A_{0,i}^{-1}d_i A_{0,i}E_\iota
+ =A_{0,i}^{-1}d_iY_i=A_{0,i}^{-1}Y_i=E_\iota.
+\]
+At a twist place $v$, the component of $x$ is exactly identity by disjointness from the chosen support and its conjugate. Thus $d_v$ is the reduction of the block matrix, namely $\operatorname{diag}_\epsilon(1,k_v)$. The columns of $E_{e'}$ lie in the first block; hence $d_v^t E_{e'}=E_{e'}$. The given row condition is $A_{0,v}^t E_{e'}=E_\iota$, so $(A_{0,v}^{-1})^t E_\iota=E_{e'}$ and
+\[
+ c_v^t E_\iota=A_{0,v}^t d_v^t(A_{0,v}^{-1})^t E_\iota
+ =A_{0,v}^t E_{e'}=E_\iota.
+\]
+These are the triangular conditions of Result~\ref{res:f01-998}, with every included square block equal to identity. Its determinant-character factors are one and its chosen-place action is the identity representation element. Thus $\rho_f(c)\Xi=\Xi$ in the full algebraic-form representation. Since $c=(xA_0)^{-1}\operatorname{diag}_\epsilon(1,k)(xA_0)$, this is the claimed formula. No condition on the source rank or descent was used.
+\end{proof}
+
+
+\needspace{5\baselineskip}
+\begin{result}[Vanishing of periods paired with point forms]\label{res:f03-619}
+Assume the false-lift hypotheses, rank inequality, $\epsilon$, $C$, and its equivariance of Result~\ref{res:f03-402}. Fix full-column-rank residue matrices $Y_i$ at the chosen places and an embedding $e'$ landing in the first block as in Result~\ref{res:f03-558}. Let $b,\mathfrak a,\Psi,g,h_1$ be as in Result~\ref{res:f03-402}, and let $x$ be supported at the chosen places and their conjugates. Let $A_0$ be the selected integral point lift for $Y_i,e'$. Suppose $K$ is a level subgroup of the second block and, for every $k\in K$, its reduction fixes $\Psi$ by left inverse multiplication, while $x^{-1}\operatorname{diag}_\epsilon(1,k)x$ is integral with chosen reductions fixing $Y_i$. Define
+\[
+ f(h)=\bigl(\operatorname{Point}_{Y,e'}(\operatorname{diag}_\epsilon(h_1,h)x,\,C\mathcal K(g,h)),\Xi\bigr).
+\]
+Then $\operatorname{CS}_K(f)=0$.
+\end{result}
+\begin{proof}
+The selected point lift $A_0$ has simultaneous support in $A\cup\bar A$, chosen columns $A_{0,i}E_\iota=Y_i$, and twist transpose-row property $A_{0,v}^tE_{e'}=E_\iota$ by the chosen-point theorem B1.14.5. Its evaluation formula (B1.14.6), for the point form with vector $C\mathcal K(g,h)$, gives
+\[
+ f(h)=\langle C\mathcal K(g,h),\Xi(\operatorname{diag}_\epsilon(h_1,h)xA_0)\rangle_G.
+\]
+This uses the normalized class-form inner product, with cancellation of the stabilizer weight in the evaluation formula; there is no additional factor depending on $h$. The point $x'=xA_0$ is supported on $A\cup\bar A$. Each $k\in K$ is integral because $K\subseteq K_0(I_L)$, and the assumptions about $x^{-1}\operatorname{diag}_\epsilon(1,k)x$ and its chosen reductions are exactly those in Result~\ref{res:f03-558}. Hence the conjugate of the block point by $x'$ fixes $\Xi$. The datum invariance is the remaining hypothesis for this level, and the rank, false-lift and equivariance hypotheses of Result~\ref{res:f03-402} were retained. Apply it with $x'$ in place of the supported translate to the displayed function. It gives $\operatorname{CS}_K(f)=0$.
+\end{proof}
+
+
+\needspace{5\baselineskip}
+\begin{result}[Divided-lattice conjugation fixes the prescribed form space]\label{res:f03-675}
+For a divided splitting $D$ with bijection $\epsilon$ and the included indices of $W$ in the first block, let $L$ be a divided lattice with point $\gamma$ as in D1. Let $k$ be an integral point of the second block whose reduction modulo the square of the chosen-prime product is one. Then for every form $\Xi$ of $O$,
+\[
+ \rho_f\bigl(\gamma^{-1}\operatorname{diag}_\epsilon(1,k)\gamma\bigr)\Xi=\Xi.
+\]
+This assertion requires neither the false-lift hypotheses nor $r>0$.
+\end{result}
+\begin{proof}
+Write $d=\operatorname{diag}_\epsilon(1,k)$ and let $\rho_2$ denote reduction modulo the square of the chosen modulus. The integral block embedding and its reduction law give $d\in K_0(I_n)$ and $\rho_2(d)=\operatorname{diag}_\epsilon(1,\rho_2(k))=1$. The conjugation theorem of D1, Result 2.9 then gives $d'=\gamma^{-1}d\gamma\in K_0(I_n)$ with chosen reductions equal to identity. By the divided splitting, the included embedding $\iota$ lands in the first block, and $\gamma$ is supported on the chosen places and their conjugates. In Result~\ref{res:f03-558} use $x=\gamma$, $A_0=1$, $e'=\iota$ and $Y_i=E_\iota$. Its column and row equations hold at the identity, and the chosen reductions of $d'$ fix $Y_i$ by what was just proved. That result gives $\rho_f(d')\Xi=\Xi$. This uses the squared modulus in D1, not just the residue-level condition. It applies to every form in the prescribed space.
+\end{proof}
+
+
+\needspace{5\baselineskip}
+\begin{result}[Orthogonality of divided-lattice product forms to false lifts]\label{res:f03-718}
+Let $D$ be a divided splitting of $O$ with block bijection $\epsilon:I_N\oplus I_L\simeq I_n$, including the two column-height restrictions of D1. Assume $r>0$, the parameter fit, nontrivial twist characters and the three annihilation conditions of Result~\ref{res:f03-127} at a split place off the level. Suppose $2r+2N+3<n$. Let the squared chosen modulus $\mathfrak a$ be generated by a nonzero integer $\varpi_0\in\mathcal O_E$. Fix a divided lattice $L_0$ with point $\gamma$, first-block finite point $x$, a vector $y$ of positive column counts on that block, any character $b$, any residue datum $\Psi$ on the $L\times r$ matrices modulo $\mathfrak a$, and any $g\in U(W)(\mathbb A)$. Write $\mathcal K_-(g,h)$ for the negative-letter kernel vector with the negative column counts of $O$. Then at the principal level $K(\varpi_0)$ on the second block,
+\[
+ \operatorname{CS}_{K(\varpi_0)}\bigl(h\mapsto
+ (\operatorname{Product}_D(L_0,(x,h),y,\overline{\mathcal K_-(g,h)}),\Xi)\bigr)=0.
+\]
+\end{result}
+\begin{proof}
+Let $\kappa_+,\kappa_-$ be the two column diagrams and let $C:E_{\kappa_-}\to E_O$ be
+\[
+ C\zeta=\operatorname{Cartan}_\epsilon(1;y,\overline\zeta).
+\]
+The Cartan product is linear in its second vector, hence $C$ is conjugate-linear. We verify the real equivariance with the mixed weight and its actual determinant exponent. For a second-block real point $u$, let $v=\operatorname{diag}_\epsilon(1,u)$. In each infinite component set $G=\bar v$ (entrywise conjugation). The full conjugate Weyl action is the ordinary Weyl matrix of $G$ for the mixed diagram $\kappa_+(h)+\kappa_-(n-h)$ and determinant exponent $-\sum_{1\le h<n}\kappa_-(h)$ at that place. This is exactly the exponent in the assigned mixed-Cartan covariance identity. The column-height conditions of the divided splitting are the two size hypotheses of that identity. If $E_N,E_L$ are the inclusions of the first and second blocks, respectively, then componentwise
+\[
+ G E_N=E_N,\qquad (G^{-1})^t E_L=v E_L=E_Lu.
+\]
+The second equality uses $v^{-1}=v^*$, since $v$ is unitary. Thus the ordinary Schur matrix of $G E_N$ in the first factor leaves $y$ unchanged under the smaller-space identification, and the Schur matrix of $(G^{-1})^tE_L$ in the second factor corresponds to the ordinary Schur matrix $M_-(u)$ on the second block. More explicitly, the covariance identity writes the left side as the Cartan product with these two inclusion-column actions; the Schur composition law for the inclusions and the column-height restrictions give
+\begin{align*}
+ \rho_O(v)C\zeta
+ &=\operatorname{Cartan}_\epsilon(1;y,M_-(u)\overline\zeta)\\
+ &=C(\rho_{\kappa_-,0}(u)\zeta),
+\end{align*}
+because $\rho_{\kappa_-,0}(u)$ has matrix $\overline{M_-(u)}$. The full determinant factor has already been accounted for in the mixed-Cartan formula; it is not an extra twist of the second block.
+
+By the D1 product-form definition, the product form in the proposed class sum is the class form at $\operatorname{diag}_\epsilon(x,h)\gamma$ with vector $C\mathcal K_-(g,h)$. The class-form evaluation theorem B1.14.3 therefore identifies its pairing with
+\[
+ \langle C\mathcal K_-(g,h),\Xi(\operatorname{diag}_\epsilon(x,h)\gamma)\rangle_G.
+\]
+The modulus $\mathfrak a$ is supported on the chosen places, contained in $A$, and $\gamma$ is supported on those places and their conjugates. For the principal level $K(\varpi_0)$ the reduction modulo $\mathfrak a=(\varpi_0)$ is identity, so every residue function $\Psi$ satisfies the required inverse-left-translation invariance. Result~\ref{res:f03-675} shows that $\Xi$ is fixed by the conjugated block $\gamma^{-1}\operatorname{diag}_\epsilon(1,k)\gamma$ for every $k$ of this level. The assumed false-lift conditions and strict rank inequality, together with the just-proved equivariance, now give all hypotheses of Result~\ref{res:f03-402}, taking $h_1=x$ and its supported translate to be $\gamma$. It proves the stated zero class sum with the same stabilizer weights.
+\end{proof}
+
+
+\section{Completion and dependency boundaries}
+The three units are complete at their registered mathematical scope, with the following frozen scope: 84 results and proof-bearing constructions in the bottom-of-tower unit, 15 in the hyperbolic-plane induction, and 14 in the period unit. In particular, the product-period orthogonality follows from the bottom-of-tower test generation, bounded-descent Hecke argument, general block-period theorem, and the precise conjugate-linear Cartan and level transport. Earlier accepted-scope results and exact assigned foundational inputs are distinguished in the companion register. All 113 results have proofs relative to their stated inputs. In particular, the conclusion concerns the specified false-lift subspace, not every form orthogonal to a single theta lift. The independent verification of the full chain of inputs remains outside the scope of this article.
+
+\section{Mathematical context}
+The argument uses the theta-tower method: enlarge a source, control the constant term and use vanishing of descents to constrain periods. See Rallis \cite{Rallis1984}, Wu \cite{Wu2022}, and Jiang--Wu \cite{JiangWu2016} for context on theta lifts and periods. The specific hypotheses and normalizations in the present results are those in the preceding proofs; these works are not invoked as substitutes for the assigned input theorems.
+\begin{thebibliography}{9}
+\bibitem{Rallis1984} S. Rallis, \emph{On the Howe duality conjecture}, Compositio Math. \textbf{51} (1984), 333--399. \href{https://numdam.org/item/CM_1984__51_3_333_0/}{Publication}.
+\bibitem{Wu2022} C. Wu, \emph{Poles of Eisenstein series and theta lifts for unitary groups}, Pacific J. Math. \textbf{317} (2022), 207--237. \href{https://arxiv.org/abs/2104.11954}{Preprint}.
+\bibitem{JiangWu2016} D. Jiang and C. Wu, \emph{On $(\chi,b)$-factors of cuspidal automorphic representations of unitary groups I}, J. Number Theory \textbf{161} (2016), 88--118. \href{https://doi.org/10.1016/j.jnt.2014.12.003}{DOI}.
+\end{thebibliography}
+\end{document}

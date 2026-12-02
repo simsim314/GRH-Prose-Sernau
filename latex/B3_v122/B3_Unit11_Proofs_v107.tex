@@ -1,0 +1,99 @@
+\clearpage
+\section{Products of determinants}\label{unit-11}
+This unit transports determinant-product polynomials into the Weyl coordinates needed for the comparison operator. The two-sided substitution is ordinary polynomial substitution, not a unitary action; in particular all its matrices may be singular. The pairing used for the coordinates is bilinear, with no complex conjugation.
+
+\subsection{Complementary columns and stacked determinants}
+\begin{lemma}[A fixed column block gives a stacked determinant]\label{res-B3.F11.L39}
+Let $a,N,L$ be finite index sets and let $e:L\simeq a\sqcup N$. Given $Z\in M_{L,N}(\mathbb C)$, there exist $Y\in M_{a,L}(\mathbb C)$ and $\gamma\in\mathbb C$ such that for every $X\in M_{L,a}(\mathbb C)$,
+\[
+ \det((X\mid Z)_e)=\gamma\det((YX)^t).
+\]
+Here the columns of $(X\mid Z)$ are reindexed by $e$, so both indices of the matrix on the left are $L$. No full-rank hypothesis is imposed on $Z$.
+\end{lemma}
+\begin{proof}
+The annihilator $\ker Z^*$ of the columns of $Z$ for the ordinary Hermitian pairing has dimension $|L|-\operatorname{rank} Z\ge |L|-|N|=|a|$. Choose $|a|$ independent columns $U_1$ in it and extend them to a basis $(U_1\mid U_2)$ of $\mathbb C^L$, where the second block has $|N|$ columns. Write $V=(U_1\mid U_2)_e$, an invertible matrix indexed by $L$. Set $Y=U_1^*$. Since $U_1^*Z=0$, direct block multiplication gives
+\[
+ V^*(X\mid Z)_e=\left(\begin{array}{cc}
+ U_1^*X&0\\ U_2^*X&U_2^*Z
+ \end{array}\right)_{e,e}.
+\]
+The simultaneous row and column permutation on the right leaves its determinant unchanged. Taking determinants and using the triangular block formula gives
+\[
+ \overline{\det V}\det((X\mid Z)_e)=\det(U_1^*X)\det(U_2^*Z).
+\]
+Take $\gamma=\det(U_2^*Z)/\overline{\det V}$, which is independent of $X$. Transposition does not alter the determinant. If $Z$ has deficient rank, the numerator may be zero, as permitted; empty blocks have determinant one. The construction therefore covers every stated case.
+\end{proof}
+
+For a finite family of variable matrices $X_\tau\in M_{N,L}(\mathbb C)$, put $\mathcal S(c,g)F(X)=F((c_\tau^tX_\tau g_\tau^t)_\tau)$, for square matrices $c_\tau,g_\tau$ of the indicated row and column sizes. For a bijection $e:a\sqcup N\simeq L$ and finite sets $I_\tau$, define the polynomial
+\[
+ D_e(M)=\prod_\tau\prod_{k\in I_\tau}\det\left(\binom{M_{\tau,k}}{X_\tau}_e\right),
+ \qquad M_{\tau,k}\in M_{a,L}(\mathbb C).
+\]
+Now $e$ reindexes the columns from $L$ to $a\sqcup N$. This is the stacked determinant construction of Unit~5 (the scalar entries of the constant top block are embedded in the polynomial ring). The empty product is one.
+
+\begin{lemma}[Determinant covariance]\label{res-B3.F11.L91}
+For arbitrary $M,c,g$ as above,
+\[
+ \mathcal S(c,g)D_e((M_{\tau,k}g_\tau^t)_{\tau,k})
+ =\left(\prod_\tau(\det c_\tau\det g_\tau)^{|I_\tau|}\right)D_e(M).
+\]
+\end{lemma}
+\begin{proof}
+Write $A=\binom{B}{X_\tau}_e$ for one stacked matrix over the polynomial ring, with $B=M_{\tau,k}$. After replacing $B$ by $Bg_\tau^t$ and applying the substitution to the variable rows, the matrix is
+\[
+ \begin{pmatrix}1_a&0\\0&c_\tau^t\end{pmatrix}
+ A\,(g_\tau)_{e,e}^t.
+\]
+This follows entry by entry: the left factor fixes the constant rows and multiplies the variable rows by $c_\tau^t$, and the right factor applies $g_\tau^t$ to all rows. The column reindexing changes the matrix of that right factor by simultaneous permutation, so its determinant is $\det g_\tau$. Determinants commute with substitution because the determinant is a polynomial with integer coefficients. Thus the substituted determinant equals $(\det c_\tau)(\det g_\tau)\det A$. Multiply over $k$ and $\tau$ to get the asserted scalar. The determinant product law holds in the commutative polynomial ring without invertibility assumptions.
+\end{proof}
+
+\subsection{First-column coefficients and the transpose adjoint}
+Fix a nonnegative integer $p$. Write the columns as $\{0,\ldots,p-1\}\sqcup L$, with variable blocks $Y$ and $Z$. Let $R_0=\mathbb C[Z]$. Regard each polynomial $F(Y,Z)$ as a polynomial in the full family of first-column variables $Y_{\tau,i,j}$, $j\in\mathbb N$, over $R_0$ via the inclusion of the displayed first $p$ columns. For a weight family $\kappa$ at the finite set of places $\Phi$ and common row rank $|N|$, use the products of minors $b_l$ with the prescribed Weyl indices $l$ and hook number $H_\kappa$ of Unit~5. The defining Schur row is
+\begin{equation}\label{b3-detprod-schur}
+ b_l((c_\tau Y_\tau)_\tau)=\sum_{l'}S_\kappa(c)_{ll'}b_{l'}(Y).
+\end{equation}
+This is the row-substitution expansion already justified in the proof of Lemma~\ref{res-B3.F05.L744}: Cauchy--Binet followed by the standard basis theorem for the same flag-minor products. The coefficients of the $b_l$ are integers, and the coefficients $S_\kappa(c)_{ll'}$ are complex constants; hence the identity over $\mathbb C$ also holds after scalar extension to $R_0$. The use of the full family of natural-number columns is important: no assumption is made that all basis polynomials are supported among the first $p$ columns.
+
+Define the first-column coordinates for arbitrary $F$ by
+\begin{equation}\label{b3-detprod-coordinates}
+ f_l(Z)=H_\kappa^{-1}\langle F(Y,Z),b_l(Y)\rangle_{F,R_0},
+ \qquad
+ \langle A,B\rangle_{F,R_0}=\sum_\mu \mu!\,[Y^\mu]A\,[Y^\mu]B.
+\end{equation}
+The finite sum (only finitely many nonzero terms) is the bilinear Fock pairing of Unit~5, now with coefficients in $R_0$. The hook factor is the same integer as in Unit~5, embedded as a complex constant. The covariance below does not require the coordinate interpretation on the image of a Weyl module or any extra rank condition on $p$.
+
+\begin{auxlemma}[Coefficient base change and the row adjoint]
+For any $\mathbb C$-algebra endomorphism $\phi$ of $R_0$, any polynomials $A,B$ with coefficients in $R_0$, and any constant complex row matrices $c_\tau$,
+\[
+ \phi\langle A,B\rangle_{F,R_0}=\langle\phi_*A,\phi_*B\rangle_{F,R_0},\qquad
+ \langle A(c^tY),B(Y)\rangle_{F,R_0}=\langle A(Y),B(cY)\rangle_{F,R_0}.
+\]
+Here $\phi_*$ applies $\phi$ to coefficients only.
+\end{auxlemma}
+\begin{proof}
+The first identity is the finite sum in \eqref{b3-detprod-coordinates}: the factorials are integers fixed by $\phi$. For the second, the constant-coefficient chain rule used in \eqref{b3-exchange-transpose-adjoint} holds over $R_0$ as well. More explicitly, write the pairing as $A(\partial)B(0)$; each operator $\partial_{Y_{\tau,i,j}}$ acting on $B(cY)$ replaces differentiation by $\sum_k(c_\tau)_{ki}\partial_{Y_{\tau,k,j}}$ before evaluation at zero. Repeating for each power in a monomial of $A$ gives precisely the operator obtained by substituting $c^t\partial$ in $A$. Coefficients are fixed during differentiation. This gives the claimed equality by linearity. Only the finitely many relevant columns occur and no inverse of $c$ is used.
+\end{proof}
+
+\begin{lemma}[Schur covariance of first-column coordinates]\label{res-B3.F11.L136}
+For arbitrary $c,g,F,F'$ and $s\in\mathbb C$, suppose
+\[
+ \mathcal S(c,\operatorname{diag}(1_p,g))F'=sF.
+\]
+With $f_l,f'_l$ defined in \eqref{b3-detprod-coordinates}, for every weight family $\kappa$ and every Weyl index $l$,
+\[
+ \mathcal S(c,g)\left(\sum_{l'}S_\kappa(c)_{ll'}f'_{l'}\right)=s f_l.
+\]
+\end{lemma}
+\begin{proof}
+Let $\phi:R_0\to R_0$ substitute $Z_\tau\mapsto c_\tau^tZ_\tau g_\tau^t$. In the polynomial ring over $R_0$ the full substitution is the composite of $\phi_*$ on coefficients and $Y_\tau\mapsto c_\tau^tY_\tau$ on the first-column variables. This can be checked on every generator: a first-block generator maps to the sum of first-block generators with the transposed row coefficients, and a remaining-block generator maps to the corresponding entry of $c_\tau^tZ_\tau g_\tau^t$. The two actions commute because $\phi$ fixes complex scalars.
+
+Pair the assumed polynomial equality with $b_l$. The transpose adjoint just proved and \eqref{b3-detprod-schur} give
+\begin{align*}
+ s\langle F,b_l\rangle_{F,R_0}
+ &=\langle(\phi_*F')(c^tY),b_l(Y)\rangle_{F,R_0}\\
+ &=\langle\phi_*F',b_l(cY)\rangle_{F,R_0}\\
+ &=\sum_{l'}S_\kappa(c)_{ll'}\langle\phi_*F',b_{l'}\rangle_{F,R_0}\\
+ &=\phi\left(\sum_{l'}S_\kappa(c)_{ll'}\langle F',b_{l'}\rangle_{F,R_0}\right).
+\end{align*}
+In the last step $\phi_*b_{l'}=b_{l'}$ and $\phi$ fixes each entry of the Schur matrix, so the coefficient base-change identity applies. Multiply by the fixed hook factor $H_\kappa^{-1}$, which is also fixed by $\phi$, and use \eqref{b3-detprod-coordinates}. This gives the asserted row of the Schur matrix, with neither a transpose of that matrix nor a conjugation. If $p=0$ the pairing is just the same finite coefficient pairing with a polynomial constant in the $Y$ variables. The proof also covers $s=0$ and singular $c$ or $g$.
+\end{proof}

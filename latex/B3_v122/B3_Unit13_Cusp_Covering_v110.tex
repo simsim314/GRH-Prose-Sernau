@@ -1,0 +1,135 @@
+\subsection{Constant terms and the uniform cusp estimate}
+\label{b3-edge-cusp-v110}
+We now discharge the two outstanding inputs of \eqref{b3-edge-needed-height}. We work with the same pointed Hermitian spaces, not just with the diagonal spaces. Constants in this argument need not be optimized: the edge assertion requires a height exponent and a constant independent of the point and the particular bounded form, not the numerical value of a cusp constant.
+
+\begin{auxlemma}[Annihilation of bounded radical-invariant functions]
+Let $G_\infty=\prod_\tau U(J_\tau)$ with each $J_\tau$ the diagonal sign matrix of a nonzero-dimensional space. At every place let $A_\tau\ne0$ be a totally isotropic subspace and let $N_\tau$ be the unipotent radical of its stabilizer (fixing $A_\tau$ and $A_\tau^\perp/A_\tau$ pointwise). Write $N_\infty=\prod_\tau N_\tau$. If $e$ is one of the product cuspidal kernels established above, and $\phi$ is bounded continuous and left $N_\infty$-invariant, then
+\[
+ (T\phi)(y):=\int_{G_\infty}e(x)\phi(yx)\,dx=0\qquad(y\in G_\infty).
+\]
+\end{auxlemma}
+\begin{proof}
+We give the operator argument, which uses only the integrable idempotent and its first weighted moment. Let $\mathcal V$ be the closed subspace of bounded continuous functions, with supremum norm, fixed by $T$ and left invariant under $N_\infty$. The norm of $T$ is at most $\|e\|_1$, and it maps bounded continuous functions to bounded continuous functions by dominated convergence. It commutes with left translations. Since $e*e=e$, Fubini gives $T^2=T$; consequently it sends every bounded $N_\infty$-invariant function into $\mathcal V$. We prove $\mathcal V=0$.
+
+Consider the subgroup $D$ of pairs $(a,c)$, $a\in G_\infty$, $c\in\mathbb R_{>0}$, for which at every infinite place $a$ acts by $c$ on $A_\tau$ and trivially on $A_\tau^\perp/A_\tau$. Its kernel at $c=1$ is $N_\infty$, which it normalizes. Fix one infinite place $\tau_0$ and a nonzero matrix $X$ whose columns span $A_{\tau_0}$. The function
+\[
+ h(y)=\log\|y_{\tau_0}^{-1}X\|
+\]
+is continuous, since $y_{\tau_0}$ is invertible. For $(a,c)\in D$, $h(ay)=h(y)-\log c$. Moreover, the inequalities for the operator norm of a product and for its inverse imply
+\[
+ |h(yx)-h(y)|\le\log\|x_{\tau_0}\|
+ \le \ell(x):=\prod_\tau\|x_\tau\|.
+\]
+Here $\|x_\tau^{-1}\|=\|x_\tau\|\ge1$ for a signed unitary matrix. The first weighted moment gives $L:=\int |e(x)|\ell(x)\,dx<\infty$.
+
+For every $c>1$ and $y$, one can choose $b_y$ such that $(yb_yy^{-1},c)\in D$ and $\max_\tau\|b_{y,\tau}-I\|\le c-1$. Indeed $V_\tau=y_\tau^{-1}A_\tau$ is isotropic, $V_\tau$ and $J_\tau V_\tau$ are Euclidean orthogonal, and their Euclidean orthogonal complement is $J_\tau$-stable. Multiply these three summands respectively by $c,c^{-1},1$. This is unitary for the indefinite form because the first two summands pair only with each other. It acts trivially on $V_\tau^\perp/V_\tau$ for the indefinite pairing. The operator norm bound is independent of $y$. Choose $c>1$ sufficiently close to $1$ that
+\[
+ \|e(b^{-1}\cdot)-e\|_1\le1/2
+\]
+whenever $\max_\tau\|b_\tau-I\|\le c-1$, using continuity of translation in $L^1$. Fix any $(a,c)\in D$ and put $U\phi(y)=\phi(ay)$ on $\mathcal V$. This is an isometry of $\mathcal V$ because $a$ normalizes $N_\infty$ and left translation commutes with $T$. The element $yb_yy^{-1}a^{-1}$ lies in $N_\infty$, so $\phi(ay)=\phi(yb_y)$. For $\phi=T\phi$ the substitution $x\mapsto b_y^{-1}x$ gives
+\[
+ |\phi(y)-\phi(ay)|\le\|\phi\|_\infty\|e-e(b_y^{-1}\cdot)\|_1,
+ \qquad \|I-U\|\le1/2.
+\]
+
+Let $q\ge1$ be an integer large enough that $\pi L/(q\log c)<1$. Put $\theta=-\pi/(q\log c)$ and $\chi(y)=\exp(i\theta h(y))$. Then $\chi$ is left $N_\infty$-invariant, and $S\phi=T(\chi\phi)$ defines a bounded operator on $\mathcal V$. We have
+\[
+ US=e^{i\pi/q}SU,\qquad US^q=-S^qU.
+\]
+The first identity follows from $T$ commuting with left translation and $\chi(ay)=e^{i\pi/q}\chi(y)$; iteration gives the second. For $X_0=S^q$ it follows that $2X_0=(I-U)X_0+X_0(I-U)$, so $2\|X_0\|\le\|X_0\|$ and $S^q=0$. But if $S\phi=0$, then, using $T\phi=\phi$, $|\chi|=1$, and the Lipschitz inequality for the complex exponential on the real line,
+\begin{align*}
+ |\phi(y)|&=|T(\chi\phi)(y)-\chi(y)T\phi(y)|\\
+ &\le |\theta|\,\|\phi\|_\infty\int|e(x)|\ell(x)\,dx.
+\end{align*}
+Taking the supremum and using $|\theta|L<1$ gives $\phi=0$. Thus $S$ is injective, and its nilpotence forces $\mathcal V=0$. Since $T\phi$ lies in this space for every bounded continuous radical-invariant $\phi$, the desired identity follows. This proof includes a product of groups with different local isotropic subspaces, without an assumption on a common basis of them.
+\end{proof}
+
+\begin{auxlemma}[A compact set of rational-adele remainders]
+For any fixed matrix dimensions over a number field $E$, there is a constant $C_0\ge1$ and a choice $r(Z)$ of rational matrix for every adelic matrix $Z$, such that $Z-r(Z)$ is integral at every finite place and its operator norm at every infinite place is at most $C_0$.
+\end{auxlemma}
+\begin{proof}
+For a scalar adele $z$ choose a nonzero rational integer $D$ clearing its finitely many finite denominators. The Chinese remainder isomorphism for $\mathcal O_E/D\mathcal O_E$ provides $b\in\mathcal O_E$ with $Dz_f-b\in D\widehat{\mathcal O}_E$. Subtract $b/D$; the finite remainder is integral. The archimedean image of $\mathcal O_E$ is a full Euclidean lattice by the nonzero discriminant of an integral basis. Subtract an element of this lattice to bring the archimedean remainder into its fixed compact fundamental parallelepiped. This second subtraction preserves integrality at all finite places. Apply the construction entrywise and use a fixed bound on the operator norm in terms of the entries for the finitely many matrix sizes in rank $n$. The remainders belong to the product of a compact archimedean ball and the compact integral finite matrix set. No continuity of $r$ is asserted or needed.
+\end{proof}
+
+\begin{auxlemma}[Exact radical coordinates and reduction]
+Let $W$ be a rank $n$ pointed Hermitian space over $E$, and let $A\ne0$ be a rational totally isotropic subspace of dimension $k$. In the pointed adelic coordinates write $a,y$ for the matrices of any rational bases of $A$ and $A^\perp$, respectively. Thus $a$ has $k$ columns, $y$ has $n-k$, and $a^*Jy=a^*Ja=0$ for the standard adelic form $J$ (identity at finite places). Denote the rational and adelic radical by $N(E^+)$ and $N(\mathbb A_{E^+})$. For each $M\in\mathbb Z_{>0}$ and each $u\in N(\mathbb A_{E^+})$ there is $\gamma\in N(E^+)$ and a parameter $w_0$ such that
+\begin{equation}\label{b3-cusp-reduction}
+ \gamma u=R(w_0),\qquad
+ w_0=M\{y(c-r(c))-a(d-r(d))\},
+\end{equation}
+where $c,d$ are adelic matrices of sizes $(n-k)\times k$ and $k\times k$ and
+\begin{equation}\label{b3-cusp-radical}
+ R(w)=I+2S(w)+2S(w)^2,\qquad S(w)=(wa^*-aw^*)J.
+\end{equation}
+In particular $N(E^+)\backslash N(\mathbb A_{E^+})$ is compact.
+\end{auxlemma}
+\begin{proof}
+All statements are coordinate identities over the adeles; conjugation by the given point identifies rational elements with rational matrices in the original Hermitian form. Choose a rational Witt completion of the basis of $A$. Explicitly choose a dual set of columns $B$ paired with the basis of $A$ by the identity (nondegeneracy), replace $B$ by $B-A(B^*J_WB)/2$ to make it isotropic, and take any basis of the orthogonal complement of their hyperbolic span. This gives a block Gram matrix
+\[
+ \begin{pmatrix}0&0&I_k\\0&J_0&0\\I_k&0&0\end{pmatrix}
+\]
+with $J_0$ invertible, also when the middle summand has dimension zero. Here $J_W$ is the original rational Gram matrix. After passage to the adelic coordinates the same relations hold. Fixing $A$ and acting trivially on $A^\perp/A$ and preserving the form forces an element of the radical to be upper block triangular with identity diagonal. The bottom block follows from its pairing with $A$. Hence $(u-I)^3=0$ and $\log u=(u-I)-(u-I)^2/2$. Its adjoint relative to the form is its negative: applying the finite logarithm to $u^\dagger=u^{-1}$ gives $\log(u^\dagger)=-\log u$. Every such skew-adjoint strictly upper block triangular operator has the form
+\[
+ \begin{pmatrix}0&-D^*J_0&C\\0&0&D\\0&0&0\end{pmatrix},\qquad C^*=-C.
+\]
+Conversely the operator $(wa^*-aw^*)J$, with $w$ in the span of $A^\perp$, realizes every such matrix: in this Witt frame take $w=(C/2,D,0)^{\mathsf T}$. This remains true for rectangular empty blocks. Applied to $\tfrac12\log u$ it shows $u=R(z)$ for some $z$ with columns in the adelic $A^\perp$. Since the rational bases admit rational linear sections, such a $z$ can be written $M y c$ for an adelic $c$; the scalar $M$ is invertible in the adeles. Thus no claim that the inverse of an integral matrix is integral has entered this step.
+
+For parameters in $A^\perp$, $S(w)$ is skew-adjoint, $S(w)^2=-a w^*Jw a^*J$, and all triple products $S(w)S(z)S(v)$ vanish. Expanding \eqref{b3-cusp-radical} gives both preservation of $J$ and the group law
+\begin{equation}\label{b3-cusp-radical-law}
+ R(w)R(z)=R(w+z-a w^*Jz).
+\end{equation}
+For example the mixed contribution in $2S(w+z)^2$ differs from that of $4S(w)S(z)$ by $2[S(w),S(z)]$, which is $2S(-a w^*Jz)$. The latter is central in the nilpotent Lie algebra and its products with the other $S$'s vanish. This proves the equality including the central terms. The radical condition also follows immediately from this triangular description.
+
+Write $z=M y c$, choose $d=-M r(c)^*y^*Jy c$, and put $w=M(a r(d)-y r(c))$. Then $w^*Jz=M d$ by isotropy and orthogonality. By \eqref{b3-cusp-radical-law}, the parameter of $R(w)u$ is precisely $M(y(c-r(c))-a(d-r(d)))$. The point $R(w)$ is rational in the original coordinates: the columns $a,y$ arise from the rational basis matrices, and conjugating $(wa^*-aw^*)J$ back to those coordinates gives $(W_0 A_0^*-A_0 W_0^*)J_W$ with $W_0,A_0$ rational. The same holds for its square and for $R(w)$. Thus $\gamma=R(w)$ is a rational radical element, proving \eqref{b3-cusp-reduction}.
+
+For compactness use $M=1$. For any fixed $a,y$ the two remainder matrices lie in the compact sets of the preceding lemma; the image of their product under the polynomial map in \eqref{b3-cusp-reduction} and \eqref{b3-cusp-radical} is a compact set of radical elements. The quotient is covered by its image. The rational subgroup is discrete by the additive lattice discreteness in the adeles. The radical is unimodular: the upper triangular description, or the law \eqref{b3-cusp-radical-law} in the Witt coordinates, is a two-step unipotent group with central translations, and in those coordinates product additive Haar measure is invariant on both sides (each translation is triangular with translations in the final coordinates). Its compact quotient therefore has a finite nonzero invariant measure, which may be normalized to mass one.
+\end{proof}
+
+\begin{auxlemma}[Vanishing of every radical constant term]
+For any pointed Hermitian space $W$, let $F$ be a bounded continuous automorphic function fixed by right convolution with $e$. For every nonzero rational isotropic $A$ and all adelic $g$ its mean over the radical is zero.
+\end{auxlemma}
+\begin{proof}
+Use the compact quotient just proved and its probability measure. In the standard frame at $g$, let $N$ denote the conjugated adelic radical and $\Gamma_N$ its rational lattice. Write
+\[
+ \phi(y)=\int_{\Gamma_N\backslash N}F(g u(y,1))\,du
+ \quad(y\in G_\infty).
+\]
+The quotient is compact, and $F$ is continuous and bounded, so dominated convergence gives a bounded continuous $\phi$. At each infinite place the image of $A$ has its original nonzero dimension because the embedding of $E$ is injective and the moving frame invertible. The group $\prod_\tau N_\tau$, with trivial finite components, lies in $N$. Right invariance of the quotient measure makes $\phi$ left invariant under this group. Since $T_e F=F$, Fubini for the compact mean and the $L^1$ kernel (bounded by $\|F\|_\infty|e(x)|$) gives $T\phi=\phi$. The annihilation lemma gives $\phi=0$, in particular at $y=1$. This applies also at every real translate of $g$; it is a constant-term assertion for the precise fixed-kernel space, without an assumption that $F$ was already cuspidal.
+\end{proof}
+
+\begin{auxlemma}[Uniform short isotropic frames]
+In rank $n>0$, there is a constant $C_1\ge1$ depending only on the field and the rank such that for any pointed space and its frame at $g$, if $H(g)>C_1$, then some nonzero rational isotropic space $A$ has a basis of lattice vectors of full archimedean Euclidean lengths at most $x$, and $A^\perp$ has a basis of lengths at most $y$, where $0<x\le y$ and
+\[
+ xy\le C_1 H(g)^{-1/n}.
+\]
+The threshold may be increased so that the upper bound on the product is strictly below $1$ whenever the lemma is used.
+\end{auxlemma}
+\begin{proof}
+Use the lattice $\Lambda_g$ and Euclidean norm $|\cdot|_g$ of Unit~4. Let $f=[E:\mathbb Q]/2$ and $d=2f$. The real lattice has dimension $dn$ and covolume independent of the moving point. In fact it has the covolume of the archimedean image of $\mathcal O_E^n$ in the standard coordinates. To see this, for the adelic point matrix $P$ (including $g$) its finite lattice is sandwiched between $D\widehat{\mathcal O}_E^n$ and $D^{-1}\widehat{\mathcal O}_E^n$. The Chinese remainder theorem identifies the rational lattice between the same bounds with the corresponding finite lattice modulo the smaller bound. Comparing indices with the integral lattice, its covolume before the real coordinate change is multiplied by $\prod_{v<\infty}|\det P_v|_v^{-1}$, for the local absolute values normalized by residue cardinality. Applying $P_\infty^{-1}$ multiplies this by $\prod_\tau|\det P_\tau|^{-2}$. The resulting ratio is $|\det P|_{\mathbb A_E}^{-1}=1$: take adelic absolute norms in $P^*J_WP=J$, use the product formula for the nonzero rational determinant of $J_W$, the conjugation invariance of the adelic norm, and the unit absolute norms of the determinants of the standard forms. This also proves that the lattice is full and discrete.
+
+Let $\lambda_1\le\cdots\le\lambda_{dn}$ be its real successive minima for the Euclidean unit ball. Minkowski's second theorem (upper bound for an ellipsoid) gives a bound on $\prod_{j=1}^{dn}\lambda_j$ depending only on its covolume and the dimension. We use J.-H. Evertse, \emph{Notes on Diophantine Approximation}, \href{https://pub.math.leidenuniv.nl/~evertsejh/Minkowski.pdf}{Chapter 6}, Theorem 6.3.5, pp.~53--54 (6 November 2007); equivalently the Euclidean case of Theorem 6.3.3. The hypotheses are a full real lattice and a centred ellipsoid, just verified. Choose rational $E$-independent lattice vectors $v_i$ greedily by shortest length outside the $E$-span of the previous vectors. If $\alpha_i=|v_i|_g$, then $\alpha_i$ are positive and nondecreasing, and
+\[
+ \alpha_i\le\lambda_{d(i-1)+1}.
+\]
+Indeed the archimedean realization of an $E$-subspace of dimension $i-1$ has real dimension $d(i-1)$, so among $d(i-1)+1$ real independent lattice vectors of the indicated length at least one is outside it. Thus $\prod_{i=1}^n\alpha_i\le C_2$ for some $C_2\ge1$ depending only on field and rank, by multiplying the block inequalities $\lambda_{d(i-1)+1}^d\le\prod_{j=d(i-1)+1}^{di}\lambda_j$ and applying Minkowski. No integral basis assertion is made about the $v_i$; their $E$-span is the whole space.
+
+If $H=H(g)>1$, choose a shortest nonzero lattice vector $\xi$, of length $1/H$. Its pairing with at least one of the $v_i$ is nonzero by nondegeneracy. By the short-vector criterion in Unit~4, $\alpha_n\ge H$. Hence $\prod_{i=1}^{n-1}\alpha_i\le C_2/H$. In rank one this implies $H\le C_2$, so a large-height case cannot occur. In rank at least two, pair the first $n-1$ factors with their reverse order. Since the product of $\alpha_i\alpha_{n-i}$, $1\le i<n$, is at most $(C_2/H)^2$, some such pair is at most $(C_2/H)^{2/(n-1)}$. Replace $i$ by $n-i$ if necessary to have $i\le n-i$. For $H>C_2$ the bound is less than one. Set $x=\alpha_i$, $y=\alpha_{n-i}$. Every pairing of a vector among $v_1,\ldots,v_i$ with one among $v_1,\ldots,v_{n-i}$ is zero by the integral pairing criterion and $xy<1$. The former span an isotropic space of dimension $i>0$. The latter span its orthogonal complement, because the pairing is nondegenerate and their dimension is exactly $n-i$. Finally $2/(n-1)\ge1/n$, so $xy\le C_2^{1/n}H^{-1/n}$ for $H>C_2$. Increase the threshold and constants as needed. This gives the quantitative statement at arbitrary finite lattices and moving points, not just a diagonal Siegel set.
+\end{proof}
+
+\begin{auxlemma}[Uniform cusp covering at the required scale]
+For each fixed open finite level $K$ there is $\kappa>0$ such that, in positive rank, if $\eta=(\kappa/H(g))^{1/n}\le1$, the covering \eqref{b3-edge-needed-cover} holds for a nonzero rational isotropic space at $g$ and some compact open $J\subset K$.
+\end{auxlemma}
+\begin{proof}
+An open neighborhood of the identity in the finite group contains a principal congruence subgroup $K(M)$ inside the standard integral group, for some positive rational integer $M$: impose sufficiently high powers at the finitely many restricted places and use integrality elsewhere. Take $J=K(M)$. Work in the moved frame at $g$. The bases in the preceding lemma have integral finite coordinates, and their real operator norms are bounded by $\sqrt n\,x$ and $\sqrt n\,y$, since each column has length at most $x$ or $y$. Use the exact radical reduction with $C_0$ a common bound for the two remainder matrices in every dimension at most $n$. Its residual parameter $w_0$ has finite coordinates in $M$ times the integral matrices. At all real places
+\[
+ \|w_0\|\,\|a\|\le M n C_0(y+x)x\le 2 M n C_0 xy=:t_0.
+\]
+Since $\|J\|=1$, formula \eqref{b3-cusp-radical} gives
+\[
+ \|R(w_0)-I\|\le4t_0+2t_0^2.
+\]
+At finite places $J=I$ and $a,w_0/M$ are integral, so the same formula gives an integral unitary matrix congruent to identity modulo $M$ (its inverse is its adjoint). Choose $\kappa$ strictly larger than the large-height threshold of the preceding lemma and large enough that $2 M n C_0 C_1\le\kappa^{1/n}/6$. For $\eta\le1$ this makes $t_0\le\eta/6$. Then $4t_0+2t_0^2\le 2\eta/3+\eta^2/18\le\eta$. Hence every radical point can be moved by a rational radical point into $Z_\eta\times K(M)$ in the moved frame. Conjugating back by $g$ is exactly \eqref{b3-edge-needed-cover}. All choices of rational rounding and the short frame may depend on $g$ and the radical point; the constants and $J$ do not. In rank one the large-height region is empty upon this same enlargement of $\kappa$.
+\end{proof}
+
+\paragraph{Completion of the uniform estimate and the edge transfer.}
+The radical quotient and its vanishing mean are now unconditional at every nonzero rational isotropic space, and the preceding lemma gives the covering at every required height. The oscillation inequality \eqref{b3-edge-osc} and the weighted halving proof therefore apply to every bounded fixed-kernel form of level $K$. More explicitly, taking $j=nA$ for an integer $A\ge0$ gives $|u(g)|H(g)^A\le \kappa^A\eta_0^{-nA}\|u\|_\infty$ when $\eta\le1$; outside that region $|u(g)|H(g)^A\le\kappa^A\|u\|_\infty$. Thus \eqref{b3-edge-needed-height} is proved with its full uniformity. If the rank is zero, the group is trivial and the height is one. This closes the rapid-decay prerequisite. The finite-dimensionality argument and the dominated truncation argument following \eqref{b3-edge-needed-height} now show that the target lift is bounded and of the required type whenever it has its stipulated open level. The source projection, exact smoothing independent of the global kernel and datum, and the two conjugated directions established above consequently furnish the full real edge for every standard signed pair satisfying the stated block rule.

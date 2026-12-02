@@ -1,0 +1,261 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{3em}
+\newtheorem{result}{Result}[section]
+\theoremstyle{definition}\newtheorem{definition}{Definition}[section]
+\title{E6: One-sided prime bound and zero exclusion}
+\author{}\date{2 December 2026}
+\begin{document}\maketitle
+\tableofcontents
+\section{The smoothed prime remainder and hypotheses}
+This final manuscript converts the main inequality for admissible data into a one-sided estimate for a fixed-modulus smoothed prime remainder, then applies the analytic zero criterion and functional equations. The deduction is conditional on the earlier main inequality, the existence of admissible data at every sufficiently large integer, and the signed analytic zero criterion, each with all its hypotheses. The geometric, arithmetic and analytic assumptions on which those results depend are retained.
+
+For a prime $d$, a positive integer $q$, and $y>0$, let
+\begin{align*}
+ \lambda_{d,q}(n)&=\mathbf{1}_{n\equiv1\pmod q}\Lambda(n)(1-\chi_d(n)),\\
+ R_{d,q}(y)&=\sum_{1\le n\le y}\lambda_{d,q}(n)(1/n-1/y)
+                 -\frac{\log y}{\varphi(q)}-c_{d,q},
+\end{align*}
+where $\Lambda$ is the von Mangoldt function, $\chi_d(n)$ the Legendre symbol for odd prime $d$ (with the quadratic character convention of A1 for $d=2$), and $\varphi$ Euler's totient. The constant is
+\[
+ c_{d,q}=\Re\left(\frac{\sum_{\psi\,({\rm mod}\,q)}
+  ((L^*_{\psi\chi_d})'/L^*_{\psi\chi_d}-(L^*_{\psi})'/L^*_{\psi})(1)-1}{\varphi(q)}\right),
+\]
+where the quadratic twist has the prescribed modulus $qd$, and $L^*_{\psi}$ is the entire function obtained by removing the principal pole at $1$ if present (using its removable value). For odd $d$ coprime to $q$, the prime number theorem of A1 gives $R_{d,q}(y)\to0$. The arguments below keep the same remainder and normalization throughout.
+
+The analytic inputs are A1's fixed-modulus estimate for every integer $J\ge0$, its variation inequality, and its signed criterion: when $8\mid q$, $d_0\equiv7\pmod8$, $\gcd(d_0,q)=1$, and $\beta>1/2$, eventual $R_{d,q}(x)\le x^{\beta-1}$ for every prime $d\equiv d_0\pmod q$ implies $L(\rho,\psi)\ne0$ for every character $\psi$ modulo $q$, $\rho\ne1$, $\Re\rho>\beta$. The threshold may depend on $d$. Its proof uses a prime chosen to remove twisted zeros in the relevant rectangle before the signed Landau argument. This manuscript does not substitute an absolute-value estimate for that criterion.
+
+For admissible parameters $(q_0,d)$ and data, the field and scale construction of A4 supplies the designated sets $\Phi_a,\Phi_b$, number of infinite places $f$, scales $x,x_1,b$, $a=xb$, and number of lifts $m$. The remainder identity is
+\[
+ R_{\rm tot}=a\bigl(|\Phi_b|(R_{d,q_0}(x)-R_{d,q_0}(x_1))
+                    +|\Phi_a|R_{d,1}(x_1)\bigr).
+\]
+E5 proves $mR_{\rm tot}\le fa(\log b)^5$ under the stated hypotheses. The formulas of A4 and E5 concern the same admissible data; there is no change of prime weights in the final reduction.
+\section{The zero assertions}
+\begin{definition}[Zeta zero assertion]\label{def:f01-3}
+Write $\mathcal Z$ for the assertion that, for every $s\in\mathbb C$,
+\[
+ \zeta(s)=0,\quad s\notin\{-2,-4,-6,\ldots\},\quad s\ne1
+ \quad\Longrightarrow\quad \Re s=\tfrac12.
+\]
+\end{definition}
+\paragraph{Scope.} The exclusion of $1$ is explicit because the meromorphic function has a pole there. The negative even integers are excluded, but $0$ is not an excluded point: its nonvanishing follows from $\zeta(0)=-1/2$.
+
+\begin{definition}[Half-plane nonvanishing assertion]\label{def:f01-6}
+Write $\mathcal H$ for the assertion that, for every positive integer $q$, every Dirichlet character $\chi$ modulo $q$, and every $s\in\mathbb C$,
+\[
+ \Re s>\tfrac12,\quad (\chi\ne\chi_0\ \text{or}\ s\ne1)
+ \quad\Longrightarrow\quad L(s,\chi)\ne0.
+\]
+Here $\chi_0$ is the principal character of that modulus.
+\end{definition}
+\paragraph{Scope.} The exceptional pair consists only of the principal character at $s=1$. All moduli, including $1$, and all primitive and imprimitive characters are included. This is the hypothesis of the later reflection results.
+
+\begin{definition}[Dirichlet critical-strip assertion]\label{def:f01-10}
+Write $\mathcal D$ for the assertion that for every positive modulus $q$, every Dirichlet character $\chi$ modulo $q$, and every $s\in\mathbb C$,
+\[
+ 0<\Re s<1,\quad L(s,\chi)=0\quad\Longrightarrow\quad\Re s=\tfrac12.
+\]
+\end{definition}
+\paragraph{Scope.} No primitiveness restriction is imposed. This assertion concerns the open critical strip; zeros of additional finite Euler factors on its boundary are outside its scope.
+
+\begin{definition}[Primitive-character assertion]\label{def:f01-14}
+Write $\mathcal D_{\rm prim}$ for the restriction of $\mathcal D$ to primitive characters of each positive modulus, with exactly the same open-strip and zero hypotheses.
+\end{definition}
+\paragraph{Scope.} This restricts the characters to primitive ones; the final primitive-character theorem will follow by specializing the all-character theorem.
+
+\section{From the main inequality to real cutoffs}
+\begin{result}[One-sided estimate for admissible data]\label{res:f02-33}
+For every admissible datum for parameters $(q_0,d)$, put $B=\log b$. Then
+\[
+ R_{d,q_0}(x)\le \frac{\varphi(q_0)B^6}{m}
+     +|R_{d,q_0}(x_1)|+B|R_{d,1}(x_1)|.
+\]
+\end{result}
+\begin{proof}
+Let $A=|\Phi_a|$ and $C=|\Phi_b|$. By A4, Theorems A4.13.3--A4.13.4 (p.~42), $A=T_s>0$ and $f=\varphi(q_0)A$. The defining sparsity-cardinality condition of A4, Section 2.3, gives $T_s\le CB$; $B,m,a>0$ by Theorem A4.8.3 (p.~19). Thus $C>0$ and $0<A/C\le B$.
+
+The remainder identity of A4, Theorem A4.13.11 (p.~44), gives
+\[
+ R_{d,q_0}(x)=\frac{R_{\rm tot}}{aC}+R_{d,q_0}(x_1)-\frac{A}{C}R_{d,1}(x_1).
+\]
+E5, Result 6.1 (p.~7), bounds $mR_{\rm tot}$ above by $faB^5$. Since $maC>0$, we obtain
+\begin{align*}
+ \frac{R_{\rm tot}}{aC}&\le\frac{faB^5}{maC}
+ =\frac{\varphi(q_0)B^5}{m}\frac{A}{C}
+ \le\frac{\varphi(q_0)B^6}{m},\\
+ R_{d,q_0}(x_1)-\frac{A}{C}R_{d,1}(x_1)&\le |R_{d,q_0}(x_1)|+B|R_{d,1}(x_1)|.
+\end{align*}
+Adding these inequalities proves the result. In particular no lower bound on $R_{\rm tot}$ or assumption on its sign is used. Both large-cutoff remainders use the moduli and centering constants defined in Section~1.
+\end{proof}
+
+\begin{result}[Choice of scales at every large integer]\label{res:f02-74}
+Fix parameters $(q_0,d)$ and $0<\eta<1/100$. For every sufficiently large integer $X$, there exists admissible data with
+\[
+ x=X,\qquad \log b\le2X^\eta,\qquad m\ge X^{1/2},\qquad
+ \log x_1\ge X^{\eta/12}.
+\]
+\end{result}
+\begin{proof}
+Apply A4, Theorem A4.6.29 (pp.~16--17), to these fixed parameters and this fixed positive $\eta<1/100$. For every sufficiently large integer $X$ the same datum has $x=X$, $m$ the least power of two at least $\sqrt X$, $\log b\le X^\eta+1$, and $\log x_1\ge X^{\eta/6}-1$. In particular $m\ge X^{1/2}$. For $X\ge1$ we have $X^\eta+1\le2X^\eta$. As $\eta/12>0$, we may increase the integer threshold so that $u=X^{\eta/12}\ge2$. Then $X^{\eta/6}-1=u^2-1\ge u$, since $u^2-u-1\ge1$ for $u\ge2$. All the asserted inequalities therefore hold for the same admissible datum, at every integer beyond one threshold. The choices of $q_0,d,\eta$ precede the threshold; this is not merely existence on a subsequence.
+\end{proof}
+
+\begin{result}[Uniform estimate at the larger logarithmic cutoff]\label{res:f02-95}
+Fix parameters $(q_0,d)$ and $\eta>0$. For every sufficiently large integer $X$ and every real $\lambda\ge X^{\eta/12}$,
+\[
+ |R_{d,q_0}(e^\lambda)|\le X^{-2},\qquad
+ |R_{d,1}(e^\lambda)|\le X^{-2}.
+\]
+\end{result}
+\begin{proof}
+Admissible parameters have $d$ odd and $\gcd(q_0,d)=1$ (A2, Theorem A2.4.1, and the fixed parameter conditions). Choose a nonnegative integer $J\ge24/\eta$. A1, Theorem A1.2.2 (p.~1; proof pp.~9--11), applied at the fixed moduli $q_0$ and $1$, gives a common real threshold $Y\ge2$ such that for $y\ge Y$ both absolute remainders are at most $(\log y)^{-J}$. Choose an integer $X_0\ge1$ such that $X^{\eta/12}\ge Y$ for $X\ge X_0$. If $\lambda\ge X^{\eta/12}$, then $e^\lambda\ge\lambda\ge Y$ and $\log(e^\lambda)=\lambda>0$. Thus for each of the two moduli $q$,
+\[
+ |R_{d,q}(e^\lambda)|\le\lambda^{-J}\le (X^{\eta/12})^{-J}
+ =X^{-\eta J/12}\le X^{-2}.
+\]
+The threshold is uniform in the stated range of $\lambda$, but only at the two fixed moduli. No growing auxiliary modulus enters this application of the prime number theorem.
+\end{proof}
+
+\begin{result}[One-sided estimate at integers]\label{res:f02-125}
+For fixed parameters $(q_0,d)$ and $0<\eta<1/100$, eventually at all integer $X$,
+\[
+ R_{d,q_0}(X)\le(64\varphi(q_0)+3)X^{-1/2+6\eta}.
+\]
+\end{result}
+\begin{proof}
+Take $X\ge1$ sufficiently large for Results~\ref{res:f02-74} and \ref{res:f02-95}. Choose the datum provided by the first result; the second applies to $\lambda=\log x_1$ for this very datum. By Result~\ref{res:f02-33}, positivity of $m,B$, and monotonicity of the sixth power on the nonnegative reals,
+\begin{align*}
+ R_{d,q_0}(X)&\le\frac{\varphi(q_0)(2X^\eta)^6}{X^{1/2}}+X^{-2}+2X^\eta X^{-2}\\
+ &=64\varphi(q_0)X^{-1/2+6\eta}+X^{-2}+2X^{\eta-2}.
+\end{align*}
+Put $t=-1/2+6\eta$. The differences $t-(-2)=3/2+6\eta$ and $t-(\eta-2)=3/2+5\eta$ are positive. Hence both $X^{-2}$ and $X^{\eta-2}$ are at most $X^t$ for $X\ge1$. This yields $(64\varphi(q_0)+3)X^t$, with a threshold depending on the fixed parameters and $\eta$ only.
+\end{proof}
+
+\begin{result}[Variation between consecutive integers]\label{res:f02-159}
+For any prime $d$, any positive integer $q$, and every real $y\ge2$,
+\[
+ R_{d,q}(y)-R_{d,q}(\lfloor y\rfloor)\le 26/y.
+\]
+\end{result}
+\begin{proof}
+Put $N=\lfloor y\rfloor$. Then $N\le y<N+1$, $N>y-1\ge y/2$ and $N\ge1$. A1, Theorem A1.4.10 (p.~12), states $|R_{d,q}(z)-R_{d,q}(u)|\le13(z-u)/u$ for $1\le u\le z$. Use $u=N$, $z=y$; since $0\le y-N<1$,
+\[
+ R_{d,q}(y)-R_{d,q}(N)\le |R_{d,q}(y)-R_{d,q}(N)|
+ \le13\frac{y-N}{N}\le\frac{26}{y}.
+\]
+The variation statement holds for every prime $d$ and positive modulus, without the coprimality or oddness assumptions of the large-cutoff estimate.
+\end{proof}
+
+\begin{result}[Negative powers at the integer part]\label{res:f02-170}
+If $y\ge2$ and $-1\le t\le0$, then $(\lfloor y\rfloor)^t\le2y^t$.
+\end{result}
+\begin{proof}
+As in the preceding proof, $N=\lfloor y\rfloor\ge y/2>0$. For $t\le0$, the map $v\mapsto v^t$ is nonincreasing on the positive reals; thus $N^t\le(y/2)^t=y^t 2^{-t}$. Because $-1\le t\le0$, one has $0\le-t\le1$ and $2^{-t}\le2$. Multiplication by $y^t>0$ proves the stated inequality, also when $t=0$.
+\end{proof}
+
+\begin{result}[Equivalent parameter divisibility]\label{res:f02-185}
+Let $q_0>0$ be even and $d\in\mathbb N$ satisfy $d\equiv q_0/2-1\pmod{q_0}$. Then
+\[
+ q_0\mid2(d+1),\qquad q_0\nmid d+1.
+\]
+\end{result}
+\begin{proof}
+Write $q_0=2u$, with the positive integer $u=q_0/2\ge1$. The assumed congruence is $d\equiv u-1\pmod{2u}$. Thus for some integer $h$ we have $d+1=u+2uh=u(2h+1)$. Doubling this equality gives $2(d+1)=q_0(2h+1)$; hence $q_0\mid2(d+1)$. But $d+1\equiv u\pmod{2u}$, and $0<u<2u$, so $q_0\nmid d+1$. This includes $q_0=2$.
+\end{proof}
+
+\begin{result}[One-sided remainder bound at real cutoffs]\label{res:f02-200}
+Let $q_0>0$ be divisible by $18480$, and let $d$ be a prime with $d\equiv q_0/2-1\pmod{q_0}$. For every $\varepsilon>0$, eventually at all real $y$,
+\[
+ R_{d,q_0}(y)\le y^{-1/2+\varepsilon}.
+\]
+\end{result}
+\begin{proof}
+The hypotheses and Result~\ref{res:f02-185} give the fixed admissible parameter pair: $18480\mid q_0$, $d$ prime, $q_0\mid2(d+1)$ and $q_0\nmid d+1$. Fix $\varepsilon>0$ and choose $\eta=\min(1/200,\varepsilon/7)>0$. Then $\eta<1/100$ and $7\eta\le\varepsilon$. Set $C=64\varphi(q_0)+3>0$ and $t=-1/2+6\eta$, so $-1\le t<0$.
+
+By Result~\ref{res:f02-125} there is an integer threshold $N_0$ above which $R_{d,q_0}(N)\le CN^t$. For every sufficiently large real $y$, $N=\lfloor y\rfloor\ge N_0$, and $y\ge2$. Results~\ref{res:f02-159} and \ref{res:f02-170} therefore give
+\begin{align*}
+ R_{d,q_0}(y)&\le C N^t+26/y\le2C y^t+26y^{-1}\le(2C+26)y^t.
+\end{align*}
+The last inequality uses $y\ge1$ and $t\ge-1$. Increase the threshold so that $y^\eta\ge2C+26$, possible because $\eta>0$. We get $R_{d,q_0}(y)\le y^{t+\eta}=y^{-1/2+7\eta}\le y^{-1/2+\varepsilon}$. All thresholds depend at most on the fixed pair and $\varepsilon$; the leading coefficient is exactly one. No bound for the absolute value of the remainder has been deduced.
+\end{proof}
+
+\section{The half-plane reduction}
+The preceding estimate holds separately for every prime in the required residue class. This is precisely the quantifier needed for the signed criterion: a common threshold for all these primes is not required. The criterion converts the upper bound on the smoothed remainder, rather than a two-sided bound, into zero exclusion.
+\begin{result}[All-character half-plane nonvanishing]\label{res:f02-239}
+Under the stated hypotheses, assertion $\mathcal H$ of Definition~\ref{def:f01-6} follows.
+\end{result}
+\begin{proof}
+Let $q\ge1$, let $\chi$ be any character modulo $q$, and let $\Re\rho>1/2$ with the stated pole exception. If $\rho=1$, then $\chi$ is nonprincipal and Dirichlet's classical nonvanishing theorem at $1$ applies. Suppose therefore $\rho\ne1$. Choose $\beta$ with $1/2<\beta<\Re\rho$. Define $Q=18480q$ and $d_0=9240q-1=Q/2-1$. Then $8\mid Q$ and $d_0\equiv7\pmod8$, since $8\mid9240$. Also $d_0$ is odd, and $Q=2(d_0+1)$ gives $\gcd(d_0,Q)=1$.
+
+For every prime $d\equiv d_0\pmod Q$, Result~\ref{res:f02-200} applies to $q_0=Q$ with $\varepsilon=\beta-1/2>0$. For that prime, eventually $R_{d,Q}(y)\le y^{\beta-1}$. The threshold may depend on $d$; A1, Theorem A1.2.1 (p.~1, proof pp.~8--9), allows a threshold depending on the prime. Its simultaneous selection result A1.4.7 chooses the twisting prime at the required zero rectangle, and its signed Mellin-transform argument applies to that prime. All its arithmetic hypotheses were just checked. Applying A1.2.1 to the character $\widetilde\chi$ induced by $\chi$ to $Q$ gives $L(\rho,\widetilde\chi)\ne0$.
+
+By the finite Euler-factor identity for induction (first from the absolutely convergent Euler product, then by meromorphic continuation), at $\rho\ne1$,
+\[
+ L(\rho,\widetilde\chi)=L(\rho,\chi)\prod_{p\mid Q}(1-\chi(p)p^{-\rho}).
+\]
+Here $\chi(p)=0$ for primes dividing $q$; those factors are one. Both sides are finite at the indicated point. Since the left side is nonzero, the right side cannot have $L(\rho,\chi)=0$. This proves $\mathcal H$ under the stated analytic and arithmetic hypotheses. In particular, the one-sided criterion is a substantive input and has not been replaced by an absolute estimate or by a uniform threshold in $d$.
+\end{proof}
+
+\section{Reflection of zeros}
+\begin{result}[Reflection in the open critical strip]\label{res:f03-28}
+Assume $\mathcal H$. Then $\mathcal D$ holds.
+\end{result}
+\begin{proof}
+Assume $\mathcal H$ and take any $\chi$ modulo $q$ and zero $s$ with $0<\Re s<1$. Let $\psi$ be the primitive character inducing $\chi$, of conductor $q_*\mid q$. The induction formula gives $L(s,\chi)=L(s,\psi)$ times a finite product of factors $1-\psi(p)p^{-s}$. Each such factor is nonzero since $|\psi(p)p^{-s}|\le p^{-\Re s}<1$. Therefore $L(s,\psi)=0$. Put $a=0$ for even $\psi$ and $a=1$ for odd $\psi$. The factor $(q_*/\pi)^{(s+a)/2}\Gamma((s+a)/2)$ is finite and nonzero at $s$ and at $1-s$ because their real parts are positive. The primitive completed functional equation relates the completed value at $s$ to that for $\overline\psi$ at $1-s$ by a nonzero root number. It follows that $L(1-s,\overline\psi)=0$. This argument includes the conductor-one case, since neither point is a pole. The inverse character $\chi^{-1}$ is induced by $\overline\psi$, so the induction formula gives $L(1-s,\chi^{-1})=0$.
+
+Both points are different from $1$. If either had real part greater than $1/2$, $\mathcal H$ would contradict its zero. Hence $\Re s\le1/2$ and $1-\Re s=\Re(1-s)\le1/2$. Together these give $\Re s=1/2$. The proof is conditional on $\mathcal H$ and the classical functional equations; no assumption of primitiveness of $\chi$ is needed.
+\end{proof}
+
+\begin{result}[Zeta reflection including boundary points]\label{res:f03-47}
+Assume $\mathcal H$. Then $\mathcal Z$ holds.
+\end{result}
+\begin{proof}
+Assume $\mathcal H$. Let $s$ be a zero of $\zeta$ with $s\ne1$ and $s\notin\{-2,-4,\ldots\}$. Since $\zeta(0)=-1/2$, also $s\ne0$. The meromorphic factor $\Gamma_{\mathbb R}(s)=\pi^{-s/2}\Gamma(s/2)$ is finite and nonzero, its only poles being the nonpositive even integers. Consequently the completed zeta function $\Lambda_\zeta(s)=\Gamma_{\mathbb R}(s)\zeta(s)$ is zero. Its meromorphic functional equation $\Lambda_\zeta(1-s)=\Lambda_\zeta(s)$ gives $\Lambda_\zeta(1-s)=0$. Since $1-s\notin\{0,1\}$, the completed value is regular there. If $1-s$ is a negative even integer, the classical trivial-zero formula gives $\zeta(1-s)=0$; otherwise $\Gamma_{\mathbb R}(1-s)$ is finite and nonzero, and division gives the same zero. No interpretation of a gamma pole as a classical zero is involved.
+
+The sole character modulo $1$ has $L$-function $\zeta$. As $s$ and $1-s$ are different from $1$, apply $\mathcal H$ at both points to conclude $\Re s\le1/2$ and $1-\Re s\le1/2$. Thus $\Re s=1/2$, without imposing an open-strip assumption in advance.
+\end{proof}
+
+\section{Final theorem statements}
+\begin{result}[Riemann hypothesis in its standard formulation]\label{res:f04-5}
+The Riemann hypothesis in the exact formulation $\mathcal Z$ follows under the stated hypotheses.
+\end{result}
+\begin{proof}
+Result~\ref{res:f02-239} establishes $\mathcal H$ under the stated hypotheses. With that same assertion as premise, Result~\ref{res:f03-47} establishes $\mathcal Z$. In Definition~\ref{def:f01-3} the universal quantifier ranges over every complex $s$ and excludes exactly $1$ and the negative even integers; this is the standard nontrivial-zeta-zero proposition under consideration. Thus the asserted Riemann hypothesis follows, subject to the hypotheses of the preceding manuscripts.
+\end{proof}
+
+\begin{result}[Explicit nontrivial-zeta-zero assertion]\label{res:f04-8}
+The assertion $\mathcal Z$ holds under the stated hypotheses.
+\end{result}
+\begin{proof}
+Result~\ref{res:f04-5} is exactly $\mathcal Z$ with the same exclusions and conclusion of Definition~\ref{def:f01-3}. Specialize its universal assertion to any $s$ satisfying those hypotheses to obtain the explicit zero statement. No additional analytic assumption or strengthened conclusion is introduced.
+\end{proof}
+
+\begin{result}[Dirichlet half-plane theorem]\label{res:f04-13}
+The assertion $\mathcal H$ holds under the stated hypotheses.
+\end{result}
+\begin{proof}
+Apply Result~\ref{res:f02-239}. Its conclusion is Definition~\ref{def:f01-6} with the same quantifiers over moduli, characters and complex points, and the same exception only for the principal character at $1$. This is the required half-plane statement.
+\end{proof}
+
+\begin{result}[Dirichlet critical-strip theorem]\label{res:f04-17}
+The assertion $\mathcal D$ holds under the stated hypotheses.
+\end{result}
+\begin{proof}
+Use the half-plane assertion of Result~\ref{res:f02-239} as the premise of Result~\ref{res:f03-28}. The latter concludes $\mathcal D$ as defined in Definition~\ref{def:f01-10}, for every Dirichlet character, including those induced from a proper divisor of the modulus. The hypotheses of the preceding manuscripts are retained.
+\end{proof}
+
+\begin{result}[Primitive-character theorem]\label{res:f04-21}
+The assertion $\mathcal D_{\rm prim}$ holds under the stated hypotheses.
+\end{result}
+\begin{proof}
+Fix a positive modulus and any primitive character of that modulus. Result~\ref{res:f04-17} applies to this character because it applies to all characters of that modulus. At every zero satisfying the open-strip hypotheses it yields real part $1/2$. This is precisely the restriction $\mathcal D_{\rm prim}$ in Definition~\ref{def:f01-14}.
+\end{proof}
+
+\clearpage
+\section{Conclusion and hypotheses}
+The one-sided estimate at real cutoffs gives half-plane nonvanishing by the signed analytic criterion. Reflection through $s\mapsto1-s$ then gives the assertions $\mathcal Z$, $\mathcal D$ and $\mathcal D_{\rm prim}$. For these implications, the existence of admissible data, the main inequality and the signed criterion must all hold with the hypotheses specified in A4, E5 and A1 respectively. In particular the earlier Galois realization and local--global compatibility, Selmer and crystalline comparisons, theta-lift identities, period and denominator bounds, and the arithmetic and analytic estimates remain subject to their stated hypotheses. These deductions do not establish the Riemann hypotheses unconditionally.
+
+For the analytic background see H. L. Montgomery and R. C. Vaughan, \emph{Multiplicative Number Theory I: Classical Theory}, Cambridge University Press, 2007, Corollaries 4.12(b) and 11.19 and Lemma 15.1; H. Davenport, \emph{Multiplicative Number Theory}, third edition, Springer, 2000. The fixed-modulus estimate and the one-sided criterion are treated in A1; the data-existence and prime-sum identities are in A4; the main inequality is in E5.
+\end{document}

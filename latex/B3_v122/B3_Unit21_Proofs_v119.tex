@@ -1,0 +1,698 @@
+\clearpage
+\section{Triangle lifts}\label{unit-21}
+
+\subsection{Mathematical purpose and notation}
+
+The grid exchange moves a lift past a descent by a square law. To use
+the resulting relation for a chain of many lifts, we need a triangular
+system of form spaces with isometric copies of a common base, compatible
+horizontal lifts and downward arrows. This unit supplies the spaces, the
+arrows, and the special first-lift statement. It does not yet assert the
+square law or the determinant formula for a whole chain. In particular,
+the existence of a representing vector for a first-lift inner product is
+not asserted by the conditional range statement below.
+
+We work over the CM field \(E\) with the prescribed Weil data, including
+the norm-one splitting character \(\upsilon_1\). A Hermitian space \(S\)
+has a finite basis index set \(N\) and a sign function
+\(s:N\to\{1,-1\}\); \(G(S)\) and \(G_f(S)\) denote its adelic and finite
+adelic unitary groups in the chosen coordinates. The automorphic
+quotient by its rational points is denoted by \([S]\) with its
+prescribed quotient measure. Let \(\mathcal F(S,e)\) denote the space of
+forms of real type \(e\), with inner product \[
+ \langle f,g\rangle_S=\int_{[S]}\overline{f(h)}g(h)\,dh.
+\] It is conjugate-linear in the first argument. Denote right
+translation by \(\pi_S(u)f(h)=f(h(1,u))\) for \(u\in G_f(S)\). Write
+\(S^-\) for the opposite space with signs \(-s\), and
+\(\iota:G(S)\to G(S^-)\) for the same-matrix identification. The real
+type kernel attached to a doubled parameter \(\lambda\) and signs \(s\)
+is \(k_{\lambda,s}\). The two types at flags \(0,1\) are
+\(k_{\lambda,s}\) and \(k_{-\lambda,s}\), respectively. The edge-family
+condition includes conjugacy of the types, fixed weights of the
+characters, and the real joint-harmonic arrow; use the exact convention
+of the earlier grid construction.
+
+For spaces \(S,T\) indexed by \(N,N'\) let
+\(R=\mathcal O_E/\mathfrak m\), let \(P\) be a polynomial in the
+infinite-place matrix coordinates of \(\operatorname{Hom}(S,T)\), and
+\(\Psi:M_{N',N}(R)\to\mathbb C\) its finite naming function. For a
+rank-indexed character family \(a\), write \(a_N,a_{N'}\) for its values
+at the two index sets, and \(K_{a;P,\Psi}(g,h)\) for the corresponding
+theta kernel of \(S,T\) (with characters \(a_N,a_{N'}\) in that order).
+Write \(L_{a;P,\Psi}\) for the lift \(S\to T\) and \(L^t_{a;P,\Psi}\)
+for the transposed lift \(T\to S\), with indicated endpoint types. The
+transpose is a bilinear transpose of the kernel, not a Hermitian
+adjoint. The two need to be related by the conjugate types or the
+opposite-space comparison. The typed lifts are defined for all data by
+the existing convention; their actual integral interpretation on the
+stated types follows when the arrow condition holds. For precision about the all-data statements, choose linear left inverses to the inclusion of the rapid-function subspace in the full function space and to the inclusion of the desired target form subspace. Compose the ordinary bilinear lift on rapid functions with these two linear maps and the inclusion of the source form space. This defines the prescribed typed map even when a datum is not an arrow; the maps used in its definition are fixed independently of that datum. On an actual arrow the input is rapid and the output is already in the target form space, so the two left inverses recover exactly the integral lift. In particular all-data linearity in the finite naming function is algebraic and does not rely on arbitrary-data integrability. Let \(\delta_X\) be
+the indicator of a single residue matrix \(X\).
+
+\subsection{A. Opposite spaces and typed
+lifts}
+
+
+\begin{lemma}[Quotient integration under sign reversal]\label{res-B3.F21.L59}
+For every function \(F:G(S^-)\to\mathbb C\), \[
+ \int_{[S^-]}F(h)\,dh=\int_{[S]}F(\iota(g))\,dg.
+\]
+\end{lemma}
+\begin{proof}
+This is the quotient-measure part of the sign-reversal theorem of
+Unit 16, applied to \(S^-\) itself: the same-matrix identification
+carries the embedded rational group of \(S\) onto that of \(S^-\). There
+is no new scaling of the measure. As with the underlying integral
+convention, both expressions are understood as totalized integrals when
+not integrable.
+\end{proof}
+
+
+Define
+\(J_{S,\lambda}:\mathcal F(S,k_{\lambda,s})\to\mathcal F(S^-,k_{\lambda,-s})\)
+by transporting functions through \(\iota\). Unit 16 identifies the form
+conditions, and the preceding identity applied to \(\overline{F}F'\)
+identifies the inner products. Hence this is a complex-linear isometric
+isomorphism; its inverse is pullback along \(\iota\). This construction
+requires no assumption of finite-dimensionality of the form space.
+
+
+
+\begin{lemma}[Evaluation of the opposite-space isometry]\label{res-B3.F21.L78}
+For all doubled parameters \(\lambda\), forms
+\(y\in\mathcal F(S,k_{\lambda,s})\) and \(g\in G(S)\), \[
+ (J_{S,\lambda}y)(\iota(g))=y(g).
+\]
+\end{lemma}
+\begin{proof}
+Indeed the inverse of \(J_{S,\lambda}\) is pullback along \(\iota\),
+and its application to \(J_{S,\lambda}y\) returns \(y\).
+\end{proof}
+
+
+\begin{lemma}[Compatibility with the finite action]\label{res-B3.F21.L86}
+For \(u\in G_f(S)\) and \(y\) as above, \[
+ J_{S,\lambda}\pi_S(u)y=\pi_{S^-}(u)J_{S,\lambda}y.
+\]
+\end{lemma}
+\begin{proof}
+The finite group in these coordinates is unchanged by sign reversal,
+and \(\iota(g(1,u))=\iota(g)(1,u)\). Evaluate both sides on \(\iota(g)\)
+and use Lemma~\ref{res-B3.F21.L78}. The isometry preserves the same doubled parameter, not its
+negative.
+\end{proof}
+
+
+\begin{lemma}[Expansion into transposed point lifts]\label{res-B3.F21.L95}
+For arbitrary endpoint types \(e',e\), any rank-indexed character \(a\),
+polynomial \(P\), residue naming function \(\Psi\), and
+\(y\in\mathcal F(T,e')\), \[
+ L^t_{a;P,\Psi}y=\sum_{X\in M_{N',N}(R)}\Psi(X)L^t_{a;P,\delta_X}y.
+\]
+\end{lemma}
+\begin{proof}
+Expand the datum in the finite sum \(\Psi=\sum_X\Psi(X)\delta_X\).
+Linearity of the datum and of the typed lift in that datum gives the
+identity. This statement about the typed map does not require an extra
+edge hypothesis.
+\end{proof}
+
+
+\begin{lemma}[Evaluation of the ordinary theta lift]\label{res-B3.F21.L105}
+For any two characters \(\alpha,\beta\), polynomial \(P\), finite
+function \(\Psi\), function \(y:G(S)\to\mathbb C\) and \(h\in G(T)\),
+the ordinary kernel lift at the corresponding modular datum is \[
+ (L y)(h)=\int_{[S]}K_{\alpha,\beta;P,\Psi}(g,h)y(g)\,dg.
+\]
+\end{lemma}
+\begin{proof}
+This is the definition of the untyped lift. No arbitrary-data
+convergence assertion is made here.
+\end{proof}
+
+
+\begin{lemma}[Evaluation of the transposed lift on a conjugate edge]\label{res-B3.F21.L116}
+Suppose \(P\) forms an edge family from types \(k_d\) on \(S\) to
+\(k'_d\) on \(T\), with character family \(a^{(j)}\), \(j\in I\), and
+\(d\in\{0,1\}\). For all \(j,\mathfrak m,\Psi\), all
+\(x\in\mathcal F(T,k'_{1-d})\) and all \(g\in G(S)\), \[
+ (L^t_{a^{(j)};P,\Psi}x)(g)
+ =\int_{[T]}K_{a^{(j)};P,\Psi}(g,h)x(h)\,dh.
+\]
+\end{lemma}
+\begin{proof}
+The swapped arrow for the conjugate endpoint types is supplied by the
+edge-family theorem. Its typed lift agrees with the ordinary integral
+lift. The edge theorem supplies the requisite integrability rather than
+relying on the defining integral for arbitrary functions.
+\end{proof}
+
+
+\begin{lemma}[Translation of a transposed lift]\label{res-B3.F21.L131}
+Under the hypotheses of Lemma~\ref{res-B3.F21.L116}, for every \(u\in G_f(T)\), \[
+ (L^t_{a^{(j)};P,\Psi}\pi_T(u^{-1})x)(g)
+ =\int_{[T]}K_{a^{(j)};P,\Psi}(g,h(1,u))x(h)\,dh.
+\]
+\end{lemma}
+\begin{proof}
+This is the equivariance of the ordinary lift applied to the swapped
+kernel and to the automorphic form \(x\). In the formula of Lemma~\ref{res-B3.F21.L116}, the
+translated input is \(x(h(1,u^{-1}))\); right invariance of the quotient
+measure moves \(u\) to the kernel. The character scalar, if one later
+extracts it from the translated kernel, is part of the kernel action,
+not part of this substitution.
+\end{proof}
+
+
+\begin{lemma}[Simultaneous central scalar action]\label{res-B3.F21.L148}
+Let \(c_{\mathfrak m,N}\) and \(c_{\mathfrak m,N'}\) be the scalar
+points obtained from \(\bar u/u\), where \(u\) is the finite idele given
+by the Weil-data scale times the chosen generator of \(\mathfrak m\).
+For every datum \(\phi\) and characters \(\alpha,\beta\), their
+simultaneous action is \[
+ \omega_{\alpha,\beta}(c_{\mathfrak m,N},c_{\mathfrak m,N'})\phi
+ =\frac{\alpha(\det c_{\mathfrak m,N'})}{\beta(\det c_{\mathfrak m,N})}\phi.
+\]
+\end{lemma}
+\begin{proof}
+The real components of the two points are the identity. The
+underlying linear action on a homomorphism \(X\) is \(cXc^{-1}=X\); only
+the twisting character remains. Both central points are necessary. In
+general one point alone need not act on the datum by this scalar.
+\end{proof}
+
+
+\begin{lemma}[Adjoint comparison after passage to the opposite source]\label{res-B3.F21.L168}
+For a rank-indexed family \(a\), define its opposite by \[
+ a^-_M=a_M^{-1}\upsilon_1^{|M|}.
+\] Suppose \(P\) makes an edge family for \(a^{(j)}\) from the pair of
+types \((k_{\lambda,s},k_{-\lambda,s})\) on \(S\) to a conjugate type
+pair \(k'\) on \(T\), at flag \(0\). Suppose \(P'\) makes an edge family
+for \((a^{(j)})^-\) from \((k_{\lambda,-s},k_{-\lambda,-s})\) on \(S^-\)
+to the same pair \(k'\) at flag \(1\). Then for every \(j\) and \(\Psi\)
+there exists a function \(\Psi':M_{N',N}(R)\to\mathbb C\) such that, for
+every \(y\in\mathcal F(S,k_{\lambda,s})\) and
+\(x\in\mathcal F(T,k'_0)\), \[
+ \langle x,L_{a^{(j)};P,\Psi}y\rangle_T
+ =\langle L^t_{(a^{(j)})^-;P',\Psi'}x,J_{S,\lambda}y\rangle_{S^-}.
+\] The same \(\Psi'\) works for all \(x,y\).
+\end{lemma}
+\begin{proof}
+Let \(\varepsilon\) be the
+modulus reduction of the chosen integral norm-minus-one unit, and set
+\(\Psi_0(X)=\overline{\Psi(\varepsilon^{-1}X)}\). We first verify the opposite-source kernel identity with the normalization of the preceding units. Let $c_0$ be the chosen integral finite unit with $\bar c_0c_0=-1$, and set $d=(1,c_0)$ in the adelic scalar group. The opposite pointed space is formed by replacing $J_S$ by $-J_S$ and $x_S$ by $d x_S$. In the homomorphism coordinates the change from the new to the old model is $X\mapsto d^{-1}X$. In the normalized real coordinates it is the identity on the underlying real vector space; in the normalized finite coordinates it is multiplication by $c_0^{-1}$. Conjugation of the function value together with this pullback gives an antilinear map $D$ on data. Indeed the real signs are reversed, so the real bicharacter is conjugated; at the finite places multiplication by $c_0^{-1}$ changes the Hermitian pairing by the scalar $-1$, again conjugating the bicharacter. The Gaussian is unchanged and the integral lattice is preserved. The finite vacuum phase is conjugated by the same change of its defining pairing. The normalized measures are preserved because the real change is the identity and the finite multiplier is an integral unit. Consequently the map intertwines the Heisenberg translates and vacuum with these conventions, by the coherent-vector reproducing formula of Unit~3. The real signed polynomial coordinates are conjugated on reversal of all signs; antilinear transport sends the polynomial vector of $P$ to that of $\bar P$. On the finite named functions it takes the pullback by $c_0^{-1}$ and conjugates values. This follows from the translation and character formulas of the split Schr\"odinger model (Unit~7): the change preserves the chosen and conjugate places separately and takes their integral boxes to themselves, so it carries both the translated boxes and the finite character operators to the corresponding pulled-back, conjugated functions. In particular the modular naming function becomes $\Psi_0$, with no measure factor.
+
+For the untwisted Weil action write $M:X\mapsto hXg^{-1}$. Its matrix on the opposite homomorphism space is the same. At a real place write $\Delta_\epsilon(M)$ for the conjugate negative principal minor, where $\epsilon$ is the product-sign vector of the homomorphism space. The complementary-minor identity for $M^{-1}=J_\epsilon M^*J_\epsilon$ gives
+\[
+ \overline{\Delta_\epsilon(M)}=\det(M)\,\Delta_{-\epsilon}(M).
+\]
+At the finite places let $Y$ be a basis matrix of the saturated lattice $\widehat{\mathcal O}^{\,q}\cap M^{-1}\widehat{\mathcal O}^{\,q}$ in the homomorphism space of rank $q$. The defining multiplier is $\Delta_f(M)=\upsilon_f(\det Y)|\det Y|^{-1/2}$. If the elementary-divisor exponents of $M$ at a finite place are $a_j$, the determinant exponent of $Y$ is $\sum_j\max(-a_j,0)$; that of $MY$ is $\sum_j\max(a_j,0)$. At the conjugate place the exponents of $M$ are the negatives of these exponents, up to reordering, by the unitary equation. Thus the ideals of $\det(MY)$ and $\overline{\det Y}$ agree. The finite splitting character is trivial on integral units and satisfies $\upsilon_f(\bar t)=\upsilon_f(t)^{-1}$, as in the finite multiplier calculation of Unit~7. Hence
+\[
+ \frac{\overline{\Delta_f(M)}}{\Delta_f(M)}
+ =\upsilon_f(\det Y)^{-2}=\upsilon_f(\det M).
+\]
+The real and finite determinant factors together give $\upsilon_1(\det M)$ in the full multiplier comparison. Since $\det M=(\det h)^{|N|}(\det g)^{-|N'|}$, conjugating the old twisting factor $a_N(\det h)/a_{N'}(\det g)$ and multiplying by this comparison factor gives precisely $a^-_N(\det h)/a^-_{N'}(\det g)$. The coordinate pullback commutes with the linear action on $X$, so the integrated coherent-vector formula proves the intertwining of the two twisted Weil actions on all data, not merely on polynomials.
+
+The rational homomorphism vectors correspond exactly: the rational-coordinate condition for $X$ in the new model is the rationality of $x_T X(d x_S)^{-1}$, which is the condition for $d^{-1}X$ in the old model. Consequently the conjugated theta functional after transport is a bounded invariant functional for the new rational lattice. The theta-functional uniqueness calculation of Unit~3 (the paragraph preceding the normalized mixed model) makes it a constant multiple of the normalized theta functional there. Both normalized squared means are one: the additive quotient map identifies the lattices, sends Haar probability to Haar probability, and the coordinate map transports the vacuum. Therefore the constant is a phase $c$, of modulus one, depending only on the two pointed spaces and the fixed norm-minus-one unit. Applying this identity to the translated datum gives
+\[
+ \overline{K_{a;P,\Psi}(g,h)}=cK_{a^-;\bar P,\Psi_0}(\iota(g),h).
+\]
+By Lemma~\ref{res-B3.F21.L59} and Lemma~\ref{res-B3.F21.L78} the conjugate of the ordinary lift of \(y\) becomes
+\(c\) times the lift of \(\overline{J_{S,\lambda}y}\) for the datum
+\((\bar P,\Psi_0)\) on \(S^-,T\). Write $y'=J_{S,\lambda}y$. Let $H$ be this latter ordinary lift of $\bar y'$ with polynomial $\bar P$ and let $H_0$ be the lift with polynomial $P'$ and the same $\Psi_0$. The swapped-sign edge assumption on $P'$ gives the conjugate source and target types. Its fixed real-weight convolution clause, proved in Unit~13 and used in Unit~19, gives a continuous compactly supported real convolver $\alpha$, independent of all forms and finite data, such that $H=R(\alpha)H_0$. The type of $x$ is $e=k'_0$ and that of $H_0$ is $\bar e$. With $B(x,H_0)=\int xH_0$, the minimal-idempotent calculation in the auxiliary lemma on scalar pairings in Unit~19, applied with the first translation the identity, gives
+\[
+ B(x,R(v)H_0)=\frac{e(v)}{\overline{e(1)}}B(x,H_0).
+\]
+Integrating against $\alpha(v)$ and conjugating proves $\langle x,\bar H\rangle=\kappa\langle x,\overline{H_0}\rangle$ for the fixed scalar $\kappa=\overline{\int\alpha(v)e(v)/\overline{e(1)}\,dv}$. All these integrals exist by finite volume, the rapid form bounds and the compact support of $\alpha$. The bilinear transpose identity of Unit~19 (absolute integrability from the two rapid endpoint forms) gives
+\[
+ \langle x,\overline{H_0}\rangle_T=\overline{B(x,H_0)}
+ =\langle L^t_{a^-;P',\Psi_0}x,y'\rangle_{S^-}.
+\]
+Thus \[
+ \langle x,Ly\rangle
+ =\bar c\,\langle x,\bar H\rangle
+ =\bar c\,\kappa\langle L^t_{P',\Psi_0}x,y'\rangle.
+\] Thus \(\Psi'=c\bar\kappa\Psi_0\) works, because the first argument of
+the inner product is conjugate-linear. The scalar \(\kappa\) is not
+assumed nonzero. The construction is uniform in the two form vectors; it makes no assertion that this new finite naming function is nonzero.
+\end{proof}
+
+\subsection{B. The triangular family and its
+base}
+
+Fix the full admissible datum \(D\) and one grid flag \(z\in\{0,1\}\).
+Write \(m_D\) for its number of lifts, \(r\) for its base rank, \(t=5r\)
+for the block-size parameter. Let \(N_j=U_z(0,j)\) denote the index set
+of column \(j\); its cardinality is \(r+z+j(t-z)\), since \(t\ge z\). At
+\((i,j)\) in the triangle use the space \(S_{i,j}\), signs \(s_{i,j}\)
+and doubled parameter \(\lambda_{i,j}\) of the grid with offset \(i\)
+and grid coordinates \((0,j)\). Define \[
+ F_{i,j}=\mathcal F(S_{i,j},k_{\lambda_{i,j},s_{i,j}}),
+ \qquad \pi_{i,j}=\pi_{S_{i,j}}.
+\] Fix an \(m_D\)-fold twist \(\vartheta\). Write
+\(R_\vartheta=\mathcal O_E/\mathfrak m_z^\triangle(\vartheta)\) for the
+triangle residue ring of Unit 13. For \(z=0\) the modulus is the
+chosen-place product times the twist support; for \(z=1\) it is the
+fixed chosen-place power of exponent \(B\) of Unit 13. Let
+\(w_j=|\mathrm{GL}_{N_j}(R_\vartheta)|\); in particular \(w_j>0\). The
+rightward lift \(A_{i,j}:F_{i,j}\to F_{i,j+1}\) uses grid character at
+flag \(1-z\) and index \(j+i\), the nonnegated joint harmonic for that
+edge, and point datum \(\delta_{X_0}\) for the standard inclusion
+\(X_0:N_j\hookrightarrow N_{j+1}\). The block appended has size \(t-z\).
+The definition makes sense also outside the triangular range; the arrow
+properties below require \(i+j<m_D\).
+
+At column zero the grid definition uses the successive opposite spaces, with the same doubled parameter in the chosen basis: there are no appended blocks at $(0,0)$ and increasing the offset changes only the sign reversal of this initial space. Thus $S_{i+1,0}=(S_{i,0})^-$ in the specified coordinates. This is the base clause of the pointed-grid construction of Unit~13, not an isomorphism chosen afresh between unrelated spaces. Compose the isometries of
+Part A to obtain \(J_i:F_{0,0}\to F_{i,0}\), beginning with \(J_0=1\).
+Define \(K_b\) to be the chosen level for \(z=0\) and the principal
+level of the generator \(\varpi^B\) for \(z=1\). Put \(V=F_{0,0}^{K_b}\)
+and embed it in \(F_{i,0}\) by \(J_i|_V\). These are unweighted complex
+inner product spaces; the weights \(w_j\) will enter the chain
+identities later.
+
+
+
+\begin{lemma}[Successor of the row isometry]\label{res-B3.F21.L250}
+For every \(i\ge0\) and \(y\in F_{0,0}\), \[
+ J_{i+1}y=J_{S_{i,0},\lambda_{i,0}}(J_i y).
+\]
+\end{lemma}
+\begin{proof}
+This is the recursive construction of the row isometry. Its domain
+and codomain match by the opposite-space identity at the first column.
+\end{proof}
+
+
+\begin{lemma}[Membership in the common base]\label{res-B3.F21.L267}
+For \(v\in F_{0,0}\), one has \(v\in V\) if and only if
+\(\pi_{0,0}(u)v=v\) for every \(u\in K_b\).
+\end{lemma}
+\begin{proof}
+This is the fixed-vector
+definition of the level subspace; closure under linear combinations
+follows from linearity of each representation operator.
+\end{proof}
+
+
+\begin{lemma}[Finite-action equivariance of the row isometries]\label{res-B3.F21.L279}
+For all \(i\ge0\), \(u\in G_f(S_{0,0})\) and \(y\in F_{0,0}\), \[
+ J_i\pi_{0,0}(u)y=\pi_{i,0}(u)J_i y.
+\]
+\end{lemma}
+\begin{proof}
+The groups use the same finite index set and identification. Induct
+on \(i\). The initial isometry is the identity; apply Lemma~\ref{res-B3.F21.L250} and Lemma~\ref{res-B3.F21.L86} to
+the induction hypothesis for the successor.
+\end{proof}
+
+
+\begin{lemma}[The base level is integral]\label{res-B3.F21.L292}
+For both flags, \(K_b\subset K_0\), where \(K_0\) is the standard
+integral finite group on \(N_0\).
+\end{lemma}
+\begin{proof}
+At flag \(0\) the chosen level is a
+subgroup of the integral group by construction. At flag \(1\) the
+principal level consists of integral points with the specified
+congruence; it too is contained in \(K_0\).
+\end{proof}
+
+
+\begin{lemma}[Base vectors remain fixed after row transport]\label{res-B3.F21.L299}
+For all \(i\ge0\), \(y\in V\) and \(u\in K_b\), \[
+ \pi_{i,0}(u)J_i y=J_i y.
+\]
+\end{lemma}
+\begin{proof}
+Apply Lemma~\ref{res-B3.F21.L279} to move \(u\) to the base, then Lemma~\ref{res-B3.F21.L267}.
+\end{proof}
+
+
+\begin{lemma}[The triangle principal level is inside the base level]\label{res-B3.F21.L305}
+Let \(J_{\mathfrak m}\) be the kernel of reduction modulo
+\(\mathfrak m_z^\triangle(\vartheta)\) inside the standard integral
+group at \(N_0\). Then for every twist \(\vartheta\), \[
+ J_{\mathfrak m}\subset K_b.
+\]
+\end{lemma}
+\begin{proof}
+For \(z=0\) use the exact identification of the modulus-kernel level
+with the full level of the chosen and twist places, and the inclusion of
+that level into the chosen level (B1.8.39 and B1.10.17 at column zero).
+For \(z=1\) use Unit 13's equality of the trivial-twist grid modulus
+ideal with \((\varpi^B)\): the reduction kernel is the principal level
+at that generator. No inclusion of levels is inferred from a change of
+modulus without checking its direction.
+\end{proof}
+
+
+\begin{lemma}[Level of a transported base vector]\label{res-B3.F21.L314}
+For every \(y\in V\), \(J_i y\) is right invariant under
+\(J_{\mathfrak m}\) on \(S_{i,0}\).
+\end{lemma}
+\begin{proof}
+Apply Lemma~\ref{res-B3.F21.L299} to the subgroup
+inclusion Lemma~\ref{res-B3.F21.L305}; equality as form vectors yields equality of functions.
+This is the level hypothesis needed for the first-lift norm formula.
+\end{proof}
+
+\subsection{C. The first lift: equivariance, sharpness and the
+convergent norm
+series}
+
+Write \(a_i(y)=A_{i,0}J_i y\) for \(y\in F_{0,0}\), and let
+\(b_{i,\vartheta}\) denote the character of the rightward edge evaluated
+at the target index set \(N_1\). Let \(S_\mathfrak m\) be the union of
+the prime support of the triangle modulus and its conjugates. The coset
+set \(\mathcal C_\vartheta=G_f(S_{0,0})/K_{S_\mathfrak m^c}\) uses the
+subgroup of points integral at the complementary places. Its Rallis term
+is \[
+ T_{i,\vartheta}(x,y;\gamma)
+ =\frac{v_{|N_1|,b_{i,\vartheta}}(g_\gamma)
+        \langle x,\pi_{0,0}(g_\gamma)y\rangle}
+ {|R_\vartheta|^{|N_1||N_0|}},
+\] where \(g_\gamma\) is the prescribed representative of the coset and
+\(v_{M,b}\) is the vacuum coefficient of target rank \(M\) and character
+\(b\) in the fixed Weil normalization. We use the specified
+representatives and the corresponding coset-series convention. In
+particular we do not replace this coefficient by a partial Euler product
+before a separate local calculation justifies it. The factor
+\(|R_\vartheta|^{|N_1||N_0|}\) counts all residue matrices, not only the
+primitive ones.
+
+\paragraph{The sharp-data norm input.}
+We use the general sharp-data stable-range formula recorded and proved in the proof of B2.5.43, with its coset expansion in B2.5.44. In its unweighted scalar form it has the following scope. Fix the two pointed spaces of ranks $n,M$ with $2n<M$, and a real edge vector $v$ for the two fixed real weights and types $e,e'$. For characters of these weights and a sharp finite datum of mass $c_{\rm sh}$, let $L$ denote the actual typed lift. If $y$ is fixed by the sharp level $J$ and $x$ is an arbitrary form of the source type, then
+\[
+ \langle Lx,Ly\rangle_T=C c_{\rm sh}\sum_{\gamma}
+ v_{M,b}(g_\gamma)\langle x,\pi_S(g_\gamma)y\rangle_S,
+ \qquad Ly=0\ \Longrightarrow\ y=0.
+\]
+Here the sum is absolutely convergent, over the finite group modulo the subgroup integral off the bad set. The constant is the quotient volume of the target times the real edge integral
+\[
+ Z=\int_{G_\infty(S)}\langle v,\Omega(u,1)v\rangle
+                      \frac{\overline{e(u)}}{e(1)}\,du,
+\]
+which is nonzero by the edge contract. In particular it is chosen before any finite characters, finite datum or forms. The vacuum coefficient is $v_{M,b}(g)=(b(\det g)\Delta_f(g)^M)^{-1}$ with the determinant viewed as a finite norm-one idele and with the prescribed finite multiplier. To recall why the general input is not restricted to the earlier coefficient-module row model, the scalar norm formula there first uses the absolutely convergent stable-range doubling integral; the finite sharp coefficient factors into the mass at the bad places and the unramified vacuum coefficients. The real minimal-idempotent pairing then supplies $Z$. The vacuum series preserves the source type and is injective on bounded functions fixed by the integral points on the unramified support: the absolute coefficient estimates split its factors into groups with nonidentity norm sum at most $1/2$, for which the sup-norm inequality proves injectivity. Thus if $Ly=0$, testing the formula against the source form given by the vacuum series of $y$ forces that series to vanish, and hence $y=0$. This is exactly the scalar theorem used in B2 before conversion to its class-sum Gram normalization; no coefficient-module dimension is included in $C$ here. We will check the genuine edge, strict rank bound, clean sharp datum and level for its use below.
+
+
+
+\begin{lemma}[Intertwining at the first lift]\label{res-B3.F21.L327}
+For every \(i<m_D\), every twist, and \(u\in K_0\) at the first column,
+there exist \(g\in G_f(S_{i,1})\) and \(c\in\mathbb C\) with \(|c|=1\)
+such that \[
+ \pi_{i,1}(g)A_{i,0}f=cA_{i,0}\pi_{i,0}(u)f
+ \quad\text{for all }f\in F_{i,0}.
+\]
+\end{lemma}
+\begin{proof}
+Write \(\bar u\) for the reduction of \(u\). The target basis has
+indices \(N_0\sqcup B_0\) with \(|B_0|=t-z\). Surjectivity of finite
+reduction permits a standard-level point \(g\) reducing to
+\(\operatorname{diag}(\bar u,1_{B_0})\). Hence
+\(\bar g^{-1}X_0\bar u=X_0\) on the inclusion. The point-datum
+covariance used in Unit 19 (the simultaneous two-group integral action)
+says that the datum is carried to itself times the value of the pair
+character, a complex unit. The parameter correspondence B1.6.50 applies
+at offset \(i\), grid coordinates \((0,0)\), since \(i+1\le m_D\). It
+gives the genuine edge, so covariance of its typed lift produces exactly
+the displayed intertwining. The choices of \(g,c\) are made before
+\(f\).
+\end{proof}
+
+
+\begin{lemma}[Sharpness of the inclusion datum]\label{res-B3.F21.L359}
+For every row \(i\) and twist \(\vartheta\), including the statement
+with no restriction \(i<m_D\), the finite vacuum datum named by
+\(\delta_{X_0}\) for \(S_{i,0},S_{i,1}\) is sharp for the target
+character \(b_{i,\vartheta}\), bad set \(S_\mathfrak m\), and level
+\(J_{\mathfrak m}\), with mass \[
+ m_{\rm sh}=\frac{1}{|R_\vartheta|^{|N_1||N_0|}\,w_0}.
+\] Here sharpness is the full predicate of the sharp-datum Rallis
+theorem: the vector has nonzero squared data norm, belongs to the finite
+part, is a vacuum off \(S_\mathfrak m\) after insertion of every real
+vector, and its twisted finite matrix coefficient at points integral off
+\(S_\mathfrak m\) equals its squared data norm on
+\(J_\mathfrak m\cap K_0\) and vanishes elsewhere. Its mass is that
+squared norm divided by \([K_0:J_\mathfrak m\cap K_0]\). The predicate
+also requires cleanliness of each inserted datum. Explicitly, either all
+source signs agree, or that datum is the finite Schrödinger operator of
+a Schwartz--Bruhat naming function above a conjugate-disjoint set of
+places applied to another datum, with a finite place where every matrix
+in the nonzero support of the naming function has a left inverse after
+evaluation. This is the support condition for the doubled theta constant
+term.
+\end{lemma}
+\begin{proof}
+For this specialization take $A=X_0^{\mathsf T}$, so $AX_0=1$. The sole supported matrix is $X_0$, and its counting squared norm is one. The normalized finite inner product from Unit~7, equation~\eqref{b3-eqv-inner}, is the integral of the product of the two naming functions, with integral box mass one. On the quotient of that box modulo the triangle ideal all residue classes have equal measure. Thus the squared data norm is exactly $|R_\vartheta|^{-|N_1||N_0|}$, and in particular is nonzero. The finite naming construction belongs to the finite part and is the vacuum off the support and its conjugates, also after insertion of any real vector, because the real insertion commutes with the finite naming operator.
+
+Let $u$ be a finite point integral off $S_{\mathfrak m}$. At the selected places the named function on the matrix space is zero off the integral matrices reducing to $X_0$. For the source group the untwisted inverse substitution in the finite Schr\"odinger model is $X\mapsto Xu$; the multiplier is independent of $X$. By the local inner-product and action identities of Unit~7, a nonzero matrix coefficient requires overlap of the supports of the functions at $X$ and $Xu$. Every supported matrix is integral and primitive: its upper square block reduces to the identity, hence is a unit matrix over the local integers, and it has an integral left inverse. If $X$ and $Xu$ are both supported at a selected place, multiplying $Xu$ by an integral left inverse of $X$ proves that $u$ is integral there; using an integral left inverse of $Xu$ on $X$ proves that $u^{-1}$ is integral there. The unitary equation transfers this integrality to the conjugate place. Off the union of the selected places and their conjugates integrality was assumed. Thus a nonzero coefficient forces $u\in K_0$.
+
+For an integral $u$, overlap is possible only when $X_0\bar u=X_0$, equivalently $\bar u=1$ by $AX_0=1$. Conversely, if $u\in J_{\mathfrak m}$, the untwisted action fixes the point datum by the integral-level covariance of Unit~7. The character factor $b_{i,\vartheta}(\det u)^{-1}$ is one: for either flag the tame support of the descent-pair character lies in its level-modulus support, which is contained in the triangle-modulus support. This follows from the tame-part and weight laws of Unit~13 and holds for every row index, not only for the genuine edges. Reduction to the identity kills the residue characters on the support; outside it they are trivial. The whole datum is therefore fixed on $J_{\mathfrak m}$, giving its squared norm as coefficient there. No hypothesis on an edge is used in this calculation.
+
+The modulus has a selected prime for both flags. The naming function is Schwartz--Bruhat, supported on the primitive matrices at that prime, so the same finite naming operator after arbitrary real insertion supplies the clean alternative in the predicate. In particular the proof does not require all source signs to agree. Finally finite reduction is onto by the split-place integral lift of Unit~5, and $J_{\mathfrak m}$ is its kernel on the source. Hence $[K_0:J_{\mathfrak m}]=w_0$. The coefficient mass is its nonzero squared norm times this reciprocal index, giving the stated $m_{\rm sh}$. This is the principal-level version of the support-overlap argument of B2.5.25, with the full source group order rather than a target-level index.
+\end{proof}
+
+
+\begin{lemma}[Strict stable-range inequality]\label{res-B3.F21.L409}
+For both \(z=0\) and \(z=1\), \[
+ 2|N_0|<|N_1|.
+\]
+\end{lemma}
+\begin{proof}
+Indeed B1.6.7 gives \(|N_0|=r+z\) and \(|N_1|=r+t=6r\). Hence the
+difference is \(4r-2z>0\), using \(r\ge1\) and \(z\le1\). This verifies
+strict stable range, not just weak inequality.
+\end{proof}
+
+
+\begin{lemma}[A representing vector for the first-lift Gram form belongs to the base]\label{res-B3.F21.L418}
+Let \(i<m_D\), \(y\in V\), and \(v\in F_{0,0}\) satisfy \[
+ \langle v,x\rangle=\langle a_i y,a_i x\rangle
+ \qquad(x\in F_{0,0}).
+\] Then \(v\in V\).
+\end{lemma}
+\begin{proof}
+For \(u\in K_b\), use Lemma~\ref{res-B3.F21.L292} and Lemma~\ref{res-B3.F21.L327}, transported
+by Lemma~\ref{res-B3.F21.L279}, to obtain \(\pi_{i,1}(g)a_i x=c a_i\pi_{0,0}(u)x\) for every
+\(x\). Both group representations preserve the inner products, and
+\(|c|=1\). Since \(\pi_{0,0}(u)y=y\), we have \[
+\begin{aligned}
+ \langle\pi(u)v,\pi(u)x\rangle
+ &=\langle a_i y,a_i x\rangle\\
+ &=\langle c a_i\pi(u)y,c a_i\pi(u)x\rangle\\
+ &=\langle a_i y,a_i\pi(u)x\rangle\\
+ &=\langle v,\pi(u)x\rangle.
+\end{aligned}
+\] The image of \(\pi(u)\) is the whole base form space. Nondegeneracy
+therefore gives \(\pi(u)v=v\). Apply Lemma~\ref{res-B3.F21.L267} for all \(u\in K_b\). No
+Riesz representation or completeness argument is required: the existence
+of \(v\) is a hypothesis.
+\end{proof}
+
+
+\begin{lemma}[Injectivity of the first lift on the base]\label{res-B3.F21.L442}
+For \(i<m_D\) and \(y\in V\), \(a_i(y)=0\) implies \(y=0\).
+\end{lemma}
+\begin{proof}
+The
+parameter correspondence of B1.6.50 at the indicated first edge gives a
+real joint-harmonic edge of the required fixed weights. By Lemma~\ref{res-B3.F21.L409} its
+target rank is strictly larger than twice its source rank. By Lemma~\ref{res-B3.F21.L359} the
+finite datum is sharp, and by Lemma~\ref{res-B3.F21.L314} the input \(J_i y\) is fixed by its
+level. The sharp-data Rallis theorem therefore gives \(J_i y=0\). Since
+\(J_i\) is an isometry, \(y=0\). This is injectivity at the specified
+level only. It does not claim that the lift is injective on every form
+of the real type without a level condition.
+\end{proof}
+
+
+\begin{lemma}[The first-lift coset-series identity]\label{res-B3.F21.L461}
+For each \(i<m_D\) there exists \(C_i\in\mathbb C\), chosen before the
+twist, such that for every \(\vartheta\), \(y\in V\) and
+\(x\in F_{0,0}\), \[
+ \sum_{\gamma\in\mathcal C_\vartheta}
+ C_i T_{i,\vartheta}(x,y;\gamma)
+ =w_0\langle a_i x,a_i y\rangle .
+\] The sum converges in the sense of convergence of the finite-subset
+net over the full coset set.
+\end{lemma}
+\begin{proof}
+The sharp-data Rallis theorem applies with
+the same inputs as in Lemma~\ref{res-B3.F21.L442}, with the real edge fixed before the finite
+characters, modulus and vectors. It gives the inner product of the two
+lifted row forms as the convergent sum of \(C_i m_{\rm sh}\) times the
+unnormalized coset terms at \(J_i x,J_i y\). The isometric equivariance
+Lemma~\ref{res-B3.F21.L279} gives \[
+ \langle J_i x,\pi_{i,0}(g_\gamma)J_i y\rangle
+ =\langle x,\pi_{0,0}(g_\gamma)y\rangle.
+\] Inserting the mass of Lemma~\ref{res-B3.F21.L359} and multiplying by the positive integer
+\(w_0\) proves the asserted formula. This is the same general sharp-data
+specialization used in B2.5.44, but here there is no coefficient-module
+dimension or target class-sum Gram normalization to insert. Keep the
+matrix-count denominator and source group order as indicated. The
+imported theorem gives a nonzero \(C_i\); the conclusion of
+this lemma only requires existence of \(C_i\).
+\end{proof}
+
+
+\begin{lemma}[Combined first-lift statement]\label{res-B3.F21.L497}
+For each \(i<m_D\) there is \(C_i\in\mathbb C\) such that for every
+twist \(\vartheta\) and \(y\in V\) both of the following hold:
+
+\begin{enumerate}
+\def\labelenumi{(\alph{enumi})}
+\item
+  For every \(v\in F_{0,0}\), if
+  \(\langle v,x\rangle=\langle a_i y,a_i x\rangle\) for every
+  \(x\in F_{0,0}\), then \(v\in V\) and \((v=0\Rightarrow y=0)\).
+\item
+  For every \(x\in F_{0,0}\) the sum in Lemma~\ref{res-B3.F21.L461} converges to
+  \(w_0\langle a_i x,a_i y\rangle\).
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Take the constant from Lemma~\ref{res-B3.F21.L461}. Membership in (a) is Lemma~\ref{res-B3.F21.L418}. If \(v=0\),
+test the representing identity at \(x=y\) to obtain
+\(\langle a_i y,a_i y\rangle=0\). Hence \(a_i y=0\), and Lemma~\ref{res-B3.F21.L442} gives
+\(y=0\). Part (b) is exactly Lemma~\ref{res-B3.F21.L461}. This is the first-lift input to the
+abstract triangle norm argument; it supplies neither existence of \(v\)
+nor any of the remaining square or downward-range conditions.
+\end{proof}
+
+\subsection{D. The left and reversed
+arrows}
+
+
+
+\begin{lemma}[Surjectivity of signed transpose and coefficient conjugation]\label{res-B3.F21.L521}
+For any sign functions \(s:N\to\{1,-1\}\), \(t:N'\to\{1,-1\}\), and any
+polynomial \(P\) in the infinite-place coordinates indexed by
+\(N\times N'\), there exists a polynomial \(Q\) in the coordinates
+indexed by \(N'\times N\) with \[
+ \operatorname{flip}_{s,t}(\bar Q)=P.
+\]
+\end{lemma}
+\begin{proof}
+The flip interchanges row and column indices and multiplies the
+corresponding variable by the prescribed signed factor. For a variable
+this factor is the negative of the product of its two signs. Applying
+the flip with exchanged signs twice gives the original variable (the two
+factors multiply to one); coefficient conjugation is an involution and
+commutes with these real signs. Thus
+\(Q=\operatorname{flip}_{t,s}(\bar P)\) works on constants and
+variables, hence on all polynomials by preservation of addition and
+multiplication. This assertion is purely polynomial and needs neither CM
+Weil data nor finiteness of the row or column index sets.
+\end{proof}
+
+
+For the left pair define
+\(k_{i,j}^{(d)}=k_{(-1)^d\lambda_{i,j},s_{i,j}}\). The rank-indexed
+character \(b_i^-(M)\) is the inverse of the grid character at
+\((1-z,i)\) on \(M\) times \(\upsilon_1^{|M|}\). The polynomial space
+for an ordered edge from column \(j\) to column \(j'\) consists of
+polynomials in the variables at all infinite places with rows \(N_{j'}\)
+and columns \(N_j\). Its finite data are functions on
+\(M_{N_{j'},N_j}(R_\vartheta)\).
+
+A left-pair polynomial \(P\) is an edge at flag \(1\) with this
+character family from \(S_{i+1,j}\) to \(S_{i,j+1}\). A reversed-pair
+polynomial \(P^\vee\) is an edge with the same characters at flag \(1\)
+in the reverse direction. The associated maps on the nonnegated types
+are \emph{transposed} lifts: \[
+ D_{i,j}(P,\Psi):F_{i,j+1}\to F_{i+1,j},
+ \qquad D^\vee_{i,j}(P^\vee,\Xi):F_{i+1,j}\to F_{i,j+1}.
+\] Here \(\Psi\) is on matrices of size \(N_{j+1}\times N_j\) and
+\(\Xi\) on matrices of the reverse size. The arbitrary-data horizontal
+lift \(A_{i,j}(\Psi)\) has the same polynomial and characters as
+\(A_{i,j}\) but finite naming function \(\Psi\). All of these are typed
+linear maps. Their arrow hypotheses are established separately below.
+For a function \(\Psi\) the reverse Fourier datum is the matrix Fourier
+transform of \(\bar\Psi\) for the fixed primitive additive character
+\(\psi\) of \(R_\vartheta\), namely
+\(Y\mapsto\sum_X\overline{\Psi(X)}\psi(\operatorname{tr}(XY))\), with
+the unnormalized convention of Unit 9.
+
+
+
+\begin{lemma}[The horizontal lift is the point-data specialization]\label{res-B3.F21.L599}
+For every \(i,j\) and twist, \[
+ A_{i,j}=A_{i,j}(\delta_{X_0}).
+\]
+\end{lemma}
+\begin{proof}
+This is equality of the two defining typed linear maps, including the
+prescribed joint harmonic and the two endpoint types.
+\end{proof}
+
+
+\begin{lemma}[Left-pair descent as a sum of point descents]\label{res-B3.F21.L608}
+For every polynomial \(P\), finite datum \(\Psi\) of the indicated
+matrix size and \(y\in F_{i,j+1}\), \[
+ D_{i,j}(P,\Psi)y=\sum_X\Psi(X)D_{i,j}(P,\delta_X)y.
+\]
+\end{lemma}
+\begin{proof}
+Apply Lemma~\ref{res-B3.F21.L95} to the ordered pair \(S_{i+1,j},S_{i,j+1}\). This is an
+identity of the typed maps even without an arrow-existence hypothesis.
+\end{proof}
+
+
+\begin{lemma}[Reversed ascent as a sum of point ascents]\label{res-B3.F21.L617}
+For every reversed-size polynomial \(P^\vee\), finite function \(\Xi\)
+of the reverse matrix size, and \(y\in F_{i+1,j}\), \[
+ D^\vee_{i,j}(P^\vee,\Xi)y
+ =\sum_Y\Xi(Y)D^\vee_{i,j}(P^\vee,\delta_Y)y.
+\]
+\end{lemma}
+\begin{proof}
+Apply Lemma~\ref{res-B3.F21.L95} to the reversed ordered pair \(S_{i,j+1},S_{i+1,j}\). No
+inverse-lift assertion is implied by the word reversed.
+\end{proof}
+
+
+\begin{lemma}[Horizontal edge in the triangular range]\label{res-B3.F21.L631}
+If \(i+j<m_D\), the character family at \((1-z,i+j)\) and the prescribed
+horizontal joint harmonic make an edge at flag \(0\) from
+\(k_{i,j}^{(0)}\) to \(k_{i,j+1}^{(0)}\), with their conjugates
+available in the type pairs.
+\end{lemma}
+\begin{proof}
+By B1.6.50 use offset \(o=i\), first grid
+coordinate zero, second coordinate \(j\). The condition \(j+1+i\le m_D\)
+holds and the offset-or-coordinate-zero hypothesis holds. The characters
+have the fixed weights prescribed by that correspondence for every
+twist. The parameter-to-edge theorem yields this edge family for the
+existing joint harmonic, without selecting a new polynomial for each
+twist.
+\end{proof}
+
+
+\begin{lemma}[Existence of a left-pair polynomial]\label{res-B3.F21.L638}
+If \(i+j<m_D\), there exists one polynomial \(P\) of size
+\(N_{j+1}\times N_j\) making a left-pair edge for the entire twist
+family, in the sense above.
+\end{lemma}
+\begin{proof}
+B1.6.53 gives the first parameter
+correspondence between \(-\lambda_{i+1,j}\) and \(-\lambda_{i,j+1}\)
+with the signs unchanged and with the weights of \(b_i^-\), namely rank
+minus the original grid weight. The parameter-to-edge theorem at flag
+\(1\) gives a joint harmonic realizing the edge. This is a uniform real
+polynomial, chosen before the twist and all finite data.
+\end{proof}
+
+
+\begin{lemma}[Existence of a reversed-pair polynomial]\label{res-B3.F21.L645}
+If \(i+j<m_D\), there exists one polynomial \(P^\vee\) of size
+\(N_j\times N_{j+1}\) making the reversed-pair edge for the entire twist
+family.
+\end{lemma}
+\begin{proof}
+Use the second (endpoint-interchanged) correspondence of
+B1.6.53, with the same opposite rank-indexed character family, at flag
+\(1\). The source and target ranks, parameters, and signs are
+interchanged together. The parameter-to-edge theorem gives the
+polynomial. There is no requirement here that the two polynomials are
+related by literal transpose, or that the associated reversed and left
+lifts are mutual inverses.
+\end{proof}

@@ -1,0 +1,649 @@
+\clearpage
+\section{Stable spaces and standard data}\label{unit-8}
+The equivariant difference of Unit~7 is a linear function of a column datum. To prove that it vanishes on matched data, we first reduce the local problem to a single standard datum, and then to tests of that datum at primitive Fourier indices. The arguments below apply to the abstract semilocal ring of Unit~2, not just to a field or a product of fields. In particular, the finite character argument must accommodate singular matrices over arbitrary finite commutative rings.
+
+\subsection{Local conventions and a change of frame}
+Let $F,O,\varpi$ satisfy the semilocal hypotheses of Unit~2: $O$ is compact open, $\varpi\in O\cap F^\times$, $\varpi^j\to0$, and the valuation-pair property holds. Write $M_{i,j}(F)$ for matrices on finite index sets, $K_n=\mathrm{GL}_n(O)$, and $\operatorname{Prim}_O(y)$ when $y$ and some left inverse are integral. Fix an ordering $e:b\sqcup a\simeq n$. Matched data $(\Phi,\Psi)$ obey $\Phi(X_k)=\chi(\det k)\Psi(Y_k)$ for $k\in K_n$, where $Y_k$ consists of the first columns of $k$ and $X_k$ the complementary inverse rows. Both functions vanish off their respective frame orbits. Here $\chi$ is a multiplicative character extended by zero at nonunits of $F$. Unless explicitly stated otherwise it is tame in the precise sense of Unit~2: there is a finite commutative ring $R$, a surjective homomorphism $\pi:O\to R$ with kernel $\varpi O$, and a multiplicative character $\eta:R\to\mathbb C$ extended by zero off $R^\times$, such that
+\begin{equation}\label{b3-stable-tame}
+\eta(\pi t)=\operatorname{iu}_\chi(t),\qquad t\in O,
+\end{equation}
+where $\operatorname{iu}_\chi(t)=\chi(t)^{-1}$ on $O^\times$ and zero otherwise. Primitivity means that for every nonzero $a\in R$ some $c\in R$ has $\eta(1+ca)\notin\{0,1\}$. The value of $\chi$ has modulus one on $O^\times$: there its inverse is the character of a finite group. The convention for zero values is essential throughout.
+
+For $s\in M_{b,n}(F)$ put
+\[
+ C_s(y)=\mathbf1_{M_{n,b}(O)}(y)\operatorname{iu}_\chi(\det(sy)).
+\]
+For a row block $u$ of size $b\times n$ and an $a\times n$ block $x$, let
+\[
+ R_e(u,x)=\mathbf1_{M_n(O)}\left(\binom{u}{x}_e\right)
+ \operatorname{iu}_\chi\left(\det\binom{u}{x}_e\right),
+\]
+where rows are stacked in the order $e$. Thus the cutoff applies to all matrix entries, not only to the determinant. For a set $U$ use $\mathcal S(U)$ as in Unit~2. An integral frame $A$ has columns $L,K,I$ of widths $b,b,m$ and inverse rows $L',K',I'$. Both full matrices are integral, and their block products are the identity on matching blocks and zero otherwise. The row datum associated with a function $f$ on $M_{b\sqcup m}(F)$ is $A_*f(x)=\mathbf1_{M_{b\sqcup m,n}(O)}(x)f(x(K\ I))$.
+
+\begin{lemma}[Change of frame in the row datum]\label{res-B3.F08.L58}
+For every integral frame $A$ and ordering $\sigma:b\sqcup b\sqcup m\simeq n$, there is a constant $c\in\mathbb C$ with $|c|=1$ such that, as functions of $x$,
+\[
+ R_\sigma(L',x)=A_*\bigl(B\mapsto c\operatorname{iu}_\chi(\det B)\bigr)(x).
+\]
+\end{lemma}
+\begin{proof}
+Use $P=(L\ K\ I)$ with its columns indexed by $\sigma$, and $Q$ the inverse row matrix indexed by the same ordering. Both are integral and $QP=1$. By the commutative-ring adjugate criterion (Unit~2, opening conventions), $\det P$ is an integral unit. The matrix $N=\binom{L'}{x}_\sigma$ is integral exactly when $x$ is. In coordinates ordered by $\sigma$ on both sides, the product $NP$ is
+\[
+ \begin{pmatrix}1&0&0\\ xL&xK&xI\end{pmatrix},
+\]
+with the lower right block understood as $x(K\ I)$, of size $b+m$. Simultaneous reordering of rows and columns does not change the determinant. Hence $\det N\det P=\det(x(K\ I))$. Multiplication by the integral unit $\det P$ preserves membership in $O^\times$, and for every $z\in F$ one has $\operatorname{iu}_\chi(z)=\chi(\det P)\operatorname{iu}_\chi(z\det P)$, including zero values. On the common integral cutoff this gives the asserted equality; outside it both sides are zero. Take $c=\chi(\det P)$, of modulus one by tameness. Empty blocks have determinant one and require no special sign convention.
+\end{proof}
+
+\subsection{Uniform congruence and compact averaging}
+\begin{lemma}[A uniform congruence level]\label{res-B3.F08.L85}
+If $(\Phi,\Psi)$ is matched and $\Psi$ is locally constant, then there exists $c\in\mathbb N$ such that for every $t\in M_{n,b}(O)$ and every $y\in M_{n,b}(F)$,
+\[
+ \Psi(\varpi^c t+y)=\Psi(y).
+\]
+\end{lemma}
+\begin{proof}
+The accepted Unit~2 matched-support argument (Lemma~\ref{b3-partner-602}) shows that $\Psi$ has compact support in the primitive locus, hence in $M_{n,b}(O)$. Denote this compact open additive subgroup by $V$. At each $y\in V$, local constancy and continuity of addition provide open neighborhoods $N_y$ of zero and $W_y$ of $y$ such that $\Psi(u+v)=\Psi(v)$ for all $u\in N_y$ and $v\in W_y$. Indeed, require both $v$ and $u+v$ to lie in the same constant neighborhood of $y$. Take a finite subcover of $V$ by the $W_y$ and intersect the corresponding $N_y$ with $V$. This gives a single open zero neighborhood $N\subset V$ for which translations by $N$ fix $\Psi$ on $V$; outside $V$ both values are zero, since $V$ is a subgroup. By continuity of scalar multiplication at $(0,t)$ for each $t\in V$, and a finite subcover of $V$, there is a neighborhood $B$ of $0$ in $F$ with $BV\subset N$. Since $\varpi^j\to0$, choose $c$ with $\varpi^c\in B$. This establishes the stated uniformity on all $y$ without any discreteness or completeness assumption on the space of functions.
+\end{proof}
+
+\begin{lemma}[Weighted translated standard datum]\label{res-B3.F08.L108}
+Assume $(\Phi,\Psi)$ is matched; $x\in M_{n,b}(O)$, $s\in M_{b,n}(O)$, $sx=1$, and $p(y)=r(y)C_s(y)$ with $r:M_{n,b}(F)\to\mathbb N$. Suppose $c\in\mathbb N$ satisfies the conclusion of the preceding lemma and $d\in\mathrm{GL}_n(F)$ has matrix
+\[
+ d=\varpi^{-c}(1-x(s-\varpi^c s)).
+\]
+Then for every $k\in K_n$ and every $y\in M_{n,b}(F)$,
+\begin{equation}\label{b3-stable-weight}
+ \Psi(k^{-1}x)p(dky)=|p(dky)|\Psi(y).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Write $z=dky$. If $C_s(z)=0$, both sides are zero. Otherwise $z$ is integral and $g=sz$ has integral entries and unit determinant, so $g\in\mathrm{GL}_b(O)$. Put $E=xs$, an idempotent. Then $d=E+\varpi^{-c}(1-E)$ and $d^{-1}=E+\varpi^c(1-E)$, by orthogonality of the two projections. In particular
+\[
+ y=\varpi^c k^{-1}(z-xg)+k^{-1}xg.
+\]
+The matrix $k^{-1}(z-xg)$ is integral. Congruence invariance gives $\Psi(y)=\Psi(k^{-1}xg)$. Right covariance $\Psi(vg)=\chi(\det g)^{-1}\Psi(v)$ holds for all $v$: on the frame orbit it follows by matching at a frame and at its product by the block diagonal matrix $(g,1)$, as in Unit~2, Lemma~\ref{b3-partner-507}; off the orbit both sides are zero since that orbit is preserved by $g$ and $g^{-1}$. Consequently $\Psi(k^{-1}x)=\chi(\det g)\Psi(y)$. Now $p(z)=r(z)\chi(\det g)^{-1}$ and $|p(z)|=r(z)$ because $r(z)\ge0$ and the character has unit modulus. Substitution proves \eqref{b3-stable-weight}, also when $r(z)=0$.
+\end{proof}
+
+\begin{lemma}[Generation by a positive multiple]\label{res-B3.F08.L150}
+Let $P$ be a complex linear subspace of $\mathcal S(U)$ stable under $f(y)\mapsto f(gy)$ for every $g\in\mathrm{GL}_n(F)$. Suppose $(\Phi,\Psi)$ is matched and $\Psi$ is locally constant. If $P$ contains $p=rC_s$, where $r$ is nonnegative integer-valued and $s,x$ are integral with $sx=1$ and $r(x)\ne0$, then $\Psi\in P$.
+\end{lemma}
+\begin{proof}
+Choose $c$ by Lemma~\ref{res-B3.F08.L85} and set $d=xs+\varpi^{-c}(1-xs)$. The inverse from the preceding proof verifies its invertibility directly. We have $dx=x$. The group $K_n$ is compact in the matrix-and-inverse topology by the closed inverse-pair argument of Unit~2, Lemma~\ref{b3-partner-556}. Use its Haar measure $dk$; compactness makes this both left and right invariant. Define
+\[
+ J(y)=\int_{K_n}|p(dky)|\,dk.
+\]
+If $\Psi(y)\ne0$, then $y$ is a frame column block by matching. Since $sx=1$ with both matrices integral, the frame completion argument of Unit~2, Lemma~\ref{b3-partner-401} (with the first $b$ indices instead of the last $a$), shows that $x$ too is such a block. Hence $y=h x$ for some $h\in K_n$. Right invariance gives $J(y)=J(x)$. The continuous nonnegative integrand for $J(x)$ has value $|p(x)|=r(x)>0$ at the identity, since $C_s(x)=1$. A nonempty open subset of the compact group has positive Haar measure, so $J(x)>0$.
+
+One must not suppose that the algebraic subspace $P$ is closed under arbitrary integrals. Here the integral is a finite linear combination in $P$. To see this, let $C$ be the compact support of $p$. The set of $y$ for which some $p(dky)$ could be nonzero is contained in the compact set
+\[
+ C'=\{k^{-1}d^{-1}z:k\in K_n,\ z\in C\}.
+\]
+For a fixed $k_0\in K_n$ and each $y\in C'$, continuity of $(k,v)\mapsto dkv$ and local constancy of $p$ provide a product neighborhood of $(k_0,y)$ on which $p(dkv)=p(dk_0v)$. A finite cover of $C'$ gives a neighborhood of $k_0$ on which the equality holds for all $v\in C'$. It also holds outside $C'$ because all the values vanish there. Thus $k\mapsto p(dk\cdot)$ is locally constant as a map into the set of functions with the discrete topology; its image is finite by compactness. The functions $y\mapsto |p(dky)|\Psi(y)$ likewise take only finitely many values as $k$ varies, with clopen fibers in $K_n$. Each such function lies in $P$ by \eqref{b3-stable-weight} and stability, since it is the scalar $\Psi(k^{-1}x)$ times $p(dk\cdot)$. Integrating over these finitely many fibers therefore gives a vector of $P$. At every $y$ the integral equals $J(y)\Psi(y)=J(x)\Psi(y)$, with equality also where $\Psi(y)=0$. Since $J(x)>0$, division gives $\Psi\in P$.
+\end{proof}
+
+\subsection{Integral shears and singular Fourier indices}
+\begin{lemma}[Integral shear invariance]\label{res-B3.F08.L213}
+For an integral frame $A$, an arbitrary multiplicative character $\chi$ (not necessarily tame), and every $z\in M_b(O)$,
+\[
+ C_{K'}(y+LzK'y)=C_{K'}(y)\qquad(y\in M_{n,b}(F)).
+\]
+\end{lemma}
+\begin{proof}
+Let $y'=y+LzK'y$. Orthogonality gives $K'y'=K'y$. If $y$ is integral, so is $y'$ by integrality of all three factors. Conversely if $y'$ is integral, then $y=y'-LzK'y'$ is integral as well. The two cutoffs and the determinant factors are thus identical, even if their common value is zero. No tameness or support assumption is used.
+\end{proof}
+
+\begin{lemma}[Singular-index Gauss sum]\label{res-B3.F08.L235}
+Let $R$ be any finite commutative ring, $\pi:O\to R$ a ring homomorphism, $\eta$ a primitive multiplicative character of $R$, $\phi$ a primitive additive character of $R$, and $\psi$ an additive character of $F$. Assume $\phi(\pi u)=\psi(\varpi^{-1}u)$ for all $u\in O$. Let $\ell:M_b(R)\to M_b(O)$ be a section of entrywise reduction. If $T\in M_b(O)$ satisfies $\eta(\det(\pi T))=0$, then
+\begin{equation}\label{b3-stable-gauss}
+ \sum_{r\in M_b(R)}\eta(\det r)\psi(\varpi^{-1}\operatorname{tr}(T\ell(r)))=0.
+\end{equation}
+\end{lemma}
+\begin{proof}
+We use only the singular-index part of the matrix Gauss identity. It has a direct finite-ring proof, avoiding a restriction to finite fields or an appeal to a later square law. Set $B=\pi T$. Since the character is nonzero on units, $\det B$ is not a unit. The map $B:R^b\to R^b$ cannot be injective: on this finite module injectivity implies surjectivity, hence a right inverse obtained by lifting the standard basis, which would make $\det B$ a unit. Choose $v\ne0$ with $Bv=0$ and a coordinate $v_i\ne0$. By primitivity of $\eta$ take $c\in R$ with $\eta(1+cv_i)\notin\{0,1\}$. The matrix $H=1+cv e_i^t$ has determinant $1+cv_i$ (expand the determinant in its altered $i$-th column). This is a unit, so $H$ is invertible; also $BH=B$.
+
+By reduction of trace and the character relation, the left side of \eqref{b3-stable-gauss} is
+\[
+ G(B)=\sum_{r\in M_b(R)}\eta(\det r)\phi(\operatorname{tr}(Br)).
+\]
+Substitute $r=Hu$; this is a bijection of all square matrices, not just the invertible ones. The trace is unchanged because $BH=B$, and multiplicativity of the character, including its zero values, gives $G(B)=\eta(\det H)G(B)$. Since the factor differs from one, $G(B)=0$. The argument proves the result even without the primitive additive hypothesis, which is retained in the statement to match the original scope. When $b=0$ the premise is impossible because the empty determinant is one. No nonzero kernel vector is then required.
+\end{proof}
+
+\begin{lemma}[Reduction of the determinant character]\label{res-B3.F08.L254}
+For tame $\chi$ and every $N\in M_b(O)$,
+\[
+ \operatorname{iu}_\chi(\det N)=\eta(\det(\pi N)).
+\]
+\end{lemma}
+\begin{proof}
+Apply \eqref{b3-stable-tame} to $\det N\in O$ and commute determinant with the ring homomorphism $\pi$. This uses no invertibility assumption on $N$.
+\end{proof}
+
+\begin{lemma}[Interchanging the two isotropic blocks]\label{res-B3.F08.L265}
+Let $A$ be an integral frame, $r\in M_b(O)$ and $x\in M_{n,b}(O)$. Then
+\begin{equation}\label{b3-stable-swap}
+ C_{L'}(LrK'x-\varpi x)=\eta(\det(\pi r))C_{K'}(x).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Put $y=LrK'x-\varpi x$. It is integral. Since $L'L=1$, its $L'$-block is $rK'x-\varpi L'x$, also integral. Its reduction is $(\pi r)\pi(K'x)$ because $\pi(\varpi)=0$. The cutoff for both $x$ and $y$ is one. Apply Lemma~\ref{res-B3.F08.L254} to both blocks and use multiplicativity of the determinant and of $\eta$, including at nonunits. This proves \eqref{b3-stable-swap} without assuming $r$ or either coordinate invertible.
+\end{proof}
+
+\subsection{Detection by primitive Fourier indices}
+\begin{lemma}[The local detection criterion]\label{res-B3.F08.L302}
+Retain $P\subseteq\mathcal S(U)$ stable as in Lemma~\ref{res-B3.F08.L150}, and locally constant $\Psi$ with matched partner $\Phi$. Let $A$ be an integral frame, $\psi:F\to\mathbb C^\times$ a continuous additive character with integral conductor, i.e. $\{t\in F:\psi(tu)=1\ \forall u\in O\}=O$. Let $M$ be a complex linear subspace of all functions on $M_{n,b}(F)$. Set
+\[
+ S_z(y)=C_{K'}(y+LzK'y),\qquad z\in M_b(F),
+\]
+and assume every $S_z\in M$. Suppose that every $f\in M$ satisfying $\Lambda(f)=0$ for every pair $T\in M_b(F)$ and complex-linear functional $\Lambda$ on all functions on $M_{n,b}(F)$ with
+\begin{equation}\label{b3-stable-detection}
+ \Lambda(S_z)=\psi(\operatorname{tr}(Tz))\Lambda(S_0)\quad(\forall z),\qquad
+ \operatorname{Prim}_O(T)\Rightarrow\Lambda(S_0)=0
+\end{equation}
+belongs to $P$. Then $\Psi\in P$.
+\end{lemma}
+\begin{proof}
+The conductor condition implies that $\psi$ is trivial on $O$. Hence $\phi(\pi u)=\psi(\varpi^{-1}u)$ is a well-defined additive character of $R=O/\varpi O$ under the given identification with the residue ring: changing $u$ by $\varpi O$ changes its character argument by an element of $O$. It is primitive. In fact, if $a=\pi u\ne0$, then $\varpi^{-1}u\notin O$, and the conductor condition supplies $v\in O$ with $\psi(\varpi^{-1}uv)\ne1$. Thus $\phi(a\pi v)\ne1$. This is precisely nondegeneracy on principal ideals.
+
+Choose an entrywise reduction section $\ell:M_b(R)\to M_b(O)$ with $\ell(1)=1$ (surjectivity permits the prescribed lift at the identity). Put
+\[
+ f_r(y)=\eta(\det r)S_{\varpi^{-1}\ell(r)}(y),\qquad f=\sum_{r\in M_b(R)} f_r.
+\]
+The finite sum is in $M$ by the shear hypothesis. For any pair $T,\Lambda$ as in \eqref{b3-stable-detection}, linearity gives
+\begin{equation}\label{b3-stable-eigen}
+ \Lambda(f)=\Lambda(S_0)\sum_r\eta(\det r)\psi(\varpi^{-1}\operatorname{tr}(T\ell(r))).
+\end{equation}
+If $\Lambda(S_0)=0$, we are done. Otherwise, for integral $z$ Lemma~\ref{res-B3.F08.L213} gives $S_z=S_0$, hence $\psi(\operatorname{tr}(Tz))=1$. Take $z=uE_{ji}$ with $u\in O$: then $\operatorname{tr}(Tz)=T_{ij}u$, so the exact conductor condition gives $T_{ij}\in O$ for every $i,j$. By the second condition in \eqref{b3-stable-detection}, this integral $T$ is not primitive; its determinant is not an integral unit by the square adjugate criterion. Lemma~\ref{res-B3.F08.L254} gives $\eta(\det(\pi T))=0$, and Lemma~\ref{res-B3.F08.L235} makes the sum in \eqref{b3-stable-eigen} zero. Thus every tested functional kills $f$, and the assumed detection implication gives $f\in P$.
+
+It remains to prove the positivity property that is needed for generation; the coefficients in the original finite sum are complex and need not be nonnegative. Let $g=-\varpi^{-1}1_n\in\mathrm{GL}_n(F)$. For fixed $y$ and $r$ such that $f_r(gy)\ne0$, put
+\[
+ x=gy+L\varpi^{-1}\ell(r)K'gy.
+\]
+The nonzero value of $C_{K'}(x)$ implies that $x$ is integral. Since $K'L=0$, $K'x=K'gy$, and rearranging the displayed equation gives
+\[
+ y=L\ell(r)K'x-\varpi x.
+\]
+By \eqref{b3-stable-swap} and $\pi\ell(r)=r$ it follows that
+\[
+ f_r(gy)=\eta(\det r)C_{K'}(x)=C_{L'}(y).
+\]
+Every nonzero term has this same value. Define $N(y)=\#\{r:f_r(gy)\ne0\}$, a nonnegative integer. Summing all terms, including the case where every term is zero, gives $f(gy)=N(y)C_{L'}(y)$. This function belongs to $P$ by stability.
+
+Finally $y_0=L-\varpi K$ is integral and $L'y_0=1$. At $r=1$, using the chosen lift, $gy_0=K-\varpi^{-1}L$ and $K'gy_0=1$, so the argument of $C_{K'}$ in $f_1(gy_0)$ is exactly $K$. Its value is one, as is $\eta(\det 1)$. Thus $N(y_0)>0$. All hypotheses of Lemma~\ref{res-B3.F08.L150} are met with $s=L'$, $x=y_0$ and $p=f(g\cdot)$. We obtain $\Psi\in P$. This completes the local reduction without using any global vanishing result.
+\end{proof}
+
+\subsection{From local detection to global vanishing}
+Use the CM and Weil data of Unit~7, including the fixed skew scalar $\jmath$, inverse different idele $\delta=\jmath\kappa\bar\kappa$, and split tame character $\mathfrak c$. Here $S$ is its ramified set, disjoint from $\bar S$, $F=\prod_{v\in S}E_v$, $O=\prod_{v\in S}O_v$, $\chi=\mathfrak c_{\rm sl}$, and brackets $[\ ]_S$ mean entrywise reading at $S$. The normalized adelic coordinates of a hermitian space $X$ have the identity form at finite places and the prescribed signs at infinity. Write $G(X)$ for this adelic unitary group. Let $D$ be a base-adapted splitting of $X$ over $W_1$ along $b$ hyperbolic lines. Its read integral frame has blocks $[k_D]_S,[l_D]_S,[i_D]_S$ and dual blocks $[k'_D]_S,[l'_D]_S,[i'_D]_S$. These are integral and mutually inverse by base adaptation. The symmetric splitting interchanges $k_D,l_D$ and their dual rows, without changing the complementary frame. In particular $l'_D k_D=0$.
+
+Let $\psi_{\mathbb A}$ denote the source standard adelic additive character and $\psi_S$ the local character of integral conductor. The normalization, for a finite adele $u$ and the idempotent $e_S$ equal to one at $S$ and zero elsewhere (including infinity), is
+\begin{equation}\label{b3-stable-localpsi}
+ \psi_S([u]_S)=\psi_{\mathbb A}(\delta e_S u).
+\end{equation}
+This follows from the definition of the read character by extension by zero and the Weil-data character $u\mapsto\psi_{\mathbb A}(\jmath\alpha\bar\alpha u)$ on finite adeles, since $\delta_f=\jmath\alpha\bar\alpha$. Multiplication by the inverse-different generator gives the integral annihilator of the ring of integers locally; testing one component at a time gives the conductor condition for the product $O$. Equivalently, the finite integral lattice is its own annihilator for this character, and testing against adeles supported on $S$ restricts that equality to $O$. We keep this scale in every Fourier index below.
+
+An equivariant lift $\mathcal D$ is a linear map from all column data on $M_{m,b}(F)$ to functions on $G(X)$, with a subspace $M\subseteq\mathcal S(\operatorname{HasLeftInv})$ satisfying the four equivariance properties of Unit~7: continuous rational-left-invariant values on $M$, stability under local left multiplication and the supported finite covariance with the scalar $\operatorname{lc}_{S,\upsilon,1}(\det g_S)^{-b}$, and right invariance under the finite integral group trivial at $S$. Here $\operatorname{HasLeftInv}$ is the locus of matrices admitting a left inverse over $F$. The only supported finite transformations used below are those supported on $S\cup\bar S$.
+
+For a matrix $Z\in M_b(\mathbb A_E)$ the central group element $n_D(Z)$ is additive in $Z$ and has matrix
+\[
+ n_D(Z)=1+k_D(Z-Z^*)l'_D.
+\]
+It is rational when $Z$ is rational. For a continuous rational-left-invariant function $h$ define its coefficient with the source sign by
+\begin{equation}\label{b3-stable-central}
+ F_D(T;h)(x)=\int_{M_b(E)\backslash M_b(\mathbb A_E)}
+       \psi_{\mathbb A}(\operatorname{tr}(TZ))h(n_D(Z)x)\,dZ,
+ \qquad T\in M_b(E),
+\end{equation}
+where $dZ$ is normalized Haar measure on the compact additive quotient. Both factors are periodic under rational matrices. We use the usual additive adelic self-duality (Tate duality for the additive group; see K. Buzzard, \emph{Tate's thesis}, \href{https://www.ma.imperial.ac.uk/~buzzard/maths/teaching/08Aut/Tate/tate.pdf#page=72}{pp.~72--73}, propositions on compactness and the annihilator): the annihilator of $E$ in $\mathbb A_E$ under $\psi_{\mathbb A}(uv)$ is exactly $E$, and the pairing on $\mathbb A_E$ is nondegenerate. Entrywise application via matrix units gives separation of the compact matrix quotient by the trace characters in \eqref{b3-stable-central}, as well as nondegeneracy for rational $T$ tested against all adelic matrices. In particular these characters form a conjugation-closed algebra after taking their linear span and separate points, so their span is dense in continuous functions by Stone--Weierstrass. A continuous function whose coefficients all vanish is zero: approximate its conjugate uniformly by that span and integrate to obtain zero squared norm. Haar measure has full support.
+
+\begin{lemma}[Vanishing from primitive central coefficients]\label{res-B3.F08.L418}
+With the CM, Weil, equivariant-lift and base-adapted splitting data above, put $\Psi_0=C_{[l'_D]_S}$ and assume $\Psi_0\in M$. Let $\sigma:b\sqcup p\simeq m$ be an ordering, and let $\Psi$ be locally constant with a matched partner $\Phi$ relative to $\sigma$ and $\chi$. Assume that for every $T\in M_b(E)$ with $T^*=-T$ and $\operatorname{Prim}_O([\delta^{-1}T]_S)$,
+\[
+ F_D(T;\mathcal D\Psi_0)(1,g)=0
+\]
+for every finite $g$ whose component at $S$ is the identity. Then $\mathcal D\Psi=0$ on $G(X)$.
+\end{lemma}
+\begin{proof}
+Let $P=M\cap\ker\mathcal D$. This is stable under all local left multiplications: any $a\in\mathrm{GL}_m(F)$ extends to a finite unitary element with components $a$ on $S$, inverse conjugate transposes on $\bar S$, and identity elsewhere. This is possible because $S\cap\bar S=\varnothing$ and the finite form is the identity. The supported covariance puts the translated datum in $M$ and its lift vanishes at every right translate by this element, hence everywhere. Thus $P\subseteq\mathcal S(\operatorname{HasLeftInv})$ satisfies the stability hypothesis of Lemma~\ref{res-B3.F08.L302}.
+
+Use the read integral frame of the symmetric splitting $D^{\rm sym}$ in that lemma. Its $L$-block is $[k_D]_S$ and its dual $K'$-block is $[l'_D]_S$. Accordingly its standard datum is $\Psi_0$ and its shears are
+\[
+ S_w(y)=\Psi_0(y+[k_D]_S w[l'_D]_S y),\qquad w\in M_b(F).
+\]
+Choose an adelic matrix $N$ supported at $S$ with $[N]_S=w$. Then $\nu=n_D(N)$ is finite, supported on $S\cup\bar S$, and its local matrix is $1+[k_D]_Sw[l'_D]_S$. The added term has square zero, since $l'_Dk_D=0$; moreover its determinant is one by $\det(1+AB)=\det(1+BA)$ and $l'_Dk_D=0$. The determinant here is the determinant of the full shear matrix. By supported covariance $S_w\in M$ and for every $z\in G(X)$,
+\begin{equation}\label{b3-stable-shear-cov}
+ \mathcal D S_w(z)=\mathcal D\Psi_0(z\nu^{-1}),
+\end{equation}
+since the character scalar at determinant one is one.
+
+For a rational $T$ and $x=(1,g)$ with $g_S=1$, the map $f\mapsto F_D(T;\mathcal D f)(x)$ is complex-linear on $M$, by linearity of the integral on continuous functions on the compact quotient. Extend it to a linear functional $\Lambda_{T,x}$ on the space of all column data by extending a vector-space basis of $M$. No topological extension is required. The element $x$ commutes with $\nu$: the finite components at $S$ and $\bar S$ are identity for $x$, and all other components of $\nu$ are identity. Therefore \eqref{b3-stable-shear-cov}, additivity of $n_D$, and Haar translation by $N$ give
+\begin{align*}
+ \Lambda_{T,x}(S_w)
+ &=\int \psi_{\mathbb A}(\operatorname{tr}(TZ))\,
+         \mathcal D\Psi_0(n_D(Z-N)x)\,dZ\\
+ &=\psi_{\mathbb A}(\operatorname{tr}(TN))\Lambda_{T,x}(\Psi_0)\\
+ &=\psi_S(\operatorname{tr}([\delta^{-1}T]_S w))\Lambda_{T,x}(\Psi_0).
+\end{align*}
+In the last line use \eqref{b3-stable-localpsi}, the support of $N$, and commutation of the component map with trace and matrix product. This verifies the first clause of \eqref{b3-stable-detection} for the exact scaled index; there is no extra sign or factor of two.
+
+Now take $f\in M$ killed by all the functionals in the hypothesis of Lemma~\ref{res-B3.F08.L302}. For $T^*=-T$, the assumed primitive coefficient vanishing is precisely the second clause of \eqref{b3-stable-detection} for $(\tau(T),\Lambda_{T,x})$, with $\tau(T)=[\delta^{-1}T]_S$. Hence $F_D(T;\mathcal D f)(x)=0$ for all such $T$.
+
+For all remaining $T$, vanishing follows from the periods of the central group. Indeed $n_D(H)=1$ for every hermitian adelic matrix $H$, so a nonzero coefficient in \eqref{b3-stable-central} would imply $\psi_{\mathbb A}(\operatorname{tr}(TH))=1$ for all $H=H^*$, by translation of the integral. The source standard character is invariant under conjugation (its value is that on the self-adjoint part $(u+\bar u)/2$). For every adelic $Z$, take $H=Z+Z^*$ and cycle the trace. It follows that
+\[
+ 1=\psi_{\mathbb A}(\operatorname{tr}(T(Z+Z^*)))
+   =\psi_{\mathbb A}(\operatorname{tr}((T+T^*)Z)).
+\]
+Nondegeneracy of the trace pairing forces $T+T^*=0$, a contradiction for a remaining $T$. Thus all coefficients of the continuous periodic function $Z\mapsto\mathcal D f(n_D(Z)x)$ vanish, so Fourier uniqueness gives $\mathcal D f(x)=0$ by taking $Z=0$.
+
+For clarity, the weak approximation used to extend this conclusion is the density of products $\gamma(1,g)$, with $\gamma\in U(X)(E)$ in normalized coordinates and $g$ trivial at $S$, in the full adelic group. It follows from weak approximation for the rational vector space of skew-adjoint matrices over the totally real subfield and the Cayley chart: at the finitely many specified places and the infinite places, multiply the target by the inverse of a common rational norm-one scalar so that none of these local matrices has eigenvalue $-1$. Such a scalar exists, since the norm-one scalars $(1+\jmath t)/(1-\jmath t)$ for rational $t$ form an infinite set and each local determinant excludes only finitely many. The inverse Cayley chart is $A=(1-h)(1+h)^{-1}$, skew-adjoint for the rational form of $X$, and the chart back is $h=(1-A)(1+A)^{-1}$. Approximate these local skew-adjoint matrices by one rational skew-adjoint matrix using ordinary number-field weak approximation on a basis of this vector space, including the conjugate places through the unitary relation. Invertibility is open at the chosen places; it implies invertibility over the field for the approximant. The resulting rational unitary elements approximate at the specified places. Multiplying by a finite element trivial on $S\cup\bar S$ corrects all finite components outside that set exactly, so the claimed adelic density follows. The adelic changes to normalized coordinates are continuous isomorphisms and do not affect this argument.
+
+Since $\mathcal D f$ is continuous and rational-left-invariant, vanishing at every $(1,g)$ trivial at $S$ and this density imply $\mathcal D f=0$. We have proved the entire detection implication $f\in P$. Lemma~\ref{res-B3.F08.L302}, using the integral conductor in \eqref{b3-stable-localpsi}, now yields $\Psi\in P$, and in particular $\mathcal D\Psi=0$.
+\end{proof}
+
+\begin{lemma}[Integral gluing at conjugate places]\label{res-B3.F08.L490}
+Let $S_0=(S\cup\bar S)^c$ among finite places, and let $e$ be the adelic idempotent for $S_0\cup\bar S_0$. For square adelic matrices $P,Q$ of the same size, suppose $Q^*=Q$, $P$ is integral on $S_0\cup\bar S_0$ and $[Q]_S$ is integral. Then the finite part of $eP+(1-e)Q$ is integral everywhere.
+\end{lemma}
+\begin{proof}
+The set $S_0$ is conjugation-stable, so the finite components of this sum are those of $P$ on $S_0$ and those of $Q$ on $S\cup\bar S$. On $S$ the hypothesis makes $Q$ integral. For $v\in\bar S$, the entry $Q_{ij,v}$ is the conjugate of $Q_{ji,\bar v}$ by hermitian symmetry. The conjugation isomorphism of the local fields identifies their valuation rings, so the latter entry's integrality gives the former's. At the other places the assumption on $P$ applies. This proves the finite integrality entry by entry, with no hermitian or invertibility condition on $P$.
+\end{proof}
+
+\subsection{Transport from self-dual lattice tests}
+\label{self-dual-test-definitions-l518-l533}
+Fix a hermitian space $V'$ of rank $b$, with rational Gram matrix $J'$, adelic frame $x'$ and signs $t'$. Thus $(x')^*J'x'$ is the identity at the finite places and $\operatorname{diag}(t')$ at infinity. For a rational matrix $T\in M_b(E)$ and an adelic invertible matrix $q_0$, the prescribed test pairs $(T,q_0)$ are exactly the union of the following two classes:
+\begin{enumerate}
+\item $T=J'$ and $q_0=\kappa x'Y$ for an adelic invertible matrix $Y$ and a finite integral invertible matrix $k$ such that $Y_f k$ is unitary for the identity form;
+\item $T$ is invertible and is not represented by the signs $t'$ at infinity, with $q_0$ arbitrary. Representation means that at each infinite place $v$ there is a complex square matrix $a_v$ with $T_v=a_v^*\operatorname{diag}(t')a_v$.
+\end{enumerate}
+Here a finite integral invertible matrix belongs to $\mathrm{GL}_b(\widehat O_E)$: its entries and inverse entries are integral everywhere. Write $r_D(l,z)$ and $m_D(q,g)$ for the radical and Levi elements of the stabilizer of the isotropic frame of $D$, respectively; $l$ is an adelic matrix of size $\dim W_1\times b$, $z$ an arbitrary adelic $b\times b$ matrix, and $g\in G(W_1)$. The statement that $f$ vanishes at the self-dual lattice tests means
+\begin{equation}\label{b3-selfdual-tests}
+ F_D(\jmath T;f)(r_D(l,z)m_D(q_0,g))=0
+\end{equation}
+for every test pair and every $l,z,g$. In particular the second class includes all Levi coordinates, not merely the integral ones. This is a hypothesis about the given function, not an assertion that every automorphic function has this vanishing property.
+
+\begin{lemma}[Vanishing at an orthonormal frame]\label{res-B3.F08.L552}
+Let $D$ be any splitting of $X$ over $W_1$ along $b$ lines, and let $f$ be continuous and rational-left-invariant and satisfy \eqref{b3-selfdual-tests}. Suppose $\beta\in M_b(E)$ has nonzero determinant, $q\in\mathrm{GL}_b(\mathbb A_E)$, and $k\in\mathrm{GL}_b(\widehat O_E)$ satisfy
+\begin{equation}\label{b3-orthonormal-test}
+ k^*(q^*\beta q)_f k=1.
+\end{equation}
+Then for all $l,z,g$ in the above domains,
+\[
+ F_D(\jmath\beta;f)(r_D(l,z)m_D(\kappa q,g))=0.
+\]
+No base-adaptedness assumption is required on $D$ in this assertion.
+\end{lemma}
+\begin{proof}
+If $\beta$ fails the representation condition at infinity, $(\beta,\kappa q)$ belongs to the second class of test pairs and the assertion is exactly \eqref{b3-selfdual-tests}. Suppose therefore that it is represented at infinity. Each matrix $a_v$ in that representation is invertible because $\beta_v$ is invertible. The equality with a Gram matrix implies $\beta^*=\beta$ by injectivity of a complex embedding of $E$. Alternatively, this follows already from \eqref{b3-orthonormal-test} and injectivity of the embedding into the finite adeles.
+
+We apply Landherr's local--global isometry theorem (M.~Kneser, \emph{Lectures on Galois Cohomology of Classical Groups}, TIFR Lectures 47, 1969, \href{https://mathweb.tifr.res.in/sites/default/files/publications/ln/tifr47.pdf}{\S5.5, pp.~77--78, both formulations of Landherr's theorem and their proof}). The two hermitian matrices $\beta,J'$ are nondegenerate over the quadratic CM extension of its maximal real field. At each infinite place $a_v^{-1}$ brings $\beta_v$ to the prescribed sign matrix, and the frame of $V'$ brings $J'_v$ to the same matrix. At each finite place of the real field, including a split pair of places of $E$, the finite frame $q_f k$ brings $\beta$ to the identity and $x'_f$ brings $J'$ to the identity. These are isometries of the appropriate quadratic local algebras with conjugation, including the exchanged components at split places. Thus the local isometry hypotheses hold at every place. In the notation of Kneser's second formulation, one may take the central simple algebra $M_b(E)$ with involution $a^I=(J')^{-1}a^*J'$ and the invertible symmetric element $y=(J')^{-1}\beta$. Each local congruence $\beta=c_v^*J'c_v$ gives $y=c_v^I c_v$. Taking $x=c_v^I$ gives the equation $y=xx^I$ of that theorem. It therefore supplies $c\in\mathrm{GL}_b(E)$ such that
+\begin{equation}\label{b3-rational-isometry}
+ \beta=c^*J'c.
+\end{equation}
+For $b=0$ this equality holds with the unique empty invertible matrix, without invoking the positive-degree central simple algebra theorem.
+
+We record explicitly the two transport laws in the normalization of \eqref{b3-stable-central}. If a rational element $\gamma$ in the frame stabilizing parabolic acts on $k_D$ by a rational invertible matrix $c$, then
+\[
+ \gamma n_D(Z)\gamma^{-1}=n_D(c Zc^*),\qquad
+ F_D(T;f)(\gamma x)=F_D(c^*Tc;f)(x).
+\]
+The first identity follows from the matrix of $n_D(Z)$ and $l'_D\gamma^{-1}=c^*l'_D$: indeed $(\gamma k_D)^*J_X^{\rm std}\gamma=k_D^*J_X^{\rm std}$ gives $c^*l'_D\gamma=l'_D$. For the second, substitute $Z=cNc^*$ in the integral defining $F_D(T;f)(\gamma x)$. This is an automorphism of the additive adelic matrix quotient because $c$ is rational and invertible. It preserves its normalized Haar measure. Rational left invariance removes $\gamma$, and cycling the trace replaces $T$ by $c^*Tc$. The sign of the character in \eqref{b3-stable-central} is unchanged. The rational Levi element $m_D(c,1)$ is such a $\gamma$: on the rational isotropic frames it acts by $c$ and $c^{-*}$, and on $W_1$ it is the identity. Its conjugation carries the radical to itself. More precisely, in the coordinates $(k_D,i_D,l_D)$ the radical has diagonal blocks $1,1,1$, with off-diagonal blocks $l^*J_{W_1}^{\rm std}$, $-l$ and $-\frac12\jmath^{-1}(z+z^*)-\frac12 l^*J_{W_1}^{\rm std}l$. Conjugation by the block diagonal Levi $(c,1,c^{-*})$ replaces $l$ by $lc^*$ and $z$ by $czc^*$; the middle form is unchanged. This proves the transport without any integrality or adaptation of the splitting.
+
+Set $Y=(x')^{-1}cq$. Equation \eqref{b3-rational-isometry}, the Gram equation for $x'_f$, and \eqref{b3-orthonormal-test} give
+\[
+ (Y_fk)^*(Y_fk)=k^*(q^*c^*J'cq)_fk=1.
+\]
+Thus $(J',\kappa cq)$ is a test pair of the first class with the original $k$. Applying rational covariance with index $\jmath J'$ and using $\gamma r_D(l,z)\gamma^{-1}=r_D(lc^*,czc^*)$ gives
+\begin{align*}
+ F_D(\jmath\beta;f)(r_D(l,z)m_D(\kappa q,g))
+ &=F_D(\jmath J';f)(\gamma r_D(l,z)m_D(\kappa q,g))\\
+ &=F_D(\jmath J';f)(r_D(lc^*,czc^*)m_D(\kappa cq,g))=0.
+\end{align*}
+Here $\kappa$ is central in the Levi matrix factor, so $c\kappa q=\kappa cq$. The last equality is \eqref{b3-selfdual-tests}. Both branches give the required conclusion.
+\end{proof}
+
+\subsection{Partial means and determinant-one shears}
+Let $A$ split a single hyperbolic plane from $X$, leaving $W_0$ of the form $H^b\perp W$. Let $B$ split its $b$ hyperbolic planes, and let $D$ be a splitting of $X$ along $b$ lines over $W_1$. Put $u=k_A$, $v=l_A$ for the isotropic columns of $A$, and $k=i_Ak_B$ for the embedded isotropic frame of $B$. Its adjoint row for the ambient form is $s'=l'_Bi'_A$. The line shifts in the two directions are
+\[
+ n_+(a)=n_{A^{\rm sym}\circ B}\begin{pmatrix}0&a\\0&0\end{pmatrix},\qquad
+ n_-(a)=n_{A\circ B}\begin{pmatrix}0&a\\0&0\end{pmatrix},
+ \qquad a\in M_{1,b}(\mathbb A_E).
+\]
+By the central-element matrix formula, in particular
+\begin{equation}\label{b3-line-minus}
+ n_-(a)=1+u a s'-k a^* l'_A.
+\end{equation}
+The other shift has the same formula with $u$ and $v$, and $l'_A$ and $k'_A$, interchanged. The shifts fix $k$; the relevant row-column products vanish because the two frames lie in orthogonal summands and $k$ is isotropic. Each of the two families is additive as a map from adelic rows to the group, and rational rows give rational group elements. Define the partial mean by the source convention
+\begin{equation}\label{b3-partial-mean}
+ P_{A,B,D}(T;f)(x)=\operatorname{mean}_{a\in M_{1,b}(E)\backslash M_{1,b}(\mathbb A_E)} F_D(T;f)(n_-(a)x).
+\end{equation}
+For arbitrary unrelated $D$ the mean here is interpreted with the same fixed representatives of the additive quotient as in the defining quotient mean. The identities involving an unaligned $D$ below are pointwise identities of its integrands, and do not need translation invariance of this outer mean. When $k_D=k$, the mean is the ordinary integral of a continuous periodic function, as proved below.
+
+\begin{lemma}[A shear translates a partial mean]\label{res-B3.F08.L606}
+Let $\mathcal D$ be an equivariant lift on $M$, with $A,B,D$ as just described, and let $T\in M_b(E)$ and $\Psi\in M$. Suppose a unitary element $\nu$ has matrix
+\[
+ \nu=1+e_S u_0 c-e_{\bar S}N,
+ \qquad c u_0=0,
+\]
+where $u_0$ is any single adelic column of height $\dim X$, $c$ is an adelic row and $N$ is a square adelic matrix. For every $x\in G(X)$ put
+\[
+ \Psi'(y)=\Psi(y+[x^{-1}u_0]_S[cx]_S y).
+\]
+Then $\Psi'\in M$ and
+\[
+ P_{A,B,D}(T;\mathcal D\Psi')(x)
+ =P_{A,B,D}(T;\mathcal D\Psi)(\nu^{-1}x).
+\]
+\end{lemma}
+\begin{proof}
+The conjugate $h=x^{-1}\nu x$ has archimedean component one and is supported at finite places $S\cup\bar S$. Its component at $S$ is
+\[
+ h_S=1+[x^{-1}u_0]_S[cx]_S.
+\]
+The reversed row-column product is $[cu_0]_S=0$. The determinant is one by the rectangular determinant identity $\det(1+AB)=\det(1+BA)$ (or the rank-one determinant lemma); its inverse is obtained by subtracting the rank-one term. Equivariance under supported finite multiplication puts $\Psi'\in M$. The factor involving the determinant is one, so for any adelic group element $z'$,
+\[
+ \mathcal D\Psi'(z'x)=\mathcal D\Psi(z'\nu^{-1}x),
+\]
+because $(z'\nu^{-1}x)h=z'x$. Substitute $z'=n_D(Z)n_-(a)$ in this identity. Multiplication by the common character $\psi_{\mathbb A}(\operatorname{tr}(TZ))$ and taking the central quotient mean yields equality of the central coefficients for every $a$. Taking the identical outer mean yields the displayed formula. This is an equality of integrands in both variables, not an interchange or a change of quotient measures. In particular no relation between the frames of $D$ and $B$ is needed for this lemma, and no extra automorphic boundedness hypothesis is added.
+\end{proof}
+
+\begin{lemma}[An invariant linear partial-mean functional]\label{res-B3.F08.L634}
+In the same CM and equivariant-lift setting let $A,B,D$ satisfy $k_D=i_Ak_B$. For every rational matrix $T\in M_b(E)$ and $x\in G(X)$ there is a complex-linear functional $\Lambda$ on all local column functions such that for every $\Psi\in M$,
+\begin{align*}
+ \Lambda(\Psi)&=P_{A,B,D}(T;\mathcal D\Psi)(x),\\
+ \Lambda\bigl(y\mapsto\Psi(y+[x^{-1}k_A]_S w[l'_D x]_S y)\bigr)&=\Lambda(\Psi)\qquad(w\in M_{1,b}(F)).
+\end{align*}
+\end{lemma}
+\begin{proof}
+By the frame relation and the adjoint relation for the embedding $i_A$, one has $l'_D=l'_Bi'_A=s'$. Formula \eqref{b3-line-minus} therefore fixes $k_D$ at all parameters. For a rational row $a_0$, $n_-(a_0)$ is rational and acts by the identity on the frame of $D$. The rational coefficient transport proved in Lemma~\ref{res-B3.F08.L552}, with $c=1$, shows that $F_D(T;h)(n_-(a_0)y)=F_D(T;h)(y)$ for each continuous automorphic $h$. Additivity of the shifts now gives periodicity of the integrand in \eqref{b3-partial-mean}. The central coefficient is continuous in its group argument: it is the integral of a jointly continuous integrand over the compact matrix quotient, so local uniformity in that compact variable follows by a finite-cover argument. The outer integrand is thus continuous on its compact row quotient. Consequently the partial mean is linear on the space of continuous automorphic functions, and additive Haar translation on that quotient gives
+\begin{equation}\label{b3-partial-own-shift}
+ P_{A,B,D}(T;h)(n_-(a)x)=P_{A,B,D}(T;h)(x)
+ \qquad(a\in M_{1,b}(\mathbb A_E)).
+\end{equation}
+Since the lift is linear and its values on $M$ are continuous automorphic functions, the partial mean defines a linear functional on $M$. Extend it to the whole vector space of column functions by a vector-space basis extension, taking zero on the additional basis vectors. This gives a functional $\Lambda$ as in the first equality; no topology on the ambient space and no boundedness are assumed.
+
+Lift a row $w$ at $S$ to an adelic row $R$ supported at $S$. From \eqref{b3-line-minus},
+\[
+ \nu=n_-(R)=1+e_S k_A R l'_D-e_{\bar S}k_D R^*l'_A.
+\]
+Since $l'_Dk_A=0$, Lemma~\ref{res-B3.F08.L606} applies with $u_0=k_A$ and $c=R l'_D$. The sheared datum with row $w$ belongs to $M$, and its partial mean at $x$ equals the original partial mean at $\nu^{-1}x$. By \eqref{b3-partial-own-shift} this is the original mean at $x$ (the inverse shift has parameter $-R$). Both data lie in $M$, so the extension $\Lambda$ gives the asserted equality. The proof allows all rows $w$, not only integral ones, and all rational matrices $T$, including singular indices.
+\end{proof}
+
+The following elementary comparison is needed because the row in a general determinant-one shear need not be a multiple of the row of the standard datum. A linear functional need not be continuous in any topology on the function space; the average below is a finite linear combination, not an appeal to continuity of the functional.
+
+\begin{auxlemma}[Auxiliary comparison of a standard datum with its shear]
+Let $s\in M_{b,m}(O)$, $u_0\in M_{m,1}(F)$ and $r\in M_{1,m}(F)$ satisfy $su_0=ru_0=0$. Let $M\subseteq\mathcal S(U)$ and $\Lambda$ be complex linear on all column functions. Assume that for every $\Phi\in M$ and $w\in M_{1,b}(F)$,
+\[
+ \Lambda(y\mapsto\Phi(y+u_0wsy))=\Lambda(\Phi).
+\]
+If $C_s$ and $C'_s(y)=C_s(y+u_0ry)$ both belong to $M$, then $\Lambda(C'_s)=\Lambda(C_s)$.
+\end{auxlemma}
+\begin{proof}
+On the compact additive group $V=M_{m,b}(O)$ use Haar probability measure. For $t\in V$, put $\tau_t y=y+u_0rtsy$. The relation $su_0=0$ gives $\tau_t^{-1}=\tau_{-t}$. For $\Phi\in M$, each $\Phi\circ\tau_t$ has the same value under $\Lambda$ as $\Phi$ by the stated hypothesis with $w=rt$. As in the compact averaging argument of Lemma~\ref{res-B3.F08.L150}, the functions $\Phi\circ\tau_t$ form a finite locally constant family: their supports lie in the compact set of all $\tau_{-t}(y)$ with $t\in V$ and $y$ in the compact support of $\Phi$; at each $t$ uniform local constancy follows by a finite cover of that common compact set. Hence the pointwise mean of these functions has the same value under $\Lambda$ as $\Phi$. It is not necessary to assume that the translated functions lie in $M$ for this averaging argument, only that the original $\Phi$ does and the functional is defined on the whole ambient function space.
+
+We show that the means of $C'_s\circ\tau_t$ and $C_s\circ\tau_t$ agree for each $y$. If $C_s(y+u_0\rho)=0$ for all rows $\rho$, both integrands vanish. Otherwise choose a row $\rho$ for which this value is nonzero. Then $y+u_0\rho$ is integral and $s(y+u_0\rho)=sy$ is an integral square matrix of unit determinant. Write $g=(sy)^{-1}\in M_b(O)$ and $t_0=(y+u_0\rho)g\in V$. It follows from $ru_0=0$ that $rt_0sy=ry$. Now
+\[
+ \tau_t y+u_0r(\tau_t y)=y+u_0r(t+t_0)sy=\tau_{t+t_0} y.
+\]
+Thus $C'_s(\tau_t y)=C_s(\tau_{t+t_0}y)$. Haar translation invariance makes their averages equal. This is also true in the first case, with both averages zero. Applying the functional to the two equal averaged functions proves the claim. The auxiliary argument preserves the full integrality cutoff, and does not assume that $u_0$ or $r$ is integral.
+\end{proof}
+
+\begin{lemma}[Shear invariance of the standard column datum]\label{res-B3.F08.L686}
+Let $D$ be base-adapted, $\Psi_0=C_{[l'_D]_S}\in M$, $f=\mathcal D\Psi_0$, and $T\in M_b(E)$. Let $A$ split one plane from $X$ with complementary space $H^b\perp W$, let $B$ be the canonical removal of these $b$ planes, and suppose $k_D=i_Ak_B$. Let $S_0=(S\cup\bar S)^c$ among finite places and $e_0=e_{S_0\cup\bar S_0}$. If $g$ fixes $(1-e_0)k_D$, then for every unitary $\nu$ of the form
+\[
+ \nu=1+e_S k_A c-e_{\bar S}N,\qquad ck_A=0,
+\]
+where $c$ is any adelic row and $N$ any square adelic matrix, one has
+\[
+ P_{A,B,D}(T;f)(\nu g)=P_{A,B,D}(T;f)(g).
+\]
+This is the shear-invariance condition with idempotent $e_{\bar S}$, in the convention that a shear has matrix $1+\overline e\,k_Ac-eN$.
+\end{lemma}
+\begin{proof}
+The idempotent $1-e_0$ is fixed by conjugation. The frame condition $g(1-e_0)k_D=(1-e_0)k_D$ and unitarity imply
+\[
+ (1-e_0)l'_Dg=(1-e_0)l'_D,
+\]
+by taking adjoints and multiplying by the preserved hermitian form and by $g$. In particular $[l'_Dg]_S=[l'_D]_S$. Since $l'_Dk_A=0$ by $k_D=i_Ak_B$, and $\nu_S=1+[k_Ac]_S$, also
+\begin{equation}\label{b3-shear-row-at-x}
+ s:=[l'_D]_S=[l'_D\nu g]_S.
+\end{equation}
+The matrix $s$ is integral by the base adaptation of $D$. Set $x=\nu g$, $u_0=[x^{-1}k_A]_S$ and $r=[cx]_S$. Then $su_0=[l'_Dk_A]_S=0$ by \eqref{b3-shear-row-at-x}, and $ru_0=[ck_A]_S=0$. The sheared function $\Psi'_0(y)=C_s(y+u_0ry)$ lies in $M$ by Lemma~\ref{res-B3.F08.L606}, and its partial mean at $x$ equals that of $f$ at $\nu^{-1}x=g$.
+
+Use the linear functional of Lemma~\ref{res-B3.F08.L634} at $x$. Its invariance for every $\Phi\in M$ is exactly the hypothesis of the auxiliary comparison, because the read row $[l'_Dx]_S$ equals $s$. The comparison therefore gives $\Lambda(\Psi'_0)=\Lambda(\Psi_0)$. By the defining property of the functional and the partial-mean shear law these are, respectively, $P_{A,B,D}(T;f)(g)$ and $P_{A,B,D}(T;f)(\nu g)$. This proves the required equality, with the correct orientation of the idempotent, for all allowed $\nu,c,N$. The same assertion applies to the opposite splitting $A^{\rm sym}$, since its complementary frame is unchanged.
+\end{proof}
+
+\subsection{Singularity and reduction to unimodular coefficients}
+\label{b3-singular-descent}
+The difficult point in passing from the primitive tests to the self-dual tests is that an integral Gram matrix need not have integral inverse. One cannot apply the orthonormal-frame lemma to such a matrix. The following argument uses the two isotropic lines of an additional hyperbolic plane, and the partial means in both directions, to prove inverse integrality at a carefully chosen point. The intermediate steps establish the inverse-integrality prerequisite for the final vanishing theorem.
+
+Throughout this subsection take $k_D=k=i_Ak_B$ and $s'=l'_D$. Write $C(x)=F_D(T;f)(x)$ for a fixed rational matrix $T$ and continuous automorphic $f$. Put $P^+(x)=P_{A,B,D}(T;f)(x)$ and $P^-(x)=P_{A^{\rm sym},B,D}(T;f)(x)$. Define the two functions on adelic rows at a point $x$ by
+\[
+ \phi_x^+(a)=P^+(n_+(a)x),\qquad \phi_x^-(b)=P^-(n_-(b)x).
+\]
+The shifts, the integration conventions and rational coefficient transport are those of the preceding subsection. In particular $P^+(n_-(b)x)=P^+(x)$ and the opposite identity also holds. When $k_D=k$, all the row means here are integrals of continuous functions on compact additive quotients.
+
+\subsubsection*{The two Fourier families}
+The central translation law, obtained by replacing $Z$ by $Z+M$ in \eqref{b3-stable-central}, is
+\begin{equation}\label{b3-descent-centre-trans}
+ \psi_{\mathbb A}(\operatorname{tr}(TM))C(n_D(M)x)=C(x).
+\end{equation}
+Write the matrices of the two shifts using \eqref{b3-line-minus} and its opposite. Their linear terms have squares zero; the product of the linear terms in the order plus, minus is $-ka^*bs'$, and in the opposite order is $-kb^*as'$. Both terms annihilate the linear terms of both shifts under multiplication in either order. It follows that
+\begin{align}
+ n_+(a)n_-(b)&=n_D(-a^*b)n_-(b)n_+(a),\label{b3-descent-commutator}\\
+ C(n_-(b)n_+(a)x)&=\psi_{\mathbb A}(-\operatorname{tr}(Ta^*b))C(n_+(a)n_-(b)x).\label{b3-descent-commutator-coeff}
+\end{align}
+For any rational row $a_0$, rational covariance and the fact that both shifts fix $k_D$ allow $n_+(a_0)$ on the far left of a coefficient to be removed. Consequently
+\begin{equation}\label{b3-descent-row-fourier}
+ \phi_x^+(a+a_0)=\int_{M_{1,b}(E)\backslash M_{1,b}(\mathbb A_E)}
+ \psi_{\mathbb A}(-\operatorname{tr}(Ta_0^*b))C(n_-(b)n_+(a)x)\,db.
+\end{equation}
+The integrand without the character is continuous and periodic in $b$: rational shifts fix $k_D$ and are rational group elements. If $\det T\ne0$, the rational columns $-Ta_0^*$ exhaust all rational columns. Thus for any two points $x,x'$ and any scalar $c\in\mathbb C$, the identity $\phi_{x'}^+=c\phi_x^+$ implies, by applying Fourier uniqueness to the difference of the functions in \eqref{b3-descent-row-fourier}, that
+\[
+ C(n_-(b)n_+(a)x')=c C(n_-(b)n_+(a)x)\qquad(a,b\text{ arbitrary}).
+\]
+Using \eqref{b3-descent-commutator-coeff} to reverse the shifts, and then integrating over the plus rows, gives $\phi_{x'}^-=c\phi_x^-$. Taking $a=b=0$ gives $C(x')=cC(x)$. The entire assertion is symmetric in the two lines. In particular, the two shifted-mean functions are zero simultaneously, and a nonzero coefficient forces a nonzero shifted-mean function. No Fourier inversion of a possibly nonintegrable function on the whole adelic row space has been used. All uniqueness assertions are on compact quotients, using the additive duality already used in Lemma~\ref{res-B3.F08.L418}.
+
+The plus shift at the point translates $\phi^+$ and multiplies $\phi^-$ by a character:
+\begin{align}
+ \phi_{n_+(a)x}^+(y)&=\phi_x^+(y+a),\label{b3-descent-plus-shift}\\
+ \phi_{n_+(a)x}^-(b)&=\psi_{\mathbb A}(-\operatorname{tr}(Ta^*b))\phi_x^-(b).\label{b3-descent-minus-shift}
+\end{align}
+Indeed $P^-$ is invariant under the plus shifts, and the central group of $D$ commutes with both shifts (they fix $k_D$). Therefore \eqref{b3-descent-centre-trans} also holds for $P^-$, and the second identity follows from \eqref{b3-descent-commutator}. These identities control the periods of one shifted-mean function using the support of the other.
+
+\subsubsection*{The extra-line radical does not change the partial mean}
+For a set $U$ of finite places let $e_U$ be its adelic idempotent, zero at infinity. We use the following singularity assertion. Fix $U\ne\varnothing$ and any adele $d$. Suppose that at every point $x$ fixing $d k_D$ the plus partial mean is unchanged by left multiplication by every unitary matrix
+\[
+ 1+\bar e_U u c-e_U N,\qquad cu=0,
+\]
+where $c$ is an adelic row, $N$ any adelic square matrix, and $u=k_A$. Then if both $x$ and $h x$ fix $d k_D$, for any $h$ in the unipotent radical of the stabilizer of $u$,
+\begin{equation}\label{b3-descent-singularity}
+ P^+(hx)=P^+(x).
+\end{equation}
+There is an identical assertion for the opposite line. This is a local shear hypothesis at specified points, not a global assumption that $f$ is a holomorphic singular modular form.
+
+Here is the proof. Write $n_A(z)$ for the central element of the extra-line radical, and $r_A(v_0,z)$ for its general element, with $v_0$ an adelic column in the complement $W_0$. Write $J_0$ for the normalized hermitian matrix of $W_0$, and $i'_A$ for the coordinate projection onto it. In the ordered frame $(u,i_A,v)$, where $v=l_A$, the radical element has blocks
+\[
+ r_A(v_0,z)=\begin{pmatrix}
+ 1&v_0^*J_0&-\tfrac12\jmath^{-1}(z+z^*)-\tfrac12v_0^*J_0v_0\\
+ 0&1&-v_0\\0&0&1
+ \end{pmatrix}.
+\]
+Thus $n_A(z)=r_A(0,-2\jmath z)$, and multiplication of the blocks gives
+\begin{equation}\label{b3-extra-radical-law}
+ r_A(v_0,z)r_A(w_0,z')=r_A(v_0+w_0,z+z'+\jmath v_0^*J_0w_0).
+\end{equation}
+The centre commutes with the whole radical. It fixes $k_D$, as do the plus and minus shifts. In particular $n_A(z)$ commutes with $n_-(b)$: the latter belongs to the centre for the isotropic frame $(u,k)$, which contains the former. The coefficient along the enlarged frame $(u,k)$ at the bordered index $0\oplus T$ will be denoted $C_0(x)$. Since
+\[
+ n_{A\circ B}\!\begin{pmatrix}z&b\\c&N\end{pmatrix}
+ =n_D(N)n_-(b-c^*)n_A(z),
+\]
+by the formula for the central element, the trace in the defining character is $\operatorname{tr}(TN)$. Under the product decomposition of the compact matrix quotient, integrate first over $N$, then over $b,c$, then over $z$. The map $(b,c)\mapsto b-c^*$ is a continuous surjective additive homomorphism of the respective rational quotients; its pushforward of Haar probability is Haar probability. Fubini on compact groups therefore gives
+\begin{equation}\label{b3-bordered-mean}
+ C_0(x)=\int_{E\backslash\mathbb A_E}P^+(n_A(z)x)\,dz.
+\end{equation}
+This formula uses the same normalization as the original central coefficient; no measure factor is omitted.
+
+We recall a useful form of additive strong approximation, and give its short proof from the adelic duality already in use. For $U\ne\varnothing$, $E+e_U\mathbb A_E$ is dense in $\mathbb A_E$. In the compact quotient $\mathbb A_E/E$ the closure of the image of $e_U\mathbb A_E$ has no nontrivial annihilating rational character: a nonzero $r\in E$ gives a nontrivial local character $z\mapsto\psi_{\mathbb A}(rz)$ at every finite place, in particular at some place in $U$. To see density directly, a continuous function on the compact quotient by this closed subgroup pulls back to a function invariant by that subgroup; its nontrivial Fourier coefficients vanish by translating the integral. Fourier uniqueness then makes the pullback constant. Continuous functions separate distinct points of the compact Hausdorff quotient, so the subgroup is the whole group. Entrywise approximation and multiplication by an invertible adelic matrix $x_0^{-1}$ also give the density of $x_0^{-1}M_{d,1}(E)+e_U M_{d,1}(\mathbb A_E)$ in the adelic columns: first approximate $x_0v_0$, and use commutation with the scalar idempotent to pull back. Here the nondegeneracy of each local character follows from its inverse-different conductor, equivalently from the local trace pairing.
+
+Fix a point $x$ at which the shear hypothesis holds. For rational $Y$, the element $n_A(Y)$ is rational, fixes $k_D$ and commutes with $n_-(b)$; rational covariance makes $P^+(n_A(Y)x')=P^+(x')$ for \emph{all} $x'$. If $z=e_U y$, then $n_A(z)$ is an allowed shear at $x$: its matrix is
+\[
+ 1+\bar e_U u(-y^*l'_A)-e_U(-u y l'_A),\qquad l'_Au=0.
+\]
+Combining the rational and local transformations proves $P^+(n_A(z)x)=P^+(x)$ for $z\in E+e_U\mathbb A_E$. Continuity of the central coefficient and the compact partial mean extends this equality to all $z$. By \eqref{b3-bordered-mean}, $C_0(x)=P^+(x)$ at every point where the shear hypothesis holds.
+
+It remains to show $C_0(r_A(v_0,z)x)=C_0(x)$ under the hypothesis at all $n_A(w)x$. First take a column $Y_0=x_0^{-1}Y$ with $Y$ rational and $x_0$ the base point of the rational space $W_0$. The element $r_A(Y_0,0)$ is rational: changing to rational coordinates cancels the base points of $X$ and $W_0$ in its block formula, with all forms, $Y$ and $\jmath$ rational. It acts on the enlarged rational frame by
+\[
+ U_Y=\begin{pmatrix}1&Y^*J_{W_0}k_B^{\rm rat}\\0&1\end{pmatrix},
+ \qquad U_Y^*(0\oplus T)U_Y=0\oplus T.
+\]
+Here $J_{W_0}$ and $k_B^{\rm rat}$ are the rational form and frame before the base-point changes. The covariance of the central coefficient under a rational frame multiplier, proved in the orthonormal-frame lemma, applies verbatim to this enlarged splitting. Thus $r_A(Y_0,0)$ leaves $C_0$ invariant on the left at all points. Also $n_A(w)$ leaves $C_0$ invariant on the left at all points by \eqref{b3-descent-centre-trans} for the enlarged splitting, since the trace pairing of $0\oplus T$ with $w\oplus0$ is zero.
+
+Next let $\nu=r_A(e_U y,0)$ for an adelic column $y$. Its block matrix, using the idempotent identities, is
+\[
+ \nu=1+\bar e_U u c_1-e_U i_Ay l'_A,
+ \qquad c_1=y^*J_0\bigl(i'_A-\tfrac12 e_U y l'_A\bigr),
+ \qquad c_1u=0.
+\]
+This is again an allowed shear, without requiring $U$ to be disjoint from its conjugate. Since $\nu$ commutes with $n_A(w)$, the hypothesis at $n_A(w)x$ gives $P^+(n_A(w)\nu x)=P^+(n_A(w)x)$ for every $w$. Equation \eqref{b3-bordered-mean} gives $C_0(\nu x)=C_0(x)$. For $v_0=Y_0+e_Uy$, the group law \eqref{b3-extra-radical-law} gives
+\[
+ r_A(v_0,z)=r_A(Y_0,0)r_A(0,z-\jmath Y_0^*J_0e_Uy)\,r_A(e_Uy,0).
+\]
+The middle factor is central; the three invariances just proved give the asserted equality. Density in the columns and continuity of $C_0$ extend it to every $v_0$, for each $z$. Finally, $n_A(w)$ fixes $k_D$, hence $n_A(w)x$ fixes $dk_D$ whenever $x$ does. The hypothesis supplies all the invariances used in the argument. At both $x$ and $hx$, the equality $C_0=P^+$ holds, giving \eqref{b3-descent-singularity}. This proves the assertion with precisely the all-points condition on the shear; invariance at just the identity would not suffice.
+
+\subsubsection*{Integral flags and straightening}
+For a conjugation-stable set $C_f$ of finite places write $e=e_{C_f}$, and denote the subring of adeles integral at every place in $C_f$ by $O_C$. We use a subscript $C$ on a group element to indicate the group element obtained by retaining its components on $C_f$ and setting all other components, including the infinite ones, to the identity. It is a group homomorphism because the set is conjugation-stable. We suppose that $A,B$ are adapted, so their composite gives integral frames and inverse rows at all finite places, and that $f$ has the right integral level on $C_f$. Thus multiplication on the right by $h_C$ for a finite-integral group element $h$ does not change any central coefficient or partial mean. Put
+\[
+ L_C=\{x:x(1-e)k_D=(1-e)k_D\}.
+\]
+Assume both shear conditions on $L_C$ for a nonempty set $U$. The singularity assertion just proved applies to both directions with $d=1-e$.
+
+We first justify the integral flag factorization used below. The Weil data include a primitive $5040$-th root of unity; at a nonsplit finite place $E/E^+$ cannot be ramified. Indeed choose an odd prime among $3,5,7$ different from the residue characteristic. A primitive root of that order remains of that order on reduction: prime-to-residue-characteristic torsion injects into residue units, by the simple-root uniqueness in Hensel's lemma for $X^\ell-1$. Conjugation inverts this root, which is nontrivial and not its own inverse. It cannot act trivially on the residue field. In a ramified quadratic extension the nontrivial automorphism acts trivially there, a contradiction. Hence at finite places one is in the split or unramified quadratic case, even at dyadic places.
+
+We recall the integral orthonormalization argument used in B1 for unimodular hermitian forms, including the precise local hypotheses needed here. At an unramified nonsplit place the residue hermitian form of a unimodular form is nondegenerate. In positive rank some vector has nonzero norm, because otherwise expansion of the norm of $v+aw$ for every residue scalar $a$ would make the trace pairing with every $\langle v,w\rangle$ zero. The residue trace pairing is nondegenerate, a fact valid also in characteristic two. Lift the vector to one of unit norm value in the base ring. The norm on units of an unramified quadratic extension is onto: the finite residue norm is onto, and after lifting a residue solution one corrects its norm modulo successive powers of a common uniformizer $\pi$ by multiplying by $1+\pi^n a$. Modulo $\pi^{n+1}$ the change in norm is $1+\pi^n\operatorname{Tr}(a)$, and the residue trace is onto. Completeness gives the required unit. Rescale to norm one. Its orthogonal complement is an integral direct summand, free over the local discrete valuation ring, and is unimodular. Induction (with rank zero immediate) supplies a full orthonormal basis. At a split pair the integral algebra is a product of two discrete valuation rings exchanged by conjugation. A hermitian matrix there is given by a pair $(H,H^*)$ under the identification of the two rings. For invertible $H$, choose the change of basis $(1,H^{-\mathsf t})$ after identifying the rings, to make both components the identity. Hence any unimodular hermitian form over the finite integral adeles has an integral invertible orthonormal frame by taking the product of these local choices.
+
+For an integral primitive isotropic frame $K$ over either of these two kinds of local integral algebra with standard unimodular form $J$, the map $K^*J$ is onto because $K$ has an integral left inverse. Choose a partner $V$ with $K^*JV=1$. There exists an integral matrix $Z$ with $Z+Z^*=V^*JV$: choose the strictly triangular entries to match the off-diagonal entries, and solve the diagonal equations using surjectivity of the trace on integers. In the unramified case the trace is onto by lifting an element of nonzero residue trace and rescaling its unit trace; in the split case it is onto by adding the two components. Replace $V$ by $V-KZ$. The new frame has zero Gram matrix and still pairs to the identity with $K$. The combined hyperbolic frame has an integral inverse on its image, and its orthogonal complement is a free unimodular direct summand. Use the preceding orthonormalization to identify the complements of two such frames. The map carrying the first hyperbolic frame to the second and identifying their complements is an integral unitary element. This proves exactly the integral transitivity on primitive isotropic frames needed below. It does not assert transitivity on arbitrary nonprimitive frames.
+
+Now let $H$ denote the splitting $A\circ B$ with isotropic frame $(u,k)$. For any adelic unitary $g$, there exists $\eta$ integral at the finite places and a block upper triangular adelic invertible matrix with
+\begin{equation}\label{b3-descent-flag}
+ (g\eta)(u,k)=(u,k)\begin{pmatrix}\alpha&\beta\\0&\gamma\end{pmatrix}.
+\end{equation}
+To prove this, at each finite place take the lattice of integral vectors in the span of the columns of $g^{-1}(u,k)$, and the integral lattice in its first line. Each is saturated in the ambient free module over the discrete valuation ring (intersection with a vector subspace), so the line lattice has a basis that extends to a basis of the larger lattice, and the latter extends to a basis of the ambient lattice. The resulting frame is primitive and is obtained from $g^{-1}(u,k)$ by an invertible upper-block-triangular change $b$. At split places choose these bases at both places of a conjugate pair; their mutual isotropy follows from unitarity and the original isotropy. In either case, the integral unitary transitivity just proved carries $(u,k)$ to that primitive frame by some $\eta$. Thus $g\eta(u,k)=(u,k)b$. At almost all finite places $g$ and its inverse are integral, so take $\eta=g^{-1}$ and $b=1$ there. At infinity one may also take $\eta=g^{-1}$ and $b=1$ because the only requirement on $\eta$ in \eqref{b3-descent-flag} is finite integrality. These choices assemble to an adelic unitary $\eta$ and adelic invertible $b$, with the required shape. This proves the precise weak form of the flag decomposition needed; no arbitrary compact subgroup at infinity is substituted for the integral level.
+
+A matrix stabilizing the span of a split isotropic frame acts on it by an adelic invertible matrix: at each local field the restriction to the finite-dimensional span is injective and thus invertible, and the matrix of its inverse is obtained by applying the dual frame rows to the action of the inverse group element. These matrices are adelic since all matrices used are adelic. In the ordered frame $(u,i_A,v)$, a unitary element stabilizing the first line is block upper triangular. This follows by preserving both the line and its orthogonal complement. Its diagonal blocks are $t,w,t^{-*}$, where $t$ is an adelic unit and $w$ preserves $J_0$. Indeed the pairings of the first and last frames and the Gram matrix of the middle block force these two relations. Multiplication by the inverse of this diagonal matrix yields a unitriangular isometry with middle-to-last block $-c$ and first-to-middle block $c^*J_0$ by the preserved form. Its first-to-last block $d_1$ satisfies $d_1+d_1^*=-c^*J_0c$. Taking $z=-\jmath(d_1+\frac12c^*J_0c)$ gives the radical matrix above, because $z^*=z$. Thus the original element has the form $r_A(c,z)m_A(t,w)$, with $m_A(t,w)$ the diagonal Levi element. For a frame of rank greater than one the identical block computation applies with $t$ a square invertible matrix, not a scalar. In particular, if \eqref{b3-descent-flag} holds, the middle block acts on $k_B$ by $\gamma$, so the Levi element acts on the two enlarged frames $(u,k)$ and $(v,k)$ by
+\[
+ \operatorname{diag}(t,\gamma),\quad \operatorname{diag}(t',\gamma),\qquad t'^*t=1.
+\]
+This is the precise block information required for straightening.
+
+Call a point $x\in L_C$ straight if it comes with a witness $g$ having the same components on $C_f$ and acting on $(u,k)$ and $(v,k)$ by these two block diagonal matrices with $t'^*t=1$. We retain $t,t',\gamma,g$ as part of the witness, not necessarily determined by $x$ alone. In particular $\gamma$ is invertible. If $x\in L_C$ agrees on $C_f$ with $g$, and $P^+(x)\ne0$, choose a flag factorization \eqref{b3-descent-flag} of $g$ and write $g\eta=h\,m_A(t,w)$ by the preceding computation, $h=r_A(c,z)$. Then
+\[
+ x'= (h^{-1})_C x\eta_C
+\]
+is in $L_C$, agrees on $C_f$ with $m_A(t,w)$, and is straight with the block $\gamma$ from \eqref{b3-descent-flag}. Both $x\eta_C$ and $x'$ fix $(1-e)k_D$ because the factors restricted to $C_f$ are identity off $C_f$. The restriction $(h^{-1})_C$ is a radical element: restrict its parameters by $e$ in the block formula, using $\bar e=e=e^2$. By \eqref{b3-descent-singularity} and the right level,
+\[
+ P^+(x')=P^+(x\eta_C)=P^+(x)\ne0.
+\]
+In particular $\phi^+_{x'}(0)\ne0$. This is straightening at the specified level. If a point merely has a nonzero shifted mean, apply the same argument after a plus shift: the shift fixes $k_D$ and preserves agreement on $C_f$ when applied to both points.
+
+\subsubsection*{The determinant denominator and the two supports}
+For an adelic invertible block $\gamma$ set
+\[
+ H_\gamma=\delta^{-1}\gamma^* T\gamma.
+\]
+Assume $\det T\ne0$. The matrix $H_\gamma$ is invertible over the adeles, as is its determinant. For a straight point $x$ with $\phi_x^+\not\equiv0$, choose $a$ where that function is nonzero. The defining mean then has a nonzero integrand at some $b$, so $C(y)\ne0$ at $y=n_-(b)n_+(a)x$. This point is in $L_C$ and agrees on $C_f$ with $n_-(b)n_+(a)g$, which acts on $k_D$ by $\gamma$. We prove that $H_\gamma$ is integral on $C_f$ for every such point.
+
+Let $M$ be an adelic matrix with integral finite entries (in particular we can take $M$ to have only one nonzero finite entry). The element $n_D(M)$ is integral at finite places because the adapted composite frame gives integral $k_D,l'_D$, and its inverse $n_D(-M)$ is also integral. Using agreement on $C_f$, the equality $gk_D=k_D\gamma$, unitarity and the central matrix formula give
+\[
+ y(n_D(M))_C=n_D(e\gamma M\gamma^*)y.
+\]
+This is an equality at every place: at $C_f$ it follows from conjugation by $g$; off $C_f$ the two added factors are identity. Right invariance of $C$ under $(n_D(M))_C$ and the central translation law, with $C(y)\ne0$, give
+\[
+ 1=\psi_{\mathbb A}(\operatorname{tr}(Te\gamma M\gamma^*))
+   =\psi_{\mathbb A}(\delta e\operatorname{tr}(MH_\gamma)).
+\]
+The Weil data make the character $u\mapsto\psi_{\mathbb A}(\delta u)$ on finite adeles have $\widehat O_E$ as its own annihilator against integral multiples. Testing $M$ with one arbitrary integral entry at a time proves $H_\gamma\in M_b(O_C)$. This argument does not require the Fourier index $T$ to be skew-hermitian. The nonzero value of $C(y)$ is essential in cancelling it.
+
+For any such straight point the natural-number invariant is
+\begin{equation}\label{b3-descent-denominator}
+ d(\gamma)=\prod_{v\in C_f}(\#k_v)^{\operatorname{ord}_v(\det H_\gamma)},
+\end{equation}
+where $k_v$ is the residue field at $v$ and $\operatorname{ord}_v$ gives a uniformizer value one. It is a finite product of positive integers, as $H_\gamma$ is integral there and its determinant is an idele. Equivalently, it is the index in the additive finite integral adeles of the subgroup on which multiplication by $e\det(H_\gamma^{-1})$ is integral. At $v\in C_f$ that subgroup is $\pi_v^{\operatorname{ord}_v(\det H_\gamma)}O_v$ and at other places it is the whole $O_v$. This verifies the equality with the determinant denominator, including the case $C_f=\varnothing$ (empty product one).
+
+Suppose the coefficient is nonzero at some point in $L_C$. The Fourier family argument implies a nonzero $\phi^+$ there, so straightening produces a straight point with nonzero $\phi^+$. Choose among all such straight witnesses one minimizing \eqref{b3-descent-denominator}, and denote its data by $x,g,t,t',\gamma$. Swapping the two lines swaps $t,t'$ and leaves $x,g,\gamma,d(\gamma)$ unchanged. The Fourier family argument makes nonzero $\phi^+$ and nonzero $\phi^-$ equivalent. Hence this witness is also minimal among straight witnesses for the opposite line having nonzero $\phi^-$. This shared minimum is the reason that both directions of the shear hypothesis were needed.
+
+We claim that every row $a$ with $\phi_x^+(a)\ne0$ satisfies
+\begin{equation}\label{b3-descent-support-plus}
+ \gamma^{-1}a^*t\in M_{b,1}(O_C).
+\end{equation}
+Suppose otherwise. The point $g_1=n_+(a)g$ acts on $(u,k)$ by $\begin{pmatrix}t&0\\-a^*t&\gamma\end{pmatrix}$, since $n_+(a)$ sends $u$ to $u-ka^*$ and fixes $k$. Take a flag factorization $g_1\eta$ with block matrix $\begin{pmatrix}\alpha&\beta\\0&\gamma'\end{pmatrix}$, where $\eta$ is integral at the finite places. Straighten $n_+(a)x$, which lies in $L_C$, agrees with $g_1$ on $C_f$, and has nonzero $P^+$ by assumption. The resulting straight point $x'$ has block $\gamma'$ and nonzero $\phi^+$. Both Gram matrices are therefore integral on $C_f$.
+
+The element $\eta^{-1}=(g_1\eta)^{-1}g_1$ stabilizes the frame span, and its matrix on that frame, say $R=(R_{ij})_{i,j=1,2}$, is integral on $C_f$: read the action using the integral inverse rows of the adapted composite frame. The block relation
+\[
+ \begin{pmatrix}t&0\\-a^*t&\gamma\end{pmatrix}
+ =\begin{pmatrix}\alpha&\beta\\0&\gamma'\end{pmatrix}R
+\]
+yields $-a^*t=\gamma'R_{21}$ and $\gamma=\gamma'R_{22}$. Thus $R_{22}$ is adelic invertible. If its determinant were a unit at every place of $C_f$, its inverse would be integral there by the adjugate formula. Then $\gamma^{-1}a^*t=-R_{22}^{-1}R_{21}$ would be integral, contrary to our supposition. Hence there is at least one $v\in C_f$ at which $\operatorname{ord}_v\det R_{22}>0$, and these valuations are nonnegative everywhere in $C_f$. From $H_\gamma=R_{22}^*H_{\gamma'}R_{22}$, conjugation stability of $C_f$, and \eqref{b3-descent-denominator},
+\[
+ \frac{d(\gamma)}{d(\gamma')}
+ =\prod_{v\in C_f}(\#k_v)^{\operatorname{ord}_v\det R_{22}+\operatorname{ord}_{\bar v}\det R_{22}}>1.
+\]
+This contradicts minimality. The denominator comparison here is the actual strict inequality, not merely an inclusion of lattices with unverified index. Thus \eqref{b3-descent-support-plus} holds. Apply exactly the argument to the opposite line and the shared minimum to obtain
+\begin{equation}\label{b3-descent-support-minus}
+ \phi_x^-(b)\ne0\ \Longrightarrow\ \gamma^{-1}b^*t'\in M_{b,1}(O_C).
+\end{equation}
+The rank-zero case has empty matrices and vacuous support conditions; the argument below can also be read in that convention.
+
+\subsubsection*{Periods force the inverse Gram matrix to be integral}
+Write $H=H_\gamma$ at the chosen straight point. Take any adelic column $z$ such that $Hz$ is integral on $C_f$, and put $a=e(\gamma z t'^*)^*$. For every $b$ in the nonzero support of $\phi_x^-$, \eqref{b3-descent-support-minus} and the assumption on $Hz$ imply that
+\[
+ q=(\gamma^{-1}b^*t')^*Hz\in O_C.
+\]
+Direct multiplication gives $q=\delta^{-1}t'^*bT\gamma z$ (a scalar); thus cyclicity of the trace gives
+\[
+ -\operatorname{tr}(Ta^*b)=-e\operatorname{tr}(T\gamma zt'^*b)=-e\delta q.
+\]
+The character $\psi_{\mathbb A}$ at this argument is one, by integral self-duality of the finite lattice and the support of $e$. Where $\phi_x^-$ is zero the character has no effect either. Equation \eqref{b3-descent-minus-shift} gives $\phi_{n_+(a)x}^-=\phi_x^-$. The equality principle of the two Fourier families (with scalar one, and using $\det T\ne0$) yields equality of the plus families. By \eqref{b3-descent-plus-shift}, $a$ is a period of $\phi_x^+$.
+
+Fix $y$ with $\phi_x^+(y)\ne0$. Then $\phi_x^+(y+a)=\phi_x^+(y)\ne0$. Apply \eqref{b3-descent-support-plus} at both rows and subtract their two integral columns. Since $t'^*t=1$ and $e^*=e$, the difference is
+\[
+ \gamma^{-1}(y+a)^*t-\gamma^{-1}y^*t
+ =\gamma^{-1}a^*t=e z.
+\]
+Therefore $z$ is integral on $C_f$. Apply this to each column of $H^{-1}$, for which $Hz$ is a standard basis column and hence integral. All columns of $H^{-1}$ are integral on $C_f$. This proves inverse integrality without assuming beforehand that $H$ is hermitian, or that the plus family is nonzero at the zero row.
+
+\begin{auxlemma}[Descent to unimodular coefficients]\label{b3-descent-auxiliary}
+Let $A,B$ be adapted, $k_D=i_Ak_B$, and $f$ continuous automorphic, of right integral level on the conjugation-stable finite-place set $C_f$. Let $T\in M_b(E)$ be invertible and let the two shear conditions above hold on $L_C$ for a nonempty set $U$ of finite places. Suppose $C(x)=0$ at every point acting on $k_D$ by $e\gamma+(1-e)1$ whenever $\delta^{-1}\gamma^*T\gamma$ has both an integral matrix and an integral left inverse on $C_f$. Then $C$ vanishes on $L_C$.
+\end{auxlemma}
+\begin{proof}
+If $b=0$, the empty frame imposes no condition and the empty Gram matrix is primitive; the hypothesis already gives the conclusion. Otherwise suppose $C$ does not vanish on $L_C$. Choose the minimizing straight witness constructed above. Its normalized Gram and its inverse are both integral on $C_f$. Extract a point $y=n_-(b_0)n_+(a_0)x$ with nonzero central coefficient as in the proof of Gram integrality. Since each shift fixes $k_D$ and the witness agrees with $x$ on $C_f$, the action of $y$ on $k_D$ there is $\gamma$. Off $C_f$, including infinity, it fixes $k_D$ because $y\in L_C$. Thus its global multiplier is exactly $e\gamma+(1-e)1$, not merely an element with the same span. It has the primitive Gram $H_\gamma$ just proved, with the left inverse $H_\gamma^{-1}$. The assumed unimodular test says $C(y)=0$, a contradiction. This proves the descent.
+\end{proof}
+
+\subsection{Completion of the matched-data vanishing theorem}
+\begin{lemma}[Self-dual lattice tests suffice for matched data]\label{res-B3.F08.L763}
+Let $\mathcal D$ be an equivariant lift on $M$, with CM and Weil data and split tame character as above. Let $D$ be a base-adapted splitting of $X$ over $W_1$ along $b$ lines, and let $D_1$ be a base-adapted splitting of $W_1$ over $W$ along one line. Take a rank-$b$ space $V'$ with signs $t'$ and let $\Psi_0=C_{[l'_D]_S}\in M$. Assume that $f=\mathcal D\Psi_0$ vanishes at the self-dual lattice tests \eqref{b3-selfdual-tests} for $D,V'$. For any finite row-index set $p$ and bijection $\sigma:b\sqcup p\simeq m$, if $\Psi:M_{m,b}(F)\to\mathbb C$ is locally constant and $\Phi:M_{p,m}(F)\to\mathbb C$ is matched with it over $O$ for $\chi$ in this ordering, then $\mathcal D\Psi=0$.
+\end{lemma}
+\begin{proof}
+By Lemma~\ref{res-B3.F08.L418} it suffices to prove the primitive central coefficient hypothesis. Fix a rational $T$ with $T^*=-T$, with $[\delta^{-1}T]_S$ primitive, and a finite unitary $g_0$ trivial on $S$. The set $S$ is nonempty by the split-tame-character hypothesis. In square dimension primitivity gives an invertible matrix at each of its local fields. Consequently $\det T\ne0$ by injectivity of $E$ into a completion and the invertibility of $\delta$. This also covers the determinant-one convention in rank zero. Put $\tau=\delta^{-1}T$. Since $\bar\delta=-\delta$, $\tau^*=\tau$.
+
+Regroup the composite of $D$ and $D_1$ to remove the extra plane first. Explicitly the rational columns of that composite are the two pairs of dual isotropic frames (one pair from $D$, the other the image of the two columns of $D_1$), and the embedded complement $W$. Reordering these columns to put the extra pair first yields an isometry from the rational orthogonal sum $H\perp(H^b\perp W)$ to $X$. Let $A$ be the splitting into the first plane and $H^b\perp W$ furnished by this isometry, and let $B$ be the tautological splitting of $H^b\perp W$ over $W$. The frame identities of the two original splittings give the exact equality $k_D=i_Ak_B$ after passing to normalized adelic coordinates: the base point of the middle space cancels with its inverse in $k_B$.
+
+Here both new splittings are adapted. To check this, the composite frame is the original frame of $D$ multiplied, on the complementary block, by the frame of $D_1$, followed by a column permutation; both properties of adaptation are stable under this operation. Regrouping to form $A$ multiplies the block for the remaining $b$ hyperbolic planes by the base point of $H^b$. In the fixed hyperbolic space this base point and its inverse are orthonormal at infinity and integral at finite places: on a single plane the real matrix is $2^{-1/2}\begin{pmatrix}1&-1\\1&1\end{pmatrix}$; the finite matrix and its inverse are
+\[
+ \begin{pmatrix}1&-c\\\epsilon&c\bar\epsilon\end{pmatrix},\qquad
+ \begin{pmatrix}\bar\epsilon&1\\\bar c\epsilon&-\bar c\end{pmatrix},
+ \qquad c\bar c=-1,\quad \epsilon+\bar\epsilon=1,
+\]
+with $c$ an integral unit and $\epsilon$ integral. Such choices are the fixed hyperbolic base data (existence also follows from the local norm and trace surjectivity proved above). Multiplication verifies the inverse and the finite Gram identity for the hyperbolic form. The $b$-plane matrices are block copies. Thus the multiplication on the middle block preserves adaptation. The frame of the tautological $B$ is the inverse of the base point on that hyperbolic block and the identity on $W$, so it has both properties. Swapping the two columns for $A^{\rm sym}$ is again a permutation and preserves adaptation. This verifies the construction without changing the rational frame of $D$.
+
+Now take $C_f=(S\cup\bar S)^c$ among finite places, $e=e_{C_f}$, and $U=\bar S$. The function $f$ is continuous and rational-left-invariant by equivariance. Every integral unitary element supported at $C_f$ is trivial at $S$, so its right action leaves $f$ invariant. Both shear conditions on $L_C$ are exactly Lemma~\ref{res-B3.F08.L686} for $A$ and $A^{\rm sym}$, since $\bar e_U=e_S$, and $U\ne\varnothing$. The point $(1,g_0)$ is in $L_C$: it is the identity at $S$, and also at $\bar S$ by the local unitary conjugate-place relation, and it is identity at infinity. It remains to check the unimodular-coefficient hypothesis of the descent.
+
+Suppose $x$ acts on $k_D$ by $q_0=e\gamma+(1-e)1$ and $\delta^{-1}\gamma^*T\gamma$ is primitive over $O_C$. The multiplier $q_0$ is adelic invertible by the frame-span argument above. By the same block calculation for a parabolic stabilizing a frame, write $x=r_D(l,z)m_D(q_0,g)$ for some $l,z,g$ (the diagonal middle block is an isometry of the complement and the unitriangular part has the radical form). The Gram matrix
+\[
+ Q=\delta^{-1}q_0^*Tq_0=e\delta^{-1}\gamma^*T\gamma+(1-e)\tau
+\]
+is hermitian. On $C_f$ its given left inverse is also its inverse componentwise, since the matrices are square over local fields; on $S\cup\bar S$ it is $\tau$ and has inverse $\tau^{-1}$. Both $\tau$ and its inverse are integral at $S$ by the primitive hypothesis. Their hermitian symmetry transfers integrality to $\bar S$, as in Lemma~\ref{res-B3.F08.L490}. Hence $Q_f$ and $Q_f^{-1}$ are integral everywhere. In particular, at places of $C_f$ we use the actual given inverse of the Gram, not an assumption that integral matrices always have integral inverses. This establishes the required globally unimodular hermitian form.
+
+By integral orthonormalization in the preceding subsection there is $k\in\mathrm{GL}_b(\widehat O_E)$ with $k^*Q_fk=1$. Write $\beta=\jmath^{-1}T$ and $q=\kappa^{-1}q_0$. The identities $\det\beta\ne0$ and $\delta=\jmath\kappa\bar\kappa$ give
+\[
+ Q=q^*\beta q,\qquad k^*(q^*\beta q)_fk=1.
+\]
+The skew scalar cancels with the inverse different in precisely this order; there is no scalar correction to the integral frame. The coefficient at $x$ vanishes by Lemma~\ref{res-B3.F08.L552}, with the original $l,z,g$ and $q_0=\kappa q$. This verifies the full unimodular test, including all its parabolic points. Descent to unimodular coefficients now gives $F_D(T;f)(1,g_0)=0$. Since $T,g_0$ were arbitrary under the primitive hypotheses, Lemma~\ref{res-B3.F08.L418} gives $\mathcal D\Psi=0$ as asserted.
+\end{proof}
+
+The final assertion is a vanishing criterion under its stated self-dual tests. We verify these tests for the exchange in the later sections.

@@ -1,0 +1,359 @@
+\clearpage
+The following continuation supplies the equal-rank constancy proof that was not included in the initial seven results of this unit, followed by the block identities required for comparison.
+\subsection{Equal-rank constancy: absolute unfolding at the central endpoint}
+For a split tame character $\mathfrak c$ write $\nu$ for its norm-one character, $S\ne\varnothing$ for its split ramification set, $\chi$ for its semilocal character on $F_S$, and $\pi$ for the reading map. Its conjugate reading is $\bar\pi=\pi\circ\mathrm{conj}$. Put
+\[
+ \gamma_j^-=\nu^{-1}\upsilon_1^{\lfloor j/2\rfloor},\qquad
+ \gamma_j^+=\nu\upsilon_1^{\lfloor j/2\rfloor},\qquad
+ \nu^{\rm bc}(d)=\nu(d/\bar d).
+\]
+Write $\Psi_1(Y)=\mathbf1_{M_j(O_S)}(Y)\chi^{[-1]}(\det Y)$ on square matrices of size $j$. The large integral $\Theta_L^{A,B}(v,\Phi)$ uses characters $(\gamma_{\mathrm{rk}A}^-,\gamma_{\mathrm{rk}A}^-)$ and the reading $\pi$. The small integral $\Theta_S^{A,B}(v,\Psi)$ uses $(\gamma_{\mathrm{rk}A}^+,\upsilon_1^{\mathrm{rk}B})$, the reading $\bar\pi$ and the transposed column datum. These are the normalized integrals of Unit~7. A Schwartz real vector has finite $m_N$ for every nonnegative integer $N$, as in Unit~4.
+
+\begin{lemma}[Constancy of the equal-rank determinant integral]\label{res-B3.F14.L387}
+Let $U$ have even rank and let $A$ be a base-adapted splitting of one hyperbolic plane from $U$, leaving $W$. For every split tame character $\mathfrak c$, every Schwartz real vector $v\in\mathcal H(U,U)$, and every $g\in G_U$,
+\[
+ \Theta_L^{U,U}(v,\Psi_1;g)=\Theta_L^{U,U}(v,\Psi_1;1).
+\]
+\end{lemma}
+\begin{proof}
+Let $r=\mathrm{rk}W=2d\ge0$, so $\mathrm{rk}U=r+2$. Set $f=\operatorname{loc}(U,U;v,\Psi_1,\pi)$ and $F(g)=\Theta_L^{U,U}(v,\Psi_1;g)$. We need independence of the Levi scalar, rather than a formula for the numerical value of this integral. In particular no nonvanishing assumption on $F$ or on an $L$-value is needed.
+
+\paragraph{Automorphy and reduction to the determinant.}
+By Lemma~\ref{res-B3.F07.L281}, applied with the small target of rank zero and scalar zero, $F$ is continuous and left rational invariant. Indeed the standard row datum with no prescribed rows is $\Psi_1$; its matched column datum is the constant one on the unique matrix with no columns. The supported-group covariance exponent is zero, and this unique column matrix is unchanged by the group. Hence $F$ is right invariant under the entire finite group supported on $S\cup\bar S$, not merely its integral points. The off-set standard-level invariance also follows, though it is not needed for the next argument.
+
+Here is the precise reference-based constancy reduction. Set $K=E^+$ and $G=\operatorname{SU}(J_U)$ over $K$. Its geometric form is $\operatorname{SL}_{r+2}$; it is absolutely almost simple and simply connected, including when $r=0$. Choose $w\in S$ and let $v_0$ be the underlying finite place of $K$. Since $w\ne\bar w$, $G(K_{v_0})\simeq\operatorname{SL}_{r+2}(K_{v_0})$ is noncompact. The strong approximation theorem of Kneser--Platonov (Platonov--Rapinchuk, \emph{Algebraic Groups and Number Theory}, 1994, Theorem~7.12; also A.~Rapinchuk, \href{https://uva.theopenscholar.com/files/andrei-rapinchuk/files/lyon.pdf}{\emph{Strong approximation for algebraic groups}}, Theorem~3.1, p.~11) applies with omitted set $\{v_0\}$, not a set containing all infinite places. Thus $G(K)$ is dense in the restricted adelic product outside $v_0$, including the archimedean components. Conjugating into the fixed pointed coordinates is a continuous adelic isomorphism. For $h\in G(\mathbb A_K)$ and any $g\in G_U$, choose rational $h_i$ approximating $h$ outside $v_0$. In $h_i g$ replace its $v_0$-component by that of $hg$ using a right multiplier supported at the pair $w,\bar w$. The values stay $F(h_i g)=F(g)$, and the altered points converge to $hg$. Continuity gives $F(hg)=F(g)$. This proves invariance under the full special unitary group. It does not assert strong approximation for the full unitary group.
+
+The determinant of a Levi point $m_A(u,1)$ on the line of $A$ is $u/\bar u$. Every norm-one idele is of that form: local Hilbert 90 supplies the preimages at every place, and these can be chosen integral units at almost all finite places. At split places take the pair $(t_w,1)$ for the norm-one pair $(t_w,t_w^{-1})$; at an unramified nonsplit place divide a local solution by a suitable integral power of a uniformizer of the fixed field, which does not change its quotient with its conjugate. The finitely many other places impose no restriction on the restricted product. Thus the adelic lift $u$ exists. Two unitary points of the same determinant differ by a special unitary element. It suffices to prove $F(m_A(u,1))=F(1)$ for all $u\in\mathbb A_E^\times$. Also every point of the radical of $A$ has determinant one, so $F$ equals its normalized radical mean at every point. We now establish that this mean on the Levi is independent of $u$. We give the convergence details because for rank two the required exponent is exactly one.
+
+\paragraph{Absolute bounds on the kernel before central averaging.}
+At each fixed source point, the nonzero locus of the square determinant datum consists of invertible finite matrices. The proof of \eqref{b3-cone-fixed-absolute} therefore gives a uniform bound in the target variable by a finite moment of $v$. The bound holds locally uniformly in the source variable: on a compact set of source points the general operator-norm bound \eqref{b3-cone-moderate-fixed} has a common constant and exponent, by uniform boundedness on compact sets and the same target-height reduction. For the short-pair proof choose one rational basis of the source and multiply it by one nonzero rational integer so that its coordinates at all points of this compact set are integral at the finite places. Such an integer exists since a compact set of finite adelic matrices is contained in $M(D^{-1}\widehat O)$ for some positive integer $D$. Their archimedean lengths are also uniformly bounded. The full-rank support supplies the nonzero pairing for every point, and the finite translation lattice of the named datum is fixed. All the constants of \eqref{b3-cone-difference-est} can consequently be chosen on the compact set. This proves the required common moment bound. Compactness of the rational radical quotient, proved in Unit~13, gives compact representatives of its translate by a fixed Levi point. Rational invariance and the finite volume of the target quotient now justify integrating the full kernel first on the radical or first on the target.
+
+\paragraph{The two normalized line models.}
+Use the splitting $A$ on both sides of the pair. More generally in the following calculation denote the source splitting by $A$ and the target splitting by $B$, both over $W$. In the two rational hyperbolic frames write the three blocks as $k,I,l$. Their mixed zero terms remove the indicated isotropic coordinates using probability quotient means. For a datum $f_0$ of the enlarged pair, define two line terms $L_+(a)f_0,L_-(a)f_0$ with values in $\mathcal S(W,W)$: on the positive side take the source slice at $a k_B$ in target standard coordinates and then the target zero term along $k_B$; on the negative side translate by $a l_B l_A'$ and take the target zero term followed by the source zero term. Here $k_B,l_B$ in adelic standard coordinates are the frames of $B$, and $l_A'$ is the row extracting the source $l$-coordinate. Thus the respective rank-one translation matrices before the zero terms are $aK_B k_A'$ and $aL_B l_A'$, with $k_A'$ the row extracting the source $k$-coordinate.
+
+For clarity, both models remove the same initial isotropic directions. In rational hyperbolic block coordinates on the space of maps, the coordinate spaces with row and column labels $(k,k)$ and $(l,l)$ pair with one another. The common zero-term isotropic span consists of the upper-right corner $(k,l)$, the maps $(k,I)$ and $(I,l)$. More explicitly the translation directions besides the last line are $(l,I),(l,k),(I,k)$ and the corresponding zero-mean directions are $(k,I),(k,l),(I,l)$. Their paired Gram blocks are nonsingular and they are orthogonal to the two diagonal line coordinates and the middle $(I,I)$ block. This follows directly from the two block Gram forms: $k$ pairs with $l$ and is orthogonal to $I$; $I$ has its prescribed form. The translation and zero-mean directions for the last coordinate are $(k,k),(l,l)$ for $+$ and exchanged for $-$. The two stages of averaging commute for the common span, because its bicharacter is trivial and the measures are probability measures. Thus the two line terms are the two opposite mixed slices of the remaining hyperbolic line, after a single common zero term. The scale on this final line is the one of the original Weil data. In particular the rational slice expansion of Unit~3 proves, for every datum $f_0$,
+\begin{equation}\label{b3-large-line-poisson}
+ \sum_{\xi\in E}\theta_{W,W}(L_+(\xi)f_0)
+ =\sum_{\xi\in E}\theta_{W,W}(L_-(\xi)f_0).
+\end{equation}
+Each series is absolutely convergent by rational slice summability in that unit. This identity is the normalized Poisson formula in the remaining line; no separately chosen Fourier scalar occurs.
+
+We next verify the finite and real bounds for these two models on $f$. Base adaptation means the two hyperbolic frames with their middle frames are integral with integral inverses at finite places and Euclidean orthonormal at infinity (with the prescribed signed Gram blocks). The frame for the common zero term and the last pair of lines is obtained from their Kronecker product by selecting the entries just listed, and by the signs of the middle Gram blocks in the dual frame. At infinity the latter signs have modulus one; at finite places the standard form is the identity. Hence the compound frame and its inverse are integral at the finite places and its real columns are Euclidean orthonormal. It is the adapted frame for the compound line slice, with $r+r+2$ pairs of removed directions. In the standard normalized slice coordinate the point has last entry $a$ and all other entries zero, and its physical coordinate is multiplied by $\kappa$. This verifies the adaptation and the scale required for the vacuum and Fourier formulas of Lemma~\ref{res-B3.F14.L194} and its finite-slice proof.
+
+At the selected split places the named function in the compound frame is read on the matrices
+\[
+ T_+(a,M,u_1,u_2,u_3,z)=
+ \begin{pmatrix}a&u_1&u_2\\0&M&u_3\\0&0&z\end{pmatrix},\qquad
+ T_-(a,M,u_1,u_2,u_3,z)=
+ \begin{pmatrix}z&u_1&u_2\\0&M&u_3\\0&0&a\end{pmatrix}.
+\]
+Here $M$ is an $r\times r$ matrix, $u_1,u_2,u_3$ are a row, a scalar and a column, and $z$ is a scalar. To obtain these matrices, write a map in the $(k,I,l)$ frames of the target and source. Its three lower off-diagonal blocks are the fixed zero coordinates of the common slice; the selected diagonal line coordinate is fixed to $a$, the other to the integration variable $z$. On the negative side only the two diagonal line coordinates exchange roles. The free entries are precisely the dual coordinates of the fixed zero blocks and of the fixed diagonal block. Passing back to the original matrix multiplies on the left by the target frame and on the right by the inverse source frame, both integral with integral inverses. Thus integrality is equivalent to integrality of all displayed entries. The determinant datum acquires a single constant of modulus one from the frame determinants. The triangular determinant is $az\det M$ on either side. Consequently the finite function factors into the smaller square determinant function, the box indicators in $u_1,u_2,u_3$, and the factors $\chi^{[-1]}(a)\chi^{[-1]}(z)$ with integral arguments.
+
+The normalized partial Fourier formula, proved in Unit~14 for an adapted slice, now integrates the box indicators against the trivial character (the corresponding fixed slice coordinates are zero). Their integrals are one. The last integral at a selected place $w$ is
+\[
+ I_w(c)=\int_{O_w^\times}\chi_w(z)^{-1}\psi_w(cz)\,dz,
+ \qquad c=\bar a\text{ read at }w,
+\]
+where $dz$ gives $O_w$ mass one and $\psi_w$ has integral conductor. The conductor normalization is exactly the one used in the finite-slice proof of Unit~14. The tame character is nontrivial on residue units. If $c\in O_w$, this integral is zero by residue-character orthogonality. If $c\notin\varpi_w^{-1}O_w$, translation inside each nonzero residue coset by $\varpi_wO_w$ integrates a nontrivial additive character to zero. Otherwise $c$ has valuation $-1$. In all cases $|I_w(c)|\le1$. We only need support and boundedness, not its exact Gauss scalar. Multiplication by the factor $\chi^{[-1]}(a_w)$ requires $a_w\in O_w^\times$. Off $S\cup\bar S$ the adapted vacuum formula supplies the indicator of integrality of $a$ there. The preceding calculation is valid on each of the two sides because the last pair of dual coordinates is exchanged without changing the triangular determinant, and on each side the coefficient of the Fourier character is the conjugate of its fixed coordinate (a possible fixed sign is an integral unit). Therefore for $\beta\in\{+,-\}$ there is a bounded function $D_\beta$ of $a_f$ and a constant $c_\beta$ such that
+\begin{equation}\label{b3-large-line-factor}
+ L_\beta(\kappa a) f=c_\beta D_\beta(a_f)\,
+ \operatorname{loc}(W,W;S^{\beta}_{(0,a_\infty)}v,\Psi_1,\pi),
+\end{equation}
+where $S^\beta$ is the corresponding normalized real mixed slice. The support satisfies
+\[
+ a_w\in O_w^\times,\quad \bar a_w\in\varpi_w^{-1}O_w^\times\ (w\in S),
+ \qquad a_w\in O_w\ (w\notin S\cup\bar S).
+\]
+The nonzero vacuum factors, independent of $a$, are included in $c_\beta$. In particular both line terms vanish at $a=0$, since $S$ is nonempty. At rank $r=0$ the middle determinant is the empty determinant one; the box and the Gauss argument do not disappear.
+
+For every real $t>1$, the multiplicative Haar integral of $|D_\beta(a_f)||a_f|^t$ over $\mathbb A_f^\times$ is finite. Normalize local multiplicative Haar by unit volume one; other Haar normalizations multiply by a constant. At the exceptional pairs the valuation is fixed, so the integral there is bounded by a finite constant. At other places the integral is bounded by the geometric series $\sum_{j\ge0}q_w^{-jt}$. Their product converges: it is bounded by the Euler product for the absolutely convergent Dedekind zeta series of $E$ at $t>1$. Thus the assertion holds without interpreting an Euler product at $t=1$.
+
+The real bounds hold also for an arbitrary all-moment vector, without a differentiability assumption. For a coherent state $H_y e$ in the enlarged model, decompose $y=L a_y+I w_y+K b_y$ in the compound real frame. The normalized slice law \eqref{b3-cone-real-law} gives a phase of modulus one, the Gaussian $\exp(-\|(0,a_\infty)+a_y\|^2)$, and the smaller coherent state $H_{w_y}e_0$. Its $N$-th moment is bounded by $C_N(1+\|y\|)^N$ times this Gaussian. The same estimate holds for the vector rotated by a real maximal compact element of the target: the compact real action is coordinate substitution with an orthonormal matrix and unit-modulus scalar, so the coherent state is rotated to another coherent state with the same length. For $t>1$, integration of the Gaussian over the last complex coordinate at each infinite place against $|a_w|^{2t}d^\times a_w$ is at most a constant times $(1+\|y\|)^{2f_\infty(t-1)}$, where $f_\infty$ is the number of infinite places. Indeed $d^\times a_w$ is a constant multiple of $|a_w|^{-2}d^2a_w$, and translation in the Gaussian and the polynomial bound on $|a_w|^{2t-2}$ prove this estimate. The other Gaussian factors have modulus at most one. Coherent superposition $v=\int v(y)H_ye\,dy$ and Tonelli now give, uniformly in real maximal compact elements $k_\infty$,
+\begin{equation}\label{b3-large-line-moment}
+ \int_{\mathbb A_\infty^\times}|a_\infty|^t
+ m_N\bigl(S^\beta_{(0,a_\infty)}\omega_\infty(k_\infty)v\bigr)\,d^\times a_\infty
+ \le C_{t,N}m_{N+\lceil2f_\infty(t-1)\rceil}(v)<\infty.
+\end{equation}
+The slice operator on coherent states is continuous in its parameters; its superposition is locally dominated in the real model norm by a finite moment. This also ensures the joint measurability used here. The finite part of a maximal compact element of the enlarged target is standard integral unitary. On $f$ its action is trivial: the finite coordinate substitution $Y\mapsto k_S^{-1}Y$ multiplies the determinant datum by $\chi(\det k_S)$, while $\gamma_{r+2}^-(\det k)=\chi(\det k_S)^{-1}$, since $\upsilon_1$ is trivial on integral finite determinants. The vacuum at the other places is fixed. This proves the required rotation statement for the full compact group, with the exact twist. The same argument works with a fixed integral initial row block by the matched covariance.
+
+\paragraph{Levi factors and the Mellin integrand.}
+Let $m_A(u,g_0)$ act by $u$ on the removed source line; on the target use $m_B(a^{-1},h_0)$, denoted $\ell_B(a,h_0)$. Write $K_B^{\max}$ for the product of the real maximal compact and finite standard integral unitary groups. For $k\in K_B^{\max}$ define
+\[
+ V_\beta(\xi;g_0,h_0,k)=
+ \theta_{W,W}\bigl(\omega_{\gamma_r^-,\gamma_r^-}(g_0,h_0)
+             L_\beta(\xi)\omega_{\gamma_{r+2}^-,\gamma_{r+2}^-}(1,k)f\bigr).
+\]
+This is a scalar function of a line coordinate, not an integral over ideles. For the Levi pair $(m_A(u,g_0),\ell_B(a,h_0))$ the arguments of the line terms become $\xi au$ and $\xi\overline{au}^{-1}$ on the two sides. This follows by moving the translation rank-one matrices through the pair action: the first has source row $k'_A$ and target column $K_B$, and the second has $l'_A$ and $L_B$; their multipliers under the inverse target and forward source Levi are $au$ and $\overline{au}^{-1}$.
+
+For the scalar, the source-zero term law of Unit~14, for a single plane and target rank $j$, contributes $\zeta_{[j]}(u)^{-1}|u|^{j/2}$, where $\zeta$ is the character of the target determinant and $\zeta_{[j]}=\zeta^{\rm bc}\upsilon^{-j}$. The target-zero term law, obtained by the same Levi determinant calculation on the column/row exchanged hom-space, contributes $\zeta_{[j]}(a)^{-1}|a|^{-j/2}$ when the target line multiplier is $a^{-1}$ and $\zeta$ is the source character. These two formulas can also be read from the removed isotropic hom-block: the source block has absolute determinant $|u|^{j}$ on its dual coordinate and the target block has $|a|^{-j}$; the square-root powers and the splitting-character correction are the zero-term normalization of Unit~3. Both laws remove one power of $\upsilon_1$ from the corresponding enlarged character. Since $r$ is even, $(\gamma_j^-)_{[j]}=(\nu^{\rm bc})^{-1}$ for $j=r,r+2$. For $+$ the source is removed first at target rank $r+2$, the target second at source rank $r$; for $-$ the target is removed first at source rank $r+2$, the source second at target rank $r$. Multiplying the two factors gives respectively
+\[
+ \nu^{\rm bc}(au)|u|^{(r+2)/2}|a|^{-r/2},\qquad
+ \nu^{\rm bc}(au)|u|^{r/2}|a|^{-(r+2)/2}.
+\]
+No rank difference is suppressed here. The parabolic measure factor for the target is $|a|^{r+1}$. Indeed its radical has a column in $\mathbb A_E^r$ and one self-adjoint scalar over $E^+$; conjugation by $\ell_B(a,h_0)$ scales their additive measures by $|a|^{-r}$ and $|a|^{-1}$ respectively (the second is the norm $a\bar a$ on $E^+$). Its inverse modulus in the left-Haar Iwasawa decomposition is $|a|^{r+1}$. After multiplication by this factor the two scalars become $\nu^{\rm bc}(au)|au|^{d+1}$ and $\nu^{\rm bc}(au)|au|^d$.
+
+Apply \eqref{b3-large-line-poisson} to the datum moved by this Levi pair and $k$. The zero term at $\xi=0$ in each line model is zero by \eqref{b3-large-line-factor}, also after this Levi motion and compact rotation. Cancelling the nonzero common scalar yields the exact equality, for $b\in\mathbb A_E^\times$,
+\begin{equation}\label{b3-large-line-switch}
+ |b|\sum_{\xi\in E^\times}V_+(\xi b;g_0,h_0,k)
+ =\sum_{\xi\in E^\times}V_-(\xi\bar b^{-1};g_0,h_0,k).
+\end{equation}
+For every fixed $b$ the sums converge absolutely, since they are rational slice expansions of a moved datum. Define on the idele class group times $[G_W]\times K_B^{\max}$
+\[
+ Z_s(a,h_0,k;u)=\nu^{\rm bc}(au)|au|^s
+          \sum_{\xi\in E^\times}V_+(\xi au;g_0,h_0,k).
+\]
+The character and the module are trivial on principal ideles; for the smaller target the rational middle Levi embeds in the enlarged rational target, and its action passes through the zero terms and preserves the smaller theta functional. Thus this function is well defined on the product of the two indicated quotients. These sums are measurable by the countable slice expansion.
+
+For $t>1$, the integral of $|Z_t|$ is finite. To see it, first bound by the sum of the absolute values, then unfold that nonnegative sum over $E^\times\backslash\mathbb A_E^\times$ to the multiplicative Haar integral on $\mathbb A_E^\times$, translating by $u$. In the integral substitute the fixed scale idele $\kappa$. Formula \eqref{b3-large-line-factor} and the fixed-source uniform target estimate of Unit~4 bound the result by a constant times the finite integral just proved times the compact/real integral \eqref{b3-large-line-moment}. The middle target quotient has finite measure; the bound there is uniform, because the square determinant datum of the smaller pair is full rank on its support. This estimate is also valid for the negative model. If $r=0$ the middle theta functional and its quotient integral are on a zero-dimensional space and are bounded constants. Using \eqref{b3-large-line-switch}, the absolute value of $Z_{1-t}$ is the absolute value of the negative-model periodized sum weighted by $|\overline{au}^{-1}|^t$. Conjugate inversion and translation preserve multiplicative Haar on the idele class group, so the same positive-exponent estimate proves $Z_{1-t}\in L^1$.
+
+Now choose any $t>\max(1,d+1)$. For a positive real $N$ and $1-t\le s\le t$ one has $N^s\le N^{1-t}+N^t$ (separate $N\le1$ and $N\ge1$). In particular
+\begin{equation}\label{b3-large-endpoint}
+ |Z_{d+1}(a,h_0,k;u)|\le |Z_{1-t}(a,h_0,k;u)|+|Z_t(a,h_0,k;u)|.
+\end{equation}
+This is an integrable majorant, for the same periodized integrand on both sides. We have proved absolute convergence at the actual exponent $d+1$, including $d=0$. It would be incorrect to replace this argument at $d=0$ by absolute integration of the individual positive-model Tate terms at exponent one. No absolute value was moved inside the rational sum in the estimate at the negative exponent before using Poisson. We do not need analytic continuation of a meromorphic Euler product.
+
+\paragraph{Unfolding the radical mean.}
+For the fixed Levi point $m_A(u,g_0)$ consider the integral of the large theta integral over the radical of the source splitting. Its equality with the target integral of the radical average of the kernel follows from the joint compact-source bound above. Expand in rational source slices at $x\in U(E)$ (a single column). For each fixed target point the sum of slice norms is finite by Unit~3. The mixed translation calculation preceding the standard-datum substitution in Lemma~\ref{res-B3.F14.L194}, applied to the arbitrary moved datum $f_h=\omega(m_A(u,g_0),h)f$, gives $\theta(\varrho(x'c^*J_s)S_{x'} f_h)$ times the central character. In particular, the central variable of this average has phase $\psi(zx^*J_Ux)$ when the central coordinate is written as twice the radical parameter. Averaging over $E\backslash\mathbb A_E$ retains exactly $x^*J_Ux=0$. For the remaining column variable the translation is $x'c^*J_s$. Its theta evaluation has norm bounded by a constant times the slice norm, since the Heisenberg operator is isometric. Thus the series can be integrated term by term over this compact additive quotient. This conclusion is made at each target point, not by asserting uniform absolute summability of the unaveraged individual terms in the target variable.
+
+The term at $x=0$ is zero. Indeed in the finite source frame an invertible matrix cannot annihilate its first column $K_A$, so the original determinant datum on this slice is identically zero. The partial Fourier formula for this slice gives zero as a vector, and the Levi and target covariance preserve zero. Every nonzero isotropic rational column spans an isotropic line. By Witt extension over the rational Hermitian field these lines form one orbit of the rational target group (the elementary hyperbolic-pair completion is valid even at rank two). The sum of the averaged terms over the line spanned by $k_B$ is
+\[
+ \sum_{\xi\in E^\times}\theta_{W,W}\bigl(L_+(\xi)\omega(m_A(u,g_0),h)f\bigr).
+\]
+Indeed the average of the Heisenberg translates in the noncentral radical coordinate is the target zero term on that line: the change of variables in the compact additive quotient is conjugate transpose followed by multiplication by the nonzero rational number $\xi$. It is an automorphism of the quotient preserving probability Haar; this gives precisely the zero-term normalization and not an extra factor $|\xi|$. The line sum is left invariant under the target radical: the latter fixes $k_B$, is the identity on the middle quotient, and both its frame determinant and zero-term factor are one. It is also invariant under the rational stabilizer of this line by simultaneous rational covariance of the slice and its argument. All line sums are absolutely summable for each target point because the original averaged slice series is absolutely summable there.
+
+The target line parabolic has Levi $\mathbb A_E^\times\times G_W$, with rational Levi $E^\times\times U(W)(E)$, and its rational radical is cocompact in the adelic radical (Unit~13). The Iwasawa decomposition by this parabolic and the above maximal compact group is valid with the prescribed integral standard level. Here is the local scope check: at a real place Euclidean orthonormal isotropic frames can be carried to one another by the compact sign-block group after scaling a nonzero isotropic vector, by equality of the lengths of its positive and negative components; at a finite place an isotropic line has a primitive integral generator at a nonsplit unramified place and a primitive pair of generators at a split place, which can be completed to an integral hyperbolic frame by the integral construction of Unit~8. The CM field has no ramified conjugation-fixed finite places, as proved there. At almost all finite places the point is already integral. Thus the maximal compact acts transitively on the local line parabolics, with no extra finite-place restriction. This proves the required Iwasawa decomposition. The left-Haar integration formula in these coordinates is the ordinary semidirect-product Haar formula, followed by the compact quotient integration: $dn\,d^\times a\,dh_0\,dk$ is multiplied by $|a|^{r+1}$, as checked above. The overlaps of the Levi/radical with the maximal compact have compact Haar factors; they give a fixed positive normalization constant independent of $u,g_0,f$. Quotient by the rational radical contributes its fixed finite volume, and quotient by the rational Levi gives the indicated idele classes and $[G_W]$. This proves the same formula for the quotient by the rational line stabilizer, including for absolute values of measurable invariant functions, by Tonelli. (Equivalently use the Haar formula on the parabolic times the compact group and integrate a fundamental domain of its rational subgroup.)
+
+In these coordinates the line-sum integrand, including the modulus, is exactly $Z_{d+1}(a,h_0,k;u)$ by the Levi computation. Its absolute integrability has already been established. The line-sum function on the rational stabilizer quotient is therefore integrable. Unfolding the remaining orbit of rational isotropic lines is now justified: for the nonnegative absolute value of the line-sum function, the integral of the sum over stabilizer cosets equals its integral on the stabilizer quotient, which is finite. By linearity the same unfolding holds for the complex sum. Together with the preceding radical average this gives the identity
+\begin{equation}\label{b3-large-torus-constant}
+ \operatorname{CT}_A F(m_A(u,g_0))
+  =C\int Z_{d+1}(a,h_0,k;u)\,d^\times[a] \,d[h_0] \,dk,
+\end{equation}
+where $C>0$ is fixed. This proof groups by lines before the last absolute unfolding; it does not require absolute convergence of the Tate integral of the sum of the absolute values of its individual rational vectors at the endpoint.
+
+The expression on the right of \eqref{b3-large-torus-constant} depends on $a,u$ only through $au$. Right translation by $u$ on the idele class group preserves its Haar measure. Absolute convergence therefore makes the right side independent of $u$. Since $F$ is radical invariant, its probability constant term equals $F$ itself. Taking $g_0=1$ gives $F(m_A(u,1))=F(1)$; the determinant reduction at the start completes the proof at every adelic point.
+\end{proof}
+
+\subsection{The two comparison integrals and block frames}
+Return to the original splitting $D$ of $X$ over $W_1$, with $M=n+2b$, and let $V'$ have rank $b$ and signs $t'$. Put $V_+=V'\perp W_1$. Use the standard row datum $\Phi_{\sigma,Z}(Y)=\Psi_1((Z;Y)_\sigma)$ for an ordering $\sigma:b\sqcup a\simeq M$, with rows stacked and reindexed, and the standard column datum $\Psi_Z(Y)=\mathbf1_{\operatorname{Mat}(O_S)}(Y)\chi^{[-1]}(\det ZY)$. The former requires integrality of the full stacked matrix. These definitions apply to arbitrary prescribed matrices $Z$; matching requires $Z$ integral.
+
+For any framed space $A$ the equal-rank ratio of its real vector $v$ is
+\[
+ \mathcal R_A(\mathfrak c,v)=\frac{|\Theta_L^{A,A}(v,\Psi_1;1)|^2}
+ {L_{*,\mathfrak c}(\lfloor\mathrm{rk}A/2\rfloor)}.
+\]
+Use the signed products $L_{*,\mathfrak c}$ of Unit~12: for $j\ge0$ they are $Q^{j^2}\prod_{i=1}^j|L^S(i,\nu)|^2$, with $Q=\prod_{w\in S}q_w$, and at $-j$ the reciprocal. The exact split-tame nonvanishing theorem used there ensures the positive factors at $i\ge1$. A row-column exchange identity with multiplier $\ell$ for fixed weight $\mu$ and ordering $\sigma$ means that the two real vectors $v,v'$ are Schwartz and there is a real $C$ such that for each split tame character $\mathfrak c$ of that weight there exists $c_{\mathfrak c}\in\mathbb C$ satisfying
+\[
+ C|c_{\mathfrak c}|^2=L_{*,\mathfrak c}(a-\lfloor M/2\rfloor)\ell(\mathfrak c),\qquad
+ \Theta_L^{X,V}(v,\Phi_{\sigma,Z})=c_{\mathfrak c}\Theta_S^{X,V'}(v',\Psi_Z)
+\]
+for every integral $Z$, as functions on $G_X$. Neither positivity of $C$ nor nonvanishing of the scalar is built into this definition. The following lemmas supply exact factors for this later comparison.
+
+\begin{lemma}[Rational stabilizer of the first block]\label{res-B3.F14.L460}
+A point $k\in G_{V_+}$ lies in the image of the rational subgroup of $G_{W_1}$ under $h\mapsto1\oplus h$ if and only if there is a rational isometry $\gamma$ of $V_+$ such that $\gamma(1_b;0)=(1_b;0)$ and $k=x_{V_+}^{-1}\gamma x_{V_+}$.
+\end{lemma}
+\begin{proof}
+The fixed columns give the matrix form $\gamma=\left(\begin{smallmatrix}1&B\\0&C\end{smallmatrix}\right)$. Its Gram equation for $J_{V'}\oplus J_{W_1}$ gives $J_{V'}B=0$ from the upper-right block, hence $B=0$, and $C^*J_{W_1}C=J_{W_1}$. Invertibility of $\gamma$ makes $C$ invertible. Conversely every $1\oplus C$ of this kind fixes the columns. Since the pointed frame of the sum is block diagonal, rational embedding commutes with the block sum. This is the stated equivalence, not only equality of abstract stabilizer groups. It covers empty index blocks and needs no Weil-data hypothesis.
+\end{proof}
+
+\begin{lemma}[Finite projection of the inverse action]\label{res-B3.F14.L477}
+For every unitary point $k$ and every compatible adelic matrix $Y$, $(k^{-1}Y)_f=k_f^{-1}Y_f$.
+\end{lemma}
+\begin{proof}
+Finite projection is a unital ring homomorphism. It commutes with matrix multiplication and carries the inverse of an invertible matrix to the inverse of its image. No condition on $Y$ is required.
+\end{proof}
+
+\begin{lemma}[Integral reduction of a block frame]\label{res-B3.F14.L485}
+Let $Y\in\mathrm{GL}_b(\mathbb A_E)$ and $k\in\mathrm{GL}_b(\widehat O)$ satisfy $Y_fk\in U(1_b)(\mathbb A_f)$. Suppose $y\in G_{V'}$, $y'\in G_{W_1}$, $h\in G_{V_+,\infty}$, $u\in G_{V_+,f}$, and that the finite part of $((y\oplus y')(h,u))^{-1}(Y;0)$ is integral. Then some $(u_1,u_2)\in G_{V',f}\times G_{W_1,f}$ satisfies $(u_1\oplus u_2)u\in K_{V_+,f}$, the standard integral unitary level.
+\end{lemma}
+\begin{proof}
+Set $w_1=y_f^{-1}Y_fk$ and $w_2=(y'_f)^{-1}$; both are unitary. The columns $Z=u^{-1}(w_1\oplus w_2)(1_b;0)$ are integral by Lemma~\ref{res-B3.F14.L477} and multiplication of the assumed integral matrix by $k$. They have Gram matrix $1_b$. Their adjoint is an integral left inverse. Locally the column span therefore splits off orthogonally with unimodular complement. At each unramified nonsplit place the integral orthonormalization of Unit~8 applies to this complement: its residue Hermitian form is nondegenerate, a vector of unit norm exists and the norm on units is onto, also in residue characteristic two. At a split place a unimodular Hermitian pair is reduced to the identity by changing bases in one component, as in that same proof. These are all places by the field hypothesis in the Weil data. Completing $Z$ to an orthonormal integral basis at every place and taking its inverse gives $g_0\in K_{V_+,f}$ with $g_0Z=(1_b;0)$. The same block calculation as in Lemma~\ref{res-B3.F14.L460}, over the finite adeles, gives $g_0u^{-1}(w_1\oplus w_2)=1\oplus w'$ for some unitary $w'$. Rearranging gives $(w_1^{-1}\oplus w'w_2^{-1})u=g_0$. This proves the asserted existence; no integrality of $Y_f$ alone was assumed.
+\end{proof}
+
+\begin{lemma}[Factorization of the large-side finite slice]\label{res-B3.F14.L521}
+If $x\in\mathrm{GL}_b(\mathbb A_f)$ has integral entries and $\epsilon\in\mathbb C$, the named vector for $(W_1,V_+)$ read by $\pi$ for the function
+\[
+ Y\longmapsto \epsilon\mathbf1_{M_{b+n,n}(O_S)}(Y)
+       \chi^{[-1]}\bigl(\det((\pi(x);0)\mid Y)\bigr)
+\]
+is
+\[
+ \epsilon\chi^{[-1]}(\pi(\det x))\,
+   \bigl(\operatorname{vac}_{W_1,V'}\boxtimes \mathcal N_\pi(\Psi_1)_{W_1,W_1}\bigr).
+\]
+\end{lemma}
+\begin{proof}
+Write $Y=(Y_1;Y_2)$. The determinant matrix is block upper triangular, so its determinant is $\pi(\det x)\det Y_2$. On the integral support both factors lie in $O_S$. The inverse-unit character is multiplicative on $O_S$, including nonunits: in a product of local rings a product is a unit exactly when each factor is a unit. The function therefore equals the claimed scalar times the integral-box indicator on $Y_1$ times $\Psi_1(Y_2)$. Outside the box it is zero on both sides. Linearity of the named-vector construction, the named integral-box vacuum identity of Unit~4, and the tensor-product identity of Unit~10 give the displayed equality with no further scalar. If $x$ is integral but not a unit-integral matrix, its scalar may vanish; the argument does not divide by it.
+\end{proof}
+
+\begin{lemma}[Conjugate small-side finite slice]\label{res-B3.F14.L554}
+For any $x\in\mathrm{GL}_b(\mathbb A_f)$, the vector on $(W_1,V')$ named by $\bar\pi$ for $Y\mapsto\mathbf1_{M_{b,n}(O_S)}(Y)\chi^{[-1]}(\det\bar\pi(x))$ equals $\chi^{[-1]}(\pi(\overline{\det x}))\operatorname{vac}_{W_1,V'}$.
+\end{lemma}
+\begin{proof}
+The ring homomorphism $\bar\pi$ commutes with determinants. The function is the resulting constant times the integral-box indicator. At the conjugate reading set the integral-box construction again gives the vacuum, by Unit~4, and linearity gives the factor. This proof requires no integrality of $x$.
+\end{proof}
+
+\begin{lemma}[Unit determinant of an integral self-dual block]\label{res-B3.F14.L579}
+Let $x,k\in\mathrm{GL}_b(\mathbb A_f)$, $k\in\mathrm{GL}_b(\widehat O)$, and assume $x$ integral and $xk$ unitary. Then $\det x$ is a unit at every finite place.
+\end{lemma}
+\begin{proof}
+The product $xk$ is integral, and its inverse $(xk)^*$ is integral. Hence $x^{-1}=k(xk)^*$ is integral too. Both determinants belong to $\widehat O$ and multiply to one. This proof also includes $b=0$ and does not use an unramifiedness hypothesis.
+\end{proof}
+
+\begin{lemma}[Transpose of the column datum]\label{res-B3.F14.L592}
+Let $l'=\pi(l_D')$ denote the last dual block of the adapted frame, and write $K^\circ,I^\circ,L^\circ$ for its columns read by $\bar\pi$ rather than $\pi$. Then for every $Y\in M_{b,M}(F_S)$,
+\[
+ \Psi_{l'}(Y^t)=\mathbf1_{M_{b,M}(O_S)}(Y)
+  \chi^{[-1]}\left(\det\left(Y(K^\circ\mid I^\circ)\binom{1_b}{0}\right)\right).
+\]
+\end{lemma}
+\begin{proof}
+The last dual row extracts the $l$-coordinate; since the paired Gram block of $K_D,L_D$ is identity it is $K_D^*J_{s_X}$. At the finite places $J_{s_X}=1$, so $(l')^t=K^\circ$. Transpose the square matrix $l'Y^t$ under its determinant to obtain $YK^\circ$. The integrality of a matrix is equivalent to that of its transpose. The displayed identity follows, with the first two blocks on the right just selecting the first one. In particular the conjugate reading is essential. No assumption on the invertibility of a slice coordinate is used.
+\end{proof}
+
+\begin{lemma}[Gram matrix of the first frame]\label{res-B3.F14.L613}
+For $x_0=(1_b;0)$ in the rational space $V_+$, one has $x_0^*J_{V_+}x_0=J_{V'}$.
+\end{lemma}
+\begin{proof}
+Use $J_{V_+}=J_{V'}\oplus J_{W_1}$ and multiply the block row and column. This proof uses no Weil-data assumption.
+\end{proof}
+
+\begin{lemma}[Integral target translations of a parabolic row term]\label{res-B3.F14.L630}
+For a general $V$ of rank $a$, an ordering $\sigma:b\sqcup a\simeq M$, integral $Z_0\in M_{b,M}(O_S)$, any real $v$, any character $\gamma$, any $P\in G_X$, rational $x\in M_{a,b}(E)$, $k\in G_V$ and $u\in K_{V,f}$, the term
+\[
+ t_D^{V;\gamma_M^-,\gamma}(\operatorname{loc}(X,V;v,\Phi_{\sigma,Z_0},\pi);P,x,k(1,u))
+\]
+equals the same term with $k$ in place of $k(1,u)$.
+\end{lemma}
+\begin{proof}
+The integral matrix $u_S$ and its inverse preserve the finite box. Left multiplication of the variable row block by $u_S^{-1}$ multiplies the full stacked determinant by $(\det u_S)^{-1}$, regardless of the row reindexing. Hence $\Phi_{\sigma,Z_0}(u_S^{-1}Y)=\chi(\det u_S)\Phi_{\sigma,Z_0}(Y)$, including all zero values. The determinant twist on the target is $\gamma_M^-(\det u)=\chi(\det u_S)^{-1}$: the tame character reads the ramified residue units, and the splitting norm-one character is one on integral finite determinants. The same finite named-action calculation as in Unit~7 shows that the resulting finite datum is fixed; the vacuum away from $S\cup\bar S$ is fixed, and the real factor is unchanged. Thus $\omega_{\gamma_M^-,\gamma}(1,(1,u))f=f$ for the datum in the statement. Factor the pair action at $(P,k(1,u))$ as that at $(P,k)$ followed by this operator, then apply the unchanged source slice and theta functional. This proves equality of the individual terms. Neither a moment hypothesis nor base adaptation of $D$ is needed.
+\end{proof}
+
+\subsection{Specialization of the two parabolic terms}
+Use the fixed base-adapted splitting $D$, and let $l'=\pi(l_D')$ as in Lemma~\ref{res-B3.F14.L592}. We distinguish the two target dimensions and twists throughout. Put $x_0=\binom{1_b}{0}$, $q=\kappa x_{V'}Y$, and $p=n(c,z)m(q,g)$ for $Y\in\mathrm{GL}_b(\mathbb A)$. Write $t_L$ for the large term with both characters $\gamma_M^-$ and standard row datum of $l'$, with ordering $\sigma':b\sqcup(b\sqcup n)\simeq M$. Write $t_S$ for the small term with characters $(\gamma_M^+,\upsilon_1^b)$ and finite function $Z\mapsto\Psi_{l'}(Z^t)$ read by $\bar\pi$. Retain $C_D(V)$ and $\chi_{\gamma,a}$ from \eqref{b3-large-term}. In the subsequent formulations the same vacuum scalar is also denoted $V_D(V)$. In slice arguments the target is determined by the real vector to which the slice is applied.
+
+\begin{lemma}[Large-side parabolic row term]\label{res-B3.F14.L656}
+Let $v\in\mathcal H(X,V_+)$ be arbitrary and suppose the standard row datum of $l'$ is the frame function
+\[
+ \Phi_{\sigma',l'}(Z)=\epsilon\mathbf1_{M_{b+n,M}(O_S)}(Z)
+       \chi^{[-1]}(\det(Z(K\mid I)))
+\]
+for some $\epsilon\in\mathbb C$. For any $c,z,g,Y,k$ as above with $k\in G_{V_+}$ put $y=(k^{-1}\binom Y0)_f$. Then
+\begin{align*}
+ t_L(p,x_0,k)
+ &=\psi(\tfrac12\operatorname{tr}(zJ_{V'}))\,
+    \chi_{\gamma_M^-,b+n}(\det q)^{-1}|\det q|^{(b+n)/2}\\
+ &\quad\cdot C_D(V_+)\mathbf1_{M_{b+n,b}(\widehat O)}(y)\\
+ &\quad\cdot \mathcal T^{W_1,V_+}_{\gamma_n^-,\gamma_M^-}
+ \left(F_y,\binom{x_{V'}^{-1}}0c^*J_s,(g,k);
+           \operatorname{sl}(k^{-1}\binom Y0)v\right),
+\end{align*}
+where $F_y=\mathcal N_\pi(Z\mapsto\epsilon\mathbf1_{M_{b+n,n}(O_S)}(Z)\chi^{[-1]}(\det(\pi(y)\mid Z)))$ as a function of $Z$.
+\end{lemma}
+\begin{proof}
+In Lemma~\ref{res-B3.F14.L194} use $a=b+n$, $N=1_{b+n}$, $\beta'=\gamma_M^-$ and $\gamma=\gamma_M^-$. The asserted row equality is exactly its finite-datum hypothesis. The standard row function is locally constant with compact support by the determinant-unit condition and the tame character; it vanishes outside the right-invertible support by the integral stack argument of Unit~2. The middle character $\beta=\gamma_n^-$ has $\beta\upsilon_1^b=\gamma_M^-$ since $M=n+2b$, including odd $n$. The rational Gram matrix is $J_{V'}$ by Lemma~\ref{res-B3.F14.L613}. Block multiplication gives $x_{V_+}^{-1}x_0=\binom{x_{V'}^{-1}}0$ and $x_{V_+}^{-1}x_0q=\kappa\binom Y0$. The finite middle function in \eqref{b3-large-term} is exactly the one defining $F_y$. This proves the displayed identity, with the appropriate target's vacuum factor and rank in its space character and modulus. No moments of $v$ were needed in that lemma.
+\end{proof}
+
+\begin{lemma}[Small-side parabolic column term]\label{res-B3.F14.L710}
+Let $v'\in\mathcal H(X,V')$ be arbitrary. For any $c,z,g,Y,k$ as above with $k\in G_{V'}$, put $y=(k^{-1}Y)_f$, $\gamma=\upsilon_1^b$, and
+\[
+ F'_y=\mathcal N_{\bar\pi}\left(Z\mapsto\mathbf1_{M_{b,n}(O_S)}(Z)
+                   \chi^{[-1]}(\det\bar\pi(y))\right).
+\]
+Then the term at the rational identity frame is
+\begin{align*}
+ t_S(p,1_b,k)
+ &=\psi(\tfrac12\operatorname{tr}(zJ_{V'}))\,
+     \chi_{\gamma,b}(\det q)^{-1}|\det q|^{b/2}\\
+ &\quad\cdot C_D(V')\mathbf1_{M_b(\widehat O)}(y)\\
+ &\quad\cdot\mathcal T^{W_1,V'}_{\gamma_n^+,\gamma}
+      (F'_y,x_{V'}^{-1}c^*J_s,(g,k);\operatorname{sl}(k^{-1}Y)v').
+\end{align*}
+\end{lemma}
+\begin{proof}
+Read the finite components at the conjugate set using $\bar\pi$. Lemma~\ref{res-B3.F14.L592} identifies the transposed column datum with the standard frame datum with $N=\binom{1_b}{0}$ and scalar one. This column function is Schwartz--Bruhat by the same determinant-unit and tame-character argument (the fixed dual row block is integral by adaptation). In Lemma~\ref{res-B3.F14.L194} take $a=b$, $\beta'=\gamma_M^+$, $\beta=\gamma_n^+$ and $\gamma=\upsilon_1^b$. Again the rank shift is precisely $b$ powers of $\upsilon_1$. For the rational identity frame, $x'=x_{V'}^{-1}$, its Gram matrix is $J_{V'}$, and $x'q=\kappa Y$. Multiplication of the combined slice block $(\bar\pi(y)\mid Z)$ by $N$ selects $\bar\pi(y)$, leaving the integral indicator on $Z$. Hence the named vector is $F'_y$. Substitution in \eqref{b3-large-term} proves the assertion. In particular the smaller first character here is $\gamma_n^+$, not $\gamma_n^-$. There is no convergence hypothesis in this pointwise result.
+\end{proof}
+
+\subsection{Determinant ideles and real translations}
+For $B\in\mathrm{GL}_b(\mathbb A)$ let $\delta_\infty(B)$ denote the projection of its determinant onto the product of archimedean fields, as a unit. Let $d_\infty(B)$ denote this unit included in the ideles with finite part one, and let $\iota_f$ include the finite ideles with infinite part one.
+
+\begin{lemma}[Archimedean determinant components]\label{res-B3.F14.L749}
+For all $B$ and all infinite places $\tau$, $\delta_\infty(B)_\tau=\det B_\tau$.
+\end{lemma}
+\begin{proof}
+Evaluation at $\tau$ is a unital ring map. Applying it to the permutation expansion of the determinant gives the permutation expansion of the determinant of the evaluated matrix, including size zero. The determinant of the inverse supplies the inverse of this value, so it belongs to the stated unit group.
+\end{proof}
+
+\begin{lemma}[Decomposition of the determinant idele]\label{res-B3.F14.L756}
+If $x\in\mathrm{GL}_b(\mathbb A_f)$ is the finite component of $B$, then $\det B=d_\infty(B)\iota_f(\det x)$.
+\end{lemma}
+\begin{proof}
+The two sides agree at infinity by the preceding lemma and at the finite places because finite projection also commutes with determinants. The adelic ring is the direct product of its infinite and finite parts, so equality holds there. Since both sides are units, it holds in the idele group as well.
+\end{proof}
+
+The principal hypothesis of the large-triple comparison is the following
+identity of periods. It is a condition on real vectors
+\(v\in\mathcal H(X,V_+)\) and \(v'\in\mathcal H(X,V')\), a real function
+\(\rho\) on \(G_{V_+,\infty}\), a complex number \(I_0\), and the split
+tame character \(\mathfrak c\). It does not assert that such vectors or
+\(\rho\) exist. Let \[
+ F_0=\mathcal N_\pi(\Psi_1)_{W_1,W_1},\qquad
+ \lambda_\tau=\lfloor n/2\rfloor-\mu_\tau,
+ \qquad\alpha=\gamma_n^-.
+\] For every \(h\in G_{V_+,\infty}\) there exists
+\(p_h\in G_{V'}\times G_{W_1}\) such that, with
+\(w=(p_{h,1}\oplus p_{h,2})_\infty h\), for \textbf{all}
+\(B\in\mathrm{GL}_b(\mathbb A)\), \(\beta\), \(f\in\mathcal S(W_1,V')\),
+\(x\in\operatorname{Mat}_{b\times n}(\mathbb A)\), \(g\in G_{W_1}\) and
+\(y\in G_{V'}\), one has \[
+\begin{aligned}
+ &\int_{[G_{W_1}]} \mathcal T^{W_1,V_+}_{\alpha,\alpha\beta}
+ \left(f\boxtimes F_0,\binom x0,(g,y\oplus u);\right.\\
+ &\qquad\left.\omega^{\mathbb R}_{\lambda,0}(1,w)
+      \operatorname{sl}((w,1)^{-1}\binom B0)v\right)\,du\\
+ &=\frac{\rho(h) I_0}{\nu^{\rm bc}(d_\infty(B))\,|d_\infty(B)|^{n/2}}
+ \;\mathcal T^{W_1,V'}_{\alpha,\beta}
+   (f,x,(g,y);\operatorname{sl}(B)v').
+\end{aligned}
+\] All characters in the formula use the specified normalization; the
+power is the adelic square-root modulus raised to \(n\). The witness
+\(p_h\) is chosen before \(B,\beta,f,x,g,y\). The property uses only its
+infinite component; it is deliberately stated with a full adelic pair as
+witness. Write \(\mathsf P(\mathfrak c;v,v',\rho,I_0)\) for this
+hypothesis. Positivity of \(\rho\) and the Schwartz conditions are
+separate hypotheses in later results; they are not part of this
+definition.
+
+\begin{lemma}[Homogeneity in the named vector]\label{res-B3.F14.L793}
+For arbitrary $V,\alpha,\gamma,F,x,p,\phi$ in the definition of $\mathcal T$ and $c\in\mathbb C$,
+\[
+ \mathcal T^{W_1,V}_{\alpha,\gamma}(cF,x,p;\phi)
+ =c\mathcal T^{W_1,V}_{\alpha,\gamma}(F,x,p;\phi).
+\]
+\end{lemma}
+\begin{proof}
+The real insertion is bilinear, so $\phi\otimes(cF)=c(\phi\otimes F)$. The pair Weil operator, the Heisenberg translation and the theta functional are complex-linear. Applying them successively proves the identity even at $c=0$.
+\end{proof}
+
+\begin{lemma}[Moving the real translate to the real vector]\label{res-B3.F14.L807}
+For every $\gamma,F,x,g,k,\phi$ and $w\in G_{V,\infty}$, with $\lambda_\tau=\lfloor n/2\rfloor-\mu_\tau$,
+\begin{align*}
+ &\mathcal T^{W_1,V}_{\gamma_n^-,\gamma}(F,x,(g,k(w,1));\phi)\\
+ &\quad=\mathcal T^{W_1,V}_{\gamma_n^-,\gamma}
+       (F,x,(g,k);\omega^{\mathbb R}_{\lambda,0}(1,w)\phi).
+\end{align*}
+\end{lemma}
+\begin{proof}
+The pair action at $(g,k(w,1))$ is the pair action at $(g,k)$ composed with the action at $(1,(w,1))$. The real-insertion identity of Units~4 and~10 sends the latter action on $\phi\otimes F$ to $(\omega^{\mathbb R}_{\lambda,0}(1,w)\phi)\otimes F$. The character at the determinant of the translating target is $\gamma_n^-$; its weight is $\lfloor n/2\rfloor-\mu$ because the splitting norm-one character has weight one. The first group is at the identity, so its determinant twist is trivial, independent of $\gamma$. The finite factor is unchanged. The defining translation by $x$ and theta evaluation now give the assertion. The identity holds in the bounded real model, without assuming a finite Fock moment or parity of $n$.
+\end{proof}
+
+\begin{lemma}[Inverse action of a block translate]\label{res-B3.F14.L819}
+For $y\in G_{V'}$, $y'\in G_{W_1}$, $k\in G_{V_+}$ and an arbitrary adelic square matrix $Y$ of size $b$,
+\[
+ ((y\oplus y')k)^{-1}\binom Y0=k^{-1}\binom{y^{-1}Y}0.
+\]
+\end{lemma}
+\begin{proof}
+Reverse the factors when taking the inverse. The inverse of the block diagonal matrix is $y^{-1}\oplus(y')^{-1}$ and its product with the displayed column is $(y^{-1}Y;0)$. Multiplying by $k^{-1}$ proves the identity. Neither invertibility of $Y$ nor any finite-level condition is used.
+\end{proof}
+
+The subsequent comparison uses the period identity just defined as a hypothesis. Its full iterated-integral evaluation and the global Fourier-coefficient argument are not proved in this continuation.

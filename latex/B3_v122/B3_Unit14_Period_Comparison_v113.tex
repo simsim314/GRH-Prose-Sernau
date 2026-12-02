@@ -1,0 +1,216 @@
+\clearpage
+\subsection{Comparison of the two parabolic periods}
+We retain the spaces, characters, standard data and the period hypothesis $\mathsf P(\mathfrak c;v,v',\rho,I_0)$ of the preceding subsection. In particular $V_+=V'\perp W_1$, $M=n+2b$, and $l'$ is the integral last dual row block of $D$ read at $S$. Write $K_+$ for the standard finite integral unitary group of $V_+$. Define
+\[
+ \rho^\flat(h,u)=\rho(h)\,\mathbf1_{(G_{V',f}\times G_{W_1,f})K_+}(u),
+ \qquad (h,u)\in G_{V_+}.
+\]
+The product in the indicator uses the block embedding; equivalently there is a block diagonal left translate of $u$ in $K_+$. In the first comparison lemma, no Schwartz-moment or global integrability hypothesis is imposed on the vectors. In this lemma and its period hypothesis, integration of a nonintegrable complex function uses the zero convention of Unit~4. Multiplication of an integrand by a constant commutes with that convention: for a nonzero constant, absolute integrability is equivalent on both sides, and for zero the new integrand is identically zero. We shall not use linearity for sums of nonintegrable functions. All integrations used to unfold the coefficients in the following lemmas will be absolutely convergent.
+
+\begin{lemma}[Comparison of the iterated frame integrals]\label{res-B3.F14.L839}
+Assume $n$ even, $D$ base adapted, the period hypothesis $\mathsf P(\mathfrak c;v,v',\rho,I_0)$, and the standard-row identity
+\[
+ \Phi_{\sigma',l'}(Z)=\epsilon\mathbf1_{M_{b+n,M}(O_S)}(Z)
+       \chi^{[-1]}(\det(Z(K\mid I)))
+\]
+from Lemma~\ref{res-B3.F14.L656}. Fix $Y\in\mathrm{GL}_b(\mathbb A)$ and $k_0\in\mathrm{GL}_b(\widehat O)$ such that $Y_fk_0$ is unitary. For arbitrary $c,z,g$ put $q=\kappa x_{V'}Y$, $p=n(c,z)m(q,g)$, and define
+\[
+ d_0=\det(\kappa x_{V'}),\qquad
+ A_0=\frac{C_D(V_+)}{C_D(V')}|d_0|^{n/2}.
+\]
+For every $h\in G_{V_+,\infty}$ and $u\in G_{V_+,f}$ there exists $k'\in G_{V'}\times G_{W_1}$ with
+\begin{align}
+ &\int_{G_{V'}}\int_{[G_{W_1}]}
+    t_L(p,x_0,(y\oplus y')\operatorname{diag}(k')(h,u))\,dy'\,dy\notag\\
+ &\quad=\rho^\flat(h,u) A_0\epsilon\nu^{\rm bc}(d_0) I_0
+       \int_{G_{V'}}t_S(p,1_b,y)\,dy .\label{b3-large-period-iterated}
+\end{align}
+Here $x_0=(1_b;0)$, and the two terms and their characters are precisely those of Lemmas~\ref{res-B3.F14.L656} and~\ref{res-B3.F14.L710}. The outer measure is Haar on the group itself, not an automorphic quotient. Both $d_0$ and the nonzero $A_0$ are independent of the character and the comparison data $Y,c,z,g,h,u$.
+\end{lemma}
+\begin{proof}
+If no block diagonal translate of $u$ is in $K_+$, take $k'=1$. For every $y,y'$ the finite part of
+\[
+ ((y\oplus y')(h,u))^{-1}\binom Y0
+\]
+cannot be integral, by Lemma~\ref{res-B3.F14.L485} with the specified $k_0$. The integral indicator in Lemma~\ref{res-B3.F14.L656} is zero. Thus every term of the left integrand is zero and the right side is zero by the cutoff.
+
+Suppose instead that $(u_1\oplus u_2)u\in K_+$ for some $u_1,u_2$. Choose the witness $(\delta_1,\delta_2)$ of $\mathsf P$ at $h$ (before choosing any of its universally quantified inputs). Take
+\[
+ k'=((\delta_{1,\infty},u_1),(\delta_{2,\infty},u_2)),\qquad
+ w=(\delta_1\oplus\delta_2)_\infty h.
+\]
+The point of the large term factors as
+\[
+ (y\oplus y')\operatorname{diag}(k')(h,u)
+ =(y\oplus y')(w,1)(1,(u_1\oplus u_2)u).
+\]
+The final factor may be discarded by Lemma~\ref{res-B3.F14.L630}, since $l'$ is integral. For fixed $y\in G_{V'}$ set $B=y^{-1}Y$ and $x=B_f$. Lemma~\ref{res-B3.F14.L819} gives the entire large slice coordinate as $(w,1)^{-1}(B;0)$, and Lemma~\ref{res-B3.F14.L477} shows its finite part is $(x;0)$. The small coordinate is $B$ with finite part $x$. These two finite integrality conditions are equivalent. If they fail, both terms are identically zero (the large one for every $y'$). In the remaining case $x$ is integral, and $xk_0=y_f^{-1}Y_fk_0$ is unitary. Lemma~\ref{res-B3.F14.L579} gives $\det x\in\widehat O^\times$.
+
+Write $e=\iota_f(\det x)$, $d=\det q=d_0\det Y$, $D_\infty=d_\infty(B)$, and $t=\det y$ included in the idele group. Set $f_0=\operatorname{vac}_{W_1,V'}$ and $d'=x_{V'}^{-1}c^*J_s$. The two finite slice scalars from Lemmas~\ref{res-B3.F14.L521} and~\ref{res-B3.F14.L554} are respectively
+\[
+  \epsilon a_x,\quad a_x=\chi^{[-1]}(\pi(\det x)),\qquad
+  a_x'=\chi^{[-1]}(\pi(\overline{\det x})).
+\]
+The large vector is $\epsilon a_x(f_0\boxtimes F_0)$ and the small one is $a_x'f_0$. Denote the shared central phase by $P_z=\psi(\tfrac12\operatorname{tr}(zJ_{V'}))$. Write $\alpha=\gamma_n^-$ and $\beta=\upsilon_1^b$, so $\alpha\beta=\gamma_M^-$. By Lemmas~\ref{res-B3.F14.L656}, \ref{res-B3.F14.L793}, \ref{res-B3.F14.L807} and the computed slice coordinate, the large inner integral is exactly the constant
+\[
+ P_z C_D(V_+)\chi_{\gamma_M^-,b+n}(d)^{-1}|d|^{(b+n)/2}\epsilon a_x
+\]
+times the left period integral of $\mathsf P$ for $B,\beta,f_0,d',g,y$. It therefore equals
+\begin{align*}
+ &P_z C_D(V_+)\chi_{\gamma_M^-,b+n}(d)^{-1}|d|^{(b+n)/2}
+       \epsilon a_x\frac{\rho(h) I_0}{\nu^{\rm bc}(D_\infty)|D_\infty|^{n/2}}\,U(y),\\
+ &\hspace{8mm} U(y)=\mathcal T^{W_1,V'}_{\gamma_n^-,\beta}
+       (f_0,d',(g,y);\operatorname{sl}(B)v').
+\end{align*}
+This equality only uses the asserted inner period and homogeneity of the integral; it does not require a Fubini interchange on the noncompact outer group. By Lemma~\ref{res-B3.F14.L710}, the small term is
+\[
+ P_z C_D(V')\chi_{\beta,b}(d)^{-1}|d|^{b/2}a_x'\nu(t)^2 U(y).
+\]
+Indeed the sole change from $\gamma_n^-$ to $\gamma_n^+$ multiplies the target determinant twist by $\nu(t)^2$; all other operators, the Heisenberg translation, and the real slice are unchanged.
+
+We verify the scalar comparison without any division by $U(y)$, $I_0$ or $\rho(h)$. By the definition of the splitting character, $\upsilon(\bar d)=\upsilon(d)^{-1}$, so $\upsilon_1^{\rm bc}(d)=\upsilon(d/\bar d)=\upsilon(d)^2$. For any rank $j$, $\chi_{\eta,j}(d)=\eta^{\rm bc}(d)\upsilon(d)^{-j}$. Since $M=n+2b$ is even,
+\[
+ \chi_{\gamma_M^-,b+n}(d)=\nu^{\rm bc}(d)^{-1}\upsilon(d)^b,
+ \qquad \chi_{\beta,b}(d)=\upsilon(d)^b.
+\]
+Both are nonzero, and their quotient in the required order is $\nu^{\rm bc}(d)$. Lemma~\ref{res-B3.F14.L756} gives $D_\infty=\det B/e$ and $\det Y=t\det B$. The norm of $t$ is one since it is norm-one, and $|e|=1$ because its finite entries are units and its real part is one. Consequently $|D_\infty|=|\det Y|$. On $e$ the base-change character satisfies
+\[
+ \nu^{\rm bc}(e)=\chi(\pi(\det x/\overline{\det x})).
+\]
+To see this, $e/\bar e$ is integral unitary, with infinite part one. The tame part of $\nu$ evaluates at its components at $S$ alone; all other residue characters are trivial. The displayed equation is precisely that evaluation. Since both arguments of $\chi^{[-1]}$ are units, multiplication gives $a_x\nu^{\rm bc}(e)=a_x'$. Also $\bar t=t^{-1}$ implies $\nu^{\rm bc}(t)=\nu(t)^2$. Combining these exact equalities yields
+\begin{align*}
+ \frac{|d|^{n/2}}{|D_\infty|^{n/2}}&=|d_0|^{n/2},\\
+ a_x\frac{\nu^{\rm bc}(d)}{\nu^{\rm bc}(D_\infty)}
+   &=a_x\nu^{\rm bc}(d_0 t e)
+    =\nu^{\rm bc}(d_0)\nu(t)^2 a_x'.
+\end{align*}
+The only denominators used here are positive moduli and nonzero characters or nonzero vacuum factors. Substitution gives, for each $y$, the inner integral equal to $\rho(h) A_0\epsilon\nu^{\rm bc}(d_0)I_0\,t_S(p,1_b,y)$. This holds also on the nonintegral cell already treated. Integrate this pointwise equality over $G_{V'}$ and pull out the constant (using the totalized convention if necessary). On this branch $\rho^\flat(h,u)=\rho(h)$. This proves \eqref{b3-large-period-iterated}, including zero period and zero outer integral.
+\end{proof}
+
+\subsection{From frame terms to Fourier coefficients}
+From here on $t_L,t_S$ denote the terms with the same finite data and characters for arbitrary parabolic points and rational frame matrices, not only the two specialized frames of the preceding lemma. For any splitting $D$ let $\mathcal C_D(\jmath T,F;p)$ denote its central Fourier coefficient, with the additive trace character and normalized compact quotient measure of Unit~3. Let $\mathsf S_{t'}(v)$ mean that for every $A$ with $\operatorname{sl}(A)v\ne0$ the Gram matrix $A^*J_{s_{V_+}}A$ is represented by $t'$ at every infinite place. This is the slice-support condition, not a nonvanishing condition on $v$.
+
+\begin{lemma}[Absolute term integrability and large-side vanishing]\label{res-B3.F14.L953}
+For $D$ base adapted, any ordering $\sigma'$, any Schwartz real vector $v\in\mathcal H(X,V_+)$ and any $p=n(c,z)m(q,g)$,
+\[
+ \int_{[G_{V_+}]}\sum_{x\in M_{b+n,b}(E)}|t_L(p,x,h)|\,dh<\infty.
+\]
+Moreover if $\mathsf S_{t'}(v)$ holds, then for each rational $T\in M_b(E)$ not represented by $t'$ at infinity,
+\[
+ \mathcal C_D(\jmath T,\Theta_L^{X,V_+}(v,\Phi_{\sigma',l'});p)=0.
+\]
+\end{lemma}
+\begin{proof}
+Apply Lemma~\ref{res-B3.F08.L58} to the adapted integral frame. Its determinant is an integral unit and the resulting $\epsilon$ has modulus one. This is exactly the standard datum of \eqref{b3-large-std} with $N=1_{b+n}$. Its finite support is compact and it is locally constant because the character is tame; the cutoffs and determinant-unit condition ensure the standard-row hypotheses of Lemma~\ref{res-B3.F14.L149}. The read ring is nontrivial because $S$ is nonempty. Apply the combined Lemma~\ref{res-B3.F14.L293} with both large characters $\gamma_M^-$ and smaller source character $\gamma_n^-$. The required relation $\gamma_M^-=\gamma_n^-\upsilon_1^b$ follows from $M=n+2b$, whether or not $n$ is even. Its first conclusion gives the displayed absolute integral without any slice condition. Its third conclusion gives the coefficient vanishing exactly under $\mathsf S_{t'}(v)$ and the failure of representation. No nonsingularity of $T$ is needed here.
+\end{proof}
+
+\begin{lemma}[Absolute term integrability and small-side vanishing]\label{res-B3.F14.L979}
+For $D$ base adapted, any Schwartz real vector $v'\in\mathcal H(X,V')$ and any $p=n(c,z)m(q,g)$,
+\[
+ \int_{[G_{V'}]}\sum_{x\in M_b(E)}|t_S(p,x,h)|\,dh<\infty.
+\]
+For every rational $T\in M_b(E)$ not represented by $t'$ at infinity,
+\[
+ \mathcal C_D(\jmath T,\Theta_S^{X,V'}(v',\Psi_{l'});p)=0.
+\]
+\end{lemma}
+\begin{proof}
+Lemma~\ref{res-B3.F14.L592} identifies the transposed column datum, read by $\bar\pi$, with the standard datum of \eqref{b3-large-std} for $\epsilon=1$ and $N=(1_b;0)$. The row $l'$ is integral and the finite function is Schwartz--Bruhat by Unit~2's standard determinant construction. The read ring remains nontrivial. Apply Lemma~\ref{res-B3.F14.L293} with $\beta'=\gamma_M^+$, $\beta=\gamma_n^+$ and $\gamma=\upsilon_1^b$. The rank shift again holds. Every square adelic matrix $A$ of size $b$ has at an infinite place Gram matrix $A_\tau^*\operatorname{diag}(t')A_\tau$; take $A_\tau$ itself as the representing matrix. Thus the slice-support condition on this side holds for every $v'$. The first and third conclusions prove the assertions, including singular $T$.
+\end{proof}
+
+\Needspace{10\baselineskip}
+\subsection{The common quotient-in-stages multiplier}
+We record the precise general integral fact needed below. It is important that no integrability or continuity of the weight is assumed initially.
+\begin{auxlemma}[A common multiplier for translated iterated integrals]\label{b3-large-stages-common}
+Let $L,H,G$ be second-countable locally compact groups, with $L,H$ unimodular. Embed $L\times H$ as a closed subgroup $S_0$ of $G$, and write $i$ for the embedding. Let $\Lambda\le H$ be discrete and closed, $\Gamma=i(1\times\Lambda)$, and use fixed left Haar measures and counting quotient measures. Let $r:G\to\mathbb C$ have $\Re r\ge0$ everywhere and $\Re r>0$ throughout a neighborhood of one point. There exists $R\ne0$ depending only on $r$, the embedding and the measures such that the following holds for every continuous $F$ on $G$ left $\Gamma$-invariant and absolutely integrable on $\Gamma\backslash G$, and every $c\in\mathbb C$. Suppose each $g\in G$ admits $k\in L\times H$ with
+\[
+ \int_L\int_{\Lambda\backslash H} F(i(l,a)i(k)g)\,da\,dl=r(g)c.
+\]
+Then $\int_{\Gamma\backslash G}F=Rc$.
+\end{auxlemma}
+\begin{proof}
+The proof uses the normalized orbit cutoff constructed in Unit~3, immediately before \eqref{b3-neg-stages}. Choose that cutoff $b_0(g)>0$ everywhere, now for $S_0$ with Haar measure the image of the product Haar on $L\times H$. Thus $\int_{S_0} b_0(s^{-1}g)\,ds=1$. Set $d\eta(g)=b_0(g)\,dg$. For
+\[
+ J_F(g)=\int_L\int_{\Lambda\backslash H}F(i(l,a)g)\,da\,dl
+\]
+the quotient integration in stages gives
+\begin{equation}\label{b3-large-stages-exact}
+ \int_{\Gamma\backslash G}F=\int_G J_F(g)\,d\eta(g),
+ \qquad \int_G |J_F(g)|\,d\eta(g)<\infty.
+\end{equation}
+Here is the exact measure check. For a nonnegative Borel function $a_0$ on $G$, left Haar substitution and the defining orbit cutoff give $\int_G b_0(g)\int_{S_0}a_0(sg)\,ds\,dg=\int_Ga_0$. Decompose the $S_0$-integral along the discrete subgroup $\Gamma$ using counting measure; the quotient is the product $L\times(\Lambda\backslash H)$ with the indicated measures. The resulting measure on $\Gamma\backslash G$ integrates every periodization $\sum_{\gamma\in\Gamma}a_0(\gamma g)$ to the Haar integral of $a_0$. As in Unit~3 this determines the counting quotient measure by a measurable fundamental domain. Thus the formula holds first for nonnegative left invariant functions, in particular $|F|$. Tonelli gives absolute integrability of the inner product integral for $\eta$-almost every $g$; Fubini on that full measure set yields \eqref{b3-large-stages-exact}. In particular the iterated integral of the continuous function is measurable (with zero used for nonintegrable inner sections).
+
+For any fixed $k=(k_L,k_H)$, the identity $i(l,a)i(k)=i(lk_L,ak_H)$ shows that $J_F(i(k)g)=J_F(g)$ at every $g$: right Haar invariance in $L$ and in $\Lambda\backslash H$ preserves both integrability and values at each stage. The latter invariance follows from the counting quotient formula and unimodularity of $H$. This translation step remains valid under the totalized integral convention even at exceptional $g$. The assumption therefore says $J_F(g)=r(g)c$ pointwise. If $c=0$, \eqref{b3-large-stages-exact} gives zero. If $c\ne0$, $r=J_F/c$ is measurable and integrable for $\eta$. Its real part is nonnegative everywhere and positive on a nonempty open set, which has positive $\eta$-measure since $b_0>0$ and Haar has full support. Thus $\Re\int_G r\,d\eta>0$. In particular whenever a comparison with $c\ne0$ exists, the integral of $r$ is nonzero and the value in \eqref{b3-large-stages-exact} is $c\int_G r\,d\eta$. Choose $R=\int_G r\,d\eta$ if $r$ is integrable and this integral is nonzero, and $R=1$ otherwise. This choice is made solely from the fixed weight and measures, and works for all $F,c$, including when every permissible $c$ is zero. This proves the assertion without selecting a measurable family of translators $k$ or assuming integrability of $r$ before it is implied by a nonzero comparison.
+\end{proof}
+
+\Needspace{12\baselineskip}
+\subsection{The exchange identity under the period identity}
+\begin{lemma}[Equality of self-dual tested coefficients]\label{res-B3.F14.L1013}
+Let $D$ be base adapted and $n$ even. Let $v,v'$ be Schwartz real vectors for $(X,V_+)$ and $(X,V')$, and let $\rho:G_{V_+,\infty}\to\mathbb R$ be nonnegative and nonzero throughout a neighborhood of $1$. Suppose either $\mathsf S_{t'}(v)$, or
+\begin{equation}\label{b3-large-neg-signs}
+ t'\equiv-1,\qquad \exists i:s_i=1,\qquad 2\operatorname{negCount}(s)\le n.
+\end{equation}
+Fix $\sigma'$ and the weight $\mu$. There exists $K>0$, independent of the split tame character of weight $\mu$, such that for every such $\mathfrak c$ and every $I_0$ satisfying $\mathsf P(\mathfrak c;v,v',\rho,I_0)$ there exists $C\in\mathbb C$ with $|C|=K|I_0|$ and
+\begin{align}
+ &\mathcal C_D(\jmath T,\Theta_L^{X,V_+}(v,\Phi_{\sigma',l'});p)\notag\\
+ &\qquad=C\mathcal C_D(\jmath T,\Theta_S^{X,V'}(v',\Psi_{l'});p)\label{b3-large-tested-eq}
+\end{align}
+for every self-dual test pair $(T,q)$ of Unit~8 and all $c,z,g$ defining $p=n(c,z)m(q,g)$. No measurability assumption on $\rho$ or nonvanishing assumption on $I_0$ is added.
+\end{lemma}
+\begin{proof}
+Take $G=G_{V_+}$, $L=G_{V'}$, $H=G_{W_1}$, and $i(y,y')=y\oplus y'$. The block embedding is a closed embedding: zero off-diagonal blocks define its image, and the projections to the two diagonal blocks give the continuous inverse. These groups are locally compact and second countable. The groups $L,H$ are unimodular: locally the complexified (or split) adjoint action is conjugation on a full matrix algebra, of determinant one, so the adjoint Jacobian of Haar measure is one. At every finite fixed-field place the same identity holds after extension to a splitting field and hence over that local field; taking the restricted product with the compact open integral groups gives the adelic assertion. This is the same unimodularity argument used for the quotient translations in Units~4 and~7. The rational subgroup $\Lambda$ of $G_{W_1}$ is closed and discrete. The fixed Haar normalizations are those of the two theta integrals; no probability normalization is imposed on $L$ or on $H$ here.
+
+Use $r=\rho^\flat$. Its values are real and nonnegative. On a product of the given real neighborhood of $1$ with the open group $K_+$ its value is positive (the finite translate may be the identity). The preceding auxiliary lemma therefore supplies one $R\ne0$, prior to choosing $\mathfrak c$, $I_0$ or any parabolic point. Let $d_0,A_0$ be the nonzero fixed factors of Lemma~\ref{res-B3.F14.L839} and set $K=|RA_0|>0$. For a given character, take the unit-modulus scalar $\epsilon$ from Lemma~\ref{res-B3.F08.L58}, and choose
+\[
+ C=R A_0\epsilon\nu^{\rm bc}(d_0) I_0.
+\]
+Since $\nu^{\rm bc}$ is circle-valued, $|C|=K|I_0|$.
+
+For the first class of test pairs we have $T=J_{V'}$ and $q=\kappa x_{V'}Y$ with $Y_fk_0$ unitary for an integral invertible $k_0$. By Lemmas~\ref{res-B3.F14.L953} and~\ref{res-B3.F14.L979} both term sums are absolutely integrable. The central Fourier expansion of Unit~3, \eqref{b3-neg-coeff-orbit} and \eqref{b3-neg-unfold}, applies to both kernels: only rational frames of Gram $J_{V'}$ remain. All such frames form one rational orbit by extension of the isometry of their nondegenerate spans, proved there. On the large side $x_0=(1_b;0)$ has that Gram by Lemma~\ref{res-B3.F14.L613}, and its rational stabilizer is precisely $\Gamma=i(1\times\Lambda)$ by Lemma~\ref{res-B3.F14.L460}. On the small side $1_b$ has Gram $J_{V'}$ and its rational stabilizer is trivial. Thus their coefficients are respectively
+\[
+ \int_{\Gamma\backslash G}t_L(p,x_0,h)\,dh,
+ \qquad \int_{L}t_S(p,1_b,y)\,dy.
+\]
+Both integrals are absolutely convergent: apply the orbit unfolding to the sum of absolute terms, as in Unit~3. The large frame term $F(h)=t_L(p,x_0,h)$ is continuous by bounded slice, theta and Weil continuity, and left invariant under $\Gamma$ by rational covariance of the slice. Lemma~\ref{res-B3.F14.L839} gives the inner comparison at every $(h,u)$, with weight $r(h,u)$ and common scalar
+\[
+ c_0=A_0\epsilon\nu^{\rm bc}(d_0) I_0\int_L t_S(p,1_b,y)\,dy.
+\]
+Apply the preceding common-multiplier lemma to $F$ and $c_0$. Its result is exactly \eqref{b3-large-tested-eq} because $Rc_0$ is $C$ times the small coefficient. In particular no assertion of integrability of the weight by itself, when $c_0=0$, is needed.
+
+For the second class of test pairs $T$ is invertible and not represented by $t'$ at some infinite place, with $q$ arbitrary. The small coefficient is zero by Lemma~\ref{res-B3.F14.L979}. If $\mathsf S_{t'}(v)$ holds, Lemma~\ref{res-B3.F14.L953} gives zero on the large side as well. Otherwise use \eqref{b3-large-neg-signs}. The target signs of $V_+$ are $t'\sqcup s$, with a positive entry from $s$ and $b+\operatorname{negCount}(s)$ negative entries. The smaller source has $n-\operatorname{negCount}(s)$ positive entries. The character $\alpha=\gamma_n^-$ has weight $n/2-\mu_\tau$ at each infinite place; since the prescribed split tame weight satisfies $\mu_\tau>0$ and $2\operatorname{negCount}(s)\le n$, this weight is strictly smaller than the smaller source's positive count. The large character is $\alpha\upsilon_1^b$; the target negative count equals the smaller source negative count plus $b$. These are precisely the sign, character and strict-weight hypotheses of Lemma~\ref{res-B3.F03.L451}. That lemma also requires $T$ invertible, failure of representation by negative identity, and absolute term integrability. The first two are given by this test class and $t'\equiv-1$, and the last is Lemma~\ref{res-B3.F14.L953}. Hence the large coefficient vanishes. The two test classes exhaust the required test pairs, with the same scalar $C$ throughout. This proves the assertion.
+\end{proof}
+
+\begin{lemma}[Extension from self-dual tests to all standard data]\label{res-B3.F14.L1101}
+Keep every hypothesis of the preceding lemma, and let $D_1$ be a base-adapted splitting of one hyperbolic plane from $W_1$ over $W$. Then there is $K>0$ such that for every split tame character of weight $\mu$ and every $I_0$ with $\mathsf P(\mathfrak c;v,v',\rho,I_0)$ there exists $C\in\mathbb C$, $|C|=K|I_0|$, with
+\begin{equation}\label{b3-large-exchange-all}
+ \Theta_L^{X,V_+}(v,\Phi_{\sigma',Z})=C\,\Theta_S^{X,V'}(v',\Psi_Z)
+ \quad\text{for all }Z\in M_{b,M}(O_S).
+\end{equation}
+This is equality of functions on the entire source adelic group $G_X$.
+\end{lemma}
+\begin{proof}
+Take $K,C$ from Lemma~\ref{res-B3.F14.L1013}. The rank $M=n+2b$ is even. Since both real vectors are Schwartz, the equivariant-difference theorem of Unit~7, Lemma~\ref{res-B3.F07.L281}, supplies a stable subspace $\mathcal M$ of column functions and a complex-linear lift $\mathcal D$, with all four equivariance properties there, for the given scalar $C$. For each integral $Z$ the standard pair $(\Phi_{\sigma',Z},\Psi_Z)$ is matched over $O_S$ by the determinant calculation of Unit~2. Both functions are locally constant and compactly supported; thus the lemma gives $\Psi_Z\in\mathcal M$ and
+\[
+ \mathcal D(\Psi_Z)=\Theta_L^{X,V_+}(v,\Phi_{\sigma',Z})-
+     C\Theta_S^{X,V'}(v',\Psi_Z).
+\]
+In particular this holds for $Z=l'$ because the dual block is integral. The two functions on the right are continuous and left rational invariant by the support and convergence arguments of Unit~7. Along any central coefficient the compact additive quotient integral is absolutely convergent for such functions. Consequently $\mathcal C_D(\jmath T,\mathcal D(\Psi_{l'});p)$ is the difference of their two coefficients with exactly the scalar $C$. It is zero on every self-dual test pair by \eqref{b3-large-tested-eq}. This is exactly the vanishing input \eqref{b3-selfdual-tests} for the stable lift, the two adapted splittings $D,D_1$, and the target $V'$ in Lemma~\ref{res-B3.F08.L763}. That lemma gives $\mathcal D\Psi=0$ for each locally constant column datum having a matched row partner. Apply it to every $\Psi_Z$ above. The displayed difference identity gives \eqref{b3-large-exchange-all}, with one $C$ for all $Z$ and all source points. The proof uses the complete self-dual descent result rather than any unproved assertion that a single full-rank coefficient determines an automorphic function.
+\end{proof}
+
+\Needspace{18\baselineskip}
+\begin{lemma}[Normalized row--column exchange from the family of periods]\label{res-B3.F14.L1164}
+Under every hypothesis of Lemma~\ref{res-B3.F14.L1101}, suppose $I$ assigns a complex number to every split tame character of weight $\mu$, and $\mathsf P(\mathfrak c;v,v',\rho,I(\mathfrak c))$ holds for every such character. The row--column exchange identity of this unit holds for $V=V_+$ with multiplier
+\[
+ \ell(\mathfrak c)=\frac{|I(\mathfrak c)|^2}{L_{*,\mathfrak c}(n/2)}.
+\]
+\end{lemma}
+\begin{proof}
+The denominator is strictly positive. Indeed the base-change character $\nu^{\rm bc}$ is unitary and its square is nontrivial, since its infinity type is twice the strictly positive weight of $\nu$, so its square has four times that weight. The Hecke nonvanishing argument in the proof of B2.8.7 (v78, \emph{Nonvanishing of the partial value}) applies verbatim: the only analytic hypotheses there are the unitary Hecke character with nontrivial square, a finite deleted Euler set and the real argument at least one. The present deleted set is $S\cup\bar S$, and the arguments $1,\ldots,n/2$ satisfy this bound. For clarity, the real endpoint follows from the same inequality $3+4\Re u+\Re u^2\ge0$ on the circle, applied to the prime means of the character and its square; a zero of order at least one at one would give $4m_1+m_2\le3$, a contradiction. The finite omitted Euler factors are nonzero there. Thus every squared absolute value in the defining product is positive, and $Q^{(n/2)^2}>0$; the empty product at $n=0$ is one. This specialization does not impose B2's arithmetic critical-pair rank or weight upper bounds.
+
+Choose $K>0$ from the preceding lemma and choose for each character its scalar $c_{\mathfrak c}$ with $|c_{\mathfrak c}|=K|I(\mathfrak c)|$. Set the real constant $C_0=K^{-2}$. Since $a=b+n$ and $M=n+2b$, evenness gives $a-\lfloor M/2\rfloor=n/2$. It follows that
+\begin{align*}
+ C_0|c_{\mathfrak c}|^2&=|I(\mathfrak c)|^2\\
+   &=L_{*,\mathfrak c}(a-\lfloor M/2\rfloor)\ell(\mathfrak c).
+\end{align*}
+The function equalities for all integral $Z$ are \eqref{b3-large-exchange-all}; the two required Schwartz conditions were assumed. These are all clauses of the row--column exchange identity with the stated normalized multiplier. This establishes that implication at its original period hypothesis. It does not assert the construction of the family of periods or its nonvanishing, nor the quantitative constant-term formula for later removal of planes.
+\end{proof}

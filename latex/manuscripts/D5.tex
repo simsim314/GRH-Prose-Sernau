@@ -1,0 +1,1174 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype,needspace}
+\usepackage[hidelinks,pdftitle={The comparison operator and height of one lift - D5 reading edition}]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{result}{Result}[section]
+
+\newcommand{\dotminus}{\mathbin{\dot{-}}}
+\title{The comparison operator and height of one lift\\\large Tome D, manuscript D5 --- reading edition}
+\author{}\date{1 December 2026}
+\begin{document}\maketitle
+\setcounter{tocdepth}{1}
+\tableofcontents
+\clearpage
+\section{Mathematical role and architecture}
+We compare the volumes of a single good theta lift before and after twisting. Let $H_j$ be its finite-dimensional good source space, $d=\dim H_j$, $\Theta_\vartheta$ the lift and $L_\vartheta$ its image. The key difficulty is to find one arithmetic comparison of the two lifts without choosing a common basis of their different target spaces.
+
+The first-factor construction of D1 and the period vanishing of D2 lead to a gluing map $G_\vartheta$ from a finite Hilbert direct sum of second-factor value spaces. The common period map $P_j$ satisfies
+\[
+ c_\vartheta G_\vartheta^*\Theta_\vartheta=P_j.
+\]
+Separation by the products of D1 proves that $P_j$ is injective. Only then do we deduce that each $c_\vartheta$ is nonzero. The twist dependence is measured by the three-exchange ratio $\rho_\vartheta=H_\vartheta/H_1$, with $H_\vartheta$ the Hecke product of D4. The comparison operator is a positive integer multiple of $G_\vartheta G_\vartheta^*$; an integral tight frame, rather than a separate integrality assertion for $G_\vartheta^*$, supplies its arithmetic control.
+
+Compress the comparison operator to $L_\vartheta$ to obtain $S_\vartheta$. If $Z_j(\xi)$ is the Gram determinant of the lift twisted by the $j$-th power of a multi-twist $\xi$, the comparison identity relates $Z_j(\xi)\det S_{\xi^j}$ to $\rho_{\xi^j}^d$. This permits cancellation of the common determinant. The final result, Result~\ref{res:f02-729}, bounds the height of the family $Z_j(1)/Z_j(\theta_\iota)$ by
+\[
+ dk\bigl((\log b)\mathcal B-\mathcal D\bigr),
+\]
+where $\mathcal B$ is the denominator budget and $\mathcal D$ the direction amount of D4. The definition of height is the common-multiplier bound of A6, not ordinary absolute height of a single algebraic number. All inner products are conjugate-linear in the first argument. All 79 results are at their stated mathematical inputs; the terminal estimate assumes a regular family of twists. Its existence and the assigned Galois and Selmer inputs are not established here.
+
+\section{Gluing maps and period lift}
+Fix admissible data and a lift index $j$. Write $V''$ for the first factor, $V^\circ$ for the second factor, $n_m$ for the final chain rank, and $\mu^-,\mu^+$ for the minus and plus weight diagrams. The hook number for $\mu^-$ is evaluated at the second-factor rank. The space of second-factor values is the Weyl coordinate space of that weight, with the positive definite Gram metric; the norm and finite-dimensional inner product structure use the inherited Gram theorem. For each choice and each second-factor class at level $J(\varpi^2)$ there is one such coordinate vector. A tuple belongs to their finite Hilbert direct sum. The chosen representative of a class is denoted $h_b$. For integrality of a tuple at an embedding $\iota:\mathbb C\to\mathbb C_\ell$, require the gauge of $\overline{\zeta_b}$ at $h_b$ and the conjugate embedding $\iota\circ\mathrm{conj}$ to be at most one in weight $(\mu^-,0)$. Its conjugate squared norm at $\sigma$ is $\sum_b\operatorname{GramNormSq}(\sigma\circ\zeta_b)$. These definitions do not yet prove the freeness of the gluing level or the subsequent arithmetic bounds.
+\Needspace{9\baselineskip}\subsection{Rank and diagram constraints}
+The two summands must accommodate both the fixed source indices and the carrier directions. The column-height inequalities ensure that the positive and negative representations can be carried into the large mixed representation with no extra determinant factor. We use the same index sets and orderings at every twist.
+
+
+\Needspace{5\baselineskip}\begin{result}[First-factor rank bound]\label{res:f01-92}
+For each lift index $j$, the first-factor rank $d_1$ satisfies $d_1\le 2n_m$.
+\end{result}
+\begin{proof}
+By B3, Lemmas 5.16, 5.17 and 5.19, $6r\le n_m$, $100m+9<k$ and $d_1=r+9m+1$. The exact source-rank identity A4.9.6 is $r+1=k+m$. Thus $r+1>101m+9$, and integrality gives $r\ge101m+9$. Since $m\ge1$, this implies $9m+1\le r$. Consequently
+\[
+ d_1=r+9m+1\le 2r\le6r\le n_m\le2n_m.
+\]
+All these ranks belong to the same admissible datum, and the inequalities hold independently of the twist.
+\end{proof}
+
+\Needspace{5\baselineskip}\begin{result}[Rank bound for the descent target]\label{res:f01-98}
+For the basis $I$ of the rank-$r$ source, $|I\sqcup[t]|\le2n_m$.
+\end{result}
+\begin{proof}
+The disjoint union has cardinality $r+t$ by B1.10.25. B3, Lemma 5.18, gives $t=5r$, while Lemma 5.16 gives $6r\le n_m$. Hence
+\[
+ |I\sqcup[t]|=r+t=6r\le n_m\le 2n_m.
+\]
+The argument uses the exact ranks rather than a comparison of leading orders.
+\end{proof}
+
+\Needspace{5\baselineskip}\begin{result}[Embedding of the carrier directions]\label{res:f01-104}
+The carrier index of size $3m$ embeds into the first-factor index of size $d_1$.
+\end{result}
+\begin{proof}
+The carrier is a disjoint union of a block with $2m$ indices and a block with $m$ indices, so its cardinality is $3m$. By B3, Lemma 5.19, the first-factor set has size $d_1=r+9m+1\ge 3m$. Choose enumerations of these two finite sets by initial segments of these sizes. The inclusion of the first initial segment in the second, transported back by the two enumerations, is the required injection. No distinguished position of an individual carrier index is required.
+\end{proof}
+
+\Needspace{5\baselineskip}\begin{result}[Sufficient criterion for a diagram to fit a summand]\label{res:f01-114}
+Let $N$ and $J$ be finite index sets, $|N|\le |J|$, and let $\kappa_\tau(a)$ be a family of nonnegative column counts. If $\kappa_\tau(a)=0$ for every $\tau$ and every $a\ge |N|$, then the weight fits ranks $(|N|,|J|)$ and its Schur determinant exponent for these ranks is zero. In particular it has the columns-below property for the summand $N$.
+\end{result}
+\begin{proof}
+Write $a_0=|N|$ and $a_1=|J|$. The rank-fit condition requires $a_0\le a_1$ and the vanishing of every count at each height $a_0<a<a_1$, at every infinite place. Both follow from the assumptions. The determinant exponent of the Schur map between these ranks is the boundary-column count $\kappa_\tau(a_0)$ when $a_0<a_1$, and zero when the ranks coincide. Thus the exponent vanishes in each case. These are exactly the two clauses of the columns-below condition. The stronger hypothesis also covers the boundary height; vanishing only at the strictly intervening heights would not suffice for the determinant-exponent claim.
+\end{proof}
+
+\Needspace{5\baselineskip}\begin{result}[Exact count of the complementary coordinates]\label{res:f01-121}
+Write $I$ for the source index set of size $r$, $A_j=[j]\sqcup[2m+(m-j)]$ for the padding, $B=[6m+1]$ for the flat block, and $N_2=I\sqcup[t-9m-1-r]$ for the second-factor index. All differences of natural numbers are truncated unless proved exact. Then
+\[|A_j\sqcup B\sqcup N_2|=t.\]
+\end{result}
+\begin{proof}
+The lift index satisfies $1\le j\le m$, so the natural difference $m-j$ is exact. The size of the padding is
+\[
+ |A_j|=j+2m+(m-j)=3m.
+\]
+By A4.9.6 and B3, Lemmas 5.17--5.18, $r+1=k+m$, $k>100m+9$ and $t=5r$. In particular $r\ge101m+9$, as in the first rank bound. Hence $4r\ge9m+1$, so $t\ge r+9m+1$. Both subtractions in $t-9m-1-r$ are therefore exact. B1's source-coordinate count gives $|I|=r$, and consequently
+\[
+ |N_2|=r+(t-9m-1-r)=t-9m-1.
+\]
+Adding the cardinalities of the disjoint summands gives $3m+6m+1+t-9m-1=t$. In particular $|N_2|\ge r$.
+\end{proof}
+
+\Needspace{5\baselineskip}\begin{result}[The positive diagram fits the first factor]\label{res:f01-136}
+For every twist $\vartheta$ and lift index $j$, the diagram $\mu^+_\tau$ of the descent pair has the columns-below property for the first-factor index $N_1$ in the target index $J=I\sqcup[t]$.
+\end{result}
+\begin{proof}
+By B3, Lemmas 5.17--5.19, and A4.9.6, $d_1=r+9m+1\le r+t=|J|$; indeed $r\ge101m+9$ and $t=5r$. Fix any place $\tau$ and any height $a\ge d_1$. Then $a-1\ge r+9m\ge k+j-1$ since $k=r+1-m$ and $j\le m$. The signed gap B1.6.29, for the same shifted weight $w_j(\tau)$, yields
+\[
+ \lambda_{\tau,a-1}+w_j(\tau)\le-h.
+\]
+The height $a$ is positive, so the truncated predecessor in B1.10.15 equals $a-1$. With $T=\lfloor t/2\rfloor\ge0$, that formula gives
+\begin{align*}
+ \mu^+_\tau(a)
+ &= [\lambda_{\tau,a-1}-\max(\lambda_{\tau,a},T-w_j(\tau))-1]_+\\
+ &\le [\lambda_{\tau,a-1}+w_j(\tau)-T-1]_+\\
+ &\le[-h-T-1]_+=0.
+\end{align*}
+The counts are nonnegative, so they vanish at every such height, including those beyond the target rank. Apply the preceding columns-below criterion with $N=N_1$. The formula for the columns and the signed gap do not depend on the twist.
+\end{proof}
+
+\Needspace{5\baselineskip}\begin{result}[The negative diagram fits the second factor]\label{res:f01-158}
+For every twist $\vartheta$ and lift index $j$, the negative diagram $\mu^-_\tau$ of the descent pair has the columns-below property for $N_2$ in $J=I\sqcup[t]$.
+\end{result}
+\begin{proof}
+The complementary-coordinate count proved above gives $d_2=|N_2|=t-9m-1\ge r$ and $d_2\le r+t=|J|$. If $a\ge d_2$, then $a\ge r$. Thus the two natural indices $r\dotminus a\dotminus1$ and $r\dotminus a$ in the negative-column formula are both zero. For every $\tau$, B1.10.15 gives
+\[
+ \mu^-_\tau(a)=[\min(\lambda_{\tau,0},-w_j(\tau)-T)
+                     -\lambda_{\tau,0}-1]_+=0,
+ \qquad T=\lfloor t/2\rfloor .
+\]
+Indeed the minimum is at most $\lambda_{\tau,0}$. The preceding criterion now applies with $N=N_2$. The boundary rank here is the rank of the second factor, and no claim about the determinant exponent at the first-factor rank is used.
+\end{proof}
+
+\Needspace{9\baselineskip}\subsection{Uniform divided splitting and gluing level}
+The modulus at the chosen places is fixed, whereas the extra twist places vary. The lower rows of the stacked matrix force the chosen principal-level condition. This makes the first-factor class sums unweighted, even though the full target class sums still have stabilizer weights.
+
+
+\Needspace{5\baselineskip}\begin{result}[A common divided splitting for every twist]\label{res:f01-174}
+There is a divided splitting of the target coordinate set $J$ as $N_1\sqcup N_2$, with $N_1=(I\sqcup A_j)\sqcup B$. It has bijection $\epsilon:N_1\sqcup N_2\to J$, fixed embedding $u:I\hookrightarrow N_1$ with $\epsilon(\operatorname{inl}u(i))=\iota_O(i)$, a divided-direction embedding of the carrier of size $3m$ into $N_1$, and the columns-below properties for the positive and negative diagrams in $N_1$ and $N_2$. The designated embedding $z:I\hookrightarrow N_2$ is the first-summand inclusion. The bijection and the two embeddings into $N_1$ can be fixed independently of $\vartheta$.
+\end{result}
+\begin{proof}
+Use the exact complement cardinality already proved to choose a bijection
+\[
+ \eta:A_j\sqcup B\sqcup N_2\longrightarrow[t].
+\]
+Reassociation of the disjoint union $((I\sqcup A_j)\sqcup B)\sqcup N_2$ gives $I\sqcup(A_j\sqcup B\sqcup N_2)$. Following this reassociation by $1_I\sqcup\eta$ gives a bijection $\epsilon:N_1\sqcup N_2\to I\sqcup[t]=J$. Let $u(i)$ be the element of the leading $I$ block of $N_1$. By construction, $\epsilon(\operatorname{inl}u(i))$ is the element of the leading $I$ block of $J$; B1.10.15 identifies this with the descent-pair inclusion $\iota_O(i)$. Select any carrier injection into $N_1$ supplied by the preceding embedding result. Define $z$ as inclusion into the leading $I$ block of $N_2=I\sqcup[t-9m-1-r]$.
+
+The required positive and negative columns-below properties are the two immediately preceding results, applied to the diagrams of the same descent pair. They supply both rank-fit and zero determinant-exponent conditions. The finite sets, the bijection $\eta$, the fixed inclusion $u$, the chosen carrier embedding and the designated embedding $z$ are independent of the twist, since all their defining sizes and sets belong to the admissible datum and the fixed index $j$. Only the diagram conditions are checked for the individual twist. This constructs the common divided splitting with all the stated properties.
+\end{proof}
+
+\Needspace{5\baselineskip}\begin{result}[Freeness of the gluing level]\label{res:f01-199}
+Let $\mathfrak i$ be the product of the chosen prime ideals, $\varpi$ the chosen modulus-generator idele, $S=\mathcal O_E/\mathfrak i^2$ and $\Lambda$ a carrier-by-first-factor matrix over $S$. For the common splitting, stack $\Lambda$ above $\bar\varpi 1_{N_1}$, and denote by $K_{\Lambda,\vartheta}$ the row-fixing gluing level with this stacked matrix and fixed embedding $u$. For every $g\in G_f(N_1)$,
+\[\Gamma_g(K_{\Lambda,\vartheta})=\{1\}.\]
+\end{result}
+\begin{proof}
+The common splitting just constructed is a divided splitting with the prescribed first-factor fixed embedding. Apply D1, Result 2.11, to the stacked row datum
+\[
+ w_\Lambda=\begin{pmatrix}\Lambda\\\bar\varpi 1_{N_1}\end{pmatrix}
+\]
+over the chosen square modulus. That result states that the row-fixing level is contained in the chosen principal level $K_W(N_1)$: equality of the lower rows after reduction to the chosen square modulus implies identity reduction at every chosen place. This does not require identity reduction at the twist places. Hence $K_{\Lambda,\vartheta}\subseteq K_W(N_1)$. The first-factor rank bound above gives $|N_1|=d_1\le2n_m$. These are precisely the hypotheses of B1.7.27, for the same standard definite first-factor group and every finite point $g$. It follows that $\Gamma_g(K_{\Lambda,\vartheta})=\{1\}$. Freeness concerns rational stabilizers; the compact level itself need not be the trivial group.
+\end{proof}
+
+\Needspace{9\baselineskip}\subsection{The shared glued lattices}
+The defining congruence for a glued lattice is in the chosen square residue ring, not in the changing twist residue ring. Selecting its finite point once gives the same scalar and the same normalization equations throughout the family.
+
+
+\Needspace{5\baselineskip}\begin{result}[Transport of a glued lattice across twists]\label{res:f01-215}
+Fix $j$ and twists $\vartheta,\vartheta'$. If $L$ is a divided lattice for the descent pair at $\vartheta'$ and is glued for a residue matrix $\Lambda$, then the same finite adelic point, with its inherited support and integrality conditions, is a divided lattice glued for $\Lambda$ at $\vartheta$.
+\end{result}
+\begin{proof}
+Use the common splitting of Result~\ref{res:f01-174}. For the fixed index $j$, the two descent pairs have the same source inclusion $\iota_O$, the same chosen places $W$, the same generator $\varpi$ of their chosen modulus, and the same reduction $\rho_2$ to the square residue ring $S$. These follow from the defining descent pair B1.10.15: the twist changes the extra level places and the twisting character, not the chosen family or the coordinate inclusion. Thus the defining conditions on the finite point $\gamma$ of $L$ are unchanged: its support is in $W\cup\overline W$, and $\varpi\gamma^{-1}$ is integral entrywise. In particular $B=\rho_2(\varpi\gamma^{-1})$ is exactly the same matrix.
+
+Write $E_e$ for the inclusion matrix of an embedding $e$, and use the common embeddings $u,z,d$ into the first, second and divided directions, respectively. For a residue matrix $X$ with blocks $X_1,X_2$, the translated normalization equations are
+\[
+ X_2Y=E_z,\qquad w_\Lambda X_1Y=w_\Lambda E_u,
+ \qquad \bar\varpi Y=\bar\varpi1_I .
+\]
+Both twists have the same invertible group for $Y$ in the last equality. The hypothesis for the first gluing clause is $BX=\bar\varpi E_{\iota_O}$ in both cases. The unique witness $Y$ for the first twist therefore satisfies precisely the equations for the second, and every other candidate for the second is a candidate for the first, so uniqueness transfers as well. The converse implication transfers because its antecedent and conclusion are unchanged. Finally, with $A$ the carrier index set, the column operation $K\in\mathrm{GL}_{N_1}(S)$ witnessing the third clause gives
+\[
+ (\bar\varpi B_{:,N_1}K)_{:,v}=0\quad(v\notin d(A)).
+\]
+The submatrix, ordering and exceptional columns are common, so this witness transfers. This proves the three clauses for the same divided lattice; it makes no identification of the full levels involving the twist modulus.
+\end{proof}
+
+\Needspace{5\baselineskip}\begin{result}[A single glued lattice for each choice]\label{res:f01-226}
+For each choice $i$ with residue matrix $\Lambda_i$, select a glued divided lattice $L_i$ once at the trivial twist. Regard its point and inherited divided-lattice conditions as data at an arbitrary twist $\vartheta$. Then $L_i$ is glued for $\Lambda_i$ at $\vartheta$.
+\end{result}
+\begin{proof}
+Apply D1, Result 2.23, to the divided splitting at twist $1$ and the matrix $\Lambda_i$ over its chosen square residue ring. Its hypotheses are the common divided splitting, in particular the two columns-below conditions, and an arbitrary matrix of the carrier-by-first-factor size; these hold by Result~\ref{res:f01-174} and the definition of a choice. It produces a divided lattice and all three gluing clauses for that matrix. Fix one such witness for each $i$ before introducing $\vartheta$. The preceding transport result applies with $\vartheta'=1$, giving the claimed certificate for the same $L_i$ at every twist. Neither the finite point nor its witnesses need to be reselected.
+\end{proof}
+
+\Needspace{5\baselineskip}\begin{result}[Independence of the lattice Weil scalar]\label{res:f01-230}
+For the fixed choice $i$ and every twist $\vartheta$, the Weil scalar of the selected divided lattice satisfies
+\[c_{L_i,\vartheta}=c_{L_i,1}.\]
+\end{result}
+\begin{proof}
+Let $\gamma_i$ be the fixed point of $L_i$ from Result~\ref{res:f01-226}, and let $\delta_i$ have components $\det(\gamma_i)_w$ at the chosen places and one at the other places and at infinity. In the divided-lattice normalization of D1 the scalar is
+\[
+ c_{L_i,\vartheta}=
+ \frac{(\nu_W)_{r}(\delta_i)}{\sqrt{|\delta_i|_{\mathbb A}}^{\,r}},
+\]
+where $(\nu_W)_r$ is the space character associated to the first Weil character at rank $r$. By the descent-pair character convention of B1, $\nu_W=\upsilon_1^{\#\{a:s_j(a)=-1\}}$ depends only on the signs of the smaller space. The original character of the lift, which is changed by the tame twist, enters the second character instead. Thus $(\nu_W)_r$, $\delta_i$, its nonzero absolute value and $r$ are all the same at twist $1$ and at twist $\vartheta$. The quotients themselves agree, including their phase.
+\end{proof}
+
+\Needspace{9\baselineskip}\subsection{Uniform normalization and twist removal}
+Two constants have different jobs: the fixed scale makes the first-factor values integral and small, and the twist factor identifies their period series with a fixed choice function. At this stage the latter factor may vanish. Nonvanishing will follow from the common period, not from choosing a convenient normalization.
+
+
+\Needspace{5\baselineskip}\begin{result}[Nonzero uniform first-factor scale]\label{res:f01-240}
+Fix $j$. Let $c_j$ be a choice of the common normalizing constant of D1, Result 7.8, for all choices $i$, tame twists $\vartheta$ and finite points $h$ of $V''$. Then $c_j\ne0$. Define the first-factor vector by
+\[F_{\vartheta,i}(h)=\overline{c_j\,\Upsilon_{\vartheta,j,i}(h)},\]
+where $\Upsilon$ is the left-side vector series of the third exchange. The normalization is fixed before $i,\vartheta,h$ are varied.
+\end{result}
+\begin{proof}
+For this fixed $j$, D1, Result 7.8, supplies a single number $c_j\ne0$ such that the vector
+\[
+ \overline{c_j\Upsilon_{\vartheta,j,i}(h)}
+\]
+has the positive-diagram gauge and empty-support conjugate-size properties for every choice, every tame character and every finite point. The index $i$, the two blocks, the left-side series, its Weyl coordinate basis and determinant exponent zero are those of the same exchange data. In particular the restricted twists used here are among the tame characters in that theorem. Select a witness of the entire existential assertion and define $F$ by the displayed vector. Nonvanishing follows from the first part of the certificate, not from any nonvanishing of $\Upsilon$ or of the later exchange multiplier.
+\end{proof}
+
+\Needspace{5\baselineskip}\begin{result}[The normalized first-factor pairing]\label{res:f01-259}
+For a choice $i$ of matrix $\Lambda_i$ put $w_i=\left[\begin{smallmatrix}\Lambda_i\\\bar\varpi I_{N_1}\end{smallmatrix}\right]$ over the chosen square residue ring and let $u:I\hookrightarrow N_1$ be the fixed embedding. If $\nu''_\vartheta$ is the first-factor character, define
+\[\Xi_{\vartheta,i}(g)=\mathcal K^{\nu''_\vartheta}_{w_i,u}(\overline{F_{\vartheta,i}};g).
+\]
+For every $g\in U(W_j)(\mathbb A)$,
+\[\Xi_{\vartheta,i}(g)=c_j L_{\vartheta,i}(g),\]
+where $L_{\vartheta,i}$ is the third-exchange left side and the class sum is at the row-fixing level.
+\end{result}
+\begin{proof}
+Set $U=[1_{\mathrm{Carrier}}\;0]$, with the zero block indexed by the $N_1$ rows in the stack. Multiplication of blocks gives
+\[
+ Uw_i=[1\;0]\binom{\Lambda_i}{\bar\varpi 1_{N_1}}=\Lambda_i.
+\]
+The common fixed embedding of Result~\ref{res:f01-174} is the leading source inclusion in the first factor. Thus D1, Result 10.6, applies to $w_i,U$ and this inclusion, with the same first-factor character and left-side series. It gives $L_{\vartheta,i}(g)=\mathcal K^{\nu''_\vartheta}_{w_i,u}(\Upsilon_{\vartheta,j,i};g)$. The definition of $F$ in Result~\ref{res:f01-240} gives $\overline{F_{\vartheta,i}(h)}=c_j\Upsilon_{\vartheta,j,i}(h)$ at every $h$. Substitute this identity of vector functions into the definition of $\Xi$. D1, Result 3.1, is complex-linear in that function: the letter polynomial is linear, the theta kernel is linear in its polynomial and all class weights are fixed. Consequently
+\[
+ \Xi_{\vartheta,i}(g)=c_j\mathcal K^{\nu''_\vartheta}_{w_i,u}
+       (\Upsilon_{\vartheta,j,i};g)=c_jL_{\vartheta,i}(g).
+\]
+The scalar is $c_j$, not its conjugate, because the conjugation in the definition of $F$ is undone before applying the linear kernel.
+\end{proof}
+
+\Needspace{5\baselineskip}\begin{result}[Rapid decay of the product with a good form]\label{res:f01-274}
+For every good form $y$ on $W_j$, every twist $\vartheta$ and every choice $i$, the function $g\mapsto y(g)\Xi_{\vartheta,i}(g)$ is rapidly decreasing and automorphic on $U(W_j)(\mathbb A)$.
+\end{result}
+\begin{proof}
+By D1, Result 10.7, $y$ is rapid and automorphic and is fixed at the principal level of $\pi_M$ (use $a=\pi_M$ there). The first-factor class sum has a finite set of representatives $h$, with rational weights $a_h$. For each representative its kernel has modulus $I^2Q_\vartheta$, finite column datum from $w_i,u$, polynomial given by $\overline{F_{\vartheta,i}(h)}$, and fixed target point $(1,h)$. Its second Weil character is $\mu_{j,\vartheta}\upsilon_1^{e_j}$. The weight of this character is $e_j-w_j(\tau)$ and its tame part is exactly that of $\mu_{j,\vartheta}$, since the splitting character has trivial tame part. By the support condition of B1.10.15 this tame part is one outside the chosen places and $Q_\vartheta$, hence outside the primes of $I^2Q_\vartheta$.
+
+Apply the rapid-product theorem for modular theta kernels to each fixed polynomial, column datum and target point. Its hypotheses are the weight-and-tame-part condition just checked, and rapid automorphy of the multiplying function. The kernel is automorphic (fixed by the principal subgroup of its modulus) and of moderate growth; multiplication by $y$ preserves rapid automorphy. Writing the resulting products as $y K_h$, we have $y\Xi_{\vartheta,i}=\sum_h a_h yK_h$. The space of rapidly decreasing automorphic functions is closed under finite linear combinations, so this sum is in it. No claim of rapid decay of $K_h$ alone is needed.
+\end{proof}
+
+\Needspace{5\baselineskip}\begin{result}[A common scalar for the normalized theta series]\label{res:f01-293}
+There exist $C\in\mathbb C$ and a function $d:\{\text{twists}\}\to\mathbb C$ such that for every twist $\vartheta$,
+\[|d(\vartheta)|^2=\frac{C}{\Gamma_j(\vartheta)},\qquad d(\vartheta)\Xi_{\vartheta,i}(g)=c_j B_i(g)\quad\text{for all }i,g.
+\]
+Here $B_i$ is the twist-free choice function and $\Gamma_j(\vartheta)$ is the Hecke value product of the three exchanges. The assertion does not yet require $C$ or $d(\vartheta)$ to be nonzero.
+\end{result}
+\begin{proof}
+D1, Result 10.3, for the fixed lift index $j$, gives a constant $C$ and a single family $d$ with
+\[
+ |d(\vartheta)|^2=C/\Gamma_j(\vartheta),\qquad
+ d(\vartheta)L_{\vartheta,i}(g)=B_i(g)
+\]
+for all twists and all choices and points. Its Hecke product is the unnormalized product of the same three exchanges, with the chosen primes and twist primes omitted in each factor; its left-side series is exactly the one in Result~\ref{res:f01-259}. Use that equality to obtain
+\[
+ d(\vartheta)\Xi_{\vartheta,i}(g)
+ =c_jd(\vartheta)L_{\vartheta,i}(g)=c_jB_i(g).
+\]
+The norm identity is unchanged, and the witnesses have the required common quantifiers. No division by $d(\vartheta)$ is involved, so this proof does not establish its nonvanishing.
+\end{proof}
+
+\Needspace{5\baselineskip}\begin{result}[Squared modulus of the selected twist factor]\label{res:f01-311}
+Fix one common witness $(C,d)$ of the previous existence assertion for the lift index $j$. Put $d_\vartheta=d(\vartheta)$. Then there is a constant $C$, independent of $\vartheta$, for which
+\[|d_\vartheta|^2=C/\Gamma_j(\vartheta)\]
+for every twist. The constant may be zero at this stage.
+\end{result}
+\begin{proof}
+Take a witness $(C,d)$ of Result~\ref{res:f01-293}, chosen jointly and then fixed. At every twist $\vartheta$ its first equality reads $|d(\vartheta)|^2=C/\Gamma_j(\vartheta)$. With the specified definition $d_\vartheta=d(\vartheta)$ this is the desired identity with the same $C$ for all twists. The second equality remains a property of this very family; no alternative family is chosen for it.
+\end{proof}
+
+\Needspace{5\baselineskip}\begin{result}[The twist factor removes the dependence on the twist]\label{res:f01-317}
+For the same chosen $d_\vartheta$, every $i$ and every adelic point $g$,
+\[d_\vartheta\Xi_{\vartheta,i}(g)=c_j B_i(g).\]
+\end{result}
+\begin{proof}
+The second equality of Result~\ref{res:f01-293}, for the witness chosen in Result~\ref{res:f01-311}, holds simultaneously for all $i,g$ at every twist. Substituting the notation $d_\vartheta=d(\vartheta)$ yields $d_\vartheta\Xi_{\vartheta,i}(g)=c_jB_i(g)$ directly. The common scale and the choice function are fixed independently of the twist. In particular this is an identity of products, valid even before nonvanishing is known.
+\end{proof}
+
+\Needspace{5\baselineskip}\begin{result}[Uniform arithmetic certificate for the first factors]\label{res:f01-323}
+For every $i,\vartheta,h$, the vector $F_{\vartheta,i}(h)$ is integral at every specified $\ell$-adic embedding whenever $\ell$ is prime to $\mathrm NQ_\vartheta$. If $Q_\vartheta=\varnothing$, every complex automorphism $\sigma$ satisfies
+\[\|\sigma\circ F_{\vartheta,i}(h)\|_{\rm Weyl}^2\le \exp\bigl(fmb(\log b)^2\bigr).
+\]
+The finite-place condition uses the positive diagram at determinant exponent zero and the gauge at $h$.
+\end{result}
+\begin{proof}
+The choice made in Result~\ref{res:f01-240} retains the whole certificate of D1, Result 7.8, not just the assertion that $c_j\ne0$. At any specified $(i,\vartheta,h)$ its certified vector is the first factor $F_{\vartheta,i}(h)$ by definition. The certificate has the following two clauses: for each embedding above a prime prime to $\mathrm NQ_\vartheta$, the positive-diagram gauge at $h$ and determinant exponent zero is at most one; and for empty $Q_\vartheta$ the squared Weyl norm after any complex automorphism is at most $\exp(fmb(\log b)^2)$. The two clauses are exactly the asserted properties of this vector. In particular the second is restricted to empty support, and does not follow merely from the finite-place coprimality condition.
+\end{proof}
+
+\Needspace{5\baselineskip}\begin{result}[Finite-place gauge of the first factor]\label{res:f01-329}
+For every choice $i$, point $h$, rational prime $\ell$ coprime to $\mathrm NQ_\vartheta$, and $\ell$-adic embedding $\iota_\ell$, one has
+\[g_{\mu^+,0;h,\iota_\ell}(F_{\vartheta,i}(h))\le1.\]
+\end{result}
+\begin{proof}
+Use the finite-place clause of Result~\ref{res:f01-323} with the specified point $h$, choice $i$, prime $\ell$ and embedding $\iota_\ell$. Its coprimality hypothesis concerns the norm of the underlying tame modulus, which is $\mathrm NQ_\vartheta$ also for the restricted twist. The gauge in the certificate is in precisely the weight $(\mu^+,0)$ at $h$, so its inequality is the displayed one. The scale and point are unchanged.
+\end{proof}
+
+\Needspace{5\baselineskip}\begin{result}[Conjugate size at the trivial twist]\label{res:f01-337}
+At the trivial twist $1$, for every choice $i$, point $h$ and complex field automorphism $\sigma$,
+\[\|\sigma\circ F_{1,i}(h)\|_{\rm Weyl}^2\le\exp(fmb(\log b)^2).\]
+\end{result}
+\begin{proof}
+The tame character $1$ has empty support and is therefore eligible for the second clause of Result~\ref{res:f01-323}. Apply it at the fixed $i,h$ and the arbitrary $\sigma$. The resulting inequality is the stated bound on the squared Gram norm, with no further squaring and no additional level factor.
+\end{proof}
+
+\Needspace{9\baselineskip}\subsection{Gluing and its adjoint}
+A product form is obtained by taking the Cartan product of the two vectors and then a class form at the glued point. The finite sum defines a linear map in the second-factor tuple. Adjointness turns its pairing into evaluations of the target form at those points.
+
+
+\Needspace{5\baselineskip}\begin{result}[The linear gluing map]\label{res:f01-350}
+Let $\mathcal T_j$ be the finite Hilbert direct sum of the second-factor Weyl coordinate spaces indexed by $(i,c)$, where $i$ runs over choices and $c$ over the second-factor classes at $J(\varpi^2)$. Let $s_\vartheta$ be the common divided splitting and $L_i$ the selected glued lattice. Write $a_\vartheta$ for its denominator exponent, namely
+\[a_\vartheta=\sum_\tau\left(3m\sum_{h<d_1}\mu^+_\tau(h)+d_2\sum_{h<d_2}\mu^-_\tau(h)\right).
+\]
+There is a complex-linear map $G_\vartheta:\mathcal T_j\to\mathcal F_{V_j,\vartheta}$ given by
+\begin{multline*}
+G_\vartheta\zeta=M^{a_\vartheta}\sum_{i,c}\mathcal C_{K_{\Lambda_i,\vartheta}}\bigl(h\mapsto
+\\\mathsf{P}_{s_\vartheta,L_i;(h,c^{\rm out})}
+(F_{\vartheta,i}(h),\zeta_{i,c})\bigr).
+\end{multline*}
+Here $\mathsf P$ is the product form from the Cartan product followed by the class-form construction.
+\end{result}
+\begin{proof}
+For each $i$, the common splitting has the two columns-below properties and the fixed source inclusion, and $L_i$ is a divided lattice for the twist by Result~\ref{res:f01-226}. Thus the product-form construction applies at the points $(h,c^{\rm out})$. It is the map in its second vector given by
+\[
+ v\longmapsto\delta_{x,\mathsf{Cartan}_{s_\vartheta}(1;F_{\vartheta,i}(h),v)},
+ \qquad x=\operatorname{block}_{s_\vartheta}(h,c^{\rm out})L_i .
+\]
+The Cartan product is complex-linear in $v$ at the fixed first vector, and the class-form construction is complex-linear in its value parameter. Composition with the coordinate projection $\zeta\mapsto\zeta_{i,c}$ is therefore linear. The number of choices and of classes of the indicated second-factor level is finite, as are the first-factor class sets at their row-fixing levels. By Result~\ref{res:f01-199} the first-factor weights are all one; their class sums are ordinary finite sums of the linear maps just described. Define $G_\vartheta$ by summing them and multiplying by the indicated integer $M^{a_\vartheta}$. The defining exponent of the divided splitting is the sum, over places, of the number of divided directions times the positive column count below $d_1$ and the second rank times the negative count below $d_2$. The divided embedding is injective on $3m$ elements, so this is exactly $a_\vartheta$ (the sums include height zero). The construction has the prescribed formula, and distributivity and homogeneity of finite sums prove complex-linearity. Integrality and norm bounds will be proved separately.
+\end{proof}
+
+\Needspace{5\baselineskip}\begin{result}[Adjoint gluing as a sum of period slices]\label{res:f01-370}
+For any $\phi\in\mathcal F_{V_j,\vartheta}$ and any $\zeta\in\mathcal T_j$,
+\begin{multline*}
+(\zeta,G_\vartheta^*\phi)=M^{a_\vartheta}\sum_i\sum_c\mathcal C_{K_{\Lambda_i,\vartheta}}\Bigl(h\mapsto
+\\\bigl\langle\mathsf{Cartan}_{s_\vartheta}(1;F_{\vartheta,i}(h),\zeta_{i,c}),
+\phi(\operatorname{block}_{s_\vartheta}(h,c^{\rm out})L_i)\bigr\rangle_{\rm Gram}\Bigr).
+\end{multline*}
+The product on the left is the tuple inner product; the Gram pairing is conjugate-linear in its first vector.
+\end{result}
+\begin{proof}
+The tuple and target spaces have their finite-dimensional Hermitian products, so adjointness gives $(\zeta,G_\vartheta^*\phi)=(G_\vartheta\zeta,\phi)$. Expand Result~\ref{res:f01-350} and write $x_{i,c,h}=\operatorname{block}_{s_\vartheta}(h,c^{\rm out})L_i$ and $v_{i,c,h}=\mathsf{Cartan}_{s_\vartheta}(1;F_{\vartheta,i}(h),\zeta_{i,c})$. The factor $M^{a_\vartheta}$ is real and the class weights are rational, hence conjugate-linearity in the first argument leaves these coefficients unchanged. The pairing becomes
+\[
+ M^{a_\vartheta}\sum_{i,c}\mathcal C_{K_{\Lambda_i,\vartheta}}
+       (h\mapsto(\delta_{x_{i,c,h},v_{i,c,h}},\phi)_V).
+\]
+The product-form definition has precisely the class form at this point with this vector. Apply B1.14.3, the evaluation-by-a-class-form identity, at the target level of the descent pair. Its normalization is the class-sum inner product: the stabilizer multiplicity in the class form cancels the inverse stabilizer order in that product, giving $(\delta_{x,v},\phi)_V=\langle v,\phi(x)\rangle_{\rm Gram}$. This remains true at a nonfree target level. Substituting and writing out the two finite indices proves the formula. The first-factor levels are free by Result~\ref{res:f01-199}; there is no further factor from either their class sums or the target stabilizers.
+\end{proof}
+
+\Needspace{9\baselineskip}\subsection{Descent and integral period formulas}
+The gluing congruence partitions the datum by elements reducing to the identity at the chosen places. Translation invariance of the quotient measure and of the good source form turns each translated period into the same period. The congruence group thus contributes its cardinality, not its reciprocal.
+
+
+\Needspace{5\baselineskip}\begin{result}[Compatibility of the two block characters]\label{res:f01-387}
+Let $\upsilon_1$ be the norm-one splitting character and $\mu_{j,\vartheta}$ the character of the descent pair before its rank twist. Write $\nu''_{\vartheta}=\mu_{j,\vartheta}\upsilon_1^{e_j}$, where $e_j=j+\lfloor(t+k-1)/2\rfloor$. With the signed exponent in the second factor $\nu^\circ=\upsilon_1^{m/2-j}$, one has
+\[
+ \nu''_{\vartheta}\nu^\circ=\nu_{V_j,\vartheta},\qquad
+ \nu_{V_j,\vartheta}=\mu_{j,\vartheta}\upsilon_1^{\lfloor(r+t)/2\rfloor}.
+\]
+\end{result}
+\begin{proof}
+The exact rank relation A4.9.6 gives $k-1=r-m$; B1.9.44 gives $m=2\rho+2$, so $m$ is even. Also $t=5r$ by the rank identity used in Result~\ref{res:f01-98}. The numerator $t+k-1=6r-m$ is nonnegative and even. Consequently
+\[
+ e_j=j+3r-m/2,\qquad e_j+(m/2-j)=3r=\lfloor(r+t)/2\rfloor.
+\]
+The second exponent is taken in $\mathbb Z$, so the cancellation of $j$ is valid also if $j>m/2$. The target character of a descent pair is its original character times the rank-twist power of $\upsilon_1$ (B1 character convention). Multiplication of the two block characters gives exactly that power and the single factor $\mu_{j,\vartheta}$. The source character depends only on the signs, independently of the twist.
+\end{proof}
+
+\Needspace{5\baselineskip}\begin{result}[Congruence translation fixes every good form]\label{res:f01-401}
+Write $\mathcal U$ for the common group of rank-$r$ invertible matrices modulo $\varpi^2$ congruent to the identity modulo $\varpi$, and $\widetilde u$ for its chosen integral finite adelic lift. Every good form $y$ on $W_j$ satisfies
+\[ y(g(1,\widetilde u))=y(g)\qquad (u\in\mathcal U).\]
+\end{result}
+\begin{proof}
+For $u\in\mathcal U$, D1, Result 2.13, gives that the chosen integral lift $\widetilde u$ reduces to the identity at every chosen place. Its square-modulus reduction is $u$ and its defining condition is $\bar\varpi u=\bar\varpi 1_I$. These data are common by Result~\ref{res:f01-174} and the transport in Result~\ref{res:f01-215}. Since $\widetilde u$ is in the standard integral group, the identity reductions say precisely that it is in the chosen principal level. A good form belongs to the principal form space by the definition of the good-label image, so it is right-fixed by every element of that level. Evaluate this invariance at $g$ to obtain the equality. No identity reduction at a twist place is required.
+\end{proof}
+
+\Needspace{5\baselineskip}\begin{result}[Conjugate descent of the gluing map]\label{res:f01-418}
+For a second-factor class $c$ with representative $c^{\rm out}$, let $K^\circ(g,c;\overline\eta)$ be the kernel for $W_j,V^\circ$, with source character $\nu_W$, target character $\nu^\circ$, modulus $\varpi^2$, indicator of the inclusion matrix of the rank-$r$ source into the second factor, and polynomial of $\overline\eta$ in the negative source columns. Define the second-factor pairing
+\[ B^\circ_i(g;\zeta)=\sum_c K^\circ(g,c;\overline{\zeta_{i,c}}).\]
+Let $\mathcal N_\vartheta$ be normalized descent, $a$ the common denominator exponent, and $c_i$ the scalar of the chosen glued lattice at the trivial twist. For every $\zeta\in\mathcal T_j$ and $g$,
+\[
+ \overline{\mathcal N_\vartheta(G_\vartheta\zeta)(g)}
+ =\sum_i\sum_{u\in\mathcal U} M^a c_i\,
+ \Xi_{\vartheta,i}(g(1,\widetilde u))B^\circ_i(g(1,\widetilde u);\zeta).
+\]
+All common objects on the right may equivalently be taken at any auxiliary twist $\vartheta'$.
+\end{result}
+\begin{proof}
+For fixed $(i,c)$ set
+\[
+ Z_{i,c}=\mathcal C_{K_{\Lambda_i,\vartheta}}\bigl(h\mapsto
+ \mathsf P_{s_\vartheta,L_i;(h,c^{\rm out})}
+ (F_{\vartheta,i}(h),\zeta_{i,c})\bigr).
+\]
+The shared lattice is glued for $\Lambda_i$ by Result~\ref{res:f01-226}. The two block characters have product $\nu_{V_j,\vartheta}$ by Result~\ref{res:f01-387}. Apply D1, Result 3.9, with this lattice, characters, first vector function and second vector at $c^{\rm out}$. Its positive row class sum is exactly $\Xi_{\vartheta,i}$ by its definition (Result~\ref{res:f01-259}); its negative-block kernel has source character $\nu_W$, second character $\nu^\circ$, chosen square modulus, inclusion indicator and negative letter polynomial of $\overline{\zeta_{i,c}}$, hence is $K^\circ$. Writing $g_u=g(1,\widetilde u)$, that result gives
+\[
+ \mathcal N_\vartheta Z_{i,c}(g)=\overline{c_i\sum_{u\in\mathcal U}
+  \Xi_{\vartheta,i}(g_u) K^\circ(g_u,c;\overline{\zeta_{i,c}})}.
+\]
+Here the point and Weil scalar are common by Result~\ref{res:f01-230}. The diagrams of the descent pair are independent of the twist by their formulas in B1.10.15, and the split ranks and divided directions are fixed, so the exponent $a_\vartheta$ of Result~\ref{res:f01-350} equals $a$ at every twist. The chosen residue ring, generator, congruence group and its chosen lifts are likewise common (Result~\ref{res:f01-215}). The source numbering and second-factor kernel therefore agree at any auxiliary twist. By linearity of normalized descent and evaluation,
+\[
+ \overline{\mathcal N_\vartheta G_\vartheta\zeta(g)}
+ =M^a\sum_{i,c}c_i\sum_{u\in\mathcal U}
+ \Xi_{\vartheta,i}(g_u)K^\circ(g_u,c;\overline{\zeta_{i,c}}).
+\]
+Conjugation fixes the natural scalar and cancels the displayed outer conjugation of each descended term. Exchange the finite $c$ and $u$ sums, and factor out $c_i\Xi_{\vartheta,i}(g_u)$, independent of $c$. The remaining ordinary sum is $B_i^\circ(g_u;\zeta)$, with no further class weight. This gives the formula.
+\end{proof}
+
+\Needspace{5\baselineskip}\begin{result}[Adjoint gluing at the lift as an integral]\label{res:f01-460}
+For a good form $y$ on $W_j$, let $\Theta_{j,\vartheta}y$ be its good lift, and write $dg$ for the fixed rational-quotient measure on $U(W_j)$. Then
+\[
+ (\zeta,G_\vartheta^*\Theta_{j,\vartheta}y)
+ =\int_{[U(W_j)]} y(g)\overline{\mathcal N_\vartheta(G_\vartheta\zeta)(g)}\,dg.
+\]
+\end{result}
+\begin{proof}
+Write $\mathcal T_\vartheta(g)$ for the vector-kernel form for the descent pair of this lift. B1.10.37 verifies the fitted-parameter condition, and the rank $r$ is positive. B2.5.40, restricted to the underlying good source form, gives the single lift as the vector integral $\int y(g)\mathcal T_\vartheta(g)\,dg$; by B2.5.15 this is integrable in the finite-dimensional target space. Hence the continuous linear functional $v\mapsto(G_\vartheta\zeta,v)_V$ may pass inside it. Adjointness and linearity in the second argument give
+\begin{align*}
+ (\zeta,G_\vartheta^*\Theta_{j,\vartheta}y)
+ &=\left(G_\vartheta\zeta,\int y(g)\mathcal T_\vartheta(g)\,dg\right)_V\\
+ &=\int y(g)(G_\vartheta\zeta,\mathcal T_\vartheta(g))_V\,dg\\
+ &=\int y(g)\overline{(\mathcal T_\vartheta(g),G_\vartheta\zeta)_V}\,dg.
+\end{align*}
+By B2.2.11 the last inner product under the bar equals $\mathcal N_\vartheta(G_\vartheta\zeta)(g)$. Both suppliers use the class-sum inner product on the target and the same quotient measure on the source, so no level-index factor is needed.
+\end{proof}
+
+\Needspace{5\baselineskip}\begin{result}[Rapid decay of the two-factor integrands]\label{res:f01-480}
+For every choice $i$, every good form $y$ and arbitrary second-factor tuple slice $\eta=(\eta_c)_c$, the function
+\[g\longmapsto y(g)\Xi_{\vartheta,i}(g)\sum_c K^\circ(g,c;\overline{\eta_c})\]
+is rapidly decreasing and automorphic on the source quotient.
+\end{result}
+\begin{proof}
+Result~\ref{res:f01-274} shows that $y\Xi_{\vartheta,i}$ is rapidly decreasing and automorphic. For every second-factor representative, the kernel in the sum has the fixed point $(1,c^{\rm out})$, modulus $I^2$, the inclusion indicator and the negative letter polynomial of the conjugate vector. Its second character is the signed integer power $\upsilon_1^{m/2-j}$, which has that weight and trivial tame part, also for a negative exponent. In particular its tame part is trivial off the modulus. The same rapid-product theorem used in Result~\ref{res:f01-274} applies to $y\Xi_{\vartheta,i}$ and this fixed kernel. The product is rapid and automorphic. Summing over the finite second-factor class set preserves this property, and the sum is exactly the displayed function. No finite-place or size hypothesis on $\eta$ has been used.
+\end{proof}
+
+\Needspace{5\baselineskip}\begin{result}[A sum of untwisted-quotient period integrals]\label{res:f01-499}
+Under the preceding notation,
+\begin{multline*}
+ (\zeta,G_\vartheta^*\Theta_{j,\vartheta}y)
+ =\sum_i M^a c_i |\mathcal U|\\
+ \times\int_{[U(W_j)]} y(g)\Xi_{\vartheta,i}(g)B^\circ_i(g;\zeta)\,dg .
+\end{multline*}
+Here $a,c_i,\mathcal U$ are those at the trivial twist. The functions $\Xi_{\vartheta,i}$ still depend on the twist.
+\end{result}
+\begin{proof}
+Put $f_i(g)=y(g)\Xi_{\vartheta,i}(g)B_i^\circ(g;\zeta)$ and $A_i=M^ac_i$. Result~\ref{res:f01-480} proves that each $f_i$ is continuous, rationally left-invariant and rapid, hence integrable for the source quotient measure. For $u\in\mathcal U$ put $k_u=(1,\widetilde u)$. Right translation by $k_u$ preserves that measure: for continuous rationally invariant $f_i$, the quotient integration identity gives both integrability of $f_i(\,\cdot\,k_u)$ and
+\[
+ \int_{[U(W_j)]} f_i(gk_u)\,dg=\int_{[U(W_j)]} f_i(g)\,dg.
+\]
+Use the conjugate descent formula of Result~\ref{res:f01-418} with auxiliary twist $1$. By Result~\ref{res:f01-401}, $y(g)=y(gk_u)$. It follows that the integrand in Result~\ref{res:f01-460} equals $\sum_i\sum_u A_if_i(gk_u)$. All summands are integrable and there are finitely many, giving
+\begin{align*}
+ (\zeta,G_\vartheta^*\Theta_{j,\vartheta}y)
+ &=\sum_i\sum_{u\in\mathcal U}A_i\int f_i(gk_u)\,dg\\
+ &=\sum_i A_i|\mathcal U|\int f_i(g)\,dg .
+\end{align*}
+Substitute the definitions. In particular the finite congruence-group sum contributes its cardinality, not an average. The twist has not been removed from the first-factor series at this step.
+\end{proof}
+
+\Needspace{9\baselineskip}\subsection{Arithmetic of gluing}
+The negative-weight block uses the conjugate embedding and the conjugate coordinate vector. The inverse-lattice denominators are repaid by the explicit integer power of $M$. This applies at every finite embedding away from the twist modulus.
+
+
+\Needspace{5\baselineskip}\begin{result}[Integrality of gluing away from the twist modulus]\label{res:f01-552}
+Let $\ell$ be a rational prime coprime to $\mathrm NQ_\vartheta$, and $\iota:\mathbb C\hookrightarrow\mathbb C_\ell$ an embedding. If every tuple value satisfies
+\[
+ q_{\iota\circ\mathrm{conj},\mu^-,0}(c^{\rm out},\overline{\zeta_{i,c}})\le1,
+\]
+then $G_\vartheta\zeta$ is integral at $\iota$: its full-weight gauge is at most one at every finite adelic point.
+\end{result}
+\begin{proof}
+Let $a=a_\vartheta$ and fix $i,c,h$. The gluing level is free by Result~\ref{res:f01-199}, so after expanding Result~\ref{res:f01-350} the term has coefficient $M^a$ without any inverse stabilizer weight at that level. Denote by $x=\operatorname{block}_{s_\vartheta}(h,c^{\rm out})L_i$ its point and by $v=\mathsf{Cartan}_{s_\vartheta}(1;F_{\vartheta,i}(h),\zeta_{i,c})$ its vector. The chosen modulus has ideal $(\pi_M)$ by B3, Lemma 5.3, and A4.10.1 gives $M=\pi_M\bar\pi_M$, so $M$ belongs to this ideal. The lattice has the three gluing properties by Result~\ref{res:f01-226}. Thus D1, Result 3.12, applies, with $\iota^*=\iota\circ\mathrm{conj}$, and gives the full-weight gauge bound
+\begin{multline*}
+ q_{\iota,\mu_O,e_O}(x,v)\le |M|_\ell^{-a}\,
+ q_{\iota,\mu^+,0}(h,F_{\vartheta,i}(h))\\ {}
+ \times q_{\iota^*,\mu^-,0}(c^{\rm out},\overline{\zeta_{i,c}}).
+\end{multline*}
+The two gauges are at most one, respectively by Result~\ref{res:f01-329} using $\ell\nmid\mathrm NQ_\vartheta$, and by the tuple hypothesis.
+
+The class form $\delta_{x,v}$ lies at the target integral level. Its value at any point is a finite sum of transporter terms: each nonzero term is a rational weight translate of $v$ times a level-character value, with the translating level element integral above $\ell$. The level character factors through the finite residue group, so every such value has $\ell$-adic norm one. The Weyl gauge is invariant under a rational left translate with the corresponding weight action and under integral right changes of the finite point; these are the hypotheses of the local class-form gauge estimate. In detail each transporter term at the new point has gauge at most $q_{\iota,\mu_O,e_O}(x,v)$, and the ultrametric sum inequality gives the same upper bound for their sum, irrespective of the target stabilizer order. Multiplication by $M^a$ now gives a gauge at most $|M|_\ell^a|M|_\ell^{-a}=1$, since $M>0$. This cancellation works even at a prime dividing $M$. Every summand of the finite expansion belongs to the integral-gauge module at $\iota$. Closure under addition proves the asserted integrality of the full glued form.
+\end{proof}
+
+\Needspace{9\baselineskip}\subsection{Untwisted size and denominator estimates}
+The global bound combines the size of each first-factor vector, the class-count cost of gluing and the stabilizer cost of a single class form on the target. A class may have a nontrivial target stabilizer even though the first-factor level is free. We retain this cost throughout.
+
+
+\Needspace{5\baselineskip}\begin{result}[Uniform negative-column count]\label{res:f01-574}
+For every infinite place $\tau$ and natural height $i$, the negative diagram of the untwisted pair satisfies $\mu^-_\tau(i)\le\Delta$.
+\end{result}
+\begin{proof}
+Fix $\tau$ and let $v=r\dotminus i$, $u=v\dotminus1$, and $T=\lfloor t/2\rfloor$. By B1.10.15 the required count is
+\[
+ [\min(\lambda_{\tau,u},-w_j(\tau)-T)-\lambda_{\tau,v}-1]_+,
+ \qquad [a]_+=\max(a,0).
+\]
+If $v=0$, then $u=v$ and the quantity inside the positive part is at most $-1$. This includes every height $i\ge r$. Otherwise $v=u+1$. A4.11.13 gives the integer row entries $k/2-1-a$ when $a+1<k$, and $h-w_{a+2-k}(\tau)$ otherwise, with $h=\Delta/2$. If both indices are in the first branch, $\lambda_{\tau,u}-\lambda_{\tau,v}=1$. If both indices are in the second branch, the same difference is $\Delta$ by A4.7.11, since $w_{a+1}-w_a=\Delta$. In these two cases replacing the minimum by its first entry gives respectively $0$ and $[\Delta-1]_+\le\Delta$. The only crossing case is $u=k-2$, $v=k-1$. Here $\lambda_{\tau,v}=h-w_1(\tau)$ and $w_j(\tau)\ge w_1(\tau)$ since $j\ge1$. Using the second entry of the minimum gives an upper bound
+\[
+ -w_j(\tau)-T-h+w_1(\tau)-1\le-h-T-1<0.
+\]
+Thus the positive part vanishes in that case. The exhaustive alternatives prove the uniform bound.
+\end{proof}
+
+\Needspace{5\baselineskip}\begin{result}[Second-factor rank bound]\label{res:f01-580}
+The rank $d_2$ of $V^\circ$ is at most $t$.
+\end{result}
+\begin{proof}
+The complementary-coordinate identity in Result~\ref{res:f01-121} is $d_2=t-9m-1$, with the subtractions valid in the ordinary integers by the rank inequalities used there. In particular $d_2\le t$, as required.
+\end{proof}
+
+\Needspace{5\baselineskip}\begin{result}[Total number of negative boxes]\label{res:f01-586}
+With $H_-=ft^2\Delta$, the total degree of the negative diagram satisfies
+\[\sum_{\tau\in\Phi}\sum_{0\le i<d_2} i\mu^-_\tau(i)\le H_-.\]
+\end{result}
+\begin{proof}
+For $0\le i<d_2$, Results~\ref{res:f01-574} and \ref{res:f01-580} give $i\mu^-_\tau(i)\le t\Delta$. Summing this bound over the $d_2$ heights and the $f$ infinite places gives
+\[
+ \sum_\tau\sum_{i<d_2} i\mu^-_\tau(i)\le fd_2t\Delta\le ft^2\Delta=H_-.
+\]
+The inner sum is over the second-factor rank, so it is the degree in the required Weyl diagram.
+\end{proof}
+
+\Needspace{5\baselineskip}\begin{result}[Hook number of the negative diagram]\label{res:f01-599}
+The hook number $h_-$ of the negative diagram at rank $d_2$ satisfies $h_-\le \exp(x^{999})$.
+\end{result}
+\begin{proof}
+The general hook estimate for a diagram of degree at most $H$ gives an upper bound $(H^H)^3$ for its hook number. It follows by expressing the highest polynomial as a product of minors of total degree at most $H$, and bounding its differentiation pairing by the square of the coefficient mass times $H!$; each determinant of height $i$ has mass at most $i!\le H^i$. In particular the estimate applies to the negative diagram by Result~\ref{res:f01-586}, with $H=H_->0$ (all of $f,t,\Delta$ are positive). 
+
+Here and below write $Y=\log x$, $L=\log b$. A4.7.1--2 imply $Y\ge100$, $C_P\le Y/10^{14}$, and $\log L\le Y/100$. A4.9.9, 9.12 and 9.19 give
+\[
+ t\le e^{5Y+8}\le x^6,\quad f\le e^{11Y+(\log L)/5+C_P}\le x^{12},
+ \quad \Delta\le e^{40Y+27}\le x^{41}.
+\]
+(The second inequality follows from $1/500+10^{-14}<1$.) Thus $H_-\le x^{65}$. Taking the logarithm of the positive bound $(H_-^{H_-})^3$ gives at most $3H_-^2\le x^{131}\le x^{999}$, since $\log H_-\le H_-$ and $x\ge3$. Exponentiating proves the result.
+\end{proof}
+
+\Needspace{5\baselineskip}\begin{result}[Number of negative-diagram column fillings]\label{res:f01-612}
+Let $C_-$ be the set of column fillings of the negative diagram at the second-factor rank. Then $|C_-|\le\exp(x^{999})$.
+\end{result}
+\begin{proof}
+In the column tensor model at rank $d_2$, a filling of a column of height $i$ is determined by its $i$ row indices (and a height-zero column has one filling). The number of possibilities is bounded by $(t+1)^i$ since $d_2\le t$ by Result~\ref{res:f01-580}. Counting independently over all columns and all places gives
+\[
+ |C_-|\le (t+1)^{\sum_\tau\sum_{i<d_2}i\mu^-_\tau(i)}\le(t+1)^{H_-}
+\]
+by Result~\ref{res:f01-586}. This counts column fillings, not just the dimension of the Weyl space. From the explicit estimates in Result~\ref{res:f01-599}, $H_-\le x^{65}$ and $t+1\le x^6+1\le x^7$. The logarithm of the upper bound is $H_-\log(t+1)\le x^{72}\le x^{999}$, proving the claim.
+\end{proof}
+
+\Needspace{5\baselineskip}\begin{result}[Class bound for levels containing the square principal level]\label{res:f01-629}
+For a finite index set of rank $d\le2n_m$ and a subgroup $K$ containing $J(\pi_M^2)$, the number of standard double classes satisfies $|\mathcal C(K)|\le\exp(b)$.
+\end{result}
+\begin{proof}
+By A4.10.1, $M=\pi_M\bar\pi_M$, and hence $M^2$ belongs to the ideal $(\pi_M^2)$. Congruence to one modulo $M^2$ implies congruence to one modulo $\pi_M^2$. Therefore $J(M^2)\subseteq K$, and the integer-level class estimate B4.15.16 applies with positive integer $M^2$ and rank $d\le2n_m$. It gives
+\[
+ |\mathcal C(K)|\le \exp\bigl(x^{29}(1+2\log M)\bigr).
+\]
+A4.9.16 gives $\log M\le22L$; A4.12.1, 12.2 and 12.4 give $b\ge x^{10^{12}}$ and $L\le x^{1/100}$. As $Y\ge100$ by A4.7.1--2,
+\[
+ 1+2\log M\le45x^{1/100}\le x,\qquad x^{30}\le b.
+\]
+For the comparison with $x$, $x^{99/100}\ge e^{99}>45$. The desired bound follows. The class estimate is valid for a subgroup containing the indicated principal subgroup, without requiring that it be principal itself.
+\end{proof}
+
+\Needspace{5\baselineskip}\begin{result}[Square principal level contained in the untwisted gluing level]\label{res:f01-638}
+For every choice $i$, at the trivial twist,
+\[J_{N_1}(\pi_M^2)\subseteq K_{\Lambda_i,1}.\]
+\end{result}
+\begin{proof}
+At twist $1$, the full level modulus is the square of the chosen ideal, with no extra twist places. B3, Lemma 5.3, identifies this ideal with $(\pi_M^2)$. An element of $J_{N_1}(\pi_M^2)$ is integral and its reduction in the full square residue ring is the identity matrix. Its reduction therefore fixes the stacked rows and has the prescribed identity columns off the fixed source inclusion. These are exactly the conditions of the row-fixing level defining $K_{\Lambda_i,1}$. This proves the inclusion for every $\Lambda_i$.
+\end{proof}
+
+\Needspace{5\baselineskip}\begin{result}[Combined denominator and counting cost]\label{res:f01-650}
+Put $a_1$ equal to the common denominator exponent of the divided splitting, $A=h_*$ equal to the common stabilizer-order multiple, $N=|\{(i,c):i\text{ a choice},\ c\in\mathcal C(J_{N_2}(\pi_M^2))\}|$, and $S_0=fmb(\log b)^2$. Then
+\[(M^{a_1})^2 e^b(N e^b A)^2\le e^{S_0}.\]
+\end{result}
+\begin{proof}
+By definition of the divided denominator, the exponent is
+\[
+ a_1=\sum_\tau\left(3m\sum_{i<d_1}\mu^+_\tau(i)
+                   +d_2\sum_{i<d_2}\mu^-_\tau(i)\right).
+\]
+The first coefficient is the number of divided directions, the carrier rank $3m$; the second is the entire second-factor rank. D1 Results 5.10--5.11 identify the positive sum with the number of determinant indices and bound it by $b+w_{\rm off}+(m+1)\Delta$. Results~\ref{res:f01-574} and \ref{res:f01-580} bound the negative contribution by $H_-=ft^2\Delta$ in total. Consequently
+\[
+ a_1\le e_1:=3fm\bigl(b+w_{\rm off}+(m+1)\Delta\bigr)+H_-.
+\]
+For $R=\mathcal O_E/(\pi_M^2)$, B4.9.14 applied to the nonzero integer $M^2$ in its ideal yields $|R|\le M^{4f}$. A choice consists of a carrier-by-first-factor matrix, a flat-space class, and a row-selection datum. Write $d_b=6m+1$ for the flat rank; the row-selection datum has $2m$ entries in $[d_b]$ for each of the $\Delta'$ slots at each of the $f$ places, where $\Delta'\le\Delta/2$. For the two class sets (the flat class in a choice, and the second-factor class) use Result~\ref{res:f01-629} with their square principal levels. Indeed $d_b\le d_1\le2n_m$ by Result~\ref{res:f01-92} and $d_2\le t=5r\le n_m$ by Result~\ref{res:f01-580} and B3, Lemma 5.16. Counting the entries of the matrix and every row selection, including repetitions if they occur, gives
+\[
+ N\le |R|^{3md_1} e^{2b} d_b^{2mf\Delta'}
+   \le e^{C_1+C_2+2b},
+\]
+where $C_1=12md_1f\log M$ and $C_2=2mf(\Delta/2)\log d_b$. No positivity assumption on $N$ is needed to use this bound. Since $M\ge1$ and $A>0$, the left side of the claimed inequality is at most the exponential with exponent
+\[
+ 2e_1\log M+7b+2C_1+2C_2+2\log A.
+\]
+To compare this explicitly, use $Y\ge100$, $L\ge10^{12}Y$, $b\ge x^{10^{12}}$, $L\le x^{1/100}$ and $\log M\le22L$ from A4 and the previous class estimate. A4.9.2--3 and Result~\ref{res:f01-92} give $m\le x$ and $d_1\le2r\le x^6$. The estimates in Result~\ref{res:f01-599} bound $f,t,\Delta$ by $x^{12},x^6,x^{41}$, respectively. Also $w_{\rm off}=xb/x_1\le b$ by A4.7.5 and 12.1. Since $(m+1)\Delta\le 2x^{42}\le b$ and $t^2\Delta\le x^{53}\le b$, we get $e_1\le9fmb+fb\le10fmb$. Next,
+\begin{align*}
+ C_1&\le264x^{19+1/100}\le x^{21}\le b,\\
+ C_2&\le 2mf\Delta d_b\le14x^{55}\le x^{56}\le b.
+\end{align*}
+Here $d_b\le7x$ and $\log d_b\le d_b$. B1.7.32 yields $\log A\le x^{32}\le b$. Inserting all these estimates into the exponent gives at most
+\[
+ 440fmbL+13b\le fmb(440L+13)\le fmb L^2=S_0,
+\]
+since $fm\ge1$ and $L\ge1000$. Exponentiation gives the stated inequality, retaining the square of the denominator scale and both class counts.
+\end{proof}
+
+\Needspace{5\baselineskip}\begin{result}[Squared norm of a single untwisted gluing term]\label{res:f01-712}
+For every tuple $\zeta$, automorphism $\sigma$ of $\mathbb C$, choice-class pair $p=(i,c)$, first-factor point $h$ and target point $g$, write $P_{p,h}$ for the product form in the gluing sum, without the factor $M^{a_1}$. Its evaluated vector satisfies
+\[\operatorname{GramNormSq}(\sigma\circ P_{p,h}(g))\le A^2 e^{S_0}\|\zeta\|_\sigma^2.\]
+\end{result}
+\begin{proof}
+Write $x_0=\operatorname{block}(h,c^{\rm out})L_i$ and let $v=C_\epsilon(F_{1,i}(h),\zeta_p)$ be the Cartan vector at the identity. By the definition of the product form, $P_{p,h}=\delta_{x_0,v}$ for the target level $K$. Put $a=|\Gamma_{x_0}(K)|$. The rank bound in Result~\ref{res:f01-98} and $K\subseteq K_0$ give $a\mid A$ by B1.7.28, hence $a\le A$ because $A$ is positive. The conjugate class-form norm estimate yields
+\[
+ \operatorname{GramNormSq}(\sigma\circ\delta_{x_0,v}(g))
+ \le a^2\operatorname{GramNormSq}(\sigma\circ v).
+\]
+Indeed the transporter has either zero elements or $a$ elements; its terms have the same conjugate Gram norm as $v$, by the Gram invariance under rational unitary weight actions after applying $\sigma$. The finite residue level character contributes roots of unity, whose conjugates have modulus one. Apply the triangle inequality for the square-root Gram norm and then square it. No assumption that $a=1$ is necessary.
+
+Both diagrams fit their summands by Results~\ref{res:f01-136} and \ref{res:f01-158}. The Cartan identity at the identity uses the integral Schur inclusion matrices and the integral mixed-Cartan inverse, and is compatible with entrywise field maps. The mixed-Cartan isometry and the tensor product Gram identity give
+\[
+ \operatorname{GramNormSq}(\sigma\circ v)=
+ \operatorname{GramNormSq}(\sigma\circ F_{1,i}(h))
+ \operatorname{GramNormSq}(\sigma\circ\zeta_p).
+\]
+This identity is applied to the conjugate vectors, not obtained by assuming $\sigma$ preserves complex conjugation. The first factor is at most $e^{S_0}$ by Result~\ref{res:f01-337}; the second is a nonnegative summand of $\|\zeta\|_\sigma^2$. Substituting these two bounds and $a\le A$ gives the desired result.
+\end{proof}
+
+\Needspace{5\baselineskip}\begin{result}[Square of the chosen generator at every untwisted level place]\label{res:f01-744}
+Every level place $w$ of the untwisted descent pair contains $\pi_M^2$ in its prime ideal.
+\end{result}
+\begin{proof}
+At twist $1$ the twist-place index set is empty. Thus every level place belongs to the chosen family, and the defining property of that family is $\pi_M\in\mathfrak p_w$. Multiplication by $\pi_M$ preserves this ideal, so $\pi_M^2\in\mathfrak p_w$ for every such $w$. No condition on the order of the target stabilizer is needed.
+\end{proof}
+
+\Needspace{5\baselineskip}\begin{result}[Global squared norm of the untwisted gluing operator]\label{res:f01-755}
+For any tuple $\zeta$ and automorphism $\sigma$ of $\mathbb C$,
+\[\|G_1\zeta\|_\sigma^2\le e^{2S_0}\|\zeta\|_\sigma^2.\]
+Here the target norm is the weighted standard class sum of squared Gram norms, and the tuple norm is the unweighted sum already defined.
+\end{result}
+\begin{proof}
+Put $S=e^{S_0}\|\zeta\|_\sigma^2$, which is nonnegative. Write the finite value of $G_1\zeta$ at $g$ as $M^{a_1}v(g)$, so $v(g)$ is the sum over $p=(i,c)$ of first-factor class sums of the vectors $P_{p,h}(g)$. Result~\ref{res:f01-712} bounds the square-root Gram norm of each conjugated vector by $A\sqrt S$. Each first-factor level contains $J_{N_1}(\pi_M^2)$ by Result~\ref{res:f01-638}; its rank satisfies Result~\ref{res:f01-92}. By Result~\ref{res:f01-629} there are at most $e^b$ classes. The class weights are inverse stabilizer orders, positive rationals at most one, and are fixed by $\sigma$. Thus applying the Gram triangle inequality first within each class sum and then across all $N$ pairs gives
+\[
+ \sqrt{\operatorname{GramNormSq}(\sigma\circ v(g))}\le Ne^b A\sqrt S.
+\]
+At the untwisted target level $K$, Result~\ref{res:f01-744} shows that reduction of an element congruent to one modulo $\pi_M^2$ is the identity at every level place. Hence $J(\pi_M^2)\subseteq K$. The rank bound of Result~\ref{res:f01-98} and the class estimate of Result~\ref{res:f01-629} give at most $e^b$ target classes. Every summand of their weighted squared Gram norm is at most the squared pointwise bound, because its class weight is at most one. Finally $\sigma$ fixes $M^{a_1}$ and homogeneity of the Gram norm contributes $M^{2a_1}$. We obtain
+\[
+ \|G_1\zeta\|_\sigma^2\le M^{2a_1}e^b(Ne^b A)^2 S\le e^{S_0} S,
+\]
+by Result~\ref{res:f01-650}. Inserting the definition of $S$ gives exactly $e^{2S_0}\|\zeta\|_\sigma^2$. The argument estimates only the untwisted gluing map.
+\end{proof}
+
+\Needspace{9\baselineskip}\subsection{False-lift orthogonality and the common period lift}
+A false lift lies in the good-label image, passes the forced Hecke-root test and is orthogonal to the genuine lifts. These three conditions imply the hyperplane and descent vanishing required by D2. The adjoint gluing therefore has no complementary theta pairing with such a false lift. Separation by the fixed products then proves injectivity of the common period map.
+
+
+\Needspace{5\baselineskip}\begin{result}[Hyperplane-sum annihilation on the good-label range]\label{res:f01-799}
+Let $O$ be the descent pair at $(j,\vartheta)$, $\rho_O$ its chosen finite group-algebra action and $e_0$ the good-family projector. For $X\in\operatorname{im}\rho_O(e_0)$ and residue covectors $v_w$ on the source row spaces, with $v_{w_0}\ne0$ at one chosen place $w_0$, put
+\[T=\bigotimes_{w\ {\rm chosen}}H(\chi_w,v_w),\qquad H(\chi,v)=\sum_{s=1+uv\in\mathrm{GL}_r(k_w)}\chi(\det s)^{-1}[s],\]
+where $\chi_w$ is the actual tame character of $O$ at $w$. Then $\rho_O(T)X=0$.
+\end{result}
+\begin{proof}
+Choose $x$ with $X=\rho_O(e_0)x$. At the selected place $w_0$ the defining chosen-place condition is $\pi_M\in\mathfrak p_{w_0}$. B1.10.3 gives $\pi_M\notin\mathfrak p_w$ for every $w\in Q$, so $w_0\notin Q$. The auxiliary tame component there is consequently one. The tame-part formula for the descent pair is $\chi_w=\omega_w^j\psi_w$ with $\psi$ the auxiliary tame part. A4.10.15, with $\psi_{w_0}=1$, gives $\chi_{w_0}^{q_2}=1$. The annihilation theorem B1.3.16 requires exactly this power identity at the selected component, the nonzero covector there, and arbitrary group-algebra elements at the other components. Use those elements $H(\chi_w,v_w)$, including any with $v_w=0$. It yields $Te_0=0$. Multiplicativity of the algebra action now gives
+\[
+ \rho_O(T)X=\rho_O(T)\rho_O(e_0)x=\rho_O(Te_0)x=0.
+\]
+There is no need to assume local annihilation at any second place.
+\end{proof}
+
+\Needspace{5\baselineskip}\begin{result}[Descent vanishes on the good-label orthogonal complement]\label{res:f01-829}
+Write $\Theta_\vartheta$ for the good lift, $L_\vartheta$ for the lift on all principal forms, and $\mathcal N_\vartheta$ for the normalized descent. If $X\in\operatorname{im}\rho_O(e_0)\cap(\operatorname{im}\Theta_\vartheta)^\perp$, then $\mathcal N_\vartheta X=0$.
+\end{result}
+\begin{proof}
+Denote the two actions of $e_0$ on the source principal forms and target level forms by $E_W$ and $E_V$. B1.3.15 makes $e_0$ a central idempotent, hence $E_V^2=E_V$ and $E_V X=X$. B3, Lemma 23.19, states the equivariance $L_\vartheta E_W=E_V L_\vartheta$ for all principal forms at this lift index, with the target action including the normalized tame factor. The image of $E_W$ is the source good space by definition. In particular $E_V L_\vartheta y=\Theta_\vartheta(E_W y)$ for every principal $y$, where the expression on the right regards $E_W y$ as a good form. Self-adjointness of $E_V$ for the original inner product is B1.14.16 with the identity field automorphism. Thus for every principal $y$,
+\begin{align*}
+ (L_\vartheta y,X)&=(L_\vartheta y,E_V X)\\
+ &=(E_VL_\vartheta y,X)=(\Theta_\vartheta(E_W y),X)=0.
+\end{align*}
+The last step uses exactly the assumed orthogonality to the good-lift image. The descent-kernel characterization B2.5.41 applies to these pairings with \emph{all} principal forms. It gives $\mathcal N_\vartheta X=0$.
+\end{proof}
+
+\Needspace{5\baselineskip}\begin{result}[Nontrivial characters at twist places]\label{res:f01-846}
+At every twist place $w\in Q$ of the descent pair, the pair's tame character $\chi_w$ is not the trivial character.
+\end{result}
+\begin{proof}
+For $w\in Q$ the tame-part identity B1.10.16 gives $\chi_w=\psi_w$, where $\psi_w$ is the auxiliary twist character. Its proof uses the fact that such a place is not chosen, so the chosen-level factor is one. By the definition of the actual twist (rather than a tame character with a larger prescribed allowed support), $\psi_w\ne1$ for every $w\in Q$. Hence $\chi_w\ne1$. If $Q$ is empty the statement has no instances.
+\end{proof}
+
+\Needspace{5\baselineskip}\begin{result}[Vanishing of false-lift Gram periods]\label{res:f01-865}
+Let $O$ be the descent pair and $w$ a split place outside its level and its conjugate. A false lift $X$ at $w$ lies in the good-label projector range, is killed by the Hecke polynomial at the prescribed lift root, and is orthogonal to the good-lift image. Let $\epsilon:N\sqcup L\simeq J$ be any splitting with $r+2|N|+3<t$. Fix a diagram $\kappa$ on $L$ and a conjugate-linear map $C:E_\kappa\to E_O$ intertwining the conjugate Weyl actions of the real second-block group, with determinant exponents $0$ and the actual exponent of $O$, respectively. Suppose a vector-valued function $v$ on the finite points of the second block has, for each coordinate $a$, a representation
+\[(\rho_{\kappa,0}(u^{-1})v(h))_a=d_a\overline{\Theta_{\nu_W,b_a}^{W_j,I_L}[\phi_a](g_a,(u,h))}\]
+for all real $u$ and finite $h$, where each Schwartz datum $\phi_a$ is fixed by the vacuum projection off the level and its conjugate. Here $\rho$ denotes the conjugate Weyl action and $\nu_W$ is the first Weil character. For fixed $h_1$ in the finite first block and $x$ supported on the level and its conjugate, let
+\[F(h)=\langle C v(h),X(\operatorname{block}_\epsilon(h_1,h)x)\rangle_G.\]
+Then $F$ is left invariant under the finite components of rational points of the second block, and its weighted standard class sum at every level subgroup $K$ fixing $F$ on the right is zero.
+\end{result}
+\begin{proof}
+Apply D2, Result 4.5, to the descent pair $O$, the splitting $\epsilon$, and the given vector-valued function $v$. We verify the inputs of that result. The pair fits the source parameter by B1.10.37. Its source rank is the positive integer $r$, and the target rank is $r+t$ by B1.10.25. The strict rank hypothesis is exactly
+\[
+ 2r+2|N|+3<r+t,
+\]
+obtained from the stated inequality. Every twist-place character is nontrivial by Result~\ref{res:f01-846}. The three annihilation hypotheses for D2 are verified as follows: the Hecke polynomial kills $X$ by the false-lift assumption; the tensor hyperplane sums with any selected nonzero covector kill $X$ by Result~\ref{res:f01-799}; the normalized descent is zero by Result~\ref{res:f01-829}. The prescribed split place is off both the level and its conjugate. The given $C$ satisfies the real covariance with the same mixed determinant exponent as in D2. The coordinate representations are those of the general kernel theorem, with projection onto the vacuum at precisely the complement of the level and its conjugate. The supported point $x$ and the fixed first-block point $h_1$ have the stipulated supports. Finally the level $K$ in the assertion is an integral level subgroup on the definite second block fixing $F$ on the right. Thus D2, Result 4.5, gives finite rational left invariance and the vanishing of the weighted sum $\sum_{[h]}F(h)/|\operatorname{Aut}_K(h)|$ for each such $K$. No claim of trivial stabilizers at this arbitrary level is required.
+\end{proof}
+
+\Needspace{5\baselineskip}\begin{result}[Vanishing of the second-block slices]\label{res:f01-912}
+For a false lift $X$ at a split off-level place, take any divided lattice $L_0$ of $O$, any first-block finite point $h$, any first-block vector $y$ of weight $\mu^+$, any character $b'$ and any residue datum $\Psi$ on the second-block-by-source matrices modulo the chosen square modulus. Write $\mathcal K_-(g,h')$ for the negative-letter theta kernel vector for $(b',\Psi)$ and weight $\mu^-$. Then for every source adelic point $g$,
+\[\sum_{c\in\mathcal C_2}\langle C_\epsilon(y,\overline{\mathcal K_-(g,c^{\rm out})}),X(\operatorname{block}_\epsilon(h,c^{\rm out})L_0)\rangle_G=0,\]
+where $C_\epsilon$ is the Cartan product at the identity and $\mathcal C_2$ is the second-factor class set at $J(\pi_M^2)$.
+\end{result}
+\begin{proof}
+Use the divided splitting of Result~\ref{res:f01-174}, whose two diagrams satisfy the columns-below conditions. By B3, Lemma 5.19, $d_1=r+9m+1$; the target rank is $r+t=6r$. The required inequality for D2, Result 4.14, is
+\[
+ 2r+2d_1+3<r+t\quad\Longleftrightarrow\quad18m+5<2r.
+\]
+Indeed $r+1=k+m$ and $k>100m+9$ give $r\ge101m+9$, proving it. The remaining false-lift inputs (fit, positive source rank, twist nontriviality, tensor hyperplane annihilation, zero descent and Hecke annihilation) are the same verified in the preceding result. The square chosen modulus has ideal $(\pi_M^2)$ by B3, Lemma 5.3, with $\pi_M\ne0$ since $\pi_M\bar\pi_M=M>0$. D2, Result 4.14, applies to this modulus, the arbitrary divided lattice $L_0$, the first-block point and vector, and the arbitrary character, residue datum and point $g$ of the assertion. In its proof the conjugate-linear intertwiner sends $v$ to $C_\epsilon(y,\bar v)$, with the mixed determinant exponent supplied by the two diagram restrictions. In particular the kernel vector there is the vector of conjugated basis-polynomial kernels, and its conjugate enters the product form here. It gives the vanishing of the weighted class sum of the product-form pairings at $J(\pi_M^2)$.
+
+To turn this into the asserted sum, B1.7.25 gives the inclusion $J(\pi_M^2)\subseteq J(\pi_M)$. The second-factor rank is at most $t$ by Result~\ref{res:f01-580}, and $t=5r\le n_m$ by B3, Lemmas 5.16 and 5.18. B1.7.27 therefore gives trivial stabilizers on this second-factor level, at every point. All weights of this class sum are one. The evaluation identity B1.14.3 for a class form at $\operatorname{block}_\epsilon(h,c^{\rm out})L_0$ identifies each summand with the displayed Gram pairing, even if the target level itself is not free. This proves the plain sum. D2, Result 4.14, needs only the divided-lattice conditions, not the stronger glued-lattice conditions.
+\end{proof}
+
+\Needspace{5\baselineskip}\begin{result}[The period of a false lift is invisible to each complementary kernel]\label{res:f01-954}
+For every false lift $X$ at a split off-level place, every choice $i$ and every $g\in U(W_j)(\mathbb A)$,
+\[K_j\bigl(c\mapsto(G_\vartheta^*X)_{i,c};g\bigr)=0.\]
+Here $K_j$ is the second-factor kernel pairing used in the preceding adjoint formulas.
+\end{result}
+\begin{proof}
+Fix $i$ and $g$. Use the negative-letter kernel of the untwisted descent pair with character $\upsilon^{m/2-j}$ and inclusion-indicator datum modulo the chosen square ideal. At $c^{\rm out}$ let $\theta_c$ be the vector of its values on the negative-letter substitutions of the Weyl basis polynomials. Equivalently, $\theta_c$ is the conjugate of the conjugated kernel vector in Result~\ref{res:f01-912}. All the negative diagram data, source character and square chosen modulus in that slice identity agree with these untwisted ones. For an assignment $z$ of second-factor values, the defining polynomial of $\bar z_c$ has coefficients $G_-\bar z_c$ in this integral basis, where $G_-$ is the real symmetric integral Gram matrix. By linearity of letter substitution and kernel evaluation,
+\[
+ K_j(z;g)=\sum_c \theta_c^t G_-\bar z_c,
+ \qquad \overline{K_j(z;g)}=\sum_c(\theta_c,z_c)_G.
+\]
+This proves the needed conjugation convention directly, rather than treating the kernel coordinate vector as an orthonormal basis expansion.
+
+Let $\eta$ be the test tuple equal to $\theta_c$ in copy $i$ at class $c$, and zero in every other copy. The conjugate of the desired value is $(\eta,G_\vartheta^*X)$. In the formula of Result~\ref{res:f01-370}, every copy other than $i$ contributes zero, by linearity of the Cartan product in its second vector. In copy $i$, interchange the finite first- and second-factor class sums. For a fixed first-factor representative $h$, its rational class weight is independent of $c$, and the inner sum over $c$ is exactly Result~\ref{res:f01-912}, with $L_0=L_i$ and $y=F_{\vartheta,i}(h)$. It vanishes. Therefore $(\eta,G_\vartheta^*X)=0$, which proves the required equality by conjugation. We have not inferred the stronger statement $G_\vartheta^*X=0$.
+\end{proof}
+
+\Needspace{5\baselineskip}\begin{result}[Nonzero twist-independent choice factors]\label{res:f01-1003}
+Define
+\[a_i=M^{a_1}c_{L_i,1}|\mathcal J^1|c_j,\]
+where $\mathcal J^1$ is the common residue congruence group, $c_{L_i,1}$ the lattice Weil scalar, $c_j$ the first-factor normalization and $a_1$ the common denominator exponent. Then $a_i\ne0$ for every choice $i$.
+\end{result}
+\begin{proof}
+Each factor in $a_i$ is nonzero. The positive integer $M$ has nonzero power $M^{a_1}$. In the Weil scalar of the lattice, the character value at the determinant idele is nonzero, and the positive idele absolute value has a strictly positive square root. Thus $c_{L_i,1}\ne0$ (the definition is the one in D1 for divided lattices). The common finite residue group $\mathcal J^1$ contains the identity and hence has positive cardinality. Finally Result~\ref{res:f01-240} proves $c_j\ne0$. Their product is nonzero. The lattice and exponent used here are fixed at the trivial twist, and the first-factor scale is common; none of these arguments uses nonvanishing of the exchange scalar $c'_\vartheta$.
+\end{proof}
+
+\Needspace{5\baselineskip}\begin{result}[Common integral expression for scaled periods]\label{res:f01-1012}
+Let $c'_\vartheta$ be the twist factor of the first-factor pairing and $f_i$ the twist-independent choice function. For every good source form $y$ and tuple $\zeta$,
+\[c'_\vartheta(\zeta,G_\vartheta^*\Theta_\vartheta y)=\sum_i a_i\int_{[U(W_j)]} y(g)f_i(g)K_j(\zeta_i;g)\,dg.\]
+\end{result}
+\begin{proof}
+Identify the scalar denoted $d_\vartheta$ in Result~\ref{res:f01-317} with $c'_\vartheta$, the function there denoted $B_i$ with $f_i$, and $B_i^\circ(g;\zeta)$ of Result~\ref{res:f01-499} with $K_j(\zeta_i;g)$. They are the same chosen exchange factor, choice function and complementary pairing, respectively. By the sum-integral formula of Result~\ref{res:f01-499}, multiply by $c'_\vartheta$ and place this constant inside each integral. The integrands there are integrable. The pointwise identity of Result~\ref{res:f01-317} gives $c'_\vartheta\Xi_{\vartheta,i}=c_j f_i$, so the corresponding integrand equals $c_j y f_i K_j(\zeta_i;\cdot)$. Since $c_j\ne0$, this also establishes integrability of the latter product without the constant. Moving $c_j$ out of the integral gives coefficient $M^{a_1}c_{L_i,1}|\mathcal J^1|c_j=a_i$. Hence the stated equality. In particular no division by $c'_\vartheta$ has taken place, even in checking integrability.
+\end{proof}
+
+\Needspace{5\baselineskip}\begin{result}[Definition and pairing of the common period lift]\label{res:f01-1038}
+Define the complex-linear map from good source forms to tuples by
+\[P_j=c'_1 G_1^*\Theta_1.\]
+Then for every $y$ and $\zeta$ in its source and test space, respectively,
+\[(\zeta,P_j y)=\sum_i a_i\int_{[U(W_j)]}y(g)f_i(g)K_j(\zeta_i;g)\,dg.\]
+\end{result}
+\begin{proof}
+The lift $\Theta_1$ and the Hilbert adjoint $G_1^*$ are complex-linear maps between the specified spaces, and $c'_1$ is a fixed scalar. Hence their scaled composite defines a complex-linear map $P_j$, irrespective of whether $c'_1$ vanishes. Linearity in the second Hermitian slot gives $(\zeta,P_jy)=c'_1(\zeta,G_1^*\Theta_1y)$. Apply Result~\ref{res:f01-1012} with twist $1$. This is exactly the displayed pairing, with every coefficient and function on the right independent of the twist.
+\end{proof}
+
+\Needspace{5\baselineskip}\begin{result}[The common-period seesaw identity]\label{res:f01-1048}
+For every twist $\vartheta$, as linear maps on the good source space,
+\[c'_\vartheta G_\vartheta^*\Theta_\vartheta=P_j.\]
+\end{result}
+\begin{proof}
+For each good $y$ set $v=c'_\vartheta G_\vartheta^*\Theta_\vartheta y-P_jy$. Results~\ref{res:f01-1012} and \ref{res:f01-1038} give $(\zeta,v)=0$ for every tuple $\zeta$, since both pairings have the same sum of integrals. Taking $\zeta=v$ gives $(v,v)=0$. The tuple metric is positive definite, so $v=0$. Since $y$ was arbitrary, the two linear maps are equal. This proof does not cancel any twist factor.
+\end{proof}
+
+\Needspace{5\baselineskip}\begin{result}[Glued common periods are orthogonal to false lifts]\label{res:f01-1056}
+For every good source form $y$ and twist $\vartheta$, $G_\vartheta P_j y$ is orthogonal to every false lift at every split off-level place.
+\end{result}
+\begin{proof}
+Let $w$ be an allowed split off-level place and let $X$ be a false lift at $w$. By adjunction,
+\[
+ (X,G_\vartheta P_j y)=(G_\vartheta^*X,P_jy).
+\]
+Apply Result~\ref{res:f01-1038} with test tuple $G_\vartheta^*X$. For each $i$ the factor $K_j(c\mapsto(G_\vartheta^*X)_{i,c};g)$ vanishes at every $g$ by Result~\ref{res:f01-954}. Thus each integral in the formula is zero. The desired inner product is zero for every such $X$ and $w$. This proves precisely orthogonality to the prescribed false lifts.
+\end{proof}
+
+\Needspace{5\baselineskip}\begin{result}[Injectivity of the common period lift]\label{res:f01-1068}
+The map $P_j$ is injective on the good source space.
+\end{result}
+\begin{proof}
+Suppose $P_jy=0$. For an arbitrary choice $i$ and assignment $z_c$ of negative-diagram vectors at the second-factor classes, let the tuple $\eta$ have entries $z_c$ in copy $i$ and zero elsewhere. The complementary kernel pairing on a zero assignment is zero, since its polynomial and hence its kernel are zero. Result~\ref{res:f01-1038} then reduces to
+\[
+ 0=a_i\int_{[U(W_j)]}y(g)f_i(g)K_j(z;g)\,dg.
+\]
+By Result~\ref{res:f01-1003}, $a_i\ne0$, so the integral vanishes. All choices $i$ and assignments $z$ were arbitrary. D1, Result 11.20, is the detection theorem for these exact good forms, choice functions and complementary kernels on the same square chosen level. Its quantified vanishing hypothesis has now been established, so it gives $y=0$. This proves trivial kernel and hence injectivity of the linear map $P_j$. In particular the detection argument has not assumed that the scalar $c'_1$ was nonzero.
+\end{proof}
+
+\Needspace{5\baselineskip}\begin{result}[Nonvanishing of every twist factor]\label{res:f01-1084}
+For every twist $\vartheta$, $c'_\vartheta\ne0$.
+\end{result}
+\begin{proof}
+Fix any twist $\vartheta$. If $c'_\vartheta=0$, Result~\ref{res:f01-1048} implies $P_j=0$ as a linear map. Its injectivity, Result~\ref{res:f01-1068}, would imply that its entire domain is the zero vector space. But B2.9.17 identifies the dimension of the good source space at $W_j$ with the dimension of the good target space at $Y_0$, for the same datum and common chosen level and good projector. C5, Result 9.15, gives strict positivity of this target dimension. This contradicts the conclusion that the domain is zero. Therefore $c'_\vartheta\ne0$. This is the first step where nonvanishing of the exchange factor has been deduced; the common-period identity and the detection proof preceding it required no such assumption.
+\end{proof}
+
+\section{The comparison operator and lift-volume height}
+\Needspace{9\baselineskip}\subsection{Determinants and conjugate norms}
+Compression means restriction to a subspace followed by projection, not restriction of an invariant operator. At a finite embedding we normalize a nonzero eigenvector using an actual coordinate of maximum absolute value; this avoids an unsupported lattice-basis choice. At infinity we compare norms after applying the field automorphism to the coordinates.
+
+
+\Needspace{5\baselineskip}\begin{result}[Gram determinant and compression]\label{res:f02-51}
+Let $u:H\to V$ be an injective linear map of finite-dimensional complex inner product spaces. Write $L=u(H)$, $p_L:V\to L$ for orthogonal projection with codomain $L$, and $T\in\operatorname{End}_{\mathbb C}(V)$. Let $S=p_LT|_L$. Then
+\[\operatorname{vol}(u)^2\det S=\det(u^*Tu),\qquad \operatorname{vol}(u)^2=\det(u^*u).\]
+\end{result}
+\begin{proof}
+Let $e:H\longrightarrow L$ be the bijection $x\mapsto ux$, and $i_L:L\hookrightarrow V$ the isometric inclusion. Then $u=i_Le$ and $p_L=i_L^*$. The defining property of the adjoint gives
+\[
+ u^*Tu=e^*i_L^*Ti_Le=e^*Se
+       =(e^*e)(e^{-1}Se)=(u^*u)(e^{-1}Se).
+\]
+The determinant of the endomorphism $e^{-1}Se$ in a basis of $H$ is the determinant of $S$ in the transported basis of $L$. Taking determinants and using the Gram-volume convention of B3, Lemma 23.1, gives the equality. This computation neither inverts $T$ nor assumes $T$ preserves $L$. For the zero-dimensional source the formula reads $1=1$.
+\end{proof}
+
+\Needspace{5\baselineskip}\begin{result}[Determinant estimate from individual eigenvalues]\label{res:f02-73}
+Let $A$ be an endomorphism of a finite-dimensional complex vector space $H$, and let $f:\mathbb C\to K$ be a unital field embedding into a normed field. Suppose that $|f(\lambda)|\le B$ for every eigenvalue $\lambda$ of $A$ (equivalently for each nonzero eigenvector with eigenvalue $\lambda$). Then
+\[|f(\det A)|\le B^{\dim_{\mathbb C}H}.\]
+\end{result}
+\begin{proof}
+Put $d=\dim H$. For $d=0$ the determinant and the right-hand power are both the empty product, namely one. Otherwise write the characteristic polynomial as $\prod_{i=1}^d(X-\lambda_i)$ over $\mathbb C$, with roots repeated according to algebraic multiplicity. Each root is an eigenvalue: the matrix $A-\lambda_i I$ has determinant zero and thus a nonzero kernel. Comparing the constant term with $(-1)^d\det A$ gives $\det A=\prod_i\lambda_i$. The assumed bound implies $B\ge0$ since at least one such root exists. Hence multiplicativity in $K$ gives
+\[
+ |f(\det A)|=\prod_{i=1}^d|f(\lambda_i)|\le B^d.
+\]
+The characteristic polynomial argument also includes nonsemisimple operators and zero eigenvalues.
+\end{proof}
+
+\Needspace{5\baselineskip}\begin{result}[Homogeneity of the conjugate squared norm]\label{res:f02-88}
+For any descent pair $O$ over a CM field with its Weil data, form $\phi$ in the definite target space, scalar $c\in\mathbb C$ and field automorphism $\sigma$ of $\mathbb C$, define
+\[N_\sigma(\phi)=\sum_{a\in\mathcal C_O}\frac{\|\sigma\circ\phi(h_a)\|_G^2}{|\operatorname{Aut}(a)|},\]
+using the target weight's fixed Weyl Gram matrix $G$ and the level of $O$. Then $N_\sigma(c\phi)=|\sigma(c)|^2N_\sigma(\phi)$.
+\end{result}
+\begin{proof}
+For each representative $h_a$, let $v_a=\sigma\circ\phi(h_a)$ in Weyl coordinates. The transformed vector for $c\phi$ is $\sigma(c)v_a$, because the automorphism respects multiplication. In the fixed Hermitian metric its squared norm is
+\[
+ (\sigma(c)v_a)^*G(\sigma(c)v_a)=|\sigma(c)|^2v_a^*Gv_a.
+\]
+The class weights are unchanged; summing this equality gives the result. Here $v_a^*$ denotes ordinary conjugate transpose after applying $\sigma$ to the coordinates. It is not the image of the original conjugate transpose under $\sigma$.
+\end{proof}
+
+\Needspace{5\baselineskip}\begin{result}[Nonnegativity of the conjugate squared norm]\label{res:f02-97}
+For every form $\phi$ and automorphism $\sigma$ as above, $N_\sigma(\phi)\ge0$.
+\end{result}
+\begin{proof}
+The assigned Weyl Gram theorem identifies $G$ with $F^*F$ for the injective integral tensor-inclusion matrix $F$. Thus $v^*Gv=\sum_T|(Fv)_T|^2\ge0$ for any coordinate vector $v$. Apply this to $v=\sigma\circ\phi(h_a)$. Each stabilizer cardinality is a positive integer, so every term of the defining class sum is nonnegative. The assertion follows, with no order comparison made inside the field automorphism.
+\end{proof}
+
+\Needspace{5\baselineskip}\begin{result}[Strict positivity for nonzero forms]\label{res:f02-108}
+For a nonzero target form $\phi$ and every field automorphism $\sigma$ of $\mathbb C$, $N_\sigma(\phi)>0$.
+\end{result}
+\begin{proof}
+Suppose that every representative value is zero. For any point $g$ one can write $g=\gamma h_a k$, with $\gamma$ a rational unitary point and $k$ in the level. Equivariance of the form writes its value there as $\chi(k)\rho(\gamma)\phi(h_a)=0$. This would make the form identically zero. Consequently there is a representative $h_{a_0}$ at which the coordinate vector is nonzero. Injectivity of $\sigma$ leaves at least one coordinate nonzero. Positive definiteness of $G$ makes its squared Gram norm strictly positive. Since the class weight there is positive and the other terms are nonnegative by Result~\ref{res:f02-97}, the whole sum is strictly positive.
+\end{proof}
+
+\Needspace{5\baselineskip}\begin{result}[Primitive normalization at a finite embedding]\label{res:f02-124}
+Let $\phi\ne0$ be a form in the definite target of a descent pair $O$ and let $\iota:\mathbb C\to\mathbb C_\ell$ be a specified embedding at a prime $\ell$. There is $c\in\mathbb C^\times$ such that $c\phi$ is integral at $\iota$ (gauge at most one everywhere), and such that
+\[\alpha c\phi\text{ integral at }\iota\quad\Longrightarrow\quad |\iota(\alpha)|\le1\qquad(\alpha\in\mathbb C).\]
+\end{result}
+\begin{proof}
+Let $K_O$ denote the target level. Choose a representative $s_a$ of each double coset integral above $\ell$. Such a representative is obtained from the given representative by left multiplication by a rational point, using the integral-representative theorem for the definite group. There are finitely many coordinates on this finite class set. By the representative-value argument of Result~\ref{res:f02-108}, at least one coordinate is nonzero. Choose a pair $(a_0,i_0)$ maximizing $|\iota(\phi(s_a)_i)|$, and put $v=\phi(s_{a_0})_{i_0}$. Then $v\ne0$ and $c=v^{-1}$ satisfies
+\[
+ |\iota(c\phi(s_a)_i)|=\frac{|\iota(\phi(s_a)_i)|}{|\iota(v)|}\le1,
+ \qquad c\phi(s_{a_0})_{i_0}=1.
+\]
+At a point integral above $\ell$, the gauge criterion identifies this coordinate bound with the gauge bound. For $g=\gamma s_a k$, $k\in K_O$, write $c\phi(g)=\chi(k)\rho(\gamma)c\phi(s_a)$. The rational action on the vector cancels left multiplication by $\gamma$ in the gauge. Right multiplication by $k$, which is integral with integral inverse above $\ell$, leaves the gauge unchanged. The finite-order character $\chi(k)$ has embedded absolute value one, so the scalar has no effect either. It follows that the gauge of $c\phi$ is at most one at every $g$. Conversely, if $\alpha c\phi$ is integral, its coordinate $i_0$ at the integral point $s_{a_0}$ is $\alpha$. The same criterion gives $|\iota(\alpha)|\le1$. The maximum was over a finite family, not a maximization in the valuation ring.
+\end{proof}
+
+\Needspace{9\baselineskip}\subsection{Comparison operators and their pairings}
+Once all twist factors are nonzero, the common period identity yields a positive definite pairing on the same source space for all twists. The comparison family is fixed by this gluing construction. Its positivity on lift images does not assert invertibility on the entire target.
+
+Write $A$ for the chosen group order, $h_-$ for the hook number of the negative diagram, and $H_\vartheta$ for the Hecke-value product. The comparison property consists of five requirements: the ratio $H_\vartheta/H_1$ must be nonzero; there must be a single endomorphism $U_0$ of the good source space with $(y,U_0y)>0$ for every nonzero $y$, and
+\[(\Theta_\vartheta y',U_\vartheta\Theta_\vartheta y)=(H_\vartheta/H_1)(y',U_0y).\]
+Here positivity means the pairing is a positive real number. Further, the operator must take the good-lift image to forms orthogonal to the false lifts at every split off-level place, preserve integrality at every specified embedding at a prime coprime to the norm of the twist modulus, and satisfy
+\[N_\sigma(U_1\phi)\le \exp(3fmb(\log b)^2)^2N_\sigma(\phi)\]
+for every complex field automorphism $\sigma$ and untwisted target form $\phi$. The proposed operator is $U_\vartheta=A h_-^2 G_\vartheta G_\vartheta^*$. The tight-frame construction below supplies its arithmetic and norm estimates.
+
+\Needspace{5\baselineskip}\begin{result}[Hecke-value ratio and nonzero exchange factors]\label{res:f02-207}
+For each twist $\vartheta$, write $H_\vartheta$ for the product of the three Hecke values and $c'_\vartheta$ for the first-factor exchange scalar. Then
+\[\frac{H_\vartheta}{H_1}=\frac{|c'_1|^2}{|c'_\vartheta|^2}.\]
+\end{result}
+\begin{proof}
+Use $|c'_\vartheta|^2=C/H_\vartheta$ from Result~\ref{res:f01-311}, with the same $C$ for all twists, and the nonvanishing theorem Result~\ref{res:f01-1084}. The equality at $1$ implies $C\ne0$ and $H_1\ne0$; at each twist the nonzero left side likewise implies $H_\vartheta\ne0$. (In the totalized field division convention, division by zero gives zero and so is also excluded.) Multiplying by the denominators gives $H_\vartheta|c'_\vartheta|^2=C=H_1|c'_1|^2$. Division by the nonzero $H_1|c'_\vartheta|^2$ proves the assertion, including nonvanishing of the ratio.
+\end{proof}
+
+\Needspace{5\baselineskip}\begin{result}[Adjoint gluing on a good lift]\label{res:f02-217}
+Let $\Theta_\vartheta$ be the good lift, $G_\vartheta$ the gluing map and $P_j$ the common period map. For every good source form $y$,
+\[G_\vartheta^*\Theta_\vartheta y=(c'_\vartheta)^{-1}P_j y.\]
+\end{result}
+\begin{proof}
+Result~\ref{res:f01-1048} identifies $c'_\vartheta G_\vartheta^*\Theta_\vartheta$ with $P_j$ as maps on the same good source space. By Result~\ref{res:f01-1084}, $c'_\vartheta$ is nonzero, so evaluating at $y$ and dividing by this number is legitimate. This proves the displayed identity.
+\end{proof}
+
+\Needspace{5\baselineskip}\begin{result}[Comparison pairing in terms of the common period]\label{res:f02-233}
+Let $A$ denote the chosen group order and $h_-$ the hook number of the negative diagram at the second-factor rank. Define
+\[U_\vartheta=A h_-^2 G_\vartheta G_\vartheta^* .\]
+For good source forms $y',y$ the pairing is
+\[(\Theta_\vartheta y',U_\vartheta\Theta_\vartheta y)
+=\frac{A h_-^2}{|c'_\vartheta|^2}(P_j y',P_j y).\]
+\end{result}
+\begin{proof}
+By the definition of $U_\vartheta$ and the adjoint identity for the Hermitian pairing (conjugate-linear in its first argument),
+\begin{align*}
+ (\Theta_\vartheta y',U_\vartheta\Theta_\vartheta y)
+ &=Ah_-^2(G_\vartheta^*\Theta_\vartheta y',G_\vartheta^*\Theta_\vartheta y)\\
+ &=Ah_-^2\overline{(c'_\vartheta)^{-1}}(c'_\vartheta)^{-1}(P_jy',P_jy).
+\end{align*}
+The second equality is Result~\ref{res:f02-217} on the two source vectors. The product of the two scalars is $|c'_\vartheta|^{-2}$.
+\end{proof}
+
+\Needspace{5\baselineskip}\begin{result}[Comparison operator preserves false-lift orthogonality on lifts]\label{res:f02-254}
+For every twist $\vartheta$ and every $z\in\operatorname{im}\Theta_\vartheta$, the form $U_\vartheta z$ is orthogonal to the false lifts at every split place outside the level and its conjugate. Here the false lifts are those in the good-label range killed by the prescribed Hecke polynomial and orthogonal to $\operatorname{im}\Theta_\vartheta$.
+\end{result}
+\begin{proof}
+Choose $y\in H_j$ with $z=\Theta_\vartheta y$. Result~\ref{res:f02-217} gives
+\[
+ U_\vartheta z=Ah_-^2(c'_\vartheta)^{-1}G_\vartheta P_j y.
+\]
+For every allowed split place, Result~\ref{res:f01-1056} places the vector $G_\vartheta P_j y$ in the orthogonal complement of the corresponding false-lift subspace. The complement is closed under scalar multiplication, so the same holds for $U_\vartheta z$. No assertion that $U_\vartheta z$ itself lies in the good-lift range is needed.
+\end{proof}
+
+\Needspace{9\baselineskip}\subsection{Integral tight frames and the comparison family}
+A tight frame resolves the identity up to a fixed positive integer square. Move a frame by rational unitary matrices to integral representatives, then use the rank-one expansion to clear stabilizers in each coefficient. For the conjugate norm estimate the first entry of a Hermitian pairing is evaluated with the conjugated automorphism; the automorphism itself need not commute with complex conjugation.
+
+Continue to write $A$ for the stabilizer-order multiple and $h_-$ for the hook number. Set $S_0=fmb(\log b)^2$. Let $\mathcal B$ index the tuple components and $\mathcal T_-$ be the column fillings at the second-factor rank. The frame is indexed by $\mathcal F=\mathcal B\times\mathcal T_-$. We use a Hermitian pairing conjugate-linear in its first variable throughout. The square of the hook number is the reconstruction constant, not the number of frame vectors.
+
+\paragraph{A finite-dimensional model.} In the real plane inside $\mathbb C^2$, the two vectors $v_1=(1,1)$ and $v_2=(1,-1)$ give $\sum_a(v_a,\xi)v_a=2\xi$. If $G$ is any complex-linear map, $\sum_a(Gv_a,\phi)Gv_a=2GG^*\phi$. This illustrates the rank-one expansion without asserting that the two model vectors supply the integral frame for the representations below.
+
+\Needspace{5\baselineskip}\begin{result}[Transport of an integral tight frame]\label{res:f02-290}
+Fix a lift index $j$, let $W_-$ be the Weyl coordinate space for the negative diagram at the second-factor rank, with its positive definite integer Gram form $(\ ,\ )_-$, and let $h_-$ be its hook number. Let $\mathcal T_-$ be its set of column fillings. For each rational unitary element $\gamma$ of $V^\circ$, with weight action $\rho_-$ in weight $(\mu^-,0)$, there is a family $\eta_T\in W_-$, $T\in\mathcal T_-$, satisfying
+\begin{align*}
+\sum_T(\eta_T,\xi)_-\eta_T&=h_-^2\xi\quad(\xi\in W_-),\\
+\rho_-(\gamma)\overline{\eta_T}&\in\mathbb Z^{\dim W_-},\\
+\|\sigma\circ\eta_T\|_-^2&\le h_-^2\quad(\sigma\in\operatorname{Aut}(\mathbb C)).
+\end{align*}
+\end{result}
+\begin{proof}
+Use the integral Weyl-frame supplier for the negative diagram at the second-factor rank. We spell out its normalization: if $F$ is the integral embedding in the space of column fillings, then $G_-=F^*F$, and the supplier gives integer coordinate vectors $v_T$ solving $G_-v_T=h_-F^*e_T$ for each standard tensor coordinate $e_T$. This integral solvability is the hook-number identity of the inherited Weyl construction, not the assertion that $G_-^{-1}$ is integral. Over $\mathbb C$ set $\Pi=F G_-^{-1}F^*$, the orthogonal projector onto $F(W_-)$. We have $Fv_T=h_-\Pi e_T$. Therefore $\|v_T\|_-^2=h_-^2\|\Pi e_T\|^2\le h_-^2$, and, for any $\xi\in W_-$,
+\[
+ F\sum_T(v_T,\xi)_-v_T
+ =h_-^2\Pi\sum_T(e_T,F\xi)e_T=h_-^2F\xi.
+\]
+Injectivity of $F$ gives the frame reconstruction on $W_-$. The same formula in the zero-dimensional case has both sides zero.
+
+Write $u_\delta(\xi)=\overline{\rho_-(\delta)\overline\xi}$. This is complex-linear, and $u_{\delta^{-1}}u_\delta=I$. The rational-unitary Gram identity, applied with complex conjugation as the field embedding, says $(u_\delta x,u_\delta y)_-=(x,y)_-$; in fact the corresponding equality holds after any embedding of the CM coefficients, which carries the rational unitary matrices to unitary matrices. Set $\eta_T=u_{\gamma^{-1}}v_T$. For any $\xi$, adjunction for this unitary map gives
+\[
+ \sum_T(\eta_T,\xi)_-\eta_T
+ =u_{\gamma^{-1}}\sum_T(v_T,u_\gamma\xi)_-v_T=h_-^2\xi.
+\]
+Also $\rho_-(\gamma)\overline{\eta_T}=\overline{v_T}=v_T$. Finally apply the rational-unitary Gram identity with $\sigma\circ\mathrm{conj}$ to $\rho_-(\gamma^{-1})\overline{v_T}$. Its squared norm is that of $(\sigma\circ\mathrm{conj})(\overline{v_T})=v_T$, because the entries are rational integers. Thus $\|\sigma\circ\eta_T\|_-^2=\|v_T\|_-^2\le h_-^2$. This uses the identity for rational unitary matrices, not commutation of $\sigma$ with conjugation on all of $\mathbb C$.
+\end{proof}
+
+\Needspace{5\baselineskip}\begin{result}[Integral tight frames on the tuple space]\label{res:f02-350}
+Let $\mathcal B=\{(i,c)\}$ be the index set of tuple components (choices and second-factor classes), $\mathcal F=\mathcal B\times\mathcal T_-$, and choose a rational unitary element $\delta_c$ of $V^\circ$ for each class $c$. There are tuples $f_a$, $a\in\mathcal F$, with
+\begin{align*}
+\sum_a(f_a,\zeta)f_a&=h_-^2\zeta,\\
+\rho_-(\delta_c)\overline{f_a(i,c)}&\in\mathbb Z^{\dim W_-},\\
+\|f_a\|_\sigma^2&\le h_-^2.
+\end{align*}
+The first equality holds for every tuple $\zeta$, and the second and third assertions for every indicated index and automorphism $\sigma$.
+\end{result}
+\begin{proof}
+For each component $b=(i,c)$ apply Result~\ref{res:f02-290} with $\gamma=\delta_c$ to obtain $\eta_{b,T}$. Define $f_{(b,T)}$ by giving it value $\eta_{b,T}$ in component $b$ and zero elsewhere. In the finite direct sum, $(f_{(b,T)},\zeta)=(\eta_{b,T},\zeta_b)_-$. Therefore the $b'$ component of the reconstruction sum is
+\[
+ \sum_T(\eta_{b',T},\zeta_{b'})_-\eta_{b',T}=h_-^2\zeta_{b'}.
+\]
+The coordinate integrality at a nonzero component follows from the choice of $\eta_{b,T}$; at a zero component it follows because the rational representation sends zero to zero. Under any $\sigma$, the tuple squared norm of $f_{(b,T)}$ is just $\|\sigma\circ\eta_{b,T}\|_-^2\le h_-^2$. All three claims thus hold simultaneously for the same frame.
+\end{proof}
+
+\Needspace{5\baselineskip}\begin{result}[Rank-one expansion of the comparison operator]\label{res:f02-390}
+Let $\{f_a\}$ be any frame on the tuple space with frame operator $h_-^2 I$, not necessarily integral. With $A$ the chosen group order and $\psi_a=G_\vartheta f_a$, one has
+\[U_\vartheta\phi=\sum_{a\in\mathcal F} A(\psi_a,\phi)\psi_a\]
+for every target form $\phi$.
+\end{result}
+\begin{proof}
+For a frame as in the statement, adjunction and complex linearity give
+\begin{align*}
+ \sum_a A(\psi_a,\phi)\psi_a
+ &= A G_\vartheta\sum_a(f_a,G_\vartheta^*\phi)f_a\\
+ &= Ah_-^2G_\vartheta G_\vartheta^*\phi=U_\vartheta\phi.
+\end{align*}
+The equality with the middle expression uses the reconstruction identity on the full tuple space, evaluated at $G_\vartheta^*\phi$. In particular, the expansion does not divide by the hook number.
+\end{proof}
+
+\Needspace{5\baselineskip}\begin{result}[Comparison operator preserves integral forms]\label{res:f02-407}
+Let $\ell$ be a prime with $\gcd(\ell,\mathrm NQ_\vartheta)=1$, and $\iota:\mathbb C\hookrightarrow\mathbb C_\ell$ a specified embedding. If the target form $\phi$ is integral at $\iota$, then $U_\vartheta\phi$ is integral there.
+\end{result}
+\begin{proof}
+For each class $c$ of the second-factor group choose a rational unitary element $\delta_c$ with $s_c=\delta_c c^{\rm out}$ integral above $\ell$, using the same integral-representative theorem as in Result~\ref{res:f02-124}. Take the frame of Result~\ref{res:f02-350} for these elements. For any embedding $\iota'$ above $\ell$, and any $a$ and $(i,c)$, the vector $\rho_-(\delta_c)\overline{f_a(i,c)}$ has integer coordinates. Its gauge at $s_c$ under $\iota'\circ\mathrm{conj}$ is at most one by the integral-point coordinate criterion. Simultaneous rational translation of the point and vector does not alter the gauge. Moving back by $\delta_c^{-1}$ proves the required gauge bound for $\overline{f_a(i,c)}$ at $c^{\rm out}$. Thus $f_a$ is an integral tuple for every $\iota'$ at this prime. By Result~\ref{res:f01-552}, $\psi_a=G_\vartheta f_a$ is an integral target form for every such embedding, in particular for $\iota$ and $\iota\circ\mathrm{conj}$.
+
+At the target rank, Result~\ref{res:f01-98} gives $\dim V_j\le2n_m$, and its level is a subgroup of the integral level. Hence B1.7.28 gives divisibility of all target stabilizer cardinalities by $A$. The inherited integral Gram-pairing identity applies with the first form $\psi_a$ integral at $\iota\circ\mathrm{conj}$ and the second form $\phi$ integral at $\iota$: each pointwise pairing is integral at $\iota$. In the weighted class sum for $(\psi_a,\phi)$, multiplication by $A$ makes each stabilizer weight an integer. Consequently $|\iota(A(\psi_a,\phi))|\le1$ by the ultrametric inequality. The expansion in Result~\ref{res:f02-390} now expresses $U_\vartheta\phi$ as a finite sum of integral scalar multiples of integral forms at $\iota$. The valuation-ring module of integral forms contains the sum. This proof does not impose a lattice condition on the adjoint alone.
+\end{proof}
+
+\Needspace{5\baselineskip}\begin{result}[Frame-count and normalization cost]\label{res:f02-443}
+Write $N=|\mathcal B|$, $F=|\mathcal F|$, and $S_0=fmb(\log b)^2$. Then
+\[N(FAh_-^2)^2\le e^{2S_0}.\]
+\end{result}
+\begin{proof}
+Result~\ref{res:f01-650} bounds the untwisted class-count and denominator product by
+\[
+ M^{2a_1}e^b(Ne^bA)^2\le e^{S_0}.
+\]
+Since $M,A\ge1$, $a_1\ge0$ and $b>0$, discarding the extra factors gives $(NA)^2\le e^{S_0}$ and $N\le NA\le e^{S_0/2}$. Put $C=|\mathcal T_-|$; the product definition of the frame index gives $F=NC$. Results~\ref{res:f01-599} and \ref{res:f01-612} give $0<h_-\le e^{x^{999}}$ and $C\le e^{x^{999}}$ (positivity of the hook number follows from the positive Fock norm of the nonzero highest polynomial). Hence
+\begin{align*}
+ N(FAh_-^2)^2&=N(NA)^2(C h_-^2)^2\\
+ &\le\exp(3S_0/2+6x^{999}).
+\end{align*}
+Let $Y=\log x$ and $L=\log b$. A4.7.2 gives $L\ge10^{12}Y$ and $Y\ge1$, and A4.7.6 identifies $b=e^L$. Therefore $L\ge\log 12+999Y$, so $12x^{999}\le b$. As $f,m\ge1$ and $L\ge1$, $b\le S_0=fmbL^2$. It follows that $6x^{999}\le S_0/2$, proving the claimed estimate. The hook-number square is itself squared in this cost, giving the exponent four rather than two.
+\end{proof}
+
+\Needspace{5\baselineskip}\begin{result}[Untwisted comparison-operator norm bound]\label{res:f02-485}
+For every untwisted target form $\phi$ and every field automorphism $\sigma$ of $\mathbb C$,
+\[N_\sigma(U_1\phi)\le e^{6S_0}N_\sigma(\phi).\]
+\end{result}
+\begin{proof}
+Use Result~\ref{res:f02-350} with $\delta_c=1$ for all classes. Put $s=e^{2S_0}N_\sigma(\phi)\ge0$ by Result~\ref{res:f02-97}, and set $c_a=A(G_1f_a,\phi)$. Define $\sigma^c=\mathrm{conj}\circ\sigma\circ\mathrm{conj}$. The conjugate Cauchy--Schwarz inequality for the weighted Gram class sum follows by expanding it as the Hermitian pairing of the coordinate-transformed first vector at $\sigma^c$ and second at $\sigma$; the integral Gram matrix and rational weights are fixed. Applying it and the gluing norm estimate Result~\ref{res:f01-755} gives
+\begin{align*}
+ |\sigma(c_a)|&\le A\sqrt{N_{\sigma^c}(G_1 f_a)}\sqrt{N_\sigma(\phi)}\\
+ &\le A e^{S_0}h_-\sqrt{N_\sigma(\phi)}=Ah_-\sqrt{s}.
+\end{align*}
+We used $\|f_a\|_{\sigma^c}^2\le h_-^2$ and $h_->0$. Let $\zeta=\sum_a c_af_a$. For each tuple component $b$, the Gram norm of $\sigma\circ f_a(b)$ is at most $h_-$ since its square is one nonnegative summand of the tuple norm. The triangle inequality and scalar homogeneity give
+\[
+ \|\sigma\circ\zeta_b\|_-\le\sum_a|\sigma(c_a)|\,\|\sigma\circ f_a(b)\|_-
+ \le FAh_-^2\sqrt{s}.
+\]
+Squaring and summing over $N$ components proves $\|\zeta\|_\sigma^2\le N(FAh_-^2)^2s\le e^{2S_0}s$ by Result~\ref{res:f02-443}. Result~\ref{res:f02-390} gives $U_1\phi=G_1\zeta$. A further application of Result~\ref{res:f01-755} proves
+\[
+ N_\sigma(U_1\phi)\le e^{2S_0}\|\zeta\|_\sigma^2
+ \le e^{4S_0}s=e^{6S_0}N_\sigma(\phi).
+\]
+The two conjugate embeddings are essential to the coefficient estimate.
+\end{proof}
+
+\Needspace{5\baselineskip}\begin{result}[Existence of the comparison-operator family]\label{res:f02-554}
+The operators $U_\vartheta=A h_-^2G_\vartheta G_\vartheta^*$ satisfy all five comparison conditions stated above: the ratio $H_\vartheta/H_1$ is nonzero; there is a common positive definite source operator $U_0$ with the required ratio pairing; good-lift images are carried into forms orthogonal to false lifts; integrality is preserved at each embedding at primes coprime to the twist modulus; and $N_\sigma(U_1\phi)\le e^{6S_0}N_\sigma(\phi)$.
+\end{result}
+\begin{proof}
+Define a single operator on $H_j$ by
+\[
+ U_0=\frac{Ah_-^2}{|c'_1|^2}P_j^*P_j.
+\]
+The prefactor is a positive real number, because the common stabilizer multiple and hook number are positive and Result~\ref{res:f01-1084} gives $c'_1\ne0$. For $y\ne0$, injectivity of $P_j$ (Result~\ref{res:f01-1068}) gives $(y,U_0y)=Ah_-^2|c'_1|^{-2}\|P_jy\|^2>0$. By Results~\ref{res:f02-207} and \ref{res:f02-233}, the ratio $H_\vartheta/H_1$ is nonzero and
+\[
+ (\Theta_\vartheta y',U_\vartheta\Theta_\vartheta y)
+ =\frac{|c'_1|^2}{|c'_\vartheta|^2}(y',U_0y)
+ =\frac{H_\vartheta}{H_1}(y',U_0y).
+\]
+Result~\ref{res:f02-254} proves the required orthogonality on lift images. Result~\ref{res:f02-407} proves preservation of integral forms for each specified embedding away from the twist modulus. Finally Result~\ref{res:f02-485} gives the untwisted conjugate norm bound with $e^{6S_0}=(e^{3S_0})^2$. These are all five defining conditions, with the same choice of comparison operators and common positive definite source operator.
+\end{proof}
+
+\Needspace{9\baselineskip}\subsection{Compression to the lift range and determinant heights}
+The determinant identity uses the common source pairing. The conditional local denominator bound controls each finite-place determinant of the compression; the untwisted compression determinant is the one common height multiplier. The ordinary orthogonal projection is controlled under coordinate conjugation by the false-lift condition, not by assuming arbitrary orthogonal projectors have this property.
+
+Let $H_j$ be the good source space, $L_\vartheta$ the image of the lift, and $p_\vartheta$ the ordinary orthogonal projection onto that image. Denote the restriction followed by projection by $S_\vartheta=p_\vartheta U_\vartheta|_{L_\vartheta}$. It is an endomorphism of the image, whether or not $U_\vartheta$ preserves that subspace. The following results compare its determinant at the specified finite embeddings and at the complex automorphisms.
+
+\Needspace{5\baselineskip}\begin{result}[Dimension of the good-lift range]\label{res:f02-581}
+For every twist $\vartheta$, let $\Theta_\vartheta$ denote the lift from the good source space $H_j$ to the target form space, and put $L_\vartheta=\operatorname{im}\Theta_\vartheta$. Then
+\[\dim L_\vartheta=\dim H_j=d.\]
+\end{result}
+\begin{proof}
+The good source space is a subspace of the principal forms, and the good lift is the full single lift restricted along that inclusion. B2.5.43 proves injectivity of the full single lift for the admissible pair at each tame twist, with the same real weights and finite block datum. Thus if $\Theta_\vartheta y=0$, the source vector has zero image in the principal space, hence $y=0$. The induced map $H_j\to L_\vartheta$ is both injective and surjective, by definition of the range. Consequently their finite complex dimensions coincide.
+\end{proof}
+
+\Needspace{5\baselineskip}\begin{result}[Good lifts satisfy the label and Hecke tests]\label{res:f02-589}
+At every split place $w$ outside the target level and its conjugate, write $E_0$ for the action of the central good-label idempotent and $A_w$ for the target Hecke polynomial evaluated at its prescribed lift root. Then
+\[L_\vartheta\subseteq\operatorname{im}E_0\cap\ker A_w.\]
+\end{result}
+\begin{proof}
+Let $Z=\operatorname{im}E_0\cap\ker A_w$. B3, Lemma 23.20, is the criterion for containment of the good-lift image in a subspace: it suffices to verify membership for the lifts of good eigenforms in the range of individual good tuple idempotents. For every such generator, Lemma 23.18 gives containment of its tuple-idempotent range in $\operatorname{im}E_0$. The Hecke polynomial at $w$ is the one attached to the same descent pair and evaluated at its lift root. Because $w$ is split and lies outside the conjugation closure of the level, B2.5.48 gives $A_w\Theta_\vartheta y=0$. Hence every required generator is in $Z$. The criterion yields $L_\vartheta\subset Z$, without a converse inclusion.
+\end{proof}
+
+\Needspace{5\baselineskip}\begin{result}[Uniform contraction of the projection onto good lifts]\label{res:f02-599}
+Let $y$ be orthogonal to false lifts at every split off-level place. If $p_\vartheta$ is the ordinary orthogonal projection onto $L_\vartheta$, then for every field automorphism $\sigma$ of $\mathbb C$,
+\[N_\sigma(p_\vartheta y)\le N_\sigma(y).\]
+\end{result}
+\begin{proof}
+Choose a split place $w$ outside the conjugation closure of the target level by D4, Result 6.27. Result~\ref{res:f02-589} supplies $L_\vartheta\subset\operatorname{im}E_0\cap\ker A_w$, and the chosen $e_0$ is the same central idempotent of the residue group as in B1.14.23. The assumed orthogonality includes the false lifts at this particular $w$. All hypotheses of that result now hold. Its proof identifies the ordinary projection through the decomposition $y=z+x$, with $z\in L_\vartheta$ and $x\in\ker E_0+\operatorname{im}A_w$. The latter space is orthogonal to $L_\vartheta$ for every coordinate-conjugated Gram pairing, by the simultaneous adjointness identities for $E_0,A_w$. Thus $z=p_\vartheta y$ at the identity embedding, and the same decomposition gives $N_\sigma(y)=N_\sigma(z)+N_\sigma(x)\ge N_\sigma(z)$ at each $\sigma$. This applies to the fixed ordinary projection, not an arbitrary complex orthogonal projection.
+\end{proof}
+
+\Needspace{5\baselineskip}\begin{result}[Determinant identity for a comparison family]\label{res:f02-625}
+Let $(U_\vartheta)_\vartheta$ be any family satisfying the five comparison conditions, and let $S_\vartheta=p_\vartheta U_\vartheta|_{L_\vartheta}$, with projection taking values in $L_\vartheta$. Write $\rho_\vartheta=H_\vartheta/H_1$. There is a single $C\in\mathbb C^\times$ such that for every twist
+\[\det(\Theta_\vartheta^*\Theta_\vartheta)\det S_\vartheta=C\rho_\vartheta^d.\]
+\end{result}
+\begin{proof}
+The comparison family supplies a single $U_0$ on $H_j$ with $(y,U_0y)>0$ whenever $y\ne0$. If $U_0y=0$, the pairing is zero; thus $U_0$ has trivial kernel and $C=\det U_0\ne0$. By adjunction the defining pairing identity gives
+\[
+ (y',\Theta_\vartheta^*U_\vartheta\Theta_\vartheta y)
+ =(y',\rho_\vartheta U_0y)
+\]
+for all $y',y$. Nondegeneracy identifies the operators. The restricted good lift is injective by Result~\ref{res:f02-581} and B2.5.43, so Result~\ref{res:f02-51} with $u=\Theta_\vartheta$, $T=U_\vartheta$ gives
+\[
+ \det(\Theta_\vartheta^*\Theta_\vartheta)\det S_\vartheta
+ =\det(\Theta_\vartheta^*U_\vartheta\Theta_\vartheta)
+ =\rho_\vartheta^d C.
+\]
+The compression uses projection onto the image even if the ambient operator does not leave the image invariant.
+\end{proof}
+
+\Needspace{5\baselineskip}\begin{result}[Finite-place determinant bound for the compression]\label{res:f02-652}
+Fix a twist $\vartheta$, a prime $\ell$ coprime to its modulus norm, and a specified field isomorphism $\iota:\mathbb C\simeq\overline{\mathbb Q}_\ell$. Let $U$ be a comparison family. Suppose there is an endomorphism $\Lambda$ of $L_\vartheta$ such that
+\[|\iota(\det\Lambda)|\ge e^{-dr\beta},\]
+and $\Lambda p_\vartheta y$ is integral at the embedding into $\mathbb C_\ell$ induced by $\iota$ whenever $y$ is integral there and orthogonal to all false lifts. Then
+\[|\iota(\det S_\vartheta)|\le e^{dr\beta}.\]
+\end{result}
+\begin{proof}
+Let $\iota_p$ be $\iota$ followed by the canonical isometric inclusion into $\mathbb C_\ell$. For any eigenvector $z\ne0$ of $\Lambda S_\vartheta$ with eigenvalue $\alpha$, apply Result~\ref{res:f02-124} to the nonzero ambient form $z$. Obtain $c\ne0$ such that $cz$ is integral at $\iota_p$ and its scalar multiple by $\mu$ can be integral only if $|\iota_p(\mu)|\le1$. The vector $cz$ remains in the lift range. The two comparison properties imply that $U_\vartheta(cz)$ is integral at $\iota_p$ and orthogonal to all false lifts. Hence the specified denominator-clearing operator makes the compressed value integral:
+\[
+ \Lambda p_\vartheta U_\vartheta(cz)=c\Lambda S_\vartheta z=\alpha cz.
+\]
+Primitivity forces $|\iota(\alpha)|=|\iota_p(\alpha)|\le1$. By Result~\ref{res:f02-73}, with $\dim L_\vartheta=d$ from Result~\ref{res:f02-581}, the determinant of $\Lambda S_\vartheta$ has norm at most one. In particular
+\[
+ e^{-dr\beta}|\iota(\det S_\vartheta)|
+ \le|\iota(\det\Lambda)|\,|\iota(\det S_\vartheta)|\le1.
+\]
+Multiplying by the positive $e^{dr\beta}$ proves the estimate, without a sign restriction on $\beta$.
+\end{proof}
+
+\Needspace{5\baselineskip}\begin{result}[Conjugate determinant bound at the trivial twist]\label{res:f02-695}
+For every comparison family and every field automorphism $\sigma$ of $\mathbb C$,
+\[|\sigma(\det S_1)|\le\exp(3dS_0),\qquad S_0=fmb(\log b)^2.\]
+\end{result}
+\begin{proof}
+Fix $\sigma$ and a nonzero eigenvector $z$ of $S_1$ with eigenvalue $\alpha$. By the comparison conditions, $U_1z$ is orthogonal to every false lift. Result~\ref{res:f02-599} applies to this ambient form, and $p_1U_1z=\alpha z$. Using Result~\ref{res:f02-88} and the comparison norm estimate gives
+\[
+ |\sigma(\alpha)|^2N_\sigma(z)
+ =N_\sigma(p_1U_1z)\le N_\sigma(U_1z)\le e^{6S_0}N_\sigma(z).
+\]
+By Result~\ref{res:f02-108}, $N_\sigma(z)>0$, so cancellation and nonnegative square roots yield $|\sigma(\alpha)|\le e^{3S_0}$. Apply Result~\ref{res:f02-73} to $S_1$ with $\dim L_1=d$ from Result~\ref{res:f02-581}. The resulting product bound is $e^{3dS_0}$.
+\end{proof}
+
+\Needspace{5\baselineskip}\begin{result}[Powers of the trivial multi-twist]\label{res:f02-718}
+For every natural number $j$, the tame character obtained by taking the $j$-th power of the trivial $m$-fold twist is the trivial tame character.
+\end{result}
+\begin{proof}
+A power of tame data retains the specified finite set $Q$ and raises the global character and the residue-character family to the same natural exponent $j$. For the trivial multi-twist, $Q=\varnothing$, the underlying global character is one and every residue-character component is one. The powered data thus have empty set, global character $1^j=1$ and local characters $1^j=1$, also for $j=0$. These are precisely the fields of the trivial tame datum. For a lift index the resulting actual twist also has the same underlying data, with its nontriviality conditions on the empty set vacuous.
+\end{proof}
+
+\paragraph{Why the common determinant cancels.} If $Z_\vartheta\delta_\vartheta=C\rho_\vartheta^d$ and $Z_1\delta_1=C\ne0$, then $Z_1/Z_\vartheta=(\delta_\vartheta/\delta_1)\rho_\vartheta^{-d}$. The finite-place estimate must concern $\delta_\vartheta$, not its inverse; the inverse Hecke ratio is the second factor. The comparison of budgets below uses exactly this orientation.
+
+\Needspace{5\baselineskip}\begin{result}[Height cost of one lift]\label{res:f02-729}
+Let $(\theta_\iota)_\iota$ be a regular family of $m$-fold twists in the sense of D4: at each finite isomorphism its modulus norm is coprime to the prime, the ramified-pair inverse ratios satisfy the required height bound, and for each lift index $j$ the projection denominator conditions have a common finite-prime budget. Put
+\[\mathcal B=\frac{fa(\log b)^3}{mk},\qquad \mathcal D=\sum_\tau\bigl(s_\infty(\kappa_\tau)-P_\tau\bigr),\]
+where $s_\infty(u)=\log(u!)+u\log(M/\Omega)$ and $P_\tau$ is the prime sum at the specified weight. Write $Z_j(\xi)=\det(\Theta_{\xi^j}^*\Theta_{\xi^j})$, so its argument is an $m$-fold twist, and let $d$ be the common target dimension. Then the family $Z_j(1)/Z_j(\theta_\iota)$ has height at most
+\[dk\bigl((\log b)\mathcal B-\mathcal D\bigr).\]
+\end{result}
+\begin{proof}
+Fix $j$ and use the explicit comparison family of Result~\ref{res:f02-554}. Write $\vartheta_\iota=\theta_\iota^j$ and $\delta_\vartheta=\det S_\vartheta$ for its compression determinant. By B2.9.17, the dimension $d$ of the good source is the common target dimension in the statement. Result~\ref{res:f02-625} gives, for the same nonzero $C$ at every twist,
+\[
+ \det(\Theta_\vartheta^*\Theta_\vartheta)\delta_\vartheta
+ =C\rho_\vartheta^d,\qquad \rho_\vartheta=H_\vartheta/H_1.
+\]
+The right side is nonzero by the comparison ratio condition, so both determinants on the left are nonzero. Result~\ref{res:f02-718} identifies the trivial multi-twist power with the trivial lift datum. Consequently $Z_j(1)\delta_1=C$ and $Z_j(\theta_\iota)\delta_{\vartheta_\iota}=C\rho_{\vartheta_\iota}^d$. Division gives exactly
+\begin{equation*}
+ \frac{Z_j(1)}{Z_j(\theta_\iota)}
+ =\frac{\delta_{\vartheta_\iota}}{\delta_1}\rho_{\vartheta_\iota}^{-d}.
+\end{equation*}
+For the first factor take the nonzero common height multiplier $\delta_1$. Result~\ref{res:f02-695} bounds its conjugate absolute values by $\exp(3dS_0)$. The regular-family projection condition at this $j$ supplies real numbers $\beta_\ell$ with $\sum_{\ell\in T}\beta_\ell\le\mathcal B$ for every finite set $T$ of primes and the required determinant-clearing operator at each $\iota$ above $\ell$. Powers retain the specified modulus, so the regular-family coprimality also holds for $\vartheta_\iota$. Result~\ref{res:f02-652} gives $|\iota(\delta_{\vartheta_\iota})|\le\exp(dr\beta_\ell)$. The local exponents may have either sign. Applying A6.6.4 with archimedean logarithmic bound $3dS_0$ and local budgets $dr\beta_\ell$ gives height at most $3dS_0+dr\mathcal B$ for the first factor. In that theorem negative budgets may be replaced by zero because the finite-set sum hypothesis also holds on the subset with nonnegative budgets.
+
+For the second factor use D4, Result 7.21, at the same regular family and lift index: its inverse exchange ratio $\rho_{\vartheta_\iota}^{-1}$ has height at most $10mx_1+k(6\mathcal B-\mathcal D)$. The Hecke product there includes the same three exchange pairs, modulus and sign conventions. A6.6.9 bounds its $d$-th power by $d$ times that cost; A6.6.7 adds this to the compression-ratio cost. It remains to compare
+\[
+ 3S_0+r\mathcal B+10mx_1+6k\mathcal B\le k(\log b)\mathcal B,
+\]
+since the term $-k\mathcal D$ occurs on both sides before multiplication by $d$.
+
+Put $L=\log b$. A4.7.2 and the positive scale bounds imply $L\ge100$, while A4.7.3, A4.12.5, A4.12.8 and A4.12.2 give $a=xb$, $m^2\le4x$, $r\le2k$ and $x_1\le b$ respectively. Also $f\ge1$. Since $k\mathcal B=fxbL^3/m>0$, we have
+\begin{align*}
+ \frac{3S_0}{k\mathcal B}&=\frac{3m^2}{xL}\le\frac{12}{L},&
+ \frac{r\mathcal B}{k\mathcal B}&\le2,\\
+ \frac{10mx_1}{k\mathcal B}&=\frac{10m^2x_1}{fxbL^3}\le\frac{40}{L^3},&
+ \frac{6k\mathcal B}{k\mathcal B}&=6.
+\end{align*}
+Their sum is at most $12/100+2+40/100^3+6<100\le L$. The logarithmic comparison follows; multiplying by $d\ge0$ and retaining the identical direction term yields the stated height. This establishes the conditional height theorem, not existence of a regular family.
+\end{proof}
+
+\section{Scope and continuation}
+The comparison operator and the determinant cancellation convert D4's rank-one arithmetic estimates into the cost of one good lift. The subsequent argument must construct a regular family and establish the representation-theoretic and local denominator inputs. In particular the existence of this comparison operator is not existence of such a family. This manuscript supplies the conditional determinant-height estimate and no final contradiction for the Riemann hypotheses.
+
+\paragraph{Literature context.} Related arithmetic comparisons of theta lifts and Petersson norms appear in B\"ocherer--Dummigan--Schulze-Pillot~\cite{BDSP2012}, Prasanna~\cite{Prasanna2006}, and Lee~\cite{Lee2024}. These are contextual references; the exact quantitative and representation-theoretic inputs used above are the stated results of the earlier manuscripts.
+\begin{thebibliography}{9}
+\bibitem{BDSP2012} S. B\"ocherer, N. Dummigan and R. Schulze-Pillot, Yoshida lifts and Selmer groups, \emph{J. Math. Soc. Japan} 64 (2012), 1353--1405. \url{https://doi.org/10.2969/jmsj/06441353}.
+\bibitem{Prasanna2006} K. Prasanna, Integrality of a ratio of Petersson norms and level-lowering congruences, \emph{Annals of Mathematics} 163 (2006), 901--967. \url{https://doi.org/10.4007/annals.2006.163.901}.
+\bibitem{Lee2024} Y.-S. Lee, Hida family of theta lift from $U(1)$ to definite $U(2)$, preprint (2024). \url{https://arxiv.org/abs/2406.12351}.
+\end{thebibliography}
+\end{document}

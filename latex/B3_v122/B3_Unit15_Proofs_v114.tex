@@ -1,0 +1,305 @@
+\clearpage
+\section{Real Schwartz vectors}\label{unit-15}
+
+The period hypothesis in Unit~14 was an input. We now construct the two real vectors that supply it, simultaneously for every split tame character of a prescribed weight. No nonvanishing of the resulting equal-rank period is asserted. Retain the pointed spaces and normalized Weil data of Units~3--4 and~14. All slices and all moments below are in the integrable reproducing model of Unit~4. Write $S_D(x)$ for the normalized real mixed slice of an adapted source splitting $D$ over $W_1$, with the target indicated by the vector's space. Its parameter is the family of complex matrices at the infinite places; $\operatorname{sl}_{D,V'}(A)$ uses the real coordinates of the adelic matrix $A$. The opposite splitting $D^\vee$ interchanges the two isotropic frames. The notation $m_N$ and the Schwartz condition are exactly those of Unit~4.
+
+\subsection{Prescribing slices and local Witt data}
+\paragraph{The opposite zero slice.}
+Here we verify the integral normalization that is needed in addition to the smooth-section prescription \eqref{b3-cone-prescription}. In the normalized real coordinates of Unit~4 write the translation vector as $La+I_0w+K_0b$. Its two isotropic coordinate spaces have complex dimension $d$, the number of real slice coordinates. Let $e',e$ be the large and small vacua. The laws \eqref{b3-cone-real-law} and \eqref{b3-cone-real-vac} give
+\[
+ S_D(x) H_{La+I_0w+K_0b}e'
+ =B_+(2x+a,b)e^{-\|x+a\|_2^2}H_we.
+\]
+The opposite frame interchanges $L$ and $K_0$ and leaves $I_0$ fixed, up to a common unitary relabelling of the dual parameters. More explicitly in the hom-space source coordinates of Unit~4 the two real blocks are the maps $a\mapsto a k_D'$ and $b\mapsto J_{t'}b l_D'$, with $k_D',l_D'$ the rows extracting the two isotropic coordinates. Interchanging the rational frames gives $a'\mapsto a'l_D'$ and $b'\mapsto J_{t'}b' k_D'$. Thus $a'=J_{t'}b$, $b'=J_{t'}a$ at each place, which preserves both Euclidean norm and $B_+$. This gives
+\[
+ S_{D^\vee}(0)H_{La+I_0w+K_0b}e'
+   = B_+(b,a)e^{-\|b\|_2^2}H_we.
+\]
+Integrating the first formula with $d\mu(x)=\pi^{-d}d^{2d}x$, substitute $z=x+a$. Bilinearity of the phase gives $B_+(2z-a,b)=B_+(b,a)B_+(2z,b)$. The elementary Gaussian Fourier integral
+\[
+ \int B_+(2z,b)e^{-\|z\|_2^2}\,d\mu(z)=e^{-\|b\|_2^2}
+\]
+has precisely this normalization: in each complex coordinate the real and imaginary frequencies are the real and imaginary components of $b$ times $2$, up to sign. Consequently the integral of the slices equals the opposite zero slice on each coherent state. In addition, the integral over $x$ of the norm of each coherent slice is $\|e\|_1$ by translation invariance of $d\mu$. Superpose coherent vectors using \eqref{b3-neg-reproduce}: for an arbitrary large vector $F$, the double integral of norms is at most $\|F\|_1\|e\|_1$. The slices are bounded, the integrands are strongly measurable by the continuous coherent-state formulas, and Fubini is justified by that bound. Hence
+\begin{equation}\label{b3-real-opposite}
+ S_{D^\vee}(0)F=\int S_D(x)F\,d\mu(x).
+\end{equation}
+In dimension zero these are identity maps and the point has mass one. In particular the integral of the scalar vacuum slice $e^{-\|x\|_2^2}$ equals one. This direct real-model proof avoids comparing arbitrary adelic Haar normalizations: the basis, vacuum and measure are the normalized ones in the original real slice laws.
+
+\begin{lemma}[Prescribed slices with a prescribed opposite zero term]\label{res-B3.F15.L54}
+Let $D$ be base adapted, $V'$ any pointed target of rank $a$, $v\in\mathcal H(W_1,V')$ Schwartz, and $\tau$ a smooth nonnegative real function of compact support on the real slice space $\prod_w M_{a,b}(\mathbb C)$, nonzero at some point. There are $\kappa\in\mathbb C$ and a Schwartz vector $\Lambda\in\mathcal H(X,V')$ such that
+\[
+ S_{D^\vee}(0)\Lambda=v,\qquad S_D(x)\Lambda=\kappa\tau(x)\mathcal W(1)v
+ \quad\text{for every }x.
+\]
+\end{lemma}
+\begin{proof}
+Continuity and nonnegativity give $A=\int\tau\,d\mu>0$, since a positive value gives a nonempty open set of positive Haar measure. Compact support gives finiteness. Choose $\kappa=A^{-1}$, equivalently the ratio of the integral of the normalized vacuum slice to $A$. Apply the fully proved smooth-section prescription \eqref{b3-cone-prescription} with scalar $\kappa\tau$ and constant identity isometry to obtain $\Lambda$ with all moments finite and the stated slices. The identity operator $\mathcal W(1)$ fixes $v$; integrating the slice identity and using \eqref{b3-real-opposite} yields $S_{D^\vee}(0)\Lambda=v$. At zero, the adelic notation $\operatorname{sl}$ is this normalized real slice. No ordinary smoothness of $v$ or assumption $v\ne0$ is needed.
+\end{proof}
+
+\begin{lemma}[Surjectivity at the zero slice]\label{res-B3.F15.L120}
+For every base-adapted splitting $A$ of $X$ over $W_1$ and every Schwartz $v\in\mathcal H(W_1,V')$, some Schwartz $w\in\mathcal H(X,V')$ has $\operatorname{sl}_{A,V'}(0)w=v$.
+\end{lemma}
+\begin{proof}
+Apply the preceding lemma to $A^\vee$ with a nonnegative smooth compactly supported bump equal to one at zero. Opposite adaptation follows by interchanging dual frames; the opposite of $A^\vee$ is $A$. The result is exactly the required zero slice.
+\end{proof}
+
+\begin{lemma}[Smooth local Witt section for spans]\label{res-B3.F15.L137}
+Let $J=J^*$ be any complex Hermitian matrix of size $m$, and $x\in M_{m,b}(\mathbb C)$ satisfy $\det(x^*Jx)\ne0$. There is a family $k(y)\in U(J)$, with smooth matrix entries for all $y\in M_{m,b}(\mathbb C)$, such that for all $y$ in a neighborhood of $x$ there exists $c\in M_b(\mathbb C)$ satisfying $k(y)xc=y$. Here $U(J)$ consists of invertible matrices preserving $J$; the assertion does not require $J$ itself to be invertible.
+\end{lemma}
+\begin{proof}
+Set $w=(x^*Jx)^{-1}x^*$ and $P=xwJ$. Then $wJx=1_b$, $P^2=P$, and $(xw)^*=xw$. For a square matrix $A$ define the real-linear map
+\[
+ L(A)=(Axw-xwA^*)J.
+\]
+The expression in parentheses is skew-Hermitian, so $L(A)^*J+JL(A)=0$ and $\exp L(A)$ is invertible and preserves $J$ (differentiate $\exp(tL)^*J\exp(tL)$). In addition $L(1)=0$ and
+\[
+ (A-L(A))x=xwA^*Jx.
+\]
+Define the smooth real map $T(A)=\exp(L(A))(A-L(A))$. At the identity $T(1)=1$ and its real derivative sends $H$ to $L(H)+H-L(H)=H$. The real inverse-function theorem yields a smooth inverse $A_0$ on a neighborhood of the identity. Take a smooth cutoff equal to one on a smaller neighborhood, supported strictly within that domain, and extend $A_0$ by the smooth matrix function $A(Z)=1+\chi(Z)(A_0(Z)-1)$ there, and $1$ outside. Smoothness across the boundary follows from the support inclusion. Thus $T(A(Z))=Z$ near $1$; the matrix $A(Z)$ need not be invertible outside that neighborhood.
+
+Put $Z(y)=1+(y-x)wJ$, so $Z(x)=1$ and $Z(y)x=y$. Set $k(y)=\exp L(A(Z(y)))$ globally. Its entries are smooth and it lies in $U(J)$ everywhere by the preceding differential identity. For $y$ sufficiently close to $x$, take $c=wA(Z(y))^*Jx$. Then $k(y)xc=T(A(Z(y)))x=Z(y)x=y$. This proves the full ambient smooth extension, rather than just a map on a submanifold of frames. The argument also covers empty column sets.
+\end{proof}
+
+\begin{lemma}[Schwartz external products]\label{res-B3.F15.L181}
+For any two finite signed coordinate spaces, any sign-preserving bijection from their disjoint union onto a third signed coordinate set, and any Schwartz vectors $v,w$ of the two models, their real external product $v\boxtimes w$ belongs to the third model and has every moment finite.
+\end{lemma}
+\begin{proof}
+Under the coordinate bijection the bicharacter and the normalized Gaussian factor as products, and normalized volume is the product measure. The prescribed external product is the function $(x,y)\mapsto v(x)w(y)$: on coherent products this follows from the definitions, and the reproducing superpositions of both factors, with bounded coherent norms, give it for arbitrary integrable model vectors. Equivalently the two successive Heisenberg integrals defining the product are precisely those two superpositions. With the maximum coordinate norm,
+\[
+ (1+\|(x,y)\|)^N\le (1+\|x\|)^N(1+\|y\|)^N.
+\]
+Tonelli gives $m_N(v\boxtimes w)\le m_N(v)m_N(w)<\infty$. This uses the original moment normalization and proves the claim also when a coordinate set is empty.
+\end{proof}
+
+\begin{lemma}[Smooth extension of matrix inversion]\label{res-B3.F15.L210}
+If $A_0\in M_b(\mathbb C)$ has nonzero determinant, a globally smooth matrix function $\gamma$ on $M_b(\mathbb C)$ agrees with $A\mapsto A^{-1}$ in a neighborhood of $A_0$.
+\end{lemma}
+\begin{proof}
+Inversion is smooth on the open nonzero-determinant locus by the adjugate formula. Multiply it on that locus by a smooth cutoff equal to one near $A_0$, with compact support contained in the locus, and extend by zero. This extension is smooth across the boundary because the cutoff vanishes on a neighborhood of it. If $b=0$, use the unique empty matrix function.
+\end{proof}
+
+\begin{lemma}[Recovering a frame after a change of columns]\label{res-B3.F15.L227}
+Let $g\in U(J)$, $x_0,x\in M_{m,b}(\mathbb C)$, and $A,c\in M_b(\mathbb C)$ satisfy $gx_0c=xA$ and $\det((xA)^*J(xA))\ne0$. Then some $c'$ has
+\[
+ gx_0c'=x,\qquad (c')^*(x_0^*Jx_0)c'=x^*Jx.
+\]
+\end{lemma}
+\begin{proof}
+The Gram determinant is $\overline{\det A}\det(x^*Jx)\det A$, so $A$ is invertible. Set $c'=cA^{-1}$ and multiply the first equality by $A^{-1}$. Taking Grams and using $g^*Jg=J$ proves the second. No extra nondegeneracy assumption on $J$ is used.
+\end{proof}
+
+\paragraph{Smooth Witt data.}
+For a finite set of places or labels $I$, and a fixed frame $x_0$ with invertible Gram, call $(\gamma,k,\sigma)$ smooth Witt data if $\gamma$ is globally smooth, equals inversion at the Gram of $x_0$, $k(y)$ is globally smooth with values in $U(J)$, and $\sigma$ is a smooth nonnegative real function of compact support on the space of frame families $(y_i)_{i\in I}$, equal to one at the constant family $x_0$. In addition, wherever $\sigma(y)\ne0$, every component $y_i$ has invertible Gram, $\gamma$ agrees with inversion at that Gram, and $y_i=k(y_i)x_0c_i$ for some square matrix $c_i$. These are the individual conditions of the smooth Witt datum used below.
+
+\begin{lemma}[Existence of smooth Witt data]\label{res-B3.F15.L271}
+For every Hermitian $J$, every frame $x_0$ of invertible Gram and every finite label set $I$, smooth Witt data as just defined exist.
+\end{lemma}
+\begin{proof}
+Choose $k$ and $\gamma$ by Lemmas~\ref{res-B3.F15.L137} and \ref{res-B3.F15.L210}. By continuity of the Gram map, intersect the open neighborhoods of $x_0$ on which the span property holds, the Gram determinant is nonzero, and $\gamma$ agrees with inversion. Their intersection contains $x_0$. The finite product of these neighborhoods contains an open ball about the constant family. Choose a smooth nonnegative compact bump equal to one there at the center with support contained in the product (the explicit Euclidean cutoff of Unit~4 suffices). Every nonzero value lies in that product. Thus all stated conditions hold, including the value of $\gamma$ at the base Gram. For empty $I$ use the constant one on the single point.
+\end{proof}
+
+\begin{lemma}[Projection invariant under a change of columns]\label{res-B3.F15.L296}
+For any complex $m\times m$ matrix $J$, $x,x_0\in M_{m,b}(\mathbb C)$ and $C\in\mathrm{GL}_b(\mathbb C)$,
+\[
+ xC((xC)^*J(xC))^{-1}(xC)^*Jx_0
+ =x(x^*Jx)^{-1}x^*Jx_0.
+\]
+The matrix inverse in this formula is interpreted as zero for a singular square matrix, as in the original statement.
+\end{lemma}
+\begin{proof}
+With $G=x^*Jx$, the transformed Gram is $C^*GC$. If $G$ is invertible its inverse is $C^{-1}G^{-1}(C^*)^{-1}$; substitution cancels the two factors. If $G$ is singular, so is $C^*GC$, and both displayed sides are zero. Neither Hermitian symmetry of $J$ nor a full-rank assumption on $x$ is necessary.
+\end{proof}
+
+\begin{lemma}[Block stabilizer of the first frame]\label{res-B3.F15.L308}
+For sign matrices $J',J_1$ of sizes $b,n$ put $J=J'\oplus J_1$ and $x_0=(1_b;0)$. If $g,k\in U(J)$, $u\in U(J')$ and $kx_0u=g^{-1}x_0$, then some $q\in U(J_1)$ satisfies
+\[
+ \operatorname{diag}(1_b,q)=gk\operatorname{diag}(u,1_n).
+\]
+\end{lemma}
+\begin{proof}
+The right side is unitary and fixes every column of $x_0$. Its block matrix thus has the form $\begin{psmallmatrix}1&B\\0&Q\end{psmallmatrix}$. Preservation of $J$ gives $J'B=0$, hence $B=0$, and $Q^*J_1Q=J_1$. The matrix $Q$ is invertible, since the whole block matrix is, and is the required $q$. Empty blocks are allowed.
+\end{proof}
+
+\subsection{The two real sections}
+Let $I_\infty$ be the complex places of the CM field. The coordinate map $\mathcal C$ from the real slice coordinates $\mathbb C^{I_\infty\times a\times b}$ to $\prod_w M_{a,b}(\mathbb C)$ is the real-linear continuous isomorphism given by regrouping coordinates.
+
+\begin{lemma}[Real-coordinate slice identity]\label{res-B3.F15.L330}
+For any base-adapted $D$, target $V$ of rank $a$, and adelic matrix $x$ of size $a\times b$, the real slice map is $S_D(\mathcal C^{-1}((x_w)_w))$, where $x_w$ is its component at the infinite place $w$.
+\end{lemma}
+\begin{proof}
+The normalized real slice was constructed by applying the real part of the adapted mixed frame to the matrix coordinates of $x$. In the hom-space basis the coordinate indexed by $(w,i,j)$ is precisely the $(i,j)$ entry of $x_w$; $\mathcal C^{-1}$ is this regrouping of entries. This is the same coordinate evaluation in both maps, with no change of frame, scale or measure. Thus the bounded linear maps coincide, for all input vectors.
+\end{proof}
+
+For the remainder set $V_+=V'\perp W_1$, $\mathrm{rk}(V')=b$, $n=\mathrm{rk}(W_1)$, $J'=\operatorname{diag}(t')$, $J_1=\operatorname{diag}(s)$, $J=J'\oplus J_1$, and $x_0=\binom{1_b}{0}$. For a matrix function $\gamma$ define
+\[
+ P_\gamma(x)=x\gamma(x^*Jx)x^*Jx_0.
+\]
+For a family of unitary matrices $k(y)$ indexed by frames and frame families $y,x$ put $w_y(x)_v=k(y_v)^{-1}x_v$. Write $A_{\lambda}(h)=\omega^{\mathbb R}_{\lambda,0}(1,h)$ for the pure-target real action of Unit~14, so the target determinant exponent at $v$ is $\lambda_v$. Given nonnegative integers $j,M_v$, a scalar $\kappa$, and real vectors $v,v_1$ on $(W_1,V'),(W_1,W_1)$ respectively, define the section
+\begin{equation}\label{b3-real-ex-section}
+ \mathcal E(y,x)=\sigma(y)\sigma(w_y(x))\kappa
+ \left(\prod_{p\in I_\infty}\overline{\det((w_y(x)_p)_1)}^{\,2M_p}\right)
+ A_{j-M}(k\circ y)(v\boxtimes v_1),
+\end{equation}
+where the subscript $1$ extracts the top square block of a frame (the conjugation is on its determinant). This defines the section for all frames, not only nondegenerate ones; the powers of determinants of the frames are nonnegative integers.
+
+\begin{lemma}[Smaller section with determinant bump]\label{res-B3.F15.L372}
+Let $D$ be base adapted, $\sigma$ a smooth compactly supported nonnegative function on $\prod_w M_{b+n,b}(\mathbb C)$ equal to one at $(x_0)_w$. For every family $N_w\in\mathbb Z_{\ge0}$ and every Schwartz $v\in\mathcal H(W_1,V')$ there exist $\kappa$ and Schwartz $\Lambda\in\mathcal H(X,V')$ with $\operatorname{sl}_{D^\vee,V'}(0)\Lambda=v$ and for all adelic square $x$,
+\begin{equation}\label{b3-real-small}
+ \operatorname{sl}_{D,V'}(x)\Lambda=\kappa\sigma((x_0x_w)_w)
+ \left|\prod_w\det(x_w)^{N_w}\right|^2 v.
+\end{equation}
+\end{lemma}
+\begin{proof}
+On the family of square complex matrices put $\tau(X)=\sigma((x_0 X_w)_w)|\prod_w\det(X_w)^{N_w}|^2$. This is smooth as a real function, since the last squared absolute value is a polynomial in entries and conjugates. It is nonnegative and equals one at the family of identity matrices. Its support is compact: the map $X\mapsto(x_0X_w)_w$ is a closed linear embedding with left inverse the upper-block projection. The inverse image of the compact support of $\sigma$ is therefore compact, and contains the support of $\tau$. Pull back by $\mathcal C$ and apply Lemma~\ref{res-B3.F15.L54}. The real-coordinate identity of Lemma~\ref{res-B3.F15.L330} converts the prescribed slices to \eqref{b3-real-small}; the opposite zero term is the prescribed $v$. This argument includes vanishing determinants and zero exponents.
+\end{proof}
+
+\begin{lemma}[Realization of the larger exchange section]\label{res-B3.F15.L407}
+Let $D$ be base adapted, $\sigma$ smooth with compact support, $k$ a globally smooth unitary matrix function of a frame, and $z$ a globally smooth frame-valued function of a frame. For arbitrary $j,M_w\ge0$, $\kappa\in\mathbb C$ and Schwartz $v,v_1$ as above there exists a Schwartz vector $\Phi\in\mathcal H(X,V_+)$ such that
+\begin{equation}\label{b3-real-large}
+ \operatorname{sl}_{D,V_+}(x)\Phi=\mathcal E(z\circ(x_w)_w,(x_w)_w)
+\end{equation}
+for all adelic $x$. No nonnegativity of $\sigma$ is needed here.
+\end{lemma}
+\begin{proof}
+In \eqref{b3-real-ex-section} substitute $y=z\circ X$ and $X=(x_w)_w$. Let $W(X)=w_{z\circ X}(X)$. The scalar in the section, including the determinant twist of the real Weil action, is
+\begin{align*}
+ \tau(X)={}&\sigma(z\circ X)\sigma(W(X))\kappa
+ \prod_w\overline{\det((W(X)_w)_1)}^{\,2M_w}\\
+ &\cdot\prod_w\det k(z(X_w))^j\overline{\det k(z(X_w))}^{M_w}.
+\end{align*}
+Indeed the determinants of the unitary matrices have modulus one, so the last factors equal their powers $j-M_w$. The inverse of each unitary matrix is $Jk^*J$, so $W(X)$ is smooth. Determinants and the other factors are smooth as real functions. If $\tau(X)\ne0$, both $z\circ X$ and $W(X)$ belong to the nonzero locus of $\sigma$. In that case $X_w=k(z(X_w))W(X)_w$. Thus the support of $\tau$ lies in the compact image of $\operatorname{supp}\sigma\times\operatorname{supp}\sigma$ under $(p,q)\mapsto(k(p_w)q_w)_w$, a continuous map. This proves compact support without assuming that $z$ is proper. The untwisted real isometry on hom coordinates is $Y_w\mapsto k(z(X_w))Y_w$, a smooth family of matrices since its entries are entries of $k(z(X_w))$ and zeros. Lemma~\ref{res-B3.F15.L181} gives finite moments of $v\boxtimes v_1$. Apply \eqref{b3-cone-prescription} to this vector, the untwisted isometry family and $\tau$, transported by $\mathcal C$. The twisted action has already been accounted for in $\tau$, and Lemma~\ref{res-B3.F15.L330} identifies its prescribed slices with \eqref{b3-real-large}. This proves existence in the same finite-moment model, not merely in a Hilbert completion.
+\end{proof}
+
+\begin{lemma}[Projection in the exchange section is unchanged by a frame change]\label{res-B3.F15.L472}
+Suppose $\gamma$ agrees with the Gram inverse at every member of every family on which $\sigma$ is nonzero, and also at each Gram $x_w^*Jx_w$ of a given family $x$. For arbitrary $k,j,M,\kappa,v,v_1$ as in \eqref{b3-real-ex-section} and arbitrary $C_w\in\mathrm{GL}_b(\mathbb C)$, put $A_w=x_wC_w$. Then
+\[
+ \mathcal E(P_\gamma\circ A,A)=\mathcal E(P_\gamma\circ x,A).
+\]
+\end{lemma}
+\begin{proof}
+If $\sigma(w_y(A))=0$ for every family $y$, both sides are zero by definition. Otherwise choose one $y$ with $\sigma(w_y(A))\ne0$. The Gram of $w_y(A)_w=k(y_w)^{-1}A_w$ is precisely $A_w^*JA_w$ because $k(y_w)$ is unitary. The support hypothesis on $\gamma$ therefore implies that $\gamma$ inverts $A_w^*JA_w$ at every place, with the same inverse convention as in Lemma~\ref{res-B3.F15.L296}. That lemma gives $P_\gamma(A_w)=P_\gamma(x_w)$. Hence the first arguments of the two sections coincide. In particular no invertibility of the Gram of $x$ is inserted into this implication.
+\end{proof}
+
+\begin{lemma}[Choice of the compensating unitary pair]\label{res-B3.F15.L501}
+Let $h_w,k_w\in U(J)$ for every infinite place and suppose there is $c_w\in M_b(\mathbb C)$ with $k_wx_0c_w=h_w^{-1}x_0$ and $c_w^*J'c_w=J'$. There exist $u_w\in U(J')$, $q_w\in U(J_1)$ such that
+\[
+ k_wx_0u_w=h_w^{-1}x_0,\quad
+ \operatorname{diag}(u_w,q_w^{-1})h_wk_w=1.
+\]
+\end{lemma}
+\begin{proof}
+The Gram equation implies $c_w$ invertible by taking determinants, since $J'$ is invertible. Choose $u_w=c_w$. Lemma~\ref{res-B3.F15.L308} supplies $q_w$ with $h_wk_w\operatorname{diag}(u_w,1)=\operatorname{diag}(1,q_w)$. Rearranging the commuting block factors yields the second identity. The finite collection of choices is made for the given $h,k$; no smooth or measurable selection as $h$ varies is required.
+\end{proof}
+
+\begin{lemma}[Exact real determinant phase]\label{res-B3.F15.L528}
+Let $\mathfrak c$ be a split tame character of natural weights $\mu_w$, with character $\nu$, and let $j\ge0$. For nonzero complex numbers $\zeta_w$ put $d$ equal to the idele with these infinite components and finite part one. Then
+\begin{equation}\label{b3-real-phase}
+ \prod_w\overline{\zeta_w}^{\,2\mu_w}=
+ \frac{|\prod_w\zeta_w^{j+\mu_w}|^2}{\nu^{\rm bc}(d)|d|_{\mathbb A}^{j}}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Let $P=\prod_w\zeta_w$ and $Q=\prod_w\zeta_w^{\mu_w}$, both nonzero. The fixed character convention is $\nu^{\rm bc}(d)=\prod_w(\zeta_w/|\zeta_w|)^{2\mu_w}=Q^2/|Q|^2$, and the normalized complex-place idele modulus gives $|d|_{\mathbb A}=|P|^2$. The numerator is $|P|^{2j}|Q|^2$, so the ratio is $|Q|^4/Q^2=\bar Q^2$, the left side. This calculation uses the complex modulus squared at each infinite place and no finite character factor.
+\end{proof}
+
+\begin{lemma}[Cancellation of the moving real action]\label{res-B3.F15.L561}
+For arbitrary parameters of \eqref{b3-real-ex-section}, suppose a unitary family $g$ and square complex matrices $B_w$ satisfy $g(k\circ y)=1$ and $w_y(x)_w=x_0B_w$ whenever $\sigma(y)\ne0$. Then
+\[
+ A_{j-M}(g)\mathcal E(y,x)=\sigma(y)\sigma((x_0B_w)_w)\kappa
+ \prod_w\overline{\det B_w}^{2M_w}(v\boxtimes v_1).
+\]
+\end{lemma}
+\begin{proof}
+If $\sigma(y)=0$ both vectors vanish. Otherwise the two actions have exactly the same twist $j-M$. The representation law makes their product the identity, and the top block of the moved frame is $B_w$. Substitute in \eqref{b3-real-ex-section}. This is an equality of bounded-model vectors and uses no moment assumptions.
+\end{proof}
+
+\begin{lemma}[Infinite components of an inverse block translate]\label{res-B3.F15.L583}
+For real unitary families $u,q,h$ on $V',W_1,V_+$ respectively, extend them by finite identities. For any adelic $b\times b$ matrix $B$ the component at $w$ of $(\operatorname{diag}(u,q)h)^{-1}(B;0)$ is $h_w^{-1}x_0u_w^{-1}B_w$.
+\end{lemma}
+\begin{proof}
+Invert the product and apply the inverse block diagonal matrix to $(B_w;0)$. Its second block stays zero. Multiplication by $h_w^{-1}$ gives the assertion. No invertibility of $B$ is used.
+\end{proof}
+
+\begin{lemma}[Gram of the first real frame]\label{res-B3.F15.L595}
+For arbitrary signs $t',s$, the frame $x_0=(1_b;0)$ satisfies $x_0^*Jx_0=J'$.
+\end{lemma}
+\begin{proof}
+Multiply the inclusion and projection matrices against $J'\oplus J_1$. This selects exactly the first diagonal block.
+\end{proof}
+
+\begin{lemma}[Representability from nonzero projection support]\label{res-B3.F15.L608}
+Suppose $(\gamma,k,\sigma)$ are smooth Witt data for $J,x_0$, indexed by $I_\infty$. For any family $x$ with $\sigma(P_\gamma\circ x)\ne0$, at every place $w$ there is a square matrix $c_w$ with
+\[
+ k(P_\gamma(x_w))x_0c_w=x_w,\qquad c_w^*J'c_w=x_w^*Jx_w.
+\]
+\end{lemma}
+\begin{proof}
+Set $y_w=P_\gamma(x_w)=x_w A_w$, where $A_w=\gamma(x_w^*Jx_w)x_w^*Jx_0$. Nonzero support of $\sigma(y)$ gives an invertible Gram for $y_w$ and an equation $k(y_w)x_0c=y_w$. Lemma~\ref{res-B3.F15.L227} applied to $A_w,c$ produces the first equation and the Gram equation with $x_0^*Jx_0$ in place of $J'$. Lemma~\ref{res-B3.F15.L595} identifies it with $J'$. In particular invertibility of the original Gram follows from the support, not from an additional hypothesis on $x$.
+\end{proof}
+
+\begin{lemma}[The projection bump is nonzero near identity]\label{res-B3.F15.L630}
+For the same smooth Witt data, the function
+\[
+ \rho(h)=\sigma((P_\gamma(h_w^{-1}x_0))_w),\qquad h\in G_{V_+,\infty},
+\]
+is nonnegative everywhere and nonzero on a neighborhood of the identity.
+\end{lemma}
+\begin{proof}
+The inverse condition of the Witt data at the base Gram gives $P_\gamma(x_0)=x_0(J')^{-1}J'=x_0$, using Lemma~\ref{res-B3.F15.L595}. Hence $\rho(1)=1$. Inversion in the group and $P_\gamma,\sigma$ are continuous, so $\rho$ is continuous, and is strictly positive near one. Nonnegativity is inherited from $\sigma$. This is exactly the local nonzero premise needed in Unit~14.
+\end{proof}
+
+\subsection{The period identity and uniform exchange}
+\begin{lemma}[The constructed slices satisfy the period identity]\label{res-B3.F15.L668}
+Let $D$ be base adapted over $W_1$, $n=2j$, and let $D_1$ be a base-adapted splitting of a hyperbolic plane from $W_1$. Choose smooth Witt data $(\gamma,k,\sigma)$ for $J,x_0$. Let $\mathfrak c$ be any split tame character of natural weights $\mu_w$, let $v_1$ be Schwartz on $(W_1,W_1)$, and let $v,\Phi,\Lambda$ be real Fock vectors with the slice identities \eqref{b3-real-large} for $z=P_\gamma$, $M=\mu$, and \eqref{b3-real-small} for $N=j+\mu$, using the same $\kappa$. Then the precise period identity $\mathsf P(\mathfrak c;\Phi,\Lambda,\rho,I_0)$ of Unit~14 holds with $\rho$ as in Lemma~\ref{res-B3.F15.L630} and
+\[
+ I_0=\Theta_L^{W_1,W_1}(v_1,\Psi_1;1).
+\]
+In this implication no additional Schwartz hypothesis on $v,\Phi,\Lambda$ is made.
+\end{lemma}
+\begin{proof}
+Fix $h\in G_{V_+,\infty}$ before any other test variable. Put $x_{1,w}=h_w^{-1}x_0$, $y=P_\gamma\circ x_1$. Every Gram of $x_1$ is $J'$, so $\gamma$ agrees with its inverse there. If $\sigma(y)\ne0$, Lemma~\ref{res-B3.F15.L608} gives a frame equation with Gram $J'$; Lemma~\ref{res-B3.F15.L501} then gives $u_w\in U(J')$, $q_w\in U(J_1)$ with $k(y_w)x_0u_w=x_{1,w}$ and $\operatorname{diag}(u_w,q_w^{-1})h_wk(y_w)=1$. If $\sigma(y)=0$, choose $u,q$ to be identities. Extend the pair $p=(u,q^{-1})$ by finite identities. This one choice is independent of the test matrix $B$, character $\beta$, vector $f$, translation $x$, and group variables $g,y'$ occurring in the period identity.
+
+For an arbitrary $B\in\mathrm{GL}_b(\mathbb A_E)$, set $H=\operatorname{diag}(u,q^{-1})h$. The real components of $H^{-1}(B;0)$ are, by Lemma~\ref{res-B3.F15.L583}, $A_w=x_{1,w}u_w^{-1}B_w$. Each square factor $u_w^{-1}B_w$ is invertible. Apply Lemma~\ref{res-B3.F15.L472} to the prescribed section at $A$ to replace its projection argument by $y$. When $\sigma(y)\ne0$ the frame equation gives $w_y(A)_w=x_0B_w$, and $H(k\circ y)=1$. Lemma~\ref{res-B3.F15.L561}, also valid when $\sigma(y)=0$, now shows that the real action in the period integrand sends the large slice to
+\begin{equation}\label{b3-real-moved}
+ \rho(h)\sigma((x_0B_w)_w)\kappa
+ \prod_w\overline{\det B_w}^{2\mu_w}(v\boxtimes v_1).
+\end{equation}
+Its determinant twist is precisely $n/2-\mu=j-\mu$.
+
+Let $\alpha=\gamma_n^-=\nu^{-1}\upsilon_1^j$, let $F_1$ be the named vector of the standard determinant datum $\Psi_1$ on $(W_1,W_1)$, and use the notation $\mathcal T$ of Unit~14. The left side of the period test, with fixed $h,p,B,\beta,f,x,g,y'$, is
+\[
+ \int_{[U(W_1)]}\mathcal T^{W_1,V_+}_{\alpha,\alpha\beta}
+ (f\boxtimes F_1,(x;0),(g,y'\oplus u');
+       A_{j-\mu}(H)\operatorname{sl}_{D,V_+}(H^{-1}(B;0))\Phi)\,du'.
+\]
+By Lemma~\ref{res-B3.F14.L337} and \eqref{b3-real-moved}, its integrand is the scalar in \eqref{b3-real-moved} times
+\[
+ \mathcal T^{W_1,V'}_{\alpha,\beta}(f,x,(g,y');v)\,
+ \theta_{W_1,W_1}\bigl(\omega_{\alpha,\alpha}(g,u')(v_1\otimes F_1)\bigr).
+\]
+The last kernel is absolutely integrable in $u'$: $v_1$ has finite moments and the finite square determinant datum has full-rank support, so Unit~4's fixed-source absolute bound \eqref{b3-cone-fixed-absolute} applies and the quotient has finite volume. Thus pulling out the scalar and the first functional is valid, even if they vanish. Lemma~\ref{res-B3.F14.L387} makes the remaining equal-rank integral equal to $I_0$ independently of $g$.
+
+Finally set $d$ to the idele with infinite components $\det B_w$ and finite part one. Apply \eqref{b3-real-phase}; then use \eqref{b3-real-small} and linearity in the real vector to obtain exactly
+\[
+ \frac{\rho(h) I_0}{\nu^{\rm bc}(d)|d|_{\mathbb A}^{n/2}}
+ \mathcal T^{W_1,V'}_{\alpha,\beta}
+    (f,x,(g,y');\operatorname{sl}_{D,V'}(B)\Lambda).
+\]
+The idele $d$ is the prescribed infinite determinant of $B$, not its full determinant. This is the required identity for every test variable, with the single pair $p$ already fixed. All divisions are by nonzero idele characters and norms, not by $I_0$, a bump, or a theta value. No nonvanishing of the period is inferred.
+\end{proof}
+
+\begin{lemma}[Uniform real vectors for the row--column exchange]\label{res-B3.F15.L748}
+Let $D$ be base adapted over even-rank $W_1$ along $b$ hyperbolic planes, and $D_1$ a base-adapted splitting of a hyperbolic plane from $W_1$. Fix $V'$ of rank $b$, an ordering $b\sqcup(b\sqcup n)\simeq\operatorname{basis}(X)$, and an arbitrary integer weight family $\mu$. For every pair of Schwartz vectors $v\in\mathcal H(W_1,V')$, $v_1\in\mathcal H(W_1,W_1)$ there are Schwartz real vectors $\Phi$ on $(X,V_+)$ and $\Lambda$ on $(X,V')$ with $\operatorname{sl}_{D^\vee,V'}(0)\Lambda=v$. The row--column exchange identity of Unit~14 holds for this pair at weight $\mu$, with multiplier
+\[
+ \ell(\mathfrak c)=\frac{|\Theta_L^{W_1,W_1}(v_1,\Psi_1;1)|^2}
+ {L_{*,\mathfrak c}(n/2)}.
+\]
+In particular the vectors are chosen before the split tame character of this weight.
+\end{lemma}
+\begin{proof}
+Write $n=2j$. By Lemma~\ref{res-B3.F15.L595} the base Gram is invertible. Choose smooth Witt data using Lemma~\ref{res-B3.F15.L271}, independently of all characters. The projection map $z=P_\gamma$ is globally smooth by its defining matrix products. Put $M_w=\max(\mu_w,0)$ as a nonnegative integer family. Lemma~\ref{res-B3.F15.L372} with $N=j+M$ constructs $\kappa,\Lambda$ with the prescribed opposite zero term. Lemma~\ref{res-B3.F15.L407} using this same $\kappa$, $z=P_\gamma$ and $M$ constructs $\Phi$. These choices use only the weights and the given vectors and spaces, and are Schwartz at all moments.
+
+If the large slice at an adelic $x$ is nonzero, its defining section has $\sigma(P_\gamma\circ(x_w)_w)\ne0$. By Lemma~\ref{res-B3.F15.L608} its Gram at every infinite place is $c_w^*J'c_w$. Since the real component of the standard adelic form is $J$, this is exactly the support condition of Unit~14. The other condition on the weight $\rho$ follows from Lemma~\ref{res-B3.F15.L630}. For every actual split tame character of weight $\mu$, each $\mu_w>0$ by the definition of that character class, so $M_w=\mu_w$. Lemma~\ref{res-B3.F15.L668} therefore supplies the full period hypothesis for the same $\Phi,\Lambda,\rho$ and its corresponding $I_0(\mathfrak c)$, simultaneously for all such characters. If the class is empty, the family of hypotheses is vacuous; the constructed vectors still satisfy the Schwartz and opposite-zero conditions.
+
+Apply Lemma~\ref{res-B3.F14.L1164}, with the support branch of its disjunction, to this family. It supplies one real constant $C_0$ and for every character a comparison scalar $c_{\mathfrak c}$, valid for every integral standard row and column parameter at every source point. Its multiplier is the displayed ratio (the equal-rank ratio of Unit~14). Indeed $\mathrm{rk}(V_+)-\lfloor\mathrm{rk}(X)/2\rfloor=j$; positivity of $L_{*,\mathfrak c}(j)$ was proved in Unit~14. Thus the normalization and the equality of theta integrals are exactly those of the row--column exchange identity. The conclusion is valid with a zero period or a zero comparison scalar. No nonvanishing assertion is added.
+\end{proof}

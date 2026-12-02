@@ -1,0 +1,243 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathrsfs}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{3em}
+\newtheorem{result}{Result}[section]
+\theoremstyle{definition}\newtheorem{definition}{Definition}[section]
+\title{E5: Theorem C and cancellation of the main amount}
+\author{}\date{2 December 2026}
+\begin{document}\maketitle
+\tableofcontents
+\section{Purpose and common setting}
+This manuscript compares a lower bound for a Gram determinant, corrected by twice a logarithmic index, with the upper bound from a large independent family of short integral forms. Theorem C supplies the lower bound. The final comparison cancels the common main amount and proves the quantitative bound for the prime-sum remainder that will be used in the last reduction. The argument uses the preceding constructions of regular twists, auxiliary spanning vectors, denominator and height estimates, and the existence of sufficiently many short forms, under their respective hypotheses.
+
+Fix admissible data for the original parameters, including the CM field $E$, the number $f$ of its infinite places, $m$ successive lifts, row rank $r$, initial rank $k=r+1-m>0$, and $t=5r$. Let $x,x_1,b$ be the three scales, $B=\log b$, $a=xb$, $\mathcal E=faB^3$, and $\mathcal B=\mathcal E/(mk)$. Write $A$ for the direction amount (the sum over infinite places of the archimedean size minus the assigned prime sum at the weight of that place), $M_0=mkA$ for the main amount, and $R_{\rm tot}$ for the total remainder, the sum over the designated $a$-places of the prime sum at $a$ minus its prescribed main term. The earlier prime-sum result gives $M_0\ge0$.
+
+The scale inequalities include $\sqrt x\le m\le2\sqrt x$, $x^5\le r\le3x^5$, $x_1\ge x^{10^6}$, $b\ge x_1^{10^6}$, $B^{100}\le x$, and $\log B\ge10^{12}C_P$ with $C_P\ge64$. In particular $x\ge e^{100}$, $x_1\ge16$, $B\ge128$, and $b\ge3$. We use these exact inherited inequalities, rather than an unspecified ``sufficiently large'' argument.
+
+Let $V$ be the target space of good forms on $Y_0$, of complex dimension $d$. For each $m$-fold twist $\vartheta$ let $N_\vartheta$ be the product of the norms of the places in its modulus. The map $\Theta_\vartheta$ is the full chain of lifts on the same target space, with twist-dependent codomain. Write
+\[
+ Z(\vartheta)=\det(\Theta_\vartheta^*\Theta_\vartheta),
+\]
+and $Z_j(\vartheta)$ for the squared determinant norm of the $j$-th good lift with character twisted by $\vartheta^j$; the argument of $Z_j$ is the original $m$-fold twist. All these determinants are positive by the assigned chain determinant theorem. The turn product $T_{ij}(\vartheta)$, $0\le i,j<m$, is the product for critical points $1\le s\le t$ of partial $L$-value ratios for the product of the untwisted characters of lifts $i+1,j+1$, twisted by $\vartheta^{j+1}$. The quotient product $U_{ij}(\vartheta)$, $1\le i<j\le m$, uses the quotient of the untwisted characters of lifts $j,i$ at the corresponding critical points, twisted by $\vartheta^{j-i}$. These are the prescribed positive or nonnegative real ratio products of the earlier construction, with their Euler-factor omissions unchanged. We do not replace either by a completed $L$-function ratio.
+
+\section{Height, index and covolume conventions}\label{sec:lattice}
+The finite places used in the height are all pairs $(\ell,\iota)$ with $\ell$ a rational prime and $\iota:\mathbb C\simeq\overline{\mathbb Q}_\ell$ a field identification. For a family $u_\iota$ of complex values, ``height at most $c$'' means that there are $H\ne0$ in $\mathbb C$, $\alpha\in\mathbb R$ and nonnegative real numbers $h_\ell$ depending only on the prime, such that
+\begin{gather*}
+ |\sigma H|\le e^\alpha\quad(\sigma\in\operatorname{Aut}\mathbb C),\qquad
+ |\iota(Hu_\iota)|_\ell\le\ell^{h_\ell},\\
+ \alpha+\sum_{\ell\in F}h_\ell\log\ell\le c
+ \quad\text{for every finite set of primes }F.
+\end{gather*}
+The bound $c$ is a real number, not necessarily nonnegative. Heights add under finite products; raising to a nonnegative integer power multiplies the bound. The inherited norm-power rule allows multiplication by a rational power of a positive integer coprime to the local prime without increasing the bound. A family has small ratios if each modulus norm is coprime to the local prime, and the prescribed families of inverse ramified-pair $L$-value ratios for every lift index and both signs have height at most $x_1$.
+
+At each $(\ell,\iota)$ a twist is allowed precisely if $\gcd(\ell,N_\vartheta)=1$. The vectors integral at this identification are those whose images under \emph{all} allowed $\Theta_\vartheta$ are integral forms at the induced place. The index bound $\delta$ for $y=(y_1,\dots,y_n)$ means that there exist nonnegative real numbers $e_\ell$ depending on the prime alone with $\sum_{\ell\in F}e_\ell\log\ell\le\delta$ for every finite prime set $F$. For each $(\ell,\iota)$ an $n$ by $n$ matrix over the corresponding valuation ring (read back through $\iota$) carries the family by linear combinations to integral vectors and its determinant has norm at least $\ell^{-e_\ell}$.
+
+The untwisted lift has coordinates in a fixed rational positive-definite Gram metric $G$. Denote by $v_\sigma(y)$ the coordinate vector of $\Theta_1y$ after applying the complex automorphism $\sigma$ to its coordinates. The squared norm at $\sigma$ is $v_\sigma(y)^*Gv_\sigma(y)$. The covolume bound $c$ means
+\[
+ \left|\det\big(v_\sigma(y_i)^*Gv_\sigma(y_j)\big)_{i,j}\right|\le e^c
+ \quad\text{for every }\sigma\in\operatorname{Aut}\mathbb C.
+\]
+This is the logarithm of a \emph{squared} covolume. An arbitrary field automorphism of $\mathbb C$ need not commute with complex conjugation; the rational Gram-metric convention and the conjugate embedding in the finite-place pairing are important for the height argument.
+\section{Auxiliary forms and completion}
+\begin{definition}[Auxiliary forms for a common scalar family]\label{def:f01-43}
+Fix a family of complex scalars $\gamma(\vartheta)$ indexed by all $m$-fold twists. A target form $y\in V$ is auxiliary for this family if both conditions hold:
+\begin{enumerate}
+\item For every finite identification $(\ell,\iota)$ and every twist $\vartheta$ whose modulus norm $N_\vartheta$ is coprime to $\ell$, the form $\gamma(\vartheta)\Theta_\vartheta y$ is integral at the induced $\ell$-adic place.
+\item For every $\sigma\in\operatorname{Aut}(\mathbb C)$, the squared norm of the conjugated untwisted lift satisfies $\|\Theta_1 y\|_\sigma^2\le \exp(2x_1^2b^2)$.
+\end{enumerate}
+\end{definition}
+The definition imposes neither nonvanishing nor normalization on the scalar family. The next result establishes both.
+
+\begin{result}[Auxiliary forms span the target]\label{res:f01-59}
+For every admissible datum there are an integer $e$ and a scalar family $\gamma(\vartheta)\ne0$ such that $\gamma(1)=1$ and
+\[
+ |\gamma(\vartheta)|=N_\vartheta^{e/2}\prod_{i=0}^{m-1}\prod_{j=0}^{m-1}T_{ij}(\vartheta).
+\]
+The auxiliary forms of Definition~\ref{def:f01-43} span the entire target $V$ over $\mathbb C$. The absolute value in the scalar identity is the ordinary complex absolute value, and the power of the positive integer $N_\vartheta$ is a real power.
+\end{result}
+\begin{proof}
+Let $U$ be the principal-level form space on $Y_0$, and denote the lower-chain lift on $U$ by $L_\vartheta$, whose restriction to $V$ is $\Theta_\vartheta$. By D3, Result 8.22 (p.~77), there are a nowhere-zero function $c$ on the $m$-fold twists, a real constant $C$ and an integer $e$ such that, with $F(\vartheta)=\prod_{i,j<m}T_{ij}(\vartheta)$,
+\[
+ |c(\vartheta)|^2=C N_\vartheta^e F(\vartheta)^2.
+\]
+The set $S\subset U$ of forms with integral $(c(\vartheta)/c(1))L_\vartheta z$ at all finite identifications at primes not dividing $N_\vartheta$, and with pointwise conjugated squared Weyl norm of $L_1z$ at most $\exp(x^{202}b^2)$ everywhere, spans $U$. In particular the same $c$ works for the entire set and every twist. By D3, Result 4.29 (p.~31), each turn ratio is a ramified ratio of the required power of the twist. B3, Lemmas 12.18--12.19 (p.~131), give its nonnegativity at every twist and value one at the trivial twist. Consequently $F\ge0$ and $F(1)=1$. Since $N_1=1$, evaluating the squared identity at the trivial twist gives $C=|c(1)|^2>0$. Define $\gamma(\vartheta)=c(\vartheta)/c(1)$. The family is nowhere zero, $\gamma(1)=1$, and B3, Lemma 12.15 (p.~130), or taking the nonnegative square root of the divided identity, gives
+\[
+ |\gamma(\vartheta)|=N_\vartheta^{e/2}F(\vartheta).
+\]
+This equality uses the real half-power, also when $e<0$.
+
+Let $Q_1:U\to V$ denote the chosen good projection at the identity translate, multiplied by $|\mathcal G|$, as in C6, Section 3 (pp.~11--13). In the group-algebra action the good idempotent acts as the identity on its range. Thus for $v\in V$, $Q_1(|\mathcal G|^{-1}v)=v$, because the finite group has positive order. It follows from linearity and surjectivity that $\operatorname{span}_{\mathbb C}Q_1(S)=V$. We check the two auxiliary conditions for $y=Q_1z$, $z\in S$.
+
+For any allowed $(\ell,\iota),\vartheta$, the integrality of $\gamma(\vartheta)L_\vartheta z$ supplied by D3 is exactly the premise of C6, Result 3.16 (p.~12), at the given character, finite place and scalar. Hence $\gamma(\vartheta)\Theta_\vartheta Q_1z$ is integral there. This uses the scaled projector; dividing by the group order in the integral lattice is not required. For every complex automorphism, D3 gives the pointwise squared norm bound required by C6, Result 3.17 (pp.~12--13), with its real exponent equal to $x^{202}b^2$. That result yields
+\[
+ \|\Theta_1Q_1z\|_\sigma^2\le \exp(x^{99}+x^{202}b^2).
+\]
+By $x_1\ge x^{10^6}$ and $x,b\ge1$,
+\[
+ x^{99}\le x_1^2b^2,\qquad x^{202}b^2\le x_1^2b^2.
+\]
+Both conditions of Definition~\ref{def:f01-43} therefore hold for every element of $Q_1(S)$. Its span is $V$, so the larger auxiliary set also spans $V$. We use a single scalar family for every vector and every allowed embedding, without asserting that the bounded auxiliary set is itself a vector space.
+\end{proof}
+
+
+\clearpage
+\begin{result}[Height of the inverse turn product]\label{res:f01-108}
+Let $\theta=(\theta_\iota)_\iota$ have small ratios (prime-to-local-prime modulus and all prescribed ramified-pair inverse ratios of height at most $x_1$). For every integer $e$ the family
+\[
+ \left(N_{\theta_\iota}^{e/2}\prod_{i,j<m}T_{ij}(\theta_\iota)\right)^{-1}
+\]
+has height at most $m^2 t x_1$.
+\end{result}
+\begin{proof}
+Let $I=\{0,\ldots,m-1\}^2$. By D3, Result 4.30 (p.~31), each function $\vartheta\mapsto T_{ij}(\vartheta)$ for $(i,j)\in I$ is a ramified ratio with fixed witnesses, in particular with a power of the twist between $1$ and $m$. The definition of small ratios is exactly the hypothesis of B3, Lemma 12.17 (pp.~130--131): for a finite family of ramified ratio functions, the inverse of their product multiplied by the real modulus power $N_{\theta_\iota}^{e/2}$ has height at most $|I|tx_1$. Indeed each ratio is a product of at most $t$ inverse-ratio height contributions of size $x_1$ when inverted; A6, Theorem 6.8, adds the heights. The factor $N_{\theta_\iota}^{-e/2}$ is a local unit at every allowed identification because its square is the integer power of a rational integer coprime to the prime. A6, Theorem 6.3, therefore permits this factor without height loss. Here $|I|=m^2$ and the product over $I$ equals the iterated product in the statement. Applying the cited lemma gives precisely $m^2tx_1$. The conclusion is a bound on the family height, with a common multiplier, not a separate archimedean estimate.
+\end{proof}
+
+
+\begin{result}[Cost of completing the family]\label{res:f01-120}
+If $n,n'\in\mathbb N$ satisfy $n\ge(1-4/b^2)d$ and $d=n+n'$, then
+\[
+ n'(2x_1^2b^2+b)\le db.
+\]
+\end{result}
+\begin{proof}
+The dimension identity and lower bound for $n$ imply
+\[
+ 0\le n'=d-n\le \frac{4d}{b^2}.
+\]
+Since $b>0$ and $2x_1^2b^2+b\ge0$, multiplication gives
+\[
+ n'(2x_1^2b^2+b)\le \frac{4d}{b^2}(2x_1^2b^2+b)=d(8x_1^2+4/b).
+\]
+The inherited scales give $x_1\ge16$, $b\ge x_1^{10^6}\ge16x_1^2$ and $b\ge3$. Thus $4/b\le x_1^2$ and $8x_1^2+4/b\le9x_1^2\le b$. Substitution proves the estimate. No division by $d$ or $n'$ is used, so the zero-dimensional and zero-completion cases are included.
+\end{proof}
+
+
+\section{Inverse determinant heights}
+\begin{result}[One regular family for the single-lift heights]\label{res:f01-139}
+There exists a family $\theta$ of $m$-fold twists having small ratios such that for every integer $1\le j\le m$ the family $Z_j(1)/Z_j(\theta_\iota)$ has height at most
+\[
+ d\left(\frac{faB^4}{m}-kA\right).
+\]
+Here $Z_j(\vartheta)$ is the squared determinant norm of the good lift with the $j$-th power of the twist $\vartheta$, $A$ is the direction amount, and $B=\log b$.
+\end{result}
+\begin{proof}
+Use E4, Result 6.1 (p.~11), to choose one regular family $\theta=(\theta_\iota)_\iota$. By its first two properties it has small ratios; its third property gives the denominator budget $\mathcal B=faB^3/(mk)$. In D5, Result 3.25 (p.~33), take this regular family and any $j\in[1,m]$. The direction amount there is exactly $A$ here, and its determinant $Z_j(\vartheta)$ uses the $j$-th power of the original $m$-fold twist $\vartheta$, not an additional power of its argument. The result gives the height bound
+\[
+ dk(B\mathcal B-A)=d\left(\frac{faB^4}{m}-kA\right),
+\]
+using $m,k>0$. Because D5 applies to every lift index for the already chosen regular family, this proves all the single-lift bounds for the same $\theta$. No sign assumption on the displayed real height bound is needed.
+\end{proof}
+
+
+\begin{result}[Inverting the chain determinant factorization]\label{res:f01-162}
+There is an integer $e$, independent of $\vartheta$, for which all $m$-fold twists satisfy
+\begin{align*}
+ \frac{Z(1)}{Z(\vartheta)}
+ &=\left(N_\vartheta^{e/2}\prod_{1\le i<j\le m}U_{ij}(\vartheta)\right)^{-d}\\
+ &\quad\times\prod_{j=1}^m\frac{Z_j(1)}{Z_j(\vartheta)}.
+\end{align*}
+Here $Z(\vartheta)$ is the squared determinant norm of the full lift $\Theta_\vartheta$, and $U_{ij}$ is the quotient-character ratio product. Real factors on the right are viewed in $\mathbb C$.
+\end{result}
+\begin{proof}
+B3, Lemmas 23.15--23.16 (pp.~273--274), furnish one integer $e$ such that, for every $m$-fold twist, the full and single-lift Gram determinants are positive and
+\[
+ \frac{Z(\vartheta)}{Z(1)}=S(\vartheta)^d\prod_{j=1}^m\frac{Z_j(\vartheta)}{Z_j(1)},\qquad S(\vartheta)=N_\vartheta^{e/2}\prod_{1\le i<j\le m}U_{ij}(\vartheta).
+\]
+The scalar factor uses quotient characters and the triangular index set in that theorem; it is not the rectangular turn factor of Result~\ref{res:f01-108}. If $d>0$, the product of positive determinant quotients and the positive left side force $S(\vartheta)^d\ne0$, hence $S(\vartheta)\ne0$. Invert the equality, using $(Z_j(\vartheta)/Z_j(1))^{-1}=Z_j(1)/Z_j(\vartheta)$ and $(S^d)^{-1}=(S^{-1})^d=S^{-d}$. This is the required formula. If $d=0$, the scalar zeroth power is one, and the determinant quotients and their inverses are still well defined; inversion gives the same formula with the zeroth power interpreted as one. Thus the same integer $e$ works for every twist in both cases.
+\end{proof}
+
+
+\begin{result}[Height of the inverse full-chain determinant]\label{res:f01-180}
+Suppose $\theta$ has small ratios and for each $1\le j\le m$ the family $Z_j(1)/Z_j(\theta_\iota)$ has height at most $d(faB^4/m-kA)$. Then the family $Z(1)/Z(\theta_\iota)$ has height at most
+\[
+ d(b+faB^4-M_0),\qquad M_0=mkA.
+\]
+\end{result}
+\begin{proof}
+Fix the integer $e$ of Result~\ref{res:f01-162} and put $S(\vartheta)=N_\vartheta^{e/2}\prod_{1\le i<j\le m}U_{ij}(\vartheta)$. B3, Lemma 23.17 (p.~274), gives the family of inverse scalars height at most $m^2tx_1$ under exactly the small-ratio hypothesis. The scale bounds imply
+\[
+ 2m^2tx_1\le 2(4x)(15x^5)x_1=120x^6x_1\le x_1^2\le b.
+\]
+Here $120x^6\le x^{10^6}\le x_1$ since $x\ge e^{100}$; the last inequality follows from $b\ge x_1^{10^6}$. In particular the inverse scalar has height at most $b$, by monotonicity of the height bound. By A6, Theorem 6.9 (p.~7), its $d$-th power has height at most $db$. By A6, Theorem 6.8 (p.~7), the product of the $m$ inverse single-lift determinant quotients has height at most
+\[
+ \sum_{j=1}^m d(faB^4/m-kA)=d(faB^4-mkA)=d(faB^4-M_0).
+\]
+The product rule holds for real height bounds of either sign. A6, Theorem 6.7 (p.~7), now bounds the height of the product of the scalar power and all quotients by the sum $db+d(faB^4-M_0)$. Result~\ref{res:f01-162} identifies this family pointwise with the inverse full-chain determinant quotient. This proves the assertion.
+\end{proof}
+
+
+\section{The lower covolume bound}
+\begin{result}[Theorem C: integral forms are long]\label{res:f01-214}
+Let $y_1,\dots,y_n$ be a linearly independent family in $V$ with $n\ge(1-4/b^2)d$. Suppose this family has index at most $\delta$ and squared-Gram logarithmic covolume at most $c$ in the target twisted lattice (as defined in Section~\ref{sec:lattice}). Then
+\[
+ d(M_0-3faB^4)\le c+2\delta.
+\]
+\end{result}
+\begin{proof}
+Choose one family $\theta$ with small ratios and all single-lift bounds by Result~\ref{res:f01-139}. By Result~\ref{res:f01-59}, choose one nowhere-zero scalar family $\gamma$, an integer $e$ satisfying its modulus formula, and the auxiliary spanning set. The given family $y=(y_1,\ldots,y_n)$ is independent. Let $W=\operatorname{span}(y)$; the images of the auxiliary set in $V/W$ span that quotient. Select a basis from those images and lift its elements to auxiliary vectors $z_1,\ldots,z_{n'}$. They give an independent concatenation $(y,z)$ spanning $V$, with $n'=d-n$; this includes $n'=0$ if $W=V$.
+
+The target lattice of C6, Section 2, uses the same lower-chain lift and the same allowedness condition $\gcd(\ell,N_\vartheta)=1$. Its volume at each twist equals $Z(\vartheta)$ by C6, Result 2.6 (p.~5), and the lifts are injective by Result 2.7 (p.~5). C6, Result 2.5 (p.~4), identifies its conjugated squared norm with that of $\Theta_1$. Since every $z_i$ is auxiliary, its squared norm at each complex automorphism is at most $\exp(2x_1^2b^2)$ and $\gamma(\vartheta)\Theta_\vartheta z_i$ is integral at every allowed identification and twist.
+
+For the selected twist at each identification, Result~\ref{res:f01-108} and the scalar modulus identity give height at most $m^2tx_1$ for the inverse absolute value of $\gamma(\theta_\iota)$. By A6, Theorem 6.9 (p.~7), the inverse squared absolute value has height at most $2m^2tx_1\le b$, the numerical inequality established in the proof of Result~\ref{res:f01-180}. Result~\ref{res:f01-180}, with the single-lift bounds of Result~\ref{res:f01-139}, gives height at most $d(b+faB^4-M_0)$ for the volume quotient. Both statements concern the same chosen family $\theta$.
+
+Apply A6, Theorem 8.13 (pp.~13--14), to the target twisted lattice and the independent concatenation. Its hypotheses (i)--(iv) hold respectively by the given covolume and index, the auxiliary integrality for \emph{all} allowed twists (also at the conjugate identification), the auxiliary norm estimate, and the preceding two height bounds. With the short-vector cost $2x_1^2b^2$, scalar cost $b$ and volume cost $d(b+faB^4-M_0)$ it yields
+\begin{align*}
+ 0\le c+2\delta+n'(2x_1^2b^2+b)+d(b+faB^4-M_0).
+\end{align*}
+In that theorem the common basis gives a nonzero Gram determinant; the finite-place index cost is doubled by the two arguments of the Hermitian pairing, and the product formula compares the height of the same determinant with its conjugate-size bound. Thus no equality of the independently selected twists at conjugate identifications is required.
+
+Result~\ref{res:f01-120} bounds the completion cost by $db$. Since $a=xb$, $x,f,B\ge1$, we have $b\le faB^4$. The preceding right-hand side is therefore at most
+\[
+ c+2\delta+d(3faB^4-M_0).
+\]
+Rearrangement gives the stated lower bound. All factors used in multiplying the inequalities are nonnegative; the argument makes no sign assumption on $c$ or on the volume-height budget.
+\end{proof}
+
+
+\section{The main inequality}
+\begin{result}[Cancellation of the main amount]\label{res:f02-87}
+For every admissible datum $D$ with the prescribed parameters and scales, its total remainder $R_{\rm tot}$ satisfies
+\[
+ mR_{\rm tot}\le fa(\log b)^5.
+\]
+\end{result}
+\begin{proof}
+Write $L=faB^4>0$ and $\mathcal E=faB^3>0$. By C6, Result 5.10 (p.~21), the target dimension $d$ is positive and there is a finite subset $\mathcal T$ of the chosen group such that, for the ramified source space $S$ and normalized Poincar\'e maps $P_g:S\to V$,
+\begin{align*}
+ |\mathcal T|\dim S&\le5d\log(1+2b^2),\\
+ \dim\left(\sum_{g\in\mathcal T}\operatorname{im}P_g\right)&\ge(1-4/b^2)d.
+\end{align*}
+C6, Result 5.1 (p.~17), provides a set $S_0$ spanning $S$ whose elements are integral in the ramified source lattice and satisfy
+\[
+ \|\Theta_1P_g\phi\|_\sigma^2\le\exp(M_0-mR_{\rm tot}+L)
+\]
+for every $\phi\in S_0$, every chosen group element $g$, and every complex automorphism $\sigma$. The union $\bigcup_{g\in\mathcal T}P_g(S_0)$ spans the sum of ranges above by linearity. Select a basis $y=(y_1,\ldots,y_n)$ of this sum from the union. Then $n\le d$ by independence and $n\ge(1-4/b^2)d$ by its dimension; each $y_i$ is an image of an integral short source form under one of the selected maps.
+
+By C6, Result 2.5 (p.~4), the squared target-lattice norm of each $y_i$ at every conjugate identification has the preceding exponential bound. A6, Theorem 8.5 (p.~11), applies Hadamard's Gram-determinant inequality to this family and gives logarithmic covolume at most $c=n(M_0-mR_{\rm tot}+L)$. By C6, Result 5.5 (p.~19), its index is at most $2|\mathcal T|\dim S\,\mathcal E$. Multiplying the count bound by $2\mathcal E\ge0$ gives index at most $\delta=dI$, where $I=10\log(1+2b^2)\mathcal E$.
+
+Apply Theorem C, Result~\ref{res:f01-214}, to this same independent family and these two bounds:
+\[
+ d(M_0-3L)\le n(M_0-mR_{\rm tot}+L)+2dI.
+\]
+By A4, Theorem 13.19 (p.~45), $M_0\ge0$, so $M_0+L\ge0$. Rearrangement gives
+\begin{align*}
+ nmR_{\rm tot}&\le n(M_0+L)-dM_0+3dL+2dI\\
+ &\le d(4L+2I),
+\end{align*}
+where the second line uses $n\le d$ and multiplies only the nonnegative quantity $M_0+L$. No assumption on the sign of the remainder is made.
+
+As $b\ge3$, $4/b^2\le1/2$ and thus $d\le2n$, whence $n>0$. Put $J=4L+2I\ge0$. Multiplication by $J$ is order preserving, and the preceding bound gives $nmR_{\rm tot}\le 2nJ$. For $b\ge3$ one has $1+2b^2\le b^3$, since $b^3-2b^2=b^2(b-2)\ge1$. Hence $\log(1+2b^2)\le3B$, and
+\[
+ 2J=8L+40\log(1+2b^2)\mathcal E\le8L+120B\mathcal E=128L\le faB^5,
+\]
+using $B\ge128$. Consequently $nmR_{\rm tot}\le nfaB^5$. Division by the strictly positive $n$ proves the main inequality, with exactly the prescribed remainder and main amount.
+\end{proof}
+
+
+\section{Hypotheses and literature context}
+The cancellation gives the stated remainder bound for admissible data, using exactly the preceding three comparison theorems. It does not yet turn this bound into a zero-free assertion. The reduction from the remainder bound to zero exclusion is the subject of the next manuscript. In particular, the existence of the regular family, the integral and archimedean estimates for the source and target, and the class-field, Galois and analytic inputs of the earlier manuscripts retain their assigned hypotheses. The conclusion is conditional on these inputs.
+
+For the general height and product-formula framework see E. Bombieri and W. Gubler, \emph{Heights in Diophantine Geometry}, Cambridge University Press, 2006. The comparison of size and divisibility also has precedents in I. Pritsker's work on the Gelfond--Schnirelman method, and the related literature noted in the preceding volumes. These references give mathematical context, not a substitute for verification of the specific constants and hypotheses used in this argument.
+\end{document}

@@ -1,0 +1,273 @@
+\clearpage
+\section{One exchange}\label{unit-10}
+The finite row-stabilizer identity separates the variable columns from the fixed columns. Its analytic application requires two distinct facts: the full-rank datum makes the kernel integrable, and the kernel of a block product is the product with the exact canonical theta normalization. The exchange itself is an input to the two class-sum identities below. We do not replace that hypothesis by a claim about the later analytic exchange theorem. The fixed-point rapid-decay bound here is sufficient; the stronger uniform two-variable estimate is not counted as a separate result.
+
+\subsection{Restricted determinant data}
+Let $R,S$ be commutative unital rings, $e:r\hookrightarrow N$ an injection of finite index sets, $J=\iota_e$ the corresponding inclusion and $P_e=1-JJ^t$. Write $J_S$ for the same inclusion over $S$. Given a ring homomorphism $\varphi:R\to S$, a matrix $w\in M_{c,N}(S)$ and a multiplicative character $\chi$ extended by zero on nonunits, put
+\[
+ H=\{A\in\mathrm{GL}_N(R):AP_e=P_e,\ wA^\varphi=w\},\qquad
+ D_e(\sigma)=\mathbf1_{w\sigma^\varphi=wJ_S}\chi(\det(J^t\sigma)).
+\]
+Superscript $\varphi$ denotes entrywise application. The two stabilization equations are preserved under multiplication and inversion, so $H$ is a subgroup. The datum is defined for every $\sigma\in M_{N,r}(R)$.
+
+\begin{lemma}[Factorization on the row stabilizer]\label{res-B3.F10.L102}
+If $F:M_{N,a}(R)\to\mathbb C$ satisfies $F(Ay)=F(y)$ for every $A\in H$ and $y$, then for all $y\in M_{N,a}(R)$ and $z\in M_N(R)$,
+\[
+ D_e(zJ)\mathbf1_{zP_e=P_e}F(y)=
+ \begin{cases}\chi(\det z)F(z^{-1}y),&z\in H,\\0,&z\notin H.\end{cases}
+\]
+\end{lemma}
+\begin{proof}
+If $zP_e\ne P_e$ both sides are zero. Otherwise $z-1=(z-1)JJ^t$; write $u=(z-1)J$ so that $z=1+uJ^t$, $zJ=J+u$. Reindex the coordinates of $N$ by putting the image of $e$ first. The columns outside that image are columns of the identity. The resulting square matrix is block lower triangular with diagonal blocks $J^tzJ$ and the identity on the complement. Simultaneous permutation of rows and columns preserves the determinant, so $\det z=\det(J^tzJ)$ over $R$. Moreover
+\[
+ wz^\varphi-w=wu^\varphi J_S^t,
+ \qquad w(zJ)^\varphi-wJ_S=wu^\varphi.
+\]
+The first expression vanishes if and only if $wu^\varphi=0$, since $J_S^tJ_S=1$. Thus the two determinant weights with their stabilization conditions agree. A square matrix over a commutative ring is invertible exactly when its determinant is a unit, by the adjugate identity and multiplicativity. If $z$ is not invertible, the character value is zero. In the remaining case both conditions hold exactly when $z\in H$, and $F(z^{-1}y)=F(y)$ by invariance under $H$. This covers empty blocks and requires no finiteness of the rings. In particular, no choice of inverse on the noninvertible locus affects the identity.
+\end{proof}
+
+\subsection{Full-rank kernel decay and normalization}
+Use the CM field $E$ with the prescribed Weil data and framed Hermitian spaces. A modulus $\mathfrak m$ is a nonzero integral ideal prime to its conjugate; $R=\mathcal O_E/\mathfrak m$ and $S_{\mathfrak m}$ is the set of finite places dividing it. The notation $K_{U,V}^{\alpha,\beta}[\Psi,P]_{\mathfrak m}(g,h)$ means the kernel of the normalized pair Weil action on the datum named by $\Psi$ on $M_{\mathrm{rk}V,\mathrm{rk}U}(R)$, with real Fock vector $v_P$ and the vacuum away from the named places. Here $\alpha,\beta$ are the two norm-one automorphic characters; the determinant factor of the pair action is $\alpha(\det h)\beta(\det g)^{-1}$. The sign matrix on the space of homomorphisms is the product of the target and source signs. At every finite place the standard framed forms are identities. In a standard definite second space $I_b$ we abbreviate evaluation at $(1,h_f)$ by evaluation at $h_f$. Quotient integrals always use the prescribed Haar quotient measure.
+
+\begin{lemma}[Rapid decay in the first variable]\label{res-B3.F10.L168}
+Let $U,V$ have ranks $n,b$ and arbitrary signatures, let $S_{\mathfrak m}\ne\varnothing$, and suppose $\Psi(y)\ne0$ implies that $y\in M_{b,n}(R)$ has a left inverse over $R$. Then for all $\alpha,\beta,P$ and every fixed $h\in U(V)(\mathbb A)$, the function $g\mapsto K_{U,V}^{\alpha,\beta}[\Psi,P]_{\mathfrak m}(g,h)$ is rapidly decreasing in the source height: for each integer $M\ge0$ its absolute value times $H_U(g)^M$ is bounded.
+\end{lemma}
+\begin{proof}
+We give the source-variable version of the argument of Section~\ref{b3-cone-convergence}, checking the change of support from surjectivity to injectivity. Only a bound with $h$ fixed is asserted.
+
+\paragraph{The general moderate bound.} For a framed space $(J_U,x_U)$, the moved lattice and height are
+\[
+ \Lambda_g=\{c\in U(E):(g^{-1}x_U^{-1}c)_f\in\widehat{\mathcal O}_E^{\,n}\},\quad
+ H=H_U(g)=\bigl(\min(1,\min_{0\ne c\in\Lambda_g}|c|_g)\bigr)^{-1},
+\]
+where $|c|_g=\|(g^{-1}x_U^{-1}c)_\infty\|_2$ and $H=1$ in rank zero. This is the same truncated minimum as in Unit~4. At fixed $h$ write $L_g=\theta\circ\omega_{\alpha,\beta}(g,h)$ on the Banach model for $\operatorname{Hom}(U,V)$. The proof of \eqref{b3-cone-moderate-fixed} applies to this functional, now using the lattice of $U$: the finite class number and the Mahler compactness refinement use only the Hermitian form, its integral adelic lattice and Euclidean coordinates, and not the role of the space in the pair. The functional is invariant under rational left translations in the first variable by rational theta invariance (Unit~3); the determinant twists are trivial on rational isometries. On the resulting compact representatives the pair operators are uniformly bounded, by strong continuity and uniform boundedness. The height-halving construction in Unit~4 changes only the real factor of $g$: with $D$ the isometry doubling the span of vectors of length less than one, $g'=g(D^{-1},1)$ and $H_U(g')\le\max(H_U(g)/2,2)$. In the operator factorization the bounded extra operator is now $\omega_{\alpha,\beta}((D,1),1)$ instead of the second-variable operator. It belongs to the strongly continuous family for the compact set of real matrices with both norms at most two. The same iteration therefore gives
+\begin{equation}\label{b3-ex-moderate}
+ \|L_g\|\le C H_U(g)^A
+\end{equation}
+for an integer $A\ge0$ and a finite $C$ independent of $g$. Both the Borel finite-class and finite-volume results and the Cassels compactness theorem used there have precisely the same hypotheses for $U$ as for $V$. This bound is independent of any condition on the support of the datum. It will also be used below with arbitrary modular functions.
+
+\paragraph{The finite datum and its local rank.} The lift of $\Psi$ reads the residue classes of the integral components at $S_{\mathfrak m}$ and is zero outside that integral box; the complementary places have vacuum datum. Its restriction to the product at $S_{\mathfrak m}$ is locally constant and compactly supported. The split named-data construction of Section~\ref{b3-cone-convergence} thus gives a bounded real insertion $\mathcal I(v)$, a finite vector fixed under translations by some $D_0\widehat{\mathcal O}_E$ (with $D_0>0$ an integer in unscaled coordinates), and the multiplication action \eqref{b3-cone-finite-mult} for translations supported on the conjugate places. These properties apply to any such modular function, not just standard-row functions: the finite character expansions of the integral-box cosets in that section do not involve a rank restriction.
+
+At any $w\mid\mathfrak m$, a nonzero value of the lifted datum requires that its local matrix $Y$ be integral. A left inverse of its residue class modulo $\mathfrak m$ reduces to a left inverse modulo the maximal ideal at $w$. Lift this inverse entrywise to a matrix $B_w$ over the local integer ring. Then $B_wY$ is the identity modulo the maximal ideal, so its determinant is a unit and $(B_wY)^{-1}B_w$ is an integral left inverse of $Y$. In particular $Y$ is injective over $E_w$. This argument works unchanged for arbitrary prime powers in the modulus.
+
+\paragraph{Short isotropic maps and cancellation.} If $H>2$, choose $0\ne c\in\Lambda_g$ of length at most $2/H$. It is isotropic by the short-vector criterion of Unit~4: the algebraic integer $c^*J_Uc$ has all conjugates of modulus less than one. Fix an $E$-basis $d_1,\ldots,d_b$ of $V(E)$ in the lattice moved by $h$. Such a basis exists by clearing denominators. In the rational space of homomorphisms take the span $Z$ of
+\[
+ Z_i=d_i c^*J_U\qquad(1\le i\le b).
+\]
+These maps are independent because $c^*J_U$ is a nonzero row; their Hermitian pairings contain the factor $c^*J_Uc$, so $Z$ is totally isotropic. In coordinates after undoing the pair action they become
+\begin{equation}\label{b3-ex-short-maps}
+ Z_i'=d_i'(c')^*J_s,\qquad d_i'=h^{-1}x_V^{-1}d_i,\qquad c'=g^{-1}x_U^{-1}c.
+\end{equation}
+Here $J_s$ is the standard adelic form on the source, identity at finite places. To obtain this expression, use the relation $x_U^*J_Ux_U=J_s$ and the isometry equation for $g$. Each $Z_i'$ is integral at finite places and has real length at most $C_1/H$ by the rank-one norm estimate; $C_1$ depends on the fixed $d_i'$, not on $g$.
+
+Average the theta functional over the isotropic additive quotient $Z(E)\backslash Z(\mathbb A)$, with probability Haar measure, as in Unit~4; call the resulting bounded functional $\theta_Z$. Rational Heisenberg invariance, the trivial bicharacter on $Z$, and covariance show that $\theta_Z\circ\omega_{\alpha,\beta}(g,h)$ is invariant under translations in the pulled-back adelic span of the $Z_i'$. We show that it kills $\mathcal I(v)$ for all real Fock vectors $v$.
+
+Fix a place $w\in S_{\mathfrak m}$ and a point $Y$ in the nonzero locus of the lifted datum. The vector $c'_w$ is nonzero because $c\ne0$ and the adelic frame at $w$ is invertible. The matrix $D'=(d_1',\ldots,d_b')$ is invertible at each place. Thus
+\[
+ ((D')^*Yc')_w\ne0,
+\]
+by injectivity of $Y_w$ and invertibility of $(D')^*_w$. Its entries are exactly the finite entry pairings with the maps in \eqref{b3-ex-short-maps} (cyclically move the source column in the trace). At least one entry is nonzero. Multiply the corresponding $Z_i'$ by a finite scalar supported at $\bar w$ so the additive character of that entry pairing is different from one. This is possible by nontriviality of the local self-dual character and because conjugation interchanges $w$ and $\bar w$. The scale idele used to normalize coordinates can be absorbed in the scalar, without changing the adelic span. Formula \eqref{b3-cone-finite-mult} gives a locally constant multiplier on the support of the named function. As in Unit~4, partition the compact nonzero locus into finitely many compact open cosets where one such multiplier is a constant different from one. The invariant functional vanishes on each corresponding datum by subtracting its nontrivial eigenvalue. Linearity and commutation with real insertion prove
+\begin{equation}\label{b3-ex-mean-zero}
+ \theta_Z(\omega_{\alpha,\beta}(g,h)\mathcal I(v))=0
+ \quad\text{for all }v.
+\end{equation}
+If the datum is zero there is nothing to prove. If $n=0$ the source height is one; if $b=0<n$, a nonzero datum with a left inverse cannot occur because a dividing place gives a nonzero residue field. Thus the positive-rank construction covers every case with $H>2$ and nonzero datum.
+
+\paragraph{Gain of arbitrary powers.} Use the rational basis $Z_i$ to choose representatives of the compact additive quotient with coefficients in $D_0\widehat{\mathcal O}_E$ at finite places and bounded real coefficients (the representative construction of Section~\ref{b3-cone-convergence}). By \eqref{b3-ex-short-maps} the pulled-back finite translations fix the finite vector, while the real translation has length at most $C_2/H$ in Fock coordinates. The mean-zero equality \eqref{b3-ex-mean-zero} holds on every $\mathcal I(v)$, so the probability-average inequality \eqref{b3-cone-difference} applies to $T_g=L_g\circ\mathcal I$. Iterating it $\ell$ times and applying the weighted real difference estimate \eqref{b3-cone-difference-est} yields
+\[
+ |T_g(v)|\le C_\ell H^{A-\ell}m_\ell(v),
+ \qquad m_\ell(v)=\int(1+\|z\|_2)^\ell |v(z)|\,dz.
+\]
+The cited estimate is on the same signed real model of homomorphisms, uses bounded translation parameters and the coherent-superposition integral, and requires no differentiability of $v$. All constants may depend on the fixed $h$, the characters and the datum, but not on $g$. For $H\le2$ use \eqref{b3-ex-moderate} and bounded insertion directly. The Fock polynomial vector is a polynomial times a Gaussian, hence has all the displayed moments finite. Take $\ell\ge A+M$ to prove the claimed bound for each $M$. Continuity in $g$ follows from the bounded theta functional and the continuous pair representation, and left rational invariance from Unit~3. In particular this rapid function is integrable for the finite-volume quotient measure. No appeal to the exchange identity is made in the decay proof.
+\end{proof}
+
+The following normalization verification is needed for the product of kernels; mere proportionality of theta functionals would not suffice.
+\begin{auxlemma}[Direct-sum product with the fixed theta phase]
+For framed spaces $U,V_1,V_2$, put $V=V_1\oplus V_2$ with block frame. For data $\Psi_i$ on the row blocks of the common modulus and Fock polynomials $P_i$, write $\Psi_1\boxtimes\Psi_2$ and $P_1\boxtimes P_2$ for their products in disjoint variables. Then
+\begin{align*}
+ &K_{U,V}^{\alpha,\beta_1\beta_2}
+ [\Psi_1\boxtimes\Psi_2,P_1\boxtimes P_2](g,(h_1,h_2))\\
+ &\hspace{12mm}=K_{U,V_1}^{\alpha,\beta_1}[\Psi_1,P_1](g,h_1)
+ K_{U,V_2}^{\alpha,\beta_2}[\Psi_2,P_2](g,h_2).
+\end{align*}
+\end{auxlemma}
+\begin{proof}
+The real Fock vector of the product polynomial is exactly the product vector, since both the signed conjugations of variables and the Gaussian factor by coordinates. The named finite function of the two row blocks is the product of the lifted functions: the integral-box condition on the whole matrix is the conjunction of the two integral-box conditions, and reduction is coordinatewise. For each factor expand its named datum into the finite linear combination of Schr\"odinger translates of the integral box as in Unit~4. On such products the coordinate Heisenberg actions, the normalized box projectors, and the vacuum all factor; the measures are product measures with each factor normalized to mass one on its integral box. This proves the equality of the actual inserted datum with the product datum by bilinearity. The bounded Weil action on the orthogonal sum factors on products: the coordinate transformations are block diagonal and the defining multiplier and coherent integrals are products. Equivalently apply the product action checked in Unit~3 to the two orthogonal blocks of homomorphisms. The character factor is
+\[
+ \frac{\alpha(\det h_1\det h_2)}{(\beta_1\beta_2)(\det g)}
+ =\frac{\alpha(\det h_1)}{\beta_1(\det g)}
+  \frac{\alpha(\det h_2)}{\beta_2(\det g)}.
+\]
+It remains to verify equality of the canonical theta values, rather than equality up to a phase. Recall the normalization in the canonical theta construction: on a sum of signed lines the value on a translated vacuum is the product of the chosen one-line theta values; on another framed space of those signs the functional is transported by a unitary adelic point carrying the rational vectors of the signed sum to those of the given space. The transport is independent of the point: the quotient of two such transports preserves the rational lattice, and rational Weil invariance (Unit~3) gives equality. Here preserving the rational vectors means an $E$-linear bijection of the rational vector space, since the adelic matrix carries a rational basis into a rational basis of full rank. Existence of the transporting points follows by Landherr's local--global isometry theorem in the exact specialization verified in Unit~8: the signed sum and the given space have identical Hermitian forms locally by their frames (the prescribed signs at infinity and identity at finite places). A rational congruence between the forms, conjugated by their frames, is the required adelic unitary point. This applies separately to $\operatorname{Hom}(U,V_i)$; their block sum transports the signed sum of all lines to the orthogonal sum of the two rational spaces. Evaluate the theta functional on the products of the transported coherent vectors. By the defining one-line normalization, its value equals the product of the two theta values with no scalar. These coherent vectors span dense subspaces by the reproducing integral of Unit~3 and the invertible transport. The product insertion and theta functionals are bounded, so the identity extends by bilinearity and continuity to all product data, including the zero-dimensional factor (empty product one). Applying this to the transformed data proves the kernel identity.
+\end{proof}
+
+\subsection{The exchange contract and its class-sum consequences}
+\begin{lemma}[Left inverse from a square top block]\label{res-B3.F10.L181}
+For any commutative ring $R$, if $Y=\binom{A}{B}\in M_{m\sqcup k,m}(R)$ and $\det A$ is a unit, then $Y$ has a left inverse.
+\end{lemma}
+\begin{proof}
+The adjugate formula gives $A^{-1}$ and $(A^{-1}\ \ 0)Y=1_m$. This proves the assertion over rings, including the empty block.
+\end{proof}
+
+\begin{lemma}[Matched determinant data]\label{res-B3.F10.L192}
+For the residue ring $R$ of a modulus in the fixed CM setting, let $f:M_{n,b}(R)\to\mathbb C$ satisfy $f(y\gamma)=f(y)$ for every $\gamma\in\mathrm{GL}_b(R)$. Define
+\[
+ \Phi(x_1\ x_2)=\chi(\det x_2)f(x_2^{-1}x_1),\qquad
+ \Psi\binom{y_1}{y_2}=\chi(\det y_1)f(y_2),
+\]
+where $x_2$ is $n\times n$ and $y_1$ is $b\times b$. Then $(\Phi,\Psi)$ is matched for $\chi^{-1}$, with the block order $b\sqcup n$, over all of $R$. The Weil data are not required.
+\end{lemma}
+\begin{proof}
+Apply the block matching theorem of Unit~2 (Lemma~\ref{b3-partner-74}) with inverse character. Its row function is precisely $\Phi$; its column function is $\chi(\det y_1)f(-y_2y_1^{-1})$. If $y_1$ is invertible then $-y_1^{-1}\in\mathrm{GL}_b(R)$ and the invariance of $f$ gives $f(-y_2y_1^{-1})=f(y_2)$. Otherwise the character factor is zero. Thus both column functions agree everywhere. Unit~2 proves both support requirements and the covariance relation over arbitrary commutative rings, so the specialization does not require a field.
+\end{proof}
+
+For $I_d$ let $C_d$ denote the full-standard-level class sum on its finite adelic group, with fixed representatives of $\Gamma_f\backslash G_f/K_0$ and weights $1/|\Gamma_f\cap hK_0h^{-1}|$. It is meaningful on arbitrary complex functions evaluated at the chosen representatives, whether invariant or not. Finiteness of the class set follows from the Borel specialization in Unit~4. Stabilizers are finite in the definite case: they preserve the finite lattice and have real components in a compact unitary group, so their rational matrices lie in a compact set of adelic matrices and in the discrete rational lattice. For rank zero the unique weight is one.
+
+\begin{lemma}[One exchange factored]\label{res-B3.F10.L223}
+Let $V',W'$ have ranks $b,n$ and arbitrary signatures, let $W=I_b\oplus W'$, fix $h'\in U(I_b)(\mathbb A_f)$, $g\in U(W')(\mathbb A)$, and suppose $S_{\mathfrak m}\ne\varnothing$. Let $f$ satisfy Lemma~\ref{res-B3.F10.L192}, $P$ be a Fock polynomial for $(V',W')$, and let $K(\Phi_0)$ be an arbitrary complex function on the finite group of $I_n$. Fix $c\in\mathbb C$ and characters $\alpha,\beta,\beta'$. Assume for every matched pair $(\Phi_0,\Psi_0)$ for $\chi^{-1}$ that
+\begin{equation}\label{b3-ex-contract}
+ cC_n(K(\Phi_0))=\int_{[U(V')]}K_{V',W}^{\alpha,\beta\beta'}[\Psi_0,P^\uparrow](x,((1,h'),g))\,dx,
+\end{equation}
+where $P^\uparrow$ uses only the $W'$ rows. Set
+\begin{align*}
+ A_{h'}(x)&=K_{V',I_b}^{\alpha,\beta}[\chi\circ\det,1](x,h'),\\
+ B(x)&=K_{V',W'}^{\alpha,\beta'}[f,P](x,g).
+\end{align*}
+With $\Phi$ as in Lemma~\ref{res-B3.F10.L192}, the product $A_{h'}B$ is integrable, and
+\[
+ cC_n(K(\Phi))=\int_{[U(V')]}A_{h'}(x)B(x)\,dx.
+\]
+\end{lemma}
+\begin{proof}
+Use the matched pair of Lemma~\ref{res-B3.F10.L192}. Its column datum is exactly the product $\chi(\det y_1)f(y_2)$; The direct-sum product lemma above, with polynomial factors $1,P$, identifies the integrand of \eqref{b3-ex-contract} with $A_{h'}B$. On its nonzero locus $y_1$ is invertible, so Lemma~\ref{res-B3.F10.L181} supplies a left inverse of the whole column matrix. Lemma~\ref{res-B3.F10.L168} therefore proves rapid decay of the combined kernel on the integration group $U(V')$, at the fixed target point $((1,h'),g)$. It is continuous and bounded, and the quotient volume is finite by \eqref{b3-cone-quot-vol}. This gives absolute integrability, after which the assumed identity proves the equality. No division by $c$ is used; in particular its possible vanishing is allowed. The analytic exchange is the explicit hypothesis \eqref{b3-ex-contract}, not a new unconditional theorem of this unit.
+\end{proof}
+
+\begin{lemma}[Summation over the definite classes]\label{res-B3.F10.L268}
+In the setting of Lemma~\ref{res-B3.F10.L223}, suppose \eqref{b3-ex-contract} holds for every $h'$, with $K(\Phi_0,h')$ instead of $K(\Phi_0)$. Let $a(h')$ be arbitrary complex coefficients and $c_0\in\mathbb C$, and assume for every $x$ that
+\[
+ F(x)=c_0 C_b(h'\mapsto a(h')A_{h'}(x)).
+\]
+Then
+\[
+ cc_0 C_b\bigl(h'\mapsto a(h')C_n(K(\Phi,h'))\bigr)
+ =\int_{[U(V')]} F(x)B(x)\,dx.
+\]
+\end{lemma}
+\begin{proof}
+Let $h_i'$ be the chosen finite list of full-level representatives and $w_i$ the respective reciprocal stabilizer orders. By the preceding lemma each $A_{h_i'}B$ is integrable. The assumed equality gives $FB=c_0\sum_i w_i a(h_i')A_{h_i'}B$, which is integrable by finite linearity. Integrate and substitute the identity of Lemma~\ref{res-B3.F10.L223} in each term:
+\begin{align*}
+ \int FB&=c_0\sum_i w_i a(h_i')\int A_{h_i'}B\\
+ &=c_0\sum_i w_i a(h_i')c C_n(K(\Phi,h_i')).
+\end{align*}
+This is the asserted weighted class sum, also if either scalar is zero. There is no extra invariance hypothesis on $a$ or $K$.
+\end{proof}
+
+\subsection{Change of modulus and of level}
+We record the precise modular specializations of the named-data construction. Write $K_0$ for the standard integral finite level of a framed unitary group. Reduction $K_0\to\mathrm{GL}_d(R)$ is surjective: express $R$ by the Chinese remainder theorem as the product of the local integer quotients at places dividing $\mathfrak m$. Lift the entries of an invertible matrix in each quotient. Its local determinant is a unit because it is a unit modulo the maximal ideal. At the conjugate place prescribe the inverse conjugate transpose, and away from these pairs prescribe the identity. The resulting finite adelic matrix is integral and unitary and has the desired reduction. This construction includes the unit ideal, for which the residue ring and its general linear group are trivial. The reduction has open kernel, since a finite congruence condition on integral matrices is open. The notation $\widetilde\gamma$ below means the chosen full-level lift, and all formulas apply to any lift.
+
+For arbitrary modular data (with no full-rank requirement), the integral-level action \eqref{b3-eqv-integral-level} specializes to
+\begin{align}\label{b3-ex-level}
+ K^{\alpha,\beta}[\psi,P](x(1,k),g)
+ &=\beta(\det k)^{-1}K^{\alpha,\beta}[y\mapsto\psi(y\bar k),P](x,g),\notag\\
+ K^{\alpha,\beta}[\psi,P](x,g(1,k'))
+ &=\alpha(\det k')K^{\alpha,\beta}[y\mapsto\psi((\bar k')^{-1}y),P](x,g),
+\end{align}
+with bars here denoting reduction modulo $\mathfrak m$, not conjugation. The proof in Unit~7 is independent of the support of the datum. In passing from the semilocal function to a residue function, the integral cutoff is preserved by these substitutions, and reducing the new integral argument gives exactly the displayed argument. The finite character factors are the prescribed characters of the full finite determinants; on $K_0$ the weight contributes no real factor. In particular, a character with trivial tame part has value one on these determinants; for a character tame with residue character $\chi$ the value is $\chi(\det\bar k')$.
+
+If $\mathfrak m'\subseteq\mathfrak m$ and $r:R'\to R$ is reduction, then
+\begin{equation}\label{b3-ex-modulus}
+ K^{\alpha,\beta}[\psi\circ r,P]_{\mathfrak m'}=K^{\alpha,\beta}[\psi,P]_{\mathfrak m}.
+\end{equation}
+Indeed the finite lifts of the functions agree at the old places, including when their congruence powers increase: reduction of an integral matrix modulo $\mathfrak m'$ and then modulo $\mathfrak m$ equals direct reduction. At the newly named places the pulled-back function has the integral-box factor. That box names the normalized vacuum projection, which fixes the vacuum. The old and new places, with their conjugates, are disjoint because the larger set of named places is conjugation-disjoint. Their finite operations commute and the name of their product is their composition: expand the functions in translates of integral boxes as in Unit~4, where on disjoint factors the translations and projections commute and product probability measures give the product projection. Consequently the inserted finite vector is unchanged. This proves \eqref{b3-ex-modulus} exactly, not up to a modulus-dependent scalar. Linearity in the finite function and in the real polynomial follows from linearity of naming, Fock insertion, the Weil action and theta evaluation.
+
+\begin{lemma}[Summing finite translates under the integral]\label{res-B3.F10.L316}
+Let $V',W'$ have ranks $b,n$ as above and let $F$ be automorphic and rapidly decreasing on $[U(V')]$, invariant under its full standard level. Let $\beta'$ have the given weight $\mathrm{wt}$ and trivial tame part. For $\mathfrak m'\subseteq\mathfrak m$, arbitrary $\psi:M_{n,b}(R)\to\mathbb C$, $P$, $g$ and $\alpha$, one has
+\begin{align*}
+ &\int_{[U(V')]} F(x)K_{V',W'}^{\alpha,\beta'}
+  \left[\sum_{\gamma\in\mathrm{GL}_b(R)}\psi(r(\cdot)\gamma),P\right]_{\mathfrak m'}(x,g)\,dx\\
+ &\qquad=\#\mathrm{GL}_b(R)\int_{[U(V')]}F(x)
+ K_{V',W'}^{\alpha,\beta'}[\psi,P]_{\mathfrak m}(x,g)\,dx.
+\end{align*}
+\end{lemma}
+\begin{proof}
+At fixed $g$ the kernel for arbitrary $\psi$ has polynomial growth in $H_{V'}(x)$ by \eqref{b3-ex-moderate} and bounded insertion of the fixed datum. Thus its product with the rapid function $F$ is bounded, continuous, left rational invariant and integrable on the finite-volume quotient. These same facts apply to every translated datum, without a rank condition. For each $\gamma$, choose $k=\widetilde\gamma\in K_0$. Its determinant has character value $\beta'(\det k)=1$ because the tame part is trivial. The first formula of \eqref{b3-ex-level}, and $F(x(1,k))=F(x)$, identify the product with datum $y\mapsto\psi(y\gamma)$ with the right translate by $(1,k)$ of the original integrand. The Haar quotient measure is right invariant: the unitary group is unimodular at every place. For example the determinant of its adjoint action is one, as is seen after extension to the general linear group where the eigenvalue factors in conjugation on matrices cancel; taking the local absolute value gives modular character one, and the restricted product is unimodular. The quotient by the rational discrete subgroup inherits the right-invariant measure with the chosen normalization. Thus each translate has the same integral. Now \eqref{b3-ex-modulus} and finite linearity identify the left-hand side with the sum of these equal integrals. The number of terms is $\#\mathrm{GL}_b(R)$. No invariance of $\psi$ is assumed.
+\end{proof}
+
+\begin{lemma}[Tower identity for class sums]\label{res-B3.F10.L359}
+Let $H\subseteq\mathrm{GL}_b(R)$ be a subgroup and $K_H\subseteq K_0$ its inverse-image level in the finite group of $I_b$. Suppose $f$ is right $K_0$-invariant, $f_0$ is left-rational invariant and right $K_H$-invariant, and for all $h$,
+\[
+ f(h)=\sum_{q\in\mathrm{GL}_b(R)/H}f_0(h\widetilde q),
+\]
+with a chosen lift of each coset representative. Then $C_{b,H}(f_0)=C_b(f)$, where the subscript $H$ means the class sum at $K_H$ with the reciprocal stabilizer weights. This identity does not require Weil data.
+\end{lemma}
+\begin{proof}
+The reduction and lifting just proved identify $K_0/K_H$ with $\mathrm{GL}_b(R)/H$. Fix a full-level class representative $h$ and put $\Delta_h=h^{-1}\Gamma_f h\cap K_0$, a finite group. The refined classes above $h$ are indexed exactly by the orbits of $\Delta_h$ on $K_0/K_H$ under left multiplication: two points $hk_1,hk_2$ represent the same refined class if and only if there are $\delta\in\Delta_h$ and $l\in K_H$ with $k_2=\delta k_1 l$. The stabilizer at $kK_H$ is $\Delta_h\cap kK_Hk^{-1}$, conjugate by $h$ to the rational stabilizer at $hk$. Invariance of $f_0$ makes $f_0(hk)$ constant on each such orbit. The contribution of the full class to $C_b(f)$ is
+\[
+ \frac{1}{|\Delta_h|}\sum_{kK_H\in K_0/K_H}f_0(hk)
+ =\sum_{\text{orbits }[k]}\frac{f_0(hk)}{|\Delta_h\cap kK_Hk^{-1}|},
+\]
+by the orbit--stabilizer formula. These are exactly the refined class contributions. Sum over the finite full class set. This proves the equality with its stated weights, without inserting or omitting an index of levels. All coset sets are finite, so no convergence hypothesis or normalization of a class measure is needed.
+\end{proof}
+
+\subsection{Real substitution and the row-stabilizer class sum}
+For source signature $s$ on $n$ coordinates, let $X_{\tau,\cdot,j}$ be the column of $b$ polynomial variables at the CM embedding $\tau$. For tuples of complex $b\times b$ matrices $c,d$, define the polynomial algebra endomorphism $\mathcal R_s(c,d)$ by
+\[
+ X_{\tau,\cdot,j}\longmapsto
+ \begin{cases}c_\tau^tX_{\tau,\cdot,j},&s(j)=1,\\d_\tau X_{\tau,\cdot,j},&s(j)=-1.\end{cases}
+\]
+The signs are those of the source, and $q=\#\{j:s(j)=-1\}$.
+\begin{lemma}[Real inverse rational point]\label{res-B3.F10.L392}
+For any integral weight tuple $\gamma$ and $\delta\in U(I_b)(E)$, let $u$ be the real point of $\delta^{-1}$ and put $c_\tau=\tau(\delta^{-1})$, $d_\tau=\tau(\delta)$. Then every polynomial $P$ satisfies
+\[
+ \omega_{\gamma,0}(1,u)v_P=c_\delta v_{\mathcal R_s(c,d)P},
+ \qquad c_\delta=\prod_\tau \tau(\det\delta)^{q-\gamma_\tau}.
+\]
+Only the real model and the CM embeddings are required, not the adelic Weil data.
+\end{lemma}
+\begin{proof}
+In the standard definite frame the real component of the inverse rational point is $u_\tau=\tau(\delta^{-1})$ and its inverse is $\tau(\delta)$, since the frame is the identity. The target signs are all positive. Use the compact-block action proved in Unit~3, equations \eqref{b3-neg-basic-action} and \eqref{b3-neg-multiplier}, with source point identity and all target rows positive. At $\tau$, the negative signed coordinates are precisely the $q$ negative source columns, each carrying one full $b$-dimensional copy of the target action. The multiplier is therefore $\det(u_\tau)^{-q}$; the character twist is $\det(u_\tau)^{\gamma_\tau}$. Their product is $\tau(\det\delta)^{q-\gamma_\tau}$, since determinant commutes with the embedding and inverse. The empty opposite target minor contributes one. On each positive column the equal-sign substitution of Unit~3 uses the transpose of $u_\tau$; on each negative column the unequal-sign substitution uses $u_\tau^{-1}$. These are precisely the defining variable images of $\mathcal R_s(c,d)$. The polynomial algebra property extends the computation from variables to every polynomial. Multiplying the place factors gives the claimed real action, also in rank zero.
+\end{proof}
+
+\begin{lemma}[Rational translation of the finite argument]\label{res-B3.F10.L424}
+Let $W$ have signature $s$, let $\alpha$ have weight $\gamma$ and arbitrary tame part and let $\beta$ be any character. For arbitrary modular $\Psi$, polynomial $P$, rational $\delta\in U(I_b)(E)$ and points $g,h_f$, one has
+\[
+ K_{W,I_b}^{\alpha,\beta}[\Psi,P](g,\delta_fh_f)
+ =c_\delta K_{W,I_b}^{\alpha,\beta}[\Psi,\mathcal R_s(c,d)P](g,h_f),
+\]
+where $c,d,c_\delta$ are as in Lemma~\ref{res-B3.F10.L392}.
+\end{lemma}
+\begin{proof}
+In the full target argument the rational inverse point carries $(1,\delta_fh_f)$ to $(u,h_f)$, with $u=(\delta^{-1})_\infty$. The kernel is invariant under this left rational translate by Unit~3; the automorphic determinant character has value one on the rational determinant. Next $(u,h_f)=(1,h_f)(u,1)$, and the pair representation law moves the rightmost $(u,1)$ to its action on the datum. Because this point is trivial at finite places, its action on the product datum is exactly the real action with weight $\gamma$ on $v_P$, leaving the finite vector unchanged. This follows by factoring the coherent integral into the real and finite parts, as in Unit~3: the finite transformation and multiplier are identities, the weight contributes $\prod_\tau\det u_\tau^{\gamma_\tau}$, and the other determinant twist evaluates at the source identity. Lemma~\ref{res-B3.F10.L392} gives the substituted vector and the scalar. Bounded linear insertion and theta evaluation now give the displayed formula.
+\end{proof}
+
+\begin{lemma}[Finite rational invariance]\label{res-B3.F10.L466}
+Suppose $\alpha$ is tame for $\mathfrak m$ with weight $\gamma$ and residue character $\chi$ and $v_P$ is fixed by $\omega_{\gamma,0}(1,u)$ for every real point of $I_b$. Then for every $\Psi$ and $g$, the function $h_f\mapsto K_{W,I_b}^{\alpha,\beta}[\Psi,P](g,h_f)$ is left invariant under the finite rational group.
+\end{lemma}
+\begin{proof}
+For each rational $\delta$, apply the assumed invariance to $u=(\delta^{-1})_\infty$. Lemma~\ref{res-B3.F10.L392} gives $c_\delta v_{\mathcal R_s(c,d)P}=v_P$. The datum on the right of Lemma~\ref{res-B3.F10.L424}, after multiplication by $c_\delta$, therefore has the same real vector as the original datum and the identical finite vector. Linearity gives equality of the two kernels. This proves left rational invariance for every $\delta$. The weight hypothesis used in the translation lemma is supplied by tameness. Invariance under all real points is the stated assumption; it is not replaced by a finite-level condition.
+\end{proof}
+
+\begin{lemma}[Row-stabilizer class-sum identity]\label{res-B3.F10.L499}
+Let $W$ have rank $n+b$ and arbitrary signature $\epsilon$, fix $g\in U(W)(\mathbb A)$, and assume the tameness and real invariance of Lemma~\ref{res-B3.F10.L466}. With $R=\mathcal O_E/\mathfrak m$, take $\varphi,w,e,J,P_e,H,D_e$ from the first subsection with ambient row set $b$, and let $F:M_{b,n}(R)\to\mathbb C$ be left $H$-invariant. On $x=(x'\ z)\in M_{b,n\sqcup b}(R)$ define
+\[
+ \Phi(x)=\chi(\det z)F(z^{-1}x'),\qquad
+ \Phi_0(x)=D_e(zJ)\mathbf1_{zP_e=P_e}F(x').
+\]
+Then
+\[
+ C_{b,H}(h\mapsto K_{W,I_b}^{\alpha,\beta}[\Phi_0,P](g,h))
+ = C_b(h\mapsto K_{W,I_b}^{\alpha,\beta}[\Phi,P](g,h)).
+\]
+\end{lemma}
+\begin{proof}
+By Lemma~\ref{res-B3.F10.L102}, $\Phi_0$ agrees with $\Phi$ on $z\in H$ and is zero otherwise. For $A\in\mathrm{GL}_b(R)$ define the twisted translate $T_A\Xi(x)=\chi(\det A)\Xi(A^{-1}x)$. On the invertible $z$ locus,
+\[
+ \chi(\det A)\chi(\det(A^{-1}z))=\chi(\det z),\qquad
+ (A^{-1}z)^{-1}A^{-1}x'=z^{-1}x'.
+\]
+On the noninvertible locus both character factors vanish after cutoff. Thus $T_A\Phi=\Phi$, and $T_A\Phi_0$ is $\Phi$ cut down to $z\in AH$. In particular $T_A\Phi_0=\Phi_0$ for $A\in H$, and
+\[
+ \Phi=\sum_{AH\in\mathrm{GL}_b(R)/H}T_A\Phi_0
+\]
+pointwise, since the left cosets partition the invertible matrices and the noninvertible matrices contribute zero. For a full-level point $k$, the second formula of \eqref{b3-ex-level} says that right translation of the finite kernel argument by $k$ gives exactly $T_{\bar k}$ on its datum: tameness identifies $\alpha(\det k)$ with $\chi(\det\bar k)$. Consequently the kernel of $\Phi$ is right $K_0$-invariant and that of $\Phi_0$ is right $K_H$-invariant. Lemma~\ref{res-B3.F10.L466} gives the required left rational invariance of the latter. By kernel linearity and the chosen lifts the displayed datum sum is exactly the translate sum assumed in Lemma~\ref{res-B3.F10.L359}. Apply that lemma to conclude. The proof uses no explicit order of $H$, no primitivity assumption on $F$, and no division by a possibly vanishing kernel value.
+\end{proof}

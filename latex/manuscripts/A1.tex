@@ -1,0 +1,499 @@
+\paperheading{A1}{Weighted prime remainders and the zero criterion}{A}
+
+\noindent\textit{This manuscript establishes the three principal analytic results and the arithmetic estimates used by the subsequent comparison. The wider reconstruction is not yet complete.}\par\medskip
+
+\section{Mathematical role and setting}
+
+The final analytic step uses a one-sided estimate for a smoothed prime sum rather than an estimate for the absolute value of a Chebyshev error. The quadratic character varies through an arithmetic progression. This freedom is essential: without eliminating zeros of the twisted functions in the relevant rectangle, the residues of the transform need not have the sign required by Landau's argument.
+
+For a prime $d$ let $\chi_d(n)=(n/d)$ and write $\Lambda$ for the von Mangoldt function. For a positive integer $q$ define
+\[ \lambda_{d,q}(n)=\mathbf 1_{n\equiv 1\ (q)}\Lambda(n)(1-\chi_d(n)),\qquad
+ R_{d,q}(x)=\sum_{1\le n\le x}\lambda_{d,q}(n)(1/n-1/x)-\frac{\log x}{\varphi(q)}-c_{d,q}. \]
+The constant is the real part at $1$ of the mean logarithmic derivative of the twisted entire functions minus that of the untwisted entire functions, with the pole correction $-1/\varphi(q)$. The entire function attached to a principal character is $(s-1)L(s,\psi)$ with its removable value at $1$; for other characters it is $L(s,\psi)$.
+
+\section{Principal statements}
+
+\textit{The one-sided criterion is proved in Section~\ref{a1:criterion-proof}. The large-cutoff estimate is proved in Section~\ref{a1:pnt-proof}. The weighted transform, residues and simultaneous choice of the twisting prime are established in Section 4.}
+
+\begin{theorem}[One-sided criterion]\label{a1:criterion}
+Let $q>0$ be divisible by $8$, $d_0\equiv7\pmod8$ and $(d_0,q)=1$. Let $\beta>1/2$. Suppose that for every prime $d\equiv d_0\pmod q$, eventually for real $x$,
+\[R_{d,q}(x)\le x^{\beta-1}.\]
+Then for every Dirichlet character $\psi$ modulo $q$ and every $\rho\ne1$ with $\Re\rho>\beta$, $L(\rho,\psi)\ne0$.
+\end{theorem}
+\begin{theorem}[Large-cutoff estimate]\label{a1:pnt}
+For an odd prime $d$ and a positive integer $q$ coprime to $d$, for each integer $B\ge0$ and all sufficiently large real $y$,
+\[ |R_{d,q}(y)|\le (\log y)^{-B}. \]
+\end{theorem}
+
+\clearpage
+
+\section{Structure of the argument}
+
+Expand the indicator by character orthogonality in the region of absolute convergence $\Re s>1$; the twisted and untwisted logarithmic derivatives give the Dirichlet series of $\lambda_{d,q}$. Partial summation gives the transform of $R_{d,q}(e^v)$, with its apparent pole at $1$ removed by the constant.
+
+For $d\equiv7\pmod8$ coprime to $q$, its residues at $s\ne0,1$ are $(n(s)-n_d(s))/(\varphi(q)s(1-s))$, where $n$ and $n_d$ sum the orders of the corresponding entire functions. Choose a prime in the prescribed class for which the twisted functions have no zeros in $\Re s\ge\beta$, $|\Im s|\le|\Im\rho|$. This is a separate quadratic-twist existence input, not a consequence of the residue formula.
+
+For real $s>\beta$, the residues are nonnegative: for $s<1$ the numerator is nonnegative and the denominator is positive, at $s=1$ the residue vanishes by removability, and for $s>1$ there are no zeros of the entire functions. Apply the one-sided Landau lemma to eliminate the residue at $\rho$. Since $\rho\ne0,1$, the sum of the nonnegative orders vanishes, so each order vanishes.
+
+The large-cutoff argument uses the prime number theorem for fixed progressions and partial summation with the smoothing kernel. The moduli $q$ and $d$ are fixed here; no estimate uniform in the growing cyclotomic conductor is needed.
+
+\section{Detailed mathematical reconstruction}
+
+\subsection{Orthogonality and the exact smoothing kernel}
+\label{a1:transform}
+Throughout this subsection let $q\geq1$, let $d$ be an odd prime, and assume $(q,d)=1$. Write $\chi_d(n)=(n/d)$. All Dirichlet characters are understood at their specified moduli, with zero values on nonunits. In particular $\psi\chi_d$ is a character modulo $qd$, not a primitive-character replacement. Denote the entire correction by
+\[
+ L^*(s,\eta)=\begin{cases}(s-1)L(s,\eta)&\eta\text{ principal},\\ L(s,\eta)&\eta\text{ nonprincipal},\end{cases}
+\]
+with the removable value at $1$ in the first case. The classical continuation and Euler product are used in exactly these forms (NIST DLMF, \S25.15(i), (25.15.1)--(25.15.2); for modulus $1$, \S25.2). At $1$ the corrected principal function modulo $N$ has value $\varphi(N)/N$, and the nonprincipal functions do not vanish (DLMF (25.15.9)). These facts require no primitive-character assumption.
+
+Set $c=c_{d,q}=\Re G_q(1)$, where
+\[
+ G_q(s)=\frac{1}{\varphi(q)}\left(\sum_{\psi\bmod q}
+ \left(\frac{(L^*)'(s,\psi\chi_d)}{L^*(s,\psi\chi_d)}-
+ \frac{(L^*)'(s,\psi)}{L^*(s,\psi)}\right)-1\right).
+\]
+We first justify all terms of the transform, including the principal-character correction.
+
+\textbf{The weights and growth.} Since the Legendre symbol takes values in $\{-1,0,1\}$, for $n\geq1$ we have
+\[
+ 0\leq\lambda_{d,q}(n)\leq 2\Lambda(n)\leq 2\log n\leq 2n.
+\]
+Put, for $r\in\mathbb Z_{\geq0}$ and $y>0$,
+\[
+ S_r(y)=y^{-r}\sum_{1\leq n\leq y}\lambda_{d,q}(n)n^{r-1}.
+\]
+Each summand, after division by $y^r$, is at most $2$ because $n\leq y$; the number of summands is at most $y$. Hence $0\leq S_r(y)\leq 2y$ (also for $y<1$, when the sum is empty). These are measurable functions: on each bounded positive interval they are finite sums of products of continuous functions with step functions. The remainder is
+\[
+ R_{d,q}(y)=S_0(y)-S_1(y)-\frac{\log y}{\varphi(q)}-c.
+\]
+It is continuous on $(0,\infty)$, since each term in the difference of the sums is zero at its entry point $y=n$. In particular $v\mapsto R_{d,q}(e^v)$ is measurable on $\mathbb R$. For $v\geq0$, using $\varphi(q)\geq1$, $v\leq e^v$ and $1\leq e^v$, we obtain the precise bound
+\begin{equation}\label{a1:growth}
+ |R_{d,q}(e^v)|\leq (5+|c|)e^v.
+\end{equation}
+This proves the required absolute convergence of its Laplace integral when $\Re s>2$.
+
+\begin{theorem}[Weighted Dirichlet series]\label{a1:weighted-series}
+Under the hypotheses $q\geq1$, $d$ odd prime and $(q,d)=1$, for $\Re s>1$,
+\[
+ D(s):=\sum_{n\geq1}\lambda_{d,q}(n)n^{-s}
+ =\frac{s}{\varphi(q)(s-1)}+G_q(s).
+\]
+\end{theorem}
+\begin{proof}
+For a character $\psi$ modulo $q$, its twist $\psi\chi_d$ is nonprincipal. Indeed, choose a nonzero quadratic nonresidue $a$ modulo $d$, which exists because the multiplicative group modulo an odd prime has an index-two subgroup of squares. The Chinese remainder theorem gives $n\equiv1\pmod q$ and $n\equiv a\pmod d$. This $n$ is a unit modulo $qd$; the twist has value $-1$ there, whereas the principal character has value $1$. This argument includes $q=1$.
+
+For each character $\eta$ of positive modulus, the Euler product gives
+\[
+ \sum_{n\geq1}\eta(n)\Lambda(n)n^{-s}=-\frac{L'(s,\eta)}{L(s,\eta)}
+ =\frac{\mathbf 1_{\eta\ \mathrm{principal}}}{s-1}-\frac{(L^*)'(s,\eta)}{L^*(s,\eta)}.
+\]
+To justify the first equality, on every closed half-plane $\Re s\geq1+\epsilon$ the logarithmic series and its differentiated series converge absolutely and locally uniformly, bounded by the corresponding sums with coefficients $\Lambda(n)\leq\log n$. The second equality is the logarithmic derivative of the factor $s-1$ in the principal case.
+
+The earlier manuscript on finite Fourier analysis, Lemma 2.1 (reproduced in the annex), applies to $(\mathbb Z/q\mathbb Z)^\times$. For nonunits all characters vanish and the residue indicator is also zero, so its orthogonality identity gives, for every integer $n\geq1$,
+\[
+ \lambda_{d,q}(n)=\frac{1}{\varphi(q)}\sum_{\psi\bmod q}
+ \Lambda(n)\bigl(\psi(n)-(\psi\chi_d)(n)\bigr).
+\]
+The sum over characters is finite, and each Dirichlet series converges absolutely. Substituting the logarithmic derivative identities, only the single principal untwisted character contributes a pole term. Thus
+\[
+ \begin{aligned}
+ D(s)&=\frac{1}{\varphi(q)}\left(\frac{1}{s-1}
+ +\sum_{\psi\bmod q}\left(\frac{(L^*)'(s,\psi\chi_d)}{L^*(s,\psi\chi_d)}-
+ \frac{(L^*)'(s,\psi)}{L^*(s,\psi)}\right)\right)\\
+ &=\frac{1}{\varphi(q)(s-1)}+G_q(s)+\frac1{\varphi(q)}
+ =\frac{s}{\varphi(q)(s-1)}+G_q(s).
+ \end{aligned}
+\]
+\end{proof}
+
+\begin{theorem}[Smoothed transform]\label{a1:laplace}
+With the same arithmetic hypotheses, for every $s$ with $\Re s>2$,
+\begin{equation}\label{a1:laplace-identity}
+ \int_0^\infty R_{d,q}(e^v)e^{(1-s)v}\,dv
+ =\frac{G_q(s)/s-c}{s-1}.
+\end{equation}
+\end{theorem}
+\begin{proof}
+The partial summation underlying the calculation can be given directly by termwise integration. For every $r\in\mathbb Z_{\geq0}$, the absolute integrals of the individual terms sum to
+\[
+ \sum_{n\geq1}\lambda_{d,q}(n)n^{r-1}
+ \int_{\log n}^\infty e^{(1-\Re s-r)v}\,dv
+ =\frac{\sum_{n\geq1}\lambda_{d,q}(n)n^{-\Re s}}{\Re s+r-1}<\infty.
+\]
+Fubini's theorem therefore gives
+\[
+ \int_0^\infty S_r(e^v)e^{(1-s)v}\,dv=\frac{D(s)}{s+r-1}.
+\]
+For $r=0,1$ their difference is $D(s)/[s(s-1)]$. Equivalently this is the first-order Riesz-kernel calculation from the earlier analytic manuscript, Lemma 3.1 (annex): $\int_n^\infty (y/n-1)y^{-s-1}\,dy=n^{-s}/[s(s-1)]$. Its absolute-summability argument applies to the present weights with a factor $2$ in the majorant. The earlier proof is used unchanged.
+
+The remaining two integrals are $\int_0^\infty e^{-(s-1)v}\,dv=(s-1)^{-1}$ and $\int_0^\infty ve^{-(s-1)v}\,dv=(s-1)^{-2}$; the latter follows by integration by parts with vanishing boundary term. All four integrals converge absolutely by the preceding bounds. Inserting Theorem~\ref{a1:weighted-series} yields
+\[
+ \begin{aligned}
+ \int_0^\infty R_{d,q}(e^v)e^{(1-s)v}\,dv
+ &=\frac{D(s)}{s(s-1)}-\frac{1}{\varphi(q)(s-1)^2}-\frac{c}{s-1}\\
+ &=\frac{G_q(s)/s-c}{s-1}.
+ \end{aligned}
+\]
+In particular the term $-1$ in the definition of $G_q$ is necessary for the exact cancellation of the logarithmic centering.
+\end{proof}
+
+\subsection{Meromorphic continuation and the residue formula}
+\label{a1:polar-proof}
+\begin{theorem}[Poles of the smoothed remainder]\label{a1:polar}
+Let $q\geq1$, and let $d$ be prime with $d\equiv7\pmod8$ and $(q,d)=1$. Define $R_{d,q}$ and $G_q$ as above. Then $v\mapsto R_{d,q}(e^v)$ is measurable, satisfies \eqref{a1:growth} for $v\geq0$, and its Laplace transform, initially for $\Re s>2$, has a meromorphic continuation to $\mathbb C$. In $\Re s>0$ its poles are at most simple; it is regular at $s=1$. For $\Re\rho>0$, $\rho\ne1$, its residue (zero if there is no pole) is
+\begin{equation}\label{a1:residue}
+ r(\rho)=\frac{\displaystyle\sum_{\psi\bmod q}\left(\operatorname{ord}_{\rho}L^*(\cdot,\psi)-\operatorname{ord}_{\rho}L^*(\cdot,\psi\chi_d)\right)}{\varphi(q)\rho(1-\rho)}.
+\end{equation}
+At $\rho=1$ define $r(1)=0$.
+\end{theorem}
+\begin{proof}
+The congruence on $d$ implies $d$ is odd, so the preceding two theorems and the growth estimate apply without further assumptions. Every entire corrected function is nonzero at $1$ by the classical facts at the start of this section, and hence is not identically zero. Its logarithmic derivative is consequently meromorphic on $\mathbb C$. Their finite mean $G_q$ is meromorphic there and analytic in a neighborhood of $1$.
+
+For real $u>1$, the series $D(u)$ is real, as all its coefficients are real. Theorem~\ref{a1:weighted-series} then implies that $G_q(u)$ is real. Continuity at $1$ proves $G_q(1)=c$; this also follows by conjugating the characters, which permutes the finite family. Therefore $G_q(s)/s-c$ is analytic near $1$ and vanishes at $1$. The function
+\[
+ \Phi(s)=\frac{G_q(s)/s-c}{s-1}
+\]
+is meromorphic on $\mathbb C$ and holomorphic at $1$ after removing its apparent singularity. By \eqref{a1:laplace-identity} it continues the required integral. No prime number theorem or zero-density result has been used to remove the pole.
+
+At any point $\rho$ the nonzero entire function $L^*(s,\eta)$ has a finite order of vanishing $m_\eta\geq0$. In a neighborhood of $\rho$ write
+\[
+ L^*(s,\eta)=(s-\rho)^{m_\eta}h_\eta(s),\qquad h_\eta(\rho)\ne0,
+\]
+where $h_\eta$ is holomorphic. Its logarithmic derivative equals $m_\eta/(s-\rho)+h'_\eta(s)/h_\eta(s)$ off the point. The second term is holomorphic nearby. Thus the mean has at most a simple pole and residue
+\[
+ \operatorname{Res}_{s=\rho}G_q(s)=\frac{1}{\varphi(q)}
+ \sum_{\psi\bmod q}\bigl(m_{\psi\chi_d}-m_\psi\bigr).
+\]
+For $\Re\rho>0$ we have $\rho\ne0$. If $\rho\ne1$ as well, multiplication by $1/[s(s-1)]$ multiplies this residue by $1/[\rho(\rho-1)]$, while $-c/(s-1)$ is regular. Reversing both signs gives exactly \eqref{a1:residue}. At $1$ the holomorphic extension established above gives residue zero. In particular the limits of $(s-\rho)\Phi(s)$ along punctured neighborhoods equal these residues for all $\Re\rho>0$. Together with measurability, \eqref{a1:growth} and the transform identity, this proves the theorem.
+\end{proof}
+
+\subsection{Simultaneous selection of a quadratic twist}
+\label{a1:selection}
+The residue computation does not suffice by itself: a prime must be chosen before the one-sided hypothesis is used. The choice must avoid zeros for every character of the fixed modulus, not just the character whose zero we are testing. We prove the requisite weak density estimate using the short theta sums of the argument. The parameter $T$ in this subsection is a positive real number tending to infinity, independent of the later arithmetic cutoffs.
+
+\subsubsection*{Theta integrals and detection of a zero}
+For $j\in\{0,1\}$, set
+\[
+ w_j(t)=t^j e^{-\pi t^2},\qquad
+ \vartheta_{j,c}(u)=\sqrt u\sum_{n\geq1}c(n)w_j(nu),\qquad
+ \Gamma_j(s)=\tfrac12\pi^{-(s+j)/2}\Gamma((s+j)/2).
+\]
+Here $|c(n)|\leq1$, $u>0$, and $\Gamma_j$ is the Mellin transform of $w_j$ for $\Re s>0$. All theta sums below are absolutely convergent. For each fixed $A>0$ there is a constant $C_{A,j}$ with $|w_j(t)|\leq C_{A,j}t^{-A}$ for $t>0$; also $|w_j(t)|\leq C_j e^{-t}$. The geometric series bound gives $|\vartheta_{j,c}(u)|\ll_j u^{-1/2}e^{-u/2}$, using $e^u-1\geq u e^{u/2}$. Define
+\[
+ J_j(c,T)=\int_{1/T}^{\infty}\bigl(|\vartheta_{j,c}(u)|+|\vartheta_{j,c\mu}(u)|\bigr)\frac{du}{u},
+ \qquad
+ \mathcal M_j(c,T;s)=\int_{1/T}^{\infty}\vartheta_{j,c\mu}(u)u^{s-1/2}\frac{du}{u},
+\]
+where $\mu$ is the M\"obius function and $c\mu$ means pointwise multiplication. These integrals converge absolutely; the truncated Mellin integral is holomorphic and bounded on any fixed closed vertical strip, by the exponentially decreasing majorant and differentiation on compact subsets.
+
+For a primitive nonprincipal character $\chi$ of conductor $Q$ and parity $\chi(-1)=(-1)^j$, the classical theta transformation (Montgomery--Vaughan [2], Theorem 10.6, (10.16)--(10.17)) reads in this normalization
+\begin{equation}\label{a1:theta-fold}
+ \vartheta_{j,\chi}(u)=\varepsilon(\chi)\vartheta_{j,\bar\chi}(1/(Qu)),\qquad |\varepsilon(\chi)|=1.
+\end{equation}
+Indeed their full theta function with variable $z=Qu^2$ is $2u^{-j-1/2}\vartheta_{j,\chi}(u)$: parity pairs the positive and negative terms and $\chi(0)=0$ since $Q>1$. Substituting in (10.16) yields \eqref{a1:theta-fold}. The conjugate theta series has the same absolute value for real positive argument. Consequently the integral of $|\vartheta_{j,\chi}(u)|\,du/u$ over $(0,\infty)$ equals twice its integral over $[Q^{-1/2},\infty)$. The formula also gives rapid decay as $u\to0^+$ for fixed $Q$ and $\chi$.
+
+Termwise Mellin integration, first for $\Re s>1$, gives
+\[
+ \int_0^\infty\vartheta_{j,\chi}(u)u^{s-1/2}\frac{du}{u}=\Gamma_j(s)L(s,\chi).
+\]
+The interchange follows by the sum of absolute integrals, bounded by $\Gamma_j(\Re s)\sum n^{-\Re s}$. For primitive nonprincipal $\chi$ of the stated parity the theta transformation extends the identity holomorphically to $\Re s>0$; it gives absolute, locally uniform convergence, and boundedness of the Mellin integral on $1/2\leq\Re s\leq2$. On the right line $\Re s=2$ the same calculation for $\chi\mu$, with the reciprocal Euler product, gives $\Gamma_j(s)/L(s,\chi)$. On that line the elementary bound on $\vartheta$ shows that $\Gamma_j(s)L(s,\chi)\ll 1$ and the omitted part of the mollifier is $O(T^{-1})$, uniformly in $\chi$ and $\Im s$: the integrand on $(0,1/T)$ is bounded by a constant, since $|u^{s-3/2}|=\sqrt u$ there.
+
+\begin{theorem}[Uniform detection in a fixed rectangle]\label{a1:detect}
+Let $\delta>0$, $H\in\mathbb R$, and $j\in\{0,1\}$. For all sufficiently large $T$, uniformly over primitive nonprincipal characters $\chi$ of conductor $Q\leq T^2$ and parity $j$, a zero $\rho$ satisfying $\Re\rho\geq1/2+9\delta$, $|\Im\rho|\leq H$ implies $J_j(\chi,T)>T^{2\delta}$.
+\end{theorem}
+\begin{proof}
+Assume $J_j(\chi,T)\leq T^{2\delta}$. On $\Re s=1/2$, the folding identity gives $|\Gamma_j(s)L(s,\chi)|\leq2J_j(\chi,T)$ because $Q^{-1/2}\geq T^{-1}$; also $|\mathcal M_j(\chi,T;s)|\leq J_j(\chi,T)$. Set
+\[
+ P(s)=\Gamma_j(s)L(s,\chi)\mathcal M_j(\chi,T;s)-\Gamma_j(s)^2.
+\]
+The functions in this expression are holomorphic on a neighborhood of the closed strip and bounded there (bounds for boundedness alone may depend on $\chi,T$). The gamma factor is uniformly bounded on the strip by its defining Mellin integral. Thus $|P|\leq CT^{4\delta}$ on the left line and $|P|\leq CT^{-1}$ on the right, with $C$ depending only on $j$. Hadamard's three-lines theorem, with $\omega=(\Re s-1/2)/(3/2)$, gives $|P(s)|\leq CT^{4\delta(1-\omega)-\omega}$. The zero has real part at most $1$ by the Euler product, and $\omega\geq6\delta$. At the zero this implies
+\[
+ |\Gamma_j(\rho)|^2\leq CT^{-2\delta}.
+\]
+On the compact rectangle $1/2\leq\Re s\leq1$, $|\Im s|\leq H$ the gamma factor has a positive lower bound, by continuity and the absence of gamma zeros (DLMF, \S5.2(i)). If the rectangle is empty there is nothing to prove. Otherwise, for sufficiently large $T$ the displayed estimate contradicts that lower bound. The threshold depends on $j,\delta,H$ only.
+\end{proof}
+
+\subsubsection*{A short mean square of quadratic-character theta sums}
+For $n\geq1$ write $n^\circ$ for its odd part, and let $(a/m)$ be the Jacobi symbol for positive odd $m$, including the value $1$ when $m=1$. For a bounded sequence $|\alpha_n|\leq1$ put $c_v(n)=\alpha_n(-v/n^\circ)$ for positive integers $v$. We require a mean square over all integers $v\leq T^2$, not only the primes.
+
+\begin{theorem}[Smoothed mean square]\label{a1:mean-square}
+For every $\delta>0$ and $j\in\{0,1\}$ there is a constant $C$ such that for all $T>0$, $u\geq1/T$ and all sequences $|\alpha_n|\leq1$,
+\[
+ \sum_{1\leq v\leq T^2}|\vartheta_{j,c_v}(u)|^2\leq CT^2u^{-2\delta}.
+\]
+\end{theorem}
+\begin{proof}
+On expanding the square and interchanging the finite sum over $v$ with the absolutely convergent double sum, the left side is bounded by
+\begin{equation}\label{a1:mean-square-expanded}
+ \sum_{n,m\geq1}u|w_j(nu)w_j(mu)|\left|\sum_{1\leq v\leq T^2}\left(\frac{-v}{(nm)^\circ}\right)\right|.
+\end{equation}
+The multiplicativity of the Jacobi symbol and its real values give precisely the symbol in this formula, even when $v$ is not coprime to $nm$.
+
+If $(nm)^\circ$ is a square, use the bound $T^2$ on the inner sum and $A=1/2+\delta$ in the decay bound for both weights. The resulting total is bounded by a constant times
+\[
+ T^2u^{-2\delta}\sum_{(nm)^\circ\text{ square}}(nm)^{-1/2-\delta}.
+\]
+The sum is finite: write uniquely $n=2^a h b^2$, $m=2^c h e^2$ with $h$ odd squarefree and $b,e$ odd positive. Writing $\sigma=1/2+\delta$, an upper bound is
+\[
+ \left(\sum_{a\geq0}2^{-a\sigma}\right)^2
+ \left(\sum_{h\geq1}h^{-2\sigma}\right)
+ \left(\sum_{b\geq1}b^{-2\sigma}\right)^2<\infty.
+\]
+This accounts for both possible parities of the power of $2$ in $nm$.
+
+If $D=(nm)^\circ$ is not a square, the Jacobi symbol $(\cdot/D)$ is a nonprincipal Dirichlet character modulo $D$. Indeed one prime factor occurs to odd exponent; choose a unit that is a nonresidue there and is $1$ at every other prime dividing $D$, by the Chinese remainder theorem. The character takes value $-1$. We use the classical P\'olya--Vinogradov inequality for \emph{all} nonprincipal characters (Montgomery--Vaughan [2], Theorem 9.18, p.~307), not only primitive characters. It gives, uniformly in the length of the sum,
+\[
+ \left|\sum_{1\leq v\leq T^2}\left(\frac{-v}{D}\right)\right|
+ \ll \sqrt D(1+\log D)\ll_\delta (nm)^{1/2+\delta/2}.
+\]
+Apply the decay bound with $A=3/2+\delta$ to both weights. A summand of \eqref{a1:mean-square-expanded} is then at most a constant times
+\[
+ u^{-2-2\delta}(nm)^{-1-\delta/2}
+ \leq T^2u^{-2\delta}(nm)^{-1-\delta/2}.
+\]
+The double sum converges since $1+\delta/2>1$. Combining the two cases proves the assertion with a constant independent of $\alpha,T,u$.
+\end{proof}
+
+Cauchy--Schwarz in the finite sum over $v$ yields $\sum_{v\leq T^2}|\vartheta_{j,c_v}(u)|\leq\sqrt C T^2u^{-\delta}$. Integrating against $du/u$ from $1/T$ to infinity gives $\sqrt C T^{2+\delta}/\delta$. The same bound holds after replacing $\alpha_n$ by $\alpha_n\mu(n)$, since $|\mu(n)|\leq1$. Consequently
+\begin{equation}\label{a1:tailmean}
+ \sum_{1\leq v\leq T^2} J_j(c_v,T)\ll_{j,\delta} T^{2+\delta}.
+\end{equation}
+There is no unproved density hypothesis in this estimate.
+
+\subsubsection*{From the mean to one prime for the whole character family}
+\begin{theorem}[Weak density for primitive twists]\label{a1:primitive-density}
+Fix a primitive character $\psi$ modulo $M\geq1$, $\delta>0$, and $H\in\mathbb R$. As $T\to\infty$, the number of primes $d\equiv7\pmod8$, $(M,d)=1$, $Md\leq T^2$ for which $L(s,\psi\chi_d)$ has a zero in $\Re s\geq1/2+9\delta$, $|\Im s|\leq H$ is $O_{M,\psi,\delta,H}(T^{2-\delta})$.
+\end{theorem}
+\begin{proof}
+The twist has conductor exactly $Md$: the product of primitive characters of coprime moduli is primitive. This follows from the direct-product decomposition of the unit groups by the Chinese remainder theorem: if the product factored through a proper divisor of $Md$, restricting to either factor would force that factor's character to have a smaller conductor. The Legendre character is primitive since $d$ is odd prime and it is nonprincipal. This covers the principal character of modulus $M=1$. The twist is nonprincipal by the earlier nonresidue argument. Its parity is independent of $d$, because $\chi_d(-1)=-1$.
+
+Quadratic reciprocity and $(2/d)=1$ for $d\equiv7\pmod8$ give, for every $n\geq1$,
+\[
+ (n/d)=(-d/n^\circ).
+\]
+The equality includes the zero cases when $d\mid n$. Hence with $\alpha_n=\psi(n)$ the theta coefficients of the twist are exactly $c_d(n)$ above, with $j$ its fixed parity. Each bad prime contributes more than $T^{2\delta}$ to the nonnegative sum in \eqref{a1:tailmean}, by Theorem~\ref{a1:detect}. Since $d\leq T^2$, the number of such primes is $O(T^{2+\delta}/T^{2\delta})$. This proves the claim.
+\end{proof}
+
+\begin{theorem}[Simultaneous quadratic-twist selection]\label{a1:selection-result}
+Let $N\geq1$, $\beta>1/2$, $H\in\mathbb R$, and let $a$ be an invertible residue class modulo $N$ such that every prime $d$ in it satisfies $d\equiv7\pmod8$ and $(N,d)=1$. Then there exists one prime $d\equiv a\pmod N$ such that, for every character $\xi$ modulo $N$ and every $s$ with $\Re s\geq\beta$, $|\Im s|\leq H$,
+\[
+ L^*(s,\xi\chi_d)\ne0.
+\]
+\end{theorem}
+\begin{proof}
+For $\beta\geq1$ it suffices to prove the conclusion with $\beta=3/4$. Thus take $1/2<\beta<1$ and put $\delta=(\beta-1/2)/9>0$. Call a prime in the class bad if at least one twist vanishes in the rectangle. For any character $\xi$ modulo $N$, let $\psi$ be the primitive character inducing it, of conductor $M\mid N$. For a prime $d$ in the class the twist of $\psi$ has conductor $Md$ and induces the twist of $\xi$ at level $Nd$. Their $L$-functions differ by a finite product of factors $1-\psi(p)\chi_d(p)p^{-s}$ at primes newly excluded by the level. Each is nonzero when $\Re s>0$ since the modulus of its second term is less than $1$. Thus a zero of the latter function in the rectangle is a zero of the former. All twists in question are nonprincipal, so the entire correction does not change them.
+
+For $d\leq X$ choose $T=\sqrt{NX}$. Then $Md\leq T^2$, so Theorem~\ref{a1:primitive-density} bounds the bad primes for this fixed $\xi$ by $O((NX)^{1-\delta/2})$. Summing over the finitely many characters modulo the fixed $N$ proves
+\begin{equation}\label{a1:bad-primes}
+ \#\{d\leq X:d\text{ bad}\}\ll_{N,\beta,H}X^{1-\delta/2}.
+\end{equation}
+If every prime of the class were bad, the sum of $(\log d)/d$ over primes in the class would converge: the contribution from $2^k<d\leq2^{k+1}$ is $O((k+1)2^{-k\delta/2})$, and these bounds are summable. But the sum diverges by the classical theorem on primes in reduced residue classes (Montgomery--Vaughan [2], Corollary 4.12(b), p.~126). Its only arithmetic condition $(a,N)=1$ is an explicit hypothesis here. This contradiction proves the existence of the single required prime. There is no appeal to the desired one-sided remainder bound in the selection.
+\end{proof}
+
+\subsection{Landau's principle and the one-sided criterion}
+\label{a1:criterion-proof}
+We now prove Theorem~\ref{a1:criterion} at its stated hypotheses. The following application of the classical abscissa theorem is included to explain precisely the sign of the real residues. It is also a special case of the already proved windowed pole-exclusion theorem from the earlier analytic manuscript (Theorem 4.1, printed pp.~5--8, reproduced unchanged in the annex).
+
+Let $\rho\ne1$ with $\Re\rho>\beta>1/2$. Take the unit class $a=d_0$ modulo $N=q$ and $H=|\Im\rho|$ in Theorem~\ref{a1:selection-result}. Since $8\mid q$ and $(d_0,q)=1$, every prime of that class has the required congruence and coprimality. Fix the resulting prime $d$. The assumed eventual bound holds for this very prime, with no uniformity in $d$ required.
+
+Write $\Phi$ for the continuation in Theorem~\ref{a1:polar} and $r(u)$ for its residues, with $r=0$ at regular points. For every real $u>\beta$, the twisted zero counts vanish by the selection theorem (the real line is within the prescribed height). If $\beta<u<1$, the residue formula gives $r(u)\geq0$, because the untwisted orders are nonnegative integers and $\varphi(q)u(1-u)>0$. At $u=1$ the residue is zero by removability; if $u>1$, all the functions are nonzero by their Euler products, so the residue is again zero.
+
+To apply Landau's lemma directly in the normalization of this argument, define the real function $A(x)=x^{\beta-1}-R_{d,q}(x)$ for $x\geq1$. It is continuous and eventually nonnegative. By \eqref{a1:growth} its Mellin integral converges absolutely for $\Re s>\max(2,\beta)$. There it equals
+\[
+ F(s)=\int_1^\infty A(x)x^{-s}\,dx=\frac{1}{s-\beta}-\Phi(s),
+\]
+where the substitution $x=e^v$ identifies the transform of $R$ exactly. Let $\sigma_c$ be the real abscissa of convergence of the integral of the eventually nonnegative function. If $\sigma_c>\beta$, Landau's classical lemma (Montgomery--Vaughan [2], Lemma 15.1, p.~463) says that its analytic function on $\Re s>\sigma_c$ is singular at the finite real point $\sigma_c$. The hypothesis of local Riemann integrability and boundedness on compact intervals holds by continuity of $A$, and eventual nonnegativity holds by the one-sided assumption. Its meromorphic continuation is the displayed $F$, with at most a simple pole at $\sigma_c$ and real residue $-r(\sigma_c)\leq0$. A zero residue would give a removable singularity, contradicting Landau's lemma. A negative residue would force $F(\sigma)\to-\infty$ as $\sigma\downarrow\sigma_c$ on the real line. This is impossible because the tail integral is nonnegative and the integral on a fixed finite initial interval is bounded as $\sigma\downarrow\sigma_c$. Thus $\sigma_c\leq\beta$ (including the possibility $\sigma_c=-\infty$). The Mellin integral is holomorphic on $\Re s>\beta$ by absolute convergence locally uniformly there; equality with $F$ follows by continuation from the right. It follows that $\Phi$ has no pole in $\Re s>\beta$.
+
+The earlier windowed proof supplies the same conclusion without invoking the abscissa theorem: for $\beta<2$ use its parameters $g(v)=e^v R_{d,q}(e^v)$, $b=2$, $\theta=\beta$, growth constant $5+|c|$, window constant $C=1$ and any fixed positive window length ratio (for example $\delta=1$). Its Laplace integral is $\Phi$, every real pole in $(\beta,2]$ has positive residue by the preceding sign check, and every sufficiently late window satisfies the bound. Global meromorphy here also guarantees local finiteness of the poles on every compact set used in that earlier proof. If $\beta\geq2$ the conclusion is immediate from the Euler product. This is an exact reuse of the earlier pole-exclusion proof at the present data, rather than an identification of the two different prime-weight constructions.
+
+In particular $r(\rho)=0$. The chosen prime gives zero twisted orders at $\rho$, so \eqref{a1:residue} implies
+\[
+ 0=\sum_{\xi\bmod q}\operatorname{ord}_\rho L^*(\cdot,\xi),
+\]
+because $\rho(1-\rho)\ne0$ and $\varphi(q)>0$. All summands are nonnegative, so the order belonging to the original $\psi$ is zero. Since $\rho\ne1$, removal of the factor $s-1$ for a principal character does not change nonvanishing at $\rho$. This proves Theorem~\ref{a1:criterion}, including imprimitive characters.
+
+\subsection{Fixed-modulus prime number estimates at the exact centering}
+\label{a1:pnt-proof}
+Throughout the proof of the large-cutoff estimate, $d$ is an odd prime, $q\geq1$ and $(q,d)=1$. These parameters are fixed while the real cutoff tends to infinity. We use the classical prime number theorem for arithmetic progressions directly, rather than needing a quantitative inversion theorem for the transform. The exact centering constant is the important additional point.
+
+Put
+\[
+ A(t)=\sum_{1\leq n\leq t}\lambda_{d,q}(n),\qquad
+ \mathcal E_q(t)=A(t)-\frac{t}{\varphi(q)}.
+\]
+For $y\geq1$, termwise integration of the finite sum on $[1,y]$ gives the identity
+\begin{equation}\label{a1:count-integral}
+ R_{d,q}(y)=\int_1^y\frac{\mathcal E_q(t)}{t^2}\,dt-c_{d,q}.
+\end{equation}
+Indeed, the contribution of $\lambda_{d,q}(n)$ to the integral of $A(t)/t^2$ is $\lambda_{d,q}(n)(1/n-1/y)$, including the zero contribution if $n=y$. The main term integrates to $\log y/\varphi(q)$. The integrand is bounded and piecewise continuous on each compact interval in $[1,\infty)$, so this calculation also proves its local integrability. This identity does not require that $d$ be odd or coprime to $q$; it holds for every prime $d$ and positive $q$ with the same definitions.
+
+\subsubsection*{The weighted count in fixed progressions}
+Let $Q=qd$ and let $\mathcal B$ consist of the reduced residue classes $b$ modulo $Q$ satisfying $b\equiv1\pmod q$ and $(b/d)=-1$. The Chinese remainder theorem gives a bijection from $\mathcal B$ to the nonresidues in $(\mathbb Z/d\mathbb Z)^\times$, so $|\mathcal B|=(d-1)/2$. Every integer counted by $A(t)$ is prime to $q$. If it is also prime to $d$, its weight is either $0$ or $2\Lambda(n)$, according as its Legendre symbol is $1$ or $-1$. The only remaining nonzero terms are powers of $d$ whose residue modulo $q$ is $1$. Thus, with $\psi(t;Q,b)=\sum_{n\leq t,\ n\equiv b\ (Q)}\Lambda(n)$,
+\begin{equation}\label{a1:count-decomposition}
+ A(t)=2\sum_{b\in\mathcal B}\psi(t;Q,b)
+       +\log d\sum_{\substack{j\geq1,\ d^j\leq t\\d^j\equiv1\ (q)}}1.
+\end{equation}
+The last term is between $0$ and $\log t$ for $t\geq1$. This decomposition works also when $q=1$; the progression condition modulo $1$ is then vacuous.
+
+Montgomery--Vaughan [2], Corollary 11.19, p.~381 (Siegel--Walfisz), gives the prime-power count $\psi(t;Q,b)$ with main term $t/\varphi(Q)$ and error $O(t\exp(-c_1\sqrt{\log t}))$ when $Q\leq(\log t)^a$ for a prescribed $a>0$ and $(b,Q)=1$. Here we may take $a=1$; $Q$ is fixed, the inequality holds for all sufficiently large $t$, and all classes in $\mathcal B$ are reduced by construction. In particular, for every real $M>0$,
+\[
+ \psi(t;Q,b)=\frac{t}{\varphi(Q)}
+              +O_{Q,M}\bigl(t(\log t)^{-M}\bigr).
+\]
+There are finitely many classes, and $2|\mathcal B|/\varphi(Q)=(d-1)/(\varphi(q)(d-1))=1/\varphi(q)$. The prime-power correction in \eqref{a1:count-decomposition} is $O(\log t)$, which is absorbed by the same error for sufficiently large $t$. We have proved
+\begin{equation}\label{a1:count-decay}
+ \mathcal E_q(t)=O_{d,q,M}\bigl(t(\log t)^{-M}\bigr)
+ \quad(t\longrightarrow\infty)
+\end{equation}
+for every $M>0$, without any hypothesis about the zeros in the critical strip. In particular $\mathcal E_q(t)t^{-2}$ is absolutely integrable on $[1,\infty)$ by taking $M>1$.
+
+\subsubsection*{Identifying the limit, not choosing a new constant}
+For a real $\sigma>1$, nonnegativity of $\lambda_{d,q}$ and absolute convergence of the weighted Dirichlet series justify termwise integration:
+\[
+ D(\sigma)=\sigma\int_1^\infty A(t)t^{-\sigma-1}\,dt.
+\]
+In fact the integral of each individual step function is $n^{-\sigma}/\sigma$. Substitution of $A(t)=t/\varphi(q)+\mathcal E_q(t)$ and the already proved Theorem~\ref{a1:weighted-series} give
+\begin{equation}\label{a1:centering-integral}
+ \frac{G_q(\sigma)}{\sigma}=\int_1^\infty\mathcal E_q(t)t^{-\sigma-1}\,dt.
+\end{equation}
+The identity at $\sigma>1$ uses exactly the entire-function correction and the $-1$ in the definition of $G_q$; neither is adjustable. For $t\geq1$ and $\sigma\geq1$ the absolute integrand is bounded by $|\mathcal E_q(t)|t^{-2}$, an integrable function by \eqref{a1:count-decay}. The entire corrected $L$-functions are nonzero at $1$, so $G_q$ is continuous there. Dominated convergence in \eqref{a1:centering-integral} as $\sigma\downarrow1$ proves
+\[
+ G_q(1)=\int_1^\infty\frac{\mathcal E_q(t)}{t^2}\,dt=c_{d,q}.
+\]
+The integral is real, consistently with the earlier reality argument. It follows from \eqref{a1:count-integral} that the remainder is exactly a tail integral:
+\begin{equation}\label{a1:remainder-tail}
+ R_{d,q}(y)=-\int_y^\infty\frac{\mathcal E_q(t)}{t^2}\,dt
+ \qquad(y\geq1).
+\end{equation}
+
+\subsubsection*{Proof of the large-cutoff estimate}
+Fix an integer $B\geq0$. Apply \eqref{a1:count-decay} with $M=B+2$. There are constants $K\geq0$ and $y_0>1$ (depending on the fixed data and $B$) such that for $y\geq y_0$,
+\[
+ |R_{d,q}(y)|\leq K\int_y^\infty\frac{dt}{t(\log t)^{B+2}}
+ =\frac{K}{B+1}(\log y)^{-B-1}.
+\]
+After increasing $y_0$ so that $\log y\geq K/(B+1)$, this is at most $(\log y)^{-B}$, with the exact coefficient $1$ in Theorem~\ref{a1:pnt}. This proves that theorem for every sufficiently large real $y$, not merely integer cutoffs. Taking $B=1$ proves $R_{d,q}(y)\to0$. Equivalently the constant $c_{d,q}$ is the limit of the smoothed weighted sum minus $\log y/\varphi(q)$, and is the unique centering with this property. The threshold may depend on $d,q,B$; no uniformity in these parameters is needed. This argument is independent of the one-sided estimate sought at the first cutoff and so introduces no circular dependence on the main comparison theorem.
+
+\subsection{Arithmetic normalizations and quantitative interfaces}
+\label{a1:auxiliary}
+The later prime-sum and cutoff arguments need elementary identities and bounds at their original numerical constants. We record them separately from the asymptotic estimate. In this subsection $d$ may be any prime and $q$ any positive integer unless a stronger condition is explicitly stated.
+
+\begin{theorem}[Positive-part kernel identities]\label{a1:positive-part}
+Let $z>0$, and write $u_+=\max(u,0)$. For every integer $A\geq\lfloor z\rfloor$,
+\[
+ R_{d,q}(z)=\sum_{1\leq n\leq A}\lambda_{d,q}(n)(1/n-1/z)_+
+             -\frac{\log z}{\varphi(q)}-c_{d,q}.
+\]
+If $A\geq z$, then also
+\[
+ R_{d,q}(z)=\frac1A\sum_{1\leq n\leq A}\lambda_{d,q}(n)(A/n-A/z)_+
+             -\frac{\log z}{\varphi(q)}-c_{d,q}.
+\]
+\end{theorem}
+\begin{proof}
+For $n\leq z$ the expression $1/n-1/z$ is nonnegative; for $n>z$ it is negative. Consequently extending the sum beyond $\lfloor z\rfloor$ adds only zero terms, and replacing the kernel by its positive part changes none of the preceding terms. The second formula follows from $(Au)_+=Au_+$ for $A>0$, which holds because $A\geq z>0$. This includes $z<1$ and the empty sum.
+\end{proof}
+
+\begin{theorem}[Elementary weighted bound]\label{a1:mertens}
+For every positive integer $N$,
+\[
+ \sum_{1\leq n\leq N}\frac{\Lambda(n)}{n}\leq2\log N.
+\]
+\end{theorem}
+\begin{proof}
+For $1\leq n\leq N$, the quotient $N/n\geq1$ satisfies $N/n\leq2\lfloor N/n\rfloor$. The identity $\sum_{n\mid k}\Lambda(n)=\log k$ follows by prime factorization, and hence
+\[
+ N\sum_{n\leq N}\frac{\Lambda(n)}n
+ \leq2\sum_{n\leq N}\Lambda(n)\lfloor N/n\rfloor
+ =2\sum_{k=1}^{N}\log k\leq2N\log N.
+\]
+Divide by $N$. For the zero index the sum is empty; no logarithm of zero is required in the later applications.
+\end{proof}
+
+\begin{theorem}[Variation of the remainder]\label{a1:variation}
+For $t\geq0$, $|\mathcal E_q(t)|\leq13t$. For $1\leq y\leq z$,
+\[
+ |R_{d,q}(z)-R_{d,q}(y)|\leq13\frac{z-y}{y}.
+\]
+For $0\leq u\leq v\leq u+1$,
+\[
+ |R_{d,q}(e^v)-R_{d,q}(e^u)|\leq26(v-u).
+\]
+\end{theorem}
+\begin{proof}
+First, $\sum_{n\leq t}\Lambda(n)\leq6t$ for all real $t\geq0$. For completeness, the elementary binomial coefficient argument gives this precise bound. For a positive integer $m$, the formula for the exponent of each prime in a factorial implies
+\[
+ \sum_{m<n\leq2m}\Lambda(n)\leq\log\binom{2m}{m}\leq2m\log2.
+\]
+Indeed each prime power in $(m,2m]$ contributes $1$ to the corresponding difference of floors, and all other differences are nonnegative. Summing the bound at $m=1,2,\dots,2^{k-1}$ along powers of two gives $\sum_{n\leq2^k}\Lambda(n)\leq(2^{k+1}-2)\log2$ (the sum at $1$ is zero). If $t\geq1$, take the least $2^k\geq t$, so $2^k\leq2t$. This yields an upper bound $4t\log2\leq6t$. For $0\leq t<1$ the sum is zero.
+
+By $0\leq\lambda_{d,q}(n)\leq2\Lambda(n)$, we have $0\leq A(t)\leq12t$. Since $\varphi(q)\geq1$, the triangle inequality gives $|\mathcal E_q(t)|\leq12t+t=13t$. Subtract \eqref{a1:count-integral} at $y$ and $z$; it is valid for the present more general arithmetic hypotheses. Then
+\[
+ |R_{d,q}(z)-R_{d,q}(y)|\leq\int_y^z\frac{13}{t}\,dt
+ \leq13\frac{z-y}{y}.
+\]
+Take $y=e^u,z=e^v$. By convexity of the exponential on $[0,1]$, $e^h-1\leq(e-1)h\leq2h$ for $0\leq h\leq1$. This gives the last inequality with its stated constant $26$.
+\end{proof}
+
+\begin{theorem}[Modulus-one normalization]\label{a1:chowla}
+Let $d$ be any prime, let $\gamma$ be Euler's constant, and set
+\[
+ C_d=\gamma-\Re\frac{(L^*)'(1,\chi_d)}{L^*(1,\chi_d)}.
+\]
+Here $L^*(s,\chi_d)$ refers to the character of modulus $d$ obtained by twisting the character of modulus $1$; for $d=2$ use the entire principal-character correction. Then
+\[
+ c_{d,1}=-1-\gamma+\Re\frac{(L^*)'(1,\chi_d)}{L^*(1,\chi_d)}=-1-C_d.
+\]
+For odd $d$ the twist is nonprincipal and its entire function is simply $L(s,\chi_d)$.
+\end{theorem}
+\begin{proof}
+There is just one character modulo $1$, whose entire correction is $Z(s)=(s-1)\zeta(s)$ with its removable value. The Laurent expansion at $1$ (NIST DLMF, (25.2.4)--(25.2.5)) gives $Z(1)=1$ and $Z'(1)=\gamma$. Inserting this and $\varphi(1)=1$ into the definition of $G_1$ proves the formula. The denominators at $1$ are nonzero by the same classical nonvanishing facts used in Theorem~\ref{a1:weighted-series}. The result identifies the real constant used in the period normalization; it does not assert an asymptotic for the degenerate prime $d=2$.
+\end{proof}
+
+
+\section{Organization and prerequisites}
+
+\textbf{Mathematical prerequisites.} None; cited analytic foundations.
+
+\begin{enumerate}
+
+\item Prime weights, character orthogonality and the entire correction.
+
+\item Meromorphic transform and residue computation; treatment of $s=1$.
+
+\item Quadratic-twist selection, sign of residues and the Landau argument.
+
+\item Fixed-progression prime number theorem and the large-cutoff bound.
+
+\end{enumerate}
+
+\section{Literature and mathematical context}
+
+The following works supply the indicated classical results and context for the methods above. A bibliographic entry alone does not establish the particular quantitative estimate or its specialization.
+
+\begin{readinglist}
+
+\item [1] H. Davenport, \emph{Multiplicative Number Theory}. 3rd ed., revised by H. L. Montgomery, Springer, 2000.
+
+\item [2] H. L. Montgomery and R. C. Vaughan, \emph{Multiplicative Number Theory I: Classical Theory}. Cambridge University Press, 2007, Corollary 11.19 (prime number theorem in progressions; p.~381; applied to fixed progressions in Section~\ref{a1:pnt-proof}).
+
+\item [3] E. Landau, \emph{Handbuch der Lehre von der Verteilung der Primzahlen}. 1909. Historical background for the oscillation theorem; the precise abscissa lemma used here is cited in [6].
+
+\item [4] H. Iwaniec and E. Kowalski, \emph{Analytic Number Theory}. AMS Colloquium Publications 53, 2004. Background for quadratic twists and zero-density bounds.
+
+\item [5] NIST Digital Library of Mathematical Functions, \href{https://dlmf.nist.gov/25.15}{\S25.15(i)--(ii)}, especially (25.15.1), (25.15.2), (25.15.9); \href{https://dlmf.nist.gov/25.2}{\S25.2(i), (iv)} for the zeta function. These supply the continuation, Euler product and nonvanishing at $1$ used in Section~\ref{a1:transform}. See also T. M. Apostol, \emph{Introduction to Analytic Number Theory}, Springer, 1976, pp.~149, 231, 249, as identified there.
+
+\item [6] Montgomery--Vaughan [2], Lemma 15.1, p.~463: the real abscissa of convergence for an eventually nonnegative locally Riemann-integrable function. Applied in Section~\ref{a1:criterion-proof}. See also [2], Theorem 9.18, p.~307 (nonprincipal character sums), Theorem 10.6 and (10.16)--(10.17) (primitive theta transformation), and Corollary 4.12(b), p.~126 (weighted prime sums in reduced classes).
+
+\item [7] NIST Digital Library of Mathematical Functions, \href{https://dlmf.nist.gov/5.2}{\S5.2(i)}, gamma function and absence of zeros. For Hadamard's three-lines theorem, see W. Rudin, \emph{Real and Complex Analysis}, 3rd ed., McGraw--Hill, 1987, Theorem 12.8 (bounded vertical strip). The classical quadratic reciprocity law and its supplementary laws are used in their ordinary Jacobi-symbol form.
+
+\item [8] \emph{Analytic Zero Detection}, earlier reconstruction, research edition 1.2, 22 November 2026, Theorem 4.1, Lemma 4.2 and proof, printed pp.~5--8. Original pages reproduced below; the exact application is in Section~\ref{a1:criterion-proof}.
+
+\end{readinglist}
+
+\par\medskip\noindent\textit{Prior proof annex.} The next two pages reproduce the original proofs of the Mellin kernel and finite character orthogonality used in Section~\ref{a1:transform}. The following four pages reproduce the original windowed pole-exclusion theorem used as an alternative justification in Section~\ref{a1:criterion-proof}. Their original pagination and typography are retained; only the named results are invoked here.
+\includepdf[pages=-,pagecommand={\thispagestyle{empty}}]{annexes/A1_Mellin_Lemma_3_1_original_page.pdf}
+\includepdf[pages=-,pagecommand={\thispagestyle{empty}}]{annexes/A1_Fourier_Lemma_2_1_original_page.pdf}
+
+\includepdf[pages=-,pagecommand={\thispagestyle{empty}}]{annexes/A1_Windowed_Landau_Theorem_4_1_original_pages.pdf}

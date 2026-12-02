@@ -1,0 +1,2024 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,hyperref,needspace,xcolor}
+\hypersetup{colorlinks=true,linkcolor=blue!45!black}
+\newtheorem{result}{Result}[section]
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\title{Second moments and near-spanning projections\\\large Tome C, manuscript C5}
+\author{}\date{1 December 2026}
+\begin{document}\maketitle
+\begin{abstract}
+The main-cell and remaining-term estimates of C3 and C4 give a second-moment bound for the Bessel amplitude blocks. Finite-group positive-type inequalities control singular minors, while Hilbert--Schmidt estimates and the exclusion of unsuitable representation types yield a quantitative spread theorem for the good Poincar\'e translates. We first prove the finite-dimensional mechanism independently of the arithmetic data, then verify its hypotheses for the actual normalized Poincar\'e map. The arithmetic choice of translates and the integral short-form estimates are the subject of C6.
+\end{abstract}
+\setcounter{tocdepth}{1}\tableofcontents\clearpage
+\section{Setting and role of the estimates}
+The filling data over a CM field $E$ have the size parameter $b$, the number $\rho$ of hyperbolic pairs, the rank $k$ of the definite summand, frame size $n=\rho+1$, and matrix size $r=2\rho+k+1$. Write $f$ for the number of infinite places, $M=p_0p_1$ for the product of the level primes, and $N$ for the prime specifying the negative last line. We keep the filling dimension $n$ distinct from the dimension $d$ in the finite-group calculations. The inner product is conjugate-linear in its first variable.
+
+The earlier chapters supply the local frame geometry and correlation theory (C1), the global lattice, class, and amplitude data (C2), the bounds for remaining terms (C3), and the normalized finite sieve and Siegel sphere comparison (C4). The multiplicity comparison in B2 supplies the later passage to the desired automorphic subspace. The estimates of C3 and C4 are used with their exact hypotheses and measure conventions.
+
+Let $P$ denote the Poincar\'e operator from a finite-dimensional source space to the target and $\rho_G$ a finite unitary group representation. The operator family $P^*\rho_G(s)P$ encodes the amplitude blocks after the appropriate normalization. In the main-cell contribution, open reductions and the fixed-vector constraints are treated by the global sieve; the complement is controlled separately. Positive-type inequalities will bound the mass of singular reductions from stabilizer bounds. One must preserve the exact scalar and covolume factors when converting the scalar moments into operator norms. A central projection selects the good representation types. Its small complement in the normalized regular representation is used together with the moment bound to derive a near-isometry and spread condition. The selection theorem concerns the dimension of a sum of images, not independence of the individual images.
+
+\paragraph{Guide to the proof.} The finite-dimensional part has three steps. First, positive type turns stabilizer restrictions into squared tensor norms (Section~\ref{sec:f01}). Second, a small identity defect and a second moment close to its natural dimension scale imply spread (Section~\ref{sec:f02}). Third, a greedy choice of images decreases the remaining codimension geometrically. The arithmetic part verifies these hypotheses, not a stronger assertion of independence of all images. Section~\ref{sec:f03} treats open reductions with the global sieve; Section~\ref{sec:f04} bounds the discarded finite types. Sections~\ref{sec:f05}--\ref{sec:f06} express and bound the full moment, including singular reductions. Sections~\ref{sec:f07}--\ref{sec:f08} realize this moment as an operator estimate and apply the finite-dimensional criterion.
+
+There are three separate normalizations: counting measure on the finite group, the adelic unipotent covolume, and the Bessel formal degrees. A finite-group average and a finite-group sum differ by the group order. The product of Bessel coordinate counts is not the product of the formal degrees. Keeping these distinctions is essential when the arithmetic estimate is divided by the normalization of the Poincar\'e operator.
+
+\subsection{Main estimates and their roles}
+The main-term target is the bound on the link second moment of nonzero-discriminant links and open reductions that fix prescribed vectors at the selected places $S_0$:
+\[(1+b^{-4})(b^{-6k})^{|S_0|}\mathcal M_{\mathrm{main}}\operatorname{covol}(U)^2.\]
+Here $\mathcal M_{\mathrm{main}}$ and the unipotent covolume have the preceding filling normalizations. The exact summation sets and normalization are formulated in Section~\ref{sec:f03}.
+
+For a family of linear maps $B_s:V\to W$ between finite-dimensional complex inner-product spaces, $V\ne0$, $\dim W>0$, the target selection estimate under the specified spread condition at parameter $3\epsilon/2$, $0<\epsilon<1/16$, is
+\[|t|\dim V\le\tfrac52(1+\log((16\epsilon)^{-1}))\dim W,\qquad
+\dim\sum_{s\in t}\operatorname{im}B_s\ge(1-16\epsilon)\dim W.\]
+The intended application uses $\epsilon=(8b^2)^{-1}$. The definition of spread and the exact hypotheses and constants of the selection theorem are given in Section~\ref{sec:f02}. The target must have positive dimension before this selection can be applied. The last section proves positivity and the required spread for the actual family; C6 uses that family for the arithmetic selection.
+
+\section{Positive type and singular minors}\label{sec:f01}
+Positive type means that all matrices of translated pairings are Gram matrices. This permits a restriction to a stabilizer by tensoring with an orthonormal family, without requiring that the original character values be pointwise nonnegative. The additional nonnegativity used in the singular-minor bound is established separately.
+
+Throughout this section $G$ is finite. A real function $\Theta$ of positive type has a complex inner-product witness $u:G\to H$ such that $\langle u(a),u(b)\rangle=\Theta(a^{-1}b)$. This condition is distinct from the additional pointwise hypothesis $\Theta\ge0$ used in the last inequality. A primitive additive character on a finite field is nontrivial. All field-vector products are ordinary transpose products, not Hermitian products. The result for singular minors is obtained without imposing injectivity of the two rectangular matrices.
+\needspace{5\baselineskip}
+\begin{result}[Translation of a double sum]\label{res:f01-39}
+Let $G$ be a finite group, $H$ a complex inner-product space, and $u,v:G\to H$. Suppose $\langle u(a),v(b)\rangle=F(a^{-1}b)$ for $F:G\to\mathbb C$ and all $a,b\in G$. Then\[\left\langle\sum_{a\in G}u(a),\sum_{b\in G}v(b)\right\rangle=|G|\sum_{s\in G}F(s).\]
+\end{result}
+\begin{proof}
+Sesquilinearity gives
+\[
+\left\langle\sum_a u(a),\sum_b v(b)\right\rangle
+=\sum_{a\in G}\sum_{b\in G}F(a^{-1}b).
+\]
+Fix $a\in G$. The change of variable $b=as$ is a bijection from $G$ to $G$, and the inner sum is therefore $\sum_{s\in G}F(s)$, independently of $a$. The outer sum contains $|G|$ copies of this number, as claimed.
+\end{proof}
+\needspace{5\baselineskip}
+\begin{result}[Tensor orbit norm and stabilizer mass]\label{res:f01-51}
+Let $K$ be a field, $d$ a finite dimension, $\pi:G\to\mathrm{GL}_d(K)$ a representation and $(c(x))_{x\in K^d}$ an orthonormal family in a complex inner-product space $V$. Suppose $\Theta:G\to\mathbb R$ and $u:G\to H$ satisfy $\langle u(a),u(b)\rangle=\Theta(a^{-1}b)$. For every $x\in K^d$, in the inner-product tensor product,\[\left\|\sum_{a\in G}c(\pi(a)x)\otimes u(a)\right\|^2=|G|\sum_{\substack{s\in G\\\pi(s)x=x}}\Theta(s).\]
+\end{result}
+\begin{proof}
+Write $w(a)=c(\pi(a)x)\otimes u(a)$. The tensor-product inner product and orthonormality imply
+\[
+\langle w(a),w(b)\rangle=
+\mathbf1_{\pi(a)x=\pi(b)x}\Theta(a^{-1}b).
+\]
+Since $\pi(a)$ is invertible and $\pi$ is a representation, the equality of the two orbit points is equivalent to $\pi(a^{-1}b)x=x$. Thus the pairing has the form $F(a^{-1}b)$ for
+$F(s)=\mathbf1_{\pi(s)x=x}\Theta(s)$. Apply Result~\ref{res:f01-39} with both vector families equal to $w$. Its left side is the squared norm of the tensor sum. The right side is real because $\Theta$ is real, giving the stated identity. This calculation does not require pointwise nonnegativity of $\Theta$.
+\end{proof}
+\needspace{5\baselineskip}
+\begin{result}[Mean of a primitive character]\label{res:f01-65}
+Let $K$ be a finite field of order $q$, $m\ge0$, and $\psi:K\to\mathbb C^\times$ a primitive additive character. With the mean taken with counting probability measure on $K^m$,\[\mathbb E_{x\in K^m}\psi(z^{\mathsf t}x)=\begin{cases}1&z=0,\\0&z\ne0.\end{cases}\]
+\end{result}
+\begin{proof}
+If $z=0$, the character value is one at every point and the counting probability mean is one. Suppose $z\ne0$. There is a coordinate $i$ for which $z_i\ne0$. The functional $L(x)=z^{\mathsf t}x$ is onto $K$, since for each $t$ the vector with coordinate $t/z_i$ at $i$ and all other coordinates zero has value $t$. By primitivity there is a $t\in K$ with $\psi(t)\ne1$; choose $h\in K^m$ with $L(h)=t$. If $S=\sum_{x\in K^m}\psi(L(x))$, translation by $h$ and additivity of the character give
+\[
+S=\sum_{x\in K^m}\psi(L(x+h))=\psi(t)S.
+\]
+As $1-\psi(t)\ne0$, $S=0$. The mean is $q^{-m}S$, since $q^m>0$. When $m=0$ only the first case is possible, with one point in the coordinate space.
+\end{proof}
+\needspace{5\baselineskip}
+\begin{result}[Normalized Fourier characters]\label{res:f01-72}
+For a finite field $K$ of order $q$, a primitive additive character $\psi$, and $d\ge0$, the family in $\ell^2(K^d)$ with counting measure\[c(x)(\zeta)=q^{-d/2}\psi(-x^{\mathsf t}\zeta),\qquad x\in K^d,\]is orthonormal.
+\end{result}
+\begin{proof}
+For any $t\in K$, the value $\psi(t)$ has finite multiplicative order, since the additive group of $K$ is finite. It follows that $|\psi(t)|=1$ and $\overline{\psi(t)}=\psi(-t)$. With counting measure and the inner product conjugate-linear in its first variable, the defining functions satisfy
+\begin{align*}
+\langle c(x),c(y)\rangle
+ &= q^{-d}\sum_{\zeta\in K^d}
+ \overline{\psi(-x^{\mathsf t}\zeta)}\psi(-y^{\mathsf t}\zeta)\\
+ &= q^{-d}\sum_{\zeta\in K^d}\psi((x-y)^{\mathsf t}\zeta).
+\end{align*}
+By Result~\ref{res:f01-65} this equals one for $x=y$ and zero otherwise. The formula includes $d=0$, where there is exactly one vector of norm one.
+\end{proof}
+\needspace{5\baselineskip}
+\begin{result}[Fourier vector against a point mass]\label{res:f01-89}
+Let $K$ be a finite field, $g,g\prime\in\mathrm{GL}_d(K)$, $x,z\in K^d$, $r\in\mathbb R$, and $\psi$ an additive character. Let $e(y)$ be the coordinate vector at $y\in K^d$. Then\[\left\langle \frac{\psi(-((g^{\mathsf t})^{-1}x)^{\mathsf t}\,\cdot)}{r},e(g\prime z)\right\rangle=\frac{\psi(x^{\mathsf t}g^{-1}g\prime z)}{r}.\]For $r=0$ use the totalized scalar-division convention, so both sides are zero.
+\end{result}
+\begin{proof}
+For $r=0$ the specified totalized scalar division makes the vector in the first slot zero and the right side zero. Otherwise put $w=(g^{\mathsf t})^{-1}x$. Evaluation against the coordinate vector at $g\prime z$ leaves only that coordinate of the first function, conjugated:
+\[
+\left\langle r^{-1}\psi(-w^{\mathsf t}\,\cdot),e(g\prime z)\right\rangle
+=r^{-1}\overline{\psi(-w^{\mathsf t}g\prime z)}.
+\]
+The factor $r^{-1}$ is real. As for any character of the finite additive group, conjugation replaces $\psi(-t)$ by $\psi(t)$. Taking the transpose of $w=(g^{\mathsf t})^{-1}x$ gives $w^{\mathsf t}=x^{\mathsf t}g^{-1}$. Substituting this identity yields the right-hand side of the assertion.
+\end{proof}
+\needspace{5\baselineskip}
+\begin{result}[Positive-type character bound]\label{res:f01-102}
+Let $K$ be a finite field of order $q$, $\pi:G\to\mathrm{GL}_d(K)$, $\psi$ primitive, and $\Theta:G\to\mathbb R$ of positive type with witness $u$ as above. Define $\pi^\vee(s)=(\pi(s)^{\mathsf t})^{-1}$. For $x,z\in K^d$ and $Y\in\mathbb R$, suppose\[\sum_{\pi^\vee(s)x=x}\Theta(s)\le Y,\qquad\sum_{\pi(s)z=z}\Theta(s)\le Y.\]Then\[\operatorname{Re}\sum_{s\in G}\psi(x^{\mathsf t}\pi(s)z)\Theta(s)\le\sqrt{q^d}\,Y.\]
+\end{result}
+\begin{proof}
+Set $r=q^{d/2}>0$. In the space $\ell^2(K^d)$ use the orthonormal families $c$ of Result~\ref{res:f01-72} and $e$ of coordinate vectors. The map $\pi^\vee$ is a representation because
+\[
+(\pi(a)\pi(b))^{-\mathsf t}
+=\pi(a)^{-\mathsf t}\pi(b)^{-\mathsf t}.
+\]
+Form the two vectors
+\[
+U=\sum_{a\in G}c(\pi^\vee(a)x)\otimes u(a),\qquad
+V=\sum_{b\in G}e(\pi(b)z)\otimes u(b).
+\]
+By Result~\ref{res:f01-51} and the stabilizer hypotheses,
+$\|U\|^2\le |G|Y$ and $\|V\|^2\le |G|Y$. In particular these inequalities imply $Y\ge0$, as $|G|\ge1$. By Result~\ref{res:f01-89} the inner product of the two Fourier and point-mass factors is $r^{-1}\psi(x^{\mathsf t}\pi(a)^{-1}\pi(b)z)$. Multiplying by the witness pairing yields
+\[
+\langle c(\pi^\vee(a)x)\otimes u(a),e(\pi(b)z)\otimes u(b)\rangle
+=\frac{\psi(x^{\mathsf t}\pi(a^{-1}b)z)\Theta(a^{-1}b)}{r}.
+\]
+Use Result~\ref{res:f01-39} to sum over $a,b$. Then
+\[
+\frac{|G|}{r}\operatorname{Re}\sum_s\psi(x^{\mathsf t}\pi(s)z)\Theta(s)
+=\operatorname{Re}\langle U,V\rangle
+\le\frac{\|U\|^2+\|V\|^2}{2}\le |G|Y.
+\]
+Here the middle inequality follows from $0\le\|U-V\|^2$. Division by $|G|$ and multiplication by $r$ prove the bound, without any additional nonnegativity condition on the values of $\Theta$.
+\end{proof}
+\needspace{5\baselineskip}
+\begin{result}[Left kernel of a singular matrix]\label{res:f01-140}
+For $Z\in M_m(K)$ over a finite field of order $q$, if $\det Z=0$ then $\#\{y\in K^m:y^{\mathsf t}Z=0\}\ge q$.
+\end{result}
+\begin{proof}
+The empty determinant is one, so the determinant-zero hypothesis excludes $m=0$. Since $\det Z^{\mathsf t}=\det Z=0$, the map $Z^{\mathsf t}:K^m\to K^m$ is not injective. Take a nonzero $y$ in its kernel. Then $y^{\mathsf t}Z=0$. The $q$ vectors $ay$, for $a\in K$, all belong to the left kernel. They are distinct because equality $ay=by$ implies $(a-b)y_i=0$ for a nonzero coordinate $y_i$, hence $a=b$. This exhibits at least $q$ elements of the required set.
+\end{proof}
+\needspace{5\baselineskip}
+\begin{result}[Singular-minor mass bound]\label{res:f01-153}
+Let $G$ be finite, $K$ a field of order $q$, $\pi:G\to\mathrm{GL}_d(K)$, and $A_0,A_1\in M_{d\times m}(K)$. Suppose $\Theta:G\to\mathbb R_{\ge0}$ is of positive type with witness $u$, and $Y\ge0$. For every nonzero $v\in K^m$, assume\begin{align*}\sum_{\pi(s)A_0v=A_0v}\Theta(s)&\le Y,\\\sum_{\pi^\vee(s)A_1v=A_1v}\Theta(s)&\le Y.\end{align*}Then, with $Z_s=A_1^{\mathsf t}\pi(s)A_0$,\[q\sum_{\det Z_s=0}\Theta(s)\le2\sum_{s\in G}\Theta(s)+q^m\sqrt{q^d}\,Y.\]
+\end{result}
+\begin{proof}
+The field $K$ has characteristic a prime $p$. Choose a nonzero $\mathbb F_p$-linear functional $\ell:K\to\mathbb F_p$ and use $\psi(t)=\exp(2\pi i\ell(t)/p)$, with the exponent taken using any integer representative. It is well-defined, additive and nontrivial. For a field a nonzero multiplication is bijective, so this character has the required primitive-character orthogonality. Put $L=\sum_s\Theta(s)\ge0$, $r=q^{d/2}$, and
+\[
+W(y,v)=\operatorname{Re}\sum_{s\in G}\psi(y^{\mathsf t}Z_sv)\Theta(s).
+\]
+All sums are finite. Averaging over $v$ and applying Result~\ref{res:f01-65} to the row $y^{\mathsf t}Z_s$ gives
+\[
+\mathbb E_v W(y,v)=\sum_{s\in G}\mathbf1_{y^{\mathsf t}Z_s=0}\Theta(s).
+\]
+Consequently
+\begin{align*}
+\sum_{y\in K^m}\mathbb E_v W(y,v)
+ &=\sum_{s\in G}\#\{y:y^{\mathsf t}Z_s=0\}\Theta(s)\\
+ &\ge q\sum_{\det Z_s=0}\Theta(s).
+\end{align*}
+The inequality is Result~\ref{res:f01-140} on the singular set, together with nonnegativity of all weights. For the upper bound, take $y,v\ne0$. With $x=A_1y$ and $z=A_0v$ the phase is precisely $x^{\mathsf t}\pi(s)z$. The two stabilizer bounds apply by the hypotheses on the nonzero domain vectors $y,v$, even if their images are zero. Result~\ref{res:f01-102} gives $W(y,v)\le rY$. On either axis $y=0$ or $v=0$, the phase is zero and $W(y,v)=L$. As $rY$ and $L$ are nonnegative, in every case
+\[
+W(y,v)\le L\mathbf1_{y=0}+L\mathbf1_{v=0}+rY.
+\]
+Summation over $y$ and probability averaging over $v$ give $L+q^m L/q^m+q^m rY=2L+q^m rY$. Combine this with the lower bound to finish the proof. The same inequalities cover $m=0$: the singular set is empty and the axes coincide. No injection condition on $A_0$ or $A_1$ is needed.
+\end{proof}
+\subsection{A small example and the next use}
+Take $G=\mathrm{GL}_1(\mathbb F_q)$ acting on $\mathbb F_q$, and $\Theta=1$, which has a constant unit-vector witness. With $m=d=1$ and $A_0=A_1=(1)$ the stabilizers of nonzero vectors in either action consist only of the identity, so $Y=1$. No resulting minor is zero, and the final estimate holds. In the application the matrices are larger and the positive-type weight is a moment of an operator; the useful content is the bound when the singular set is not empty. The stabilizer bounds must then be established using the arithmetic estimates rather than assumed from this example.
+
+\section{Hilbert--Schmidt bounds, spread and few translates}\label{sec:f02}
+The aim of this section is to turn moment control into dimension growth. Near-isometry is a lower bound on the squared norm over every subspace of the source. The spread criterion then says that, for any current target subspace, some translate carries a definite fraction of the remaining directions outside it. Repeating this step reduces the missing dimension geometrically.
+
+\subsection{Definitions and conventions}
+Let $S,T,T\prime$ be finite-dimensional complex inner-product spaces unless otherwise indicated, and choose an orthonormal basis $(e_i)$ of $S$. For a linear map $A:S\to T$ set
+\[h(A)=(Ae_i)_i,\qquad \|A\|_{\rm HS}=\|h(A)\|.\]
+The direct sum has its ordinary Hilbert-space inner product. The map $h$ is linear by coordinatewise addition and scalar multiplication; in each occurrence its source basis is chosen for the domain of the operator. The same definition works for a finite-dimensional source and any inner-product target. The adjoint is denoted by $A^*$ and $I$ denotes the identity on the appropriate space. For a subspace $U$ of a finite-dimensional inner-product space write $P_U$ for its orthogonal projection.
+
+A map $A:S\to T$ is a near-isometry from below with error $\epsilon$ if for every subspace $U\subseteq S$,
+\[\dim U-\epsilon\dim S\le\|AP_U\|_{\rm HS}^2.\]
+A family $(B_s:V\to W)_{s\in\Theta}$ of linear maps has spread with parameter $\eta$ if for each subspace $F\subseteq W$ there is an $s\in\Theta$ such that
+\[\dim B_s^{-1}F\le\left(\frac{1+\alpha}{2}+\eta\right)\dim V,\quad
+\alpha=\frac{\dim F}{\dim W}.\]
+The quotient is interpreted as zero when $\dim W=0$. Here $B_s^{-1}F$ denotes a subspace preimage and does not presume that $B_s$ is invertible. The original predicate uses algebraic finite ranks, with rank zero in the infinite-dimensional case; every use below is finite-dimensional. The symbol $\Gamma$ denotes a group, finite only where explicitly required.
+\paragraph{A finite-dimensional model.} Let $J:S\hookrightarrow T$ be an isometric inclusion and $Q$ an orthogonal projection on $T$. For any subspace $U\subseteq S$, orthogonality gives
+\[\|QJP_U\|_{\rm HS}^2=\dim U-\|(I-Q)JP_U\|_{\rm HS}^2.\]
+The last squared norm is at most $\|(I-Q)J\|_{\rm HS}^2$, by extending an orthonormal basis of $U$ to one of $S$. Thus if the complementary squared norm is at most $\epsilon\dim S$, the projected map is a near-isometry from below. The arithmetic operator need not itself be an isometry; the inequalities below also allow an identity defect.
+
+\newpage
+\subsection{Norm identities and projections}
+\needspace{5\baselineskip}
+\begin{result}[Nonnegativity of the Hilbert--Schmidt norm]\label{res:f02-68}
+For every linear map $A:S\to T$ with finite-dimensional source, $\|A\|_{\rm HS}\ge0$. The target need not be finite-dimensional.
+\end{result}
+\begin{proof}
+The vector $h(A)$ belongs to the finite direct sum of copies of the target. Its squared norm is $\sum_i\|Ae_i\|^2$, a nonnegative real number. Taking the nonnegative square root proves the assertion, including the empty sum for $S=0$.
+\end{proof}
+\needspace{5\baselineskip}
+\begin{result}[Hilbert--Schmidt inner product]\label{res:f02-73}
+For $A,B:S\to T$, \[\langle h(A),h(B)\rangle=\operatorname{tr}_S(A^*B).\]
+\end{result}
+\begin{proof}
+Using the conjugate-linear first-slot convention and the defining relation of the adjoint gives
+\[
+\langle h(A),h(B)\rangle=\sum_i\langle Ae_i,Be_i\rangle
+=\sum_i\langle e_i,A^*Be_i\rangle.
+\]
+In the orthonormal basis $(e_i)$ the last summands are exactly the diagonal entries of $A^*B$. Their sum is its trace.
+\end{proof}
+\needspace{5\baselineskip}
+\begin{result}[Squared norm as a trace]\label{res:f02-78}
+For $A:S\to T$, $\|A\|_{\rm HS}^2=\operatorname{tr}_S(A^*A)$ (the real value is embedded in $\mathbb C$).
+\end{result}
+\begin{proof}
+Take $B=A$ in Result~\ref{res:f02-73}. Its left side is $\|h(A)\|^2$, regarded as a real number embedded in $\mathbb C$. The defining norm identity gives the claimed expression.
+\end{proof}
+\needspace{5\baselineskip}
+\begin{result}[Basis independence]\label{res:f02-84}
+If $(b_i)$ is any orthonormal basis of $S$, then $\|A\|_{\rm HS}^2=\sum_i\|Ab_i\|^2$.
+\end{result}
+\begin{proof}
+Trace is unchanged by a change of basis: the new matrix is $C^{-1}MC$, and $\operatorname{tr}(XY)=\operatorname{tr}(YX)$ follows by summing $X_{ij}Y_{ji}$ over both indices. Thus Result~\ref{res:f02-78} evaluated in the orthonormal basis $(b_i)$ yields
+\[
+\|A\|_{\rm HS}^2=\sum_i\langle b_i,A^*Ab_i\rangle=\sum_i\|Ab_i\|^2.
+\]
+In particular the value does not depend on the chosen source basis.
+\end{proof}
+\needspace{5\baselineskip}
+\begin{result}[Matrix entries]\label{res:f02-92}
+For orthonormal bases $(b_i)$ of $S$ and $(c_j)$ of $T$, \[\|A\|_{\rm HS}^2=\sum_j\sum_i|\langle Ab_i,c_j\rangle|^2.\]
+\end{result}
+\begin{proof}
+Expand $Ab_i$ in the orthonormal basis $(c_j)$. The expansion has coefficients $\langle c_j,Ab_i\rangle$, so its squared norm is $\sum_j|\langle c_j,Ab_i\rangle|^2$. Conjugate symmetry makes these absolute values equal to the reversed pairings. Sum over $i$ using Result~\ref{res:f02-84}, and interchange the finite sums.
+\end{proof}
+\needspace{5\baselineskip}
+\begin{result}[Adjoint invariance]\label{res:f02-98}
+For $A:S\to T$, $\|A^*\|_{\rm HS}=\|A\|_{\rm HS}$.
+\end{result}
+\begin{proof}
+In arbitrary orthonormal bases write $a_{ji}=\langle c_j,Ab_i\rangle$. The adjoint has the conjugate-transpose matrix, so Result~\ref{res:f02-92} gives
+\[
+\|A^*\|_{\rm HS}^2=\sum_{i,j}|\overline{a_{ji}}|^2
+=\sum_{i,j}|a_{ji}|^2=\|A\|_{\rm HS}^2.
+\]
+Both norms are nonnegative by Result~\ref{res:f02-68}. This also covers zero-dimensional spaces.
+\end{proof}
+\needspace{5\baselineskip}
+\begin{result}[Pointwise comparison]\label{res:f02-105}
+Let $A:S\to T$ and $B:S\to T\prime$ satisfy $\|Ax\|\le\|Bx\|$ for every $x\in S$. Then $\|A\|_{\rm HS}\le\|B\|_{\rm HS}$.
+\end{result}
+\begin{proof}
+Each side of the pointwise inequality is nonnegative, hence $\|Ab_i\|^2\le\|Bb_i\|^2$ at every vector of an orthonormal source basis. Sum these inequalities and apply Result~\ref{res:f02-84} (or the defining sum in that basis). Result~\ref{res:f02-68} justifies taking nonnegative square roots.
+\end{proof}
+\needspace{5\baselineskip}
+\begin{result}[Self-adjoint projection]\label{res:f02-116}
+For a subspace $U\subseteq S$, $P_U^*=P_U$.
+\end{result}
+\begin{proof}
+Use the orthogonal decompositions $x=x_U+x_\perp$ and $y=y_U+y_\perp$. Then $\langle P_Ux,y\rangle=\langle x_U,y_U\rangle=\langle x,P_Uy\rangle$. Nondegeneracy of the inner product identifies $P_U$ with its adjoint.
+\end{proof}
+\needspace{5\baselineskip}
+\begin{result}[Idempotent projection]\label{res:f02-119}
+For a subspace $U\subseteq S$, $P_U^2=P_U$.
+\end{result}
+\begin{proof}
+For every $x$, $P_Ux$ belongs to $U$, and orthogonal projection restricts to the identity on $U$. Consequently $P_U(P_Ux)=P_Ux$ for all $x$.
+\end{proof}
+\needspace{5\baselineskip}
+\begin{result}[Projection norm and dimension]\label{res:f02-123}
+For $U\subseteq S$, $\|P_U\|_{\rm HS}^2=\dim U$.
+\end{result}
+\begin{proof}
+Choose an orthonormal basis of $U$ and extend it by one of $U^\perp$ to an orthonormal basis of $S$. The squared norm of the projection of each of the first $\dim U$ vectors is one, while the remaining squared norms are zero. Result~\ref{res:f02-84} therefore gives $\|P_U\|_{\rm HS}^2=\dim U$.
+\end{proof}
+\needspace{5\baselineskip}
+\begin{result}[Restriction cannot increase the norm]\label{res:f02-131}
+For $A:S\to T$ and $U\subseteq S$, $\|AP_U\|_{\rm HS}\le\|A\|_{\rm HS}$.
+\end{result}
+\begin{proof}
+In the orthonormal basis adapted to $U\oplus U^\perp$, Result~\ref{res:f02-84} gives $\|AP_U\|_{\rm HS}^2=\sum_{b_i\in U}\|Ab_i\|^2$. The sum is at most the sum over the whole adapted basis, namely $\|A\|_{\rm HS}^2$. Nonnegativity gives the norm inequality. This argument also works for an arbitrary inner-product target.
+\end{proof}
+\needspace{5\baselineskip}
+\begin{result}[Projection against an orbit operator]\label{res:f02-140}
+For $W\subseteq T$ and $A:S\to T$, \[\|P_WA\|_{\rm HS}^2=\operatorname{Re}\langle h(P_W),h(AA^*)\rangle.\]
+\end{result}
+\begin{proof}
+By Results~\ref{res:f02-116} and \ref{res:f02-119}, the operator $(P_WA)^*P_WA$ is $A^*P_WA$. For maps between finite-dimensional spaces the rectangular trace identity is $\operatorname{tr}_S(CD)=\operatorname{tr}_T(DC)$ for $C:T\to S$ and $D:S\to T$: each trace sums the same products $C_{ij}D_{ji}$. Therefore Results~\ref{res:f02-78} and \ref{res:f02-73} yield
+\[
+\|P_WA\|_{\rm HS}^2=\operatorname{tr}_S(A^*P_WA)
+=\operatorname{tr}_T(P_WAA^*)=\langle h(P_W),h(AA^*)\rangle.
+\]
+The left side is real, so taking the real part gives the stated equality.
+\end{proof}
+\subsection{Near-isometry and projection losses}
+\needspace{5\baselineskip}
+\begin{result}[Near-isometry from the quadratic defect]\label{res:f02-157}
+If $\epsilon\ge0$ and $\|A^*A-I_S\|_{\rm HS}^2\le\epsilon^2\dim S$, then $A$ is a near-isometry from below with error $\epsilon$.
+\end{result}
+\begin{proof}
+Let $P=P_U$ for an arbitrary subspace $U\subseteq S$ and put $D=\dim S$, $d=\dim U$, $H=A^*A-I_S$. By Result~\ref{res:f02-78}, the trace identity and $P^2=P=P^*$,
+\begin{align*}
+\|AP\|_{\rm HS}^2-d&=\operatorname{tr}_S(PA^*AP)-\operatorname{tr}_S(P)\\
+&=\operatorname{tr}_S(PH)=\operatorname{Re}\langle h(P),h(H)\rangle.
+\end{align*}
+Result~\ref{res:f02-123} gives $\|h(P)\|=\sqrt d$. From the hypothesis and $\epsilon\ge0$, $\|h(H)\|\le\epsilon\sqrt D$. By Cauchy--Schwarz, the real part in the last display has absolute value at most $\epsilon\sqrt{dD}\le\epsilon D$, since $d\le D$. In particular $d-\epsilon D\le\|AP\|_{\rm HS}^2$, the defining near-isometry inequality. No division by $D$ occurs, so $D=0$ is included.
+\end{proof}
+\needspace{5\baselineskip}
+\begin{result}[Monotonicity of near-isometry error]\label{res:f02-190}
+If $A$ is a near-isometry from below with error $\epsilon$ and $\epsilon\le\epsilon\prime$, then it has the same property with error $\epsilon\prime$. The target may be infinite-dimensional.
+\end{result}
+\begin{proof}
+Since $\dim S\ge0$, one has $\dim U-\epsilon\prime\dim S\le\dim U-\epsilon\dim S$ for every subspace $U$. The latter number is at most $\|AP_U\|_{\rm HS}^2$ by hypothesis. This uses only the finite-dimensional source and the definition of the norm.
+\end{proof}
+\needspace{5\baselineskip}
+\begin{result}[Positive target dimension]\label{res:f02-196}
+Let $S\ne0$, $P:T\to T$ any endomorphism and $B:S\to T$. If $PB$ is a near-isometry from below with error $\epsilon<1$, then $\dim\operatorname{im}P>0$.
+\end{result}
+\begin{proof}
+If $\dim\operatorname{im}P=0$, then $P$ is the zero endomorphism. In the near-isometry inequality for $PB$ take $U=S$; its right side vanishes, whereas its left side is $(1-\epsilon)\dim S>0$, because $S\ne0$ and $\epsilon<1$. This contradiction proves positivity of the range dimension. Self-adjointness and idempotence are not needed.
+\end{proof}
+\needspace{5\baselineskip}
+\begin{result}[Orthogonal splitting]\label{res:f02-207}
+Let $P$ be a self-adjoint idempotent endomorphism of $T$. For every $y\in T$, \[\|y\|^2=\|Py\|^2+\|(I-P)y\|^2.\]The target need not be finite-dimensional.
+\end{result}
+\begin{proof}
+Idempotence gives $P(I-P)=0$. Self-adjointness then implies $\langle Py,(I-P)y\rangle=\langle y,P(I-P)y\rangle=0$. Expand the squared norm of $y=Py+(I-P)y$; the two cross terms vanish. In particular $\|Py\|\le\|y\|$, without a finite-dimensionality assumption.
+\end{proof}
+\needspace{5\baselineskip}
+\begin{result}[Loss from successive projections]\label{res:f02-216}
+If $P:T\to T$ is self-adjoint idempotent, $Q:T\to T$ any endomorphism and $A:S\to T$, then \[\|(I-PQ)A\|_{\rm HS}^2\le\|(I-P)A\|_{\rm HS}^2+\|(I-Q)A\|_{\rm HS}^2.\]
+\end{result}
+\begin{proof}
+For each $y$ one has
+\[(I-PQ)y=(I-P)y+P(I-Q)y.\]
+The two summands are orthogonal, since $P$ is self-adjoint and $(I-P)P=0$. By the contraction consequence of Result~\ref{res:f02-207},
+\[\|(I-PQ)y\|^2\le\|(I-P)y\|^2+\|(I-Q)y\|^2.\]
+Apply this inequality to $y=Ab_i$ for every orthonormal source basis vector and sum the defining squared norms. There is no condition on $Q$ other than linearity.
+\end{proof}
+\needspace{5\baselineskip}
+\begin{result}[Near-isometry after a projection]\label{res:f02-239}
+Suppose $A$ is a near-isometry from below with error $\epsilon$, $P$ is self-adjoint idempotent, and $\|(I-P)A\|_{\rm HS}^2\le\delta\dim S$. Then $PA$ is a near-isometry from below with error $\epsilon+\delta$.
+\end{result}
+\begin{proof}
+Take a subspace $U\subseteq S$. Result~\ref{res:f02-207} on each $AP_Ub_i$ and summation give
+\[
+\|AP_U\|_{\rm HS}^2=\|PAP_U\|_{\rm HS}^2+\|(I-P)AP_U\|_{\rm HS}^2.
+\]
+By Result~\ref{res:f02-131} the second term is at most $\|(I-P)A\|_{\rm HS}^2\le\delta\dim S$. Subtract that upper bound from the near-isometry lower bound for $A$. It follows that $\|PAP_U\|_{\rm HS}^2\ge\dim U-(\epsilon+\delta)\dim S$, as required.
+\end{proof}
+\subsection{Second moment and spread}
+\needspace{5\baselineskip}
+\begin{result}[Adjoint of a unitary representation]\label{res:f02-257}
+Let $\rho:\Gamma\to\mathrm{GL}(T)$ be a unitary representation of a group (not necessarily finite). For all $s$, $\rho(s)^*=\rho(s^{-1})$.
+\end{result}
+\begin{proof}
+For every $x,y\in T$, use the representation identity $y=\rho(s)\rho(s^{-1})y$. Unitarity implies
+\[
+\langle\rho(s)x,y\rangle=\langle\rho(s)x,\rho(s)\rho(s^{-1})y\rangle
+=\langle x,\rho(s^{-1})y\rangle.
+\]
+By uniqueness of the adjoint this is the claimed operator identity.
+\end{proof}
+\needspace{5\baselineskip}
+\begin{result}[Positive-type Hilbert--Schmidt moment]\label{res:f02-267}
+For a unitary representation $\rho$ of $\Gamma$ and $B:S\to T$, let $X_s=\rho(s)B$. Then \[\langle h(X_sX_s^*),h(X_tX_t^*)\rangle=\|B^*\rho(s^{-1}t)B\|_{\rm HS}^2.\]
+\end{result}
+\begin{proof}
+Result~\ref{res:f02-257} gives $X_s^*X_t=B^*\rho(s^{-1}t)B$. The products $X_sX_s^*$ are self-adjoint. Thus by Result~\ref{res:f02-73} and the rectangular trace identity proved in Result~\ref{res:f02-140},
+\begin{align*}
+\langle h(X_sX_s^*),h(X_tX_t^*)\rangle
+ &=\operatorname{tr}_T(X_sX_s^*X_tX_t^*)\\
+ &=\operatorname{tr}_S(X_t^*X_sX_s^*X_t)\\
+ &=\operatorname{tr}_S((X_s^*X_t)^*(X_s^*X_t)).
+\end{align*}
+Result~\ref{res:f02-78} identifies this with the required squared norm. In particular, the real function of $s^{-1}t$ is pointwise nonnegative and has the positive-type witness $s\mapsto h(X_sX_s^*)$ in the finite direct sum of copies of $T$.
+\end{proof}
+\needspace{5\baselineskip}
+\begin{result}[Projected orbit second moment]\label{res:f02-288}
+Let $\Gamma$ be finite, $\rho$ unitary, $B:S\to T$ and $W\subseteq T$. Then \[\left(\sum_{s\in\Gamma}\|P_W\rho(s)B\|_{\rm HS}^2\right)^2\le \dim W\,|\Gamma|\sum_{s\in\Gamma}\|B^*\rho(s)B\|_{\rm HS}^2.\]
+\end{result}
+\begin{proof}
+Write $X_s=\rho(s)B$, $u_s=h(X_sX_s^*)$ and $Z=\sum_su_s$. By Result~\ref{res:f02-267} the pairings $\langle u_s,u_t\rangle$ are the values at $s^{-1}t$ of $g\mapsto\|B^*\rho(g)B\|_{\rm HS}^2$. The double-sum identity, Result~\ref{res:f01-39}, therefore gives
+\[\|Z\|^2=|\Gamma|\sum_{g\in\Gamma}\|B^*\rho(g)B\|_{\rm HS}^2.\]
+By Result~\ref{res:f02-140} the nonnegative sum of projected squared norms equals $\operatorname{Re}\langle h(P_W),Z\rangle$. Its square is at most $\|h(P_W)\|^2\|Z\|^2$ by Cauchy--Schwarz. Apply Result~\ref{res:f02-123} to obtain the stated bound, including $W=0$.
+\end{proof}
+\needspace{5\baselineskip}
+\begin{result}[Spread from the second moment]\label{res:f02-320}
+Let $\Gamma$ be finite, $\rho$ unitary on $T$, and $P_0$ a self-adjoint idempotent commuting with all $\rho(s)$. Put $T_0=\operatorname{im}P_0$. Assume $\epsilon\ge0$, $P_0B$ is a near-isometry from below with error $\epsilon$, and \[\dim T_0\sum_s\|B^*\rho(s)B\|_{\rm HS}^2\le|\Gamma|(1+\epsilon)(\dim S)^2.\]Then the maps $s\mapsto P_0\rho(s)B:S\to T_0$ have spread with parameter $3\epsilon/2$.
+\end{result}
+\begin{proof}
+Put $D=\dim S$, $D_0=\dim T_0$ and let $W_0\subseteq T_0$ be arbitrary. Regard $W_0$ as the subspace $W$ of $T$ via the isometric inclusion. With $\alpha=\dim W_0/D_0$ under the stated zero-denominator convention, $\dim W=\alpha D_0$ even when $D_0=0$. In particular $0\le\alpha\le1$. Write $E_s=\|P_W\rho(s)B\|_{\rm HS}^2$. Result~\ref{res:f02-288} and the moment hypothesis imply
+\[
+\left(\sum_s E_s\right)^2\le\alpha(1+\epsilon)|\Gamma|^2D^2.
+\]
+All $E_s$ are nonnegative. The elementary inequality $2\sqrt{\alpha(1+\epsilon)}\le\alpha+1+\epsilon$ follows by squaring the difference of the two nonnegative square roots. Thus the average of $E_s$ is at most $(\alpha+1+\epsilon)D/2$, and because the finite group is nonempty some $s$ attains at most that average bound.
+
+For this $s$ set $U=(P_0\rho(s)B)^{-1}W_0$. Self-adjoint idempotence of $P_0$ gives $T=T_0\oplus T_0^\perp$ and $P_WP_0=P_W$. On $U$, commutation and the preimage condition yield
+\[\rho(s)P_0Bx=P_0\rho(s)Bx=P_W\rho(s)Bx.\]
+Consequently the maps $\rho(s)P_0BP_U$ and $P_W\rho(s)BP_U$ agree everywhere. Unitarity preserves their Hilbert--Schmidt norm, and Result~\ref{res:f02-131} gives
+\[\|P_0BP_U\|_{\rm HS}^2=\|P_W\rho(s)BP_U\|_{\rm HS}^2\le E_s.\]
+The near-isometry assumption now implies
+\[\dim U\le\epsilon D+E_s\le\left(\frac{1+\alpha}{2}+\frac{3\epsilon}{2}\right)D.\]
+This is spread for every $W_0$. The argument never divides by $D_0$ except in the stipulated definition of $\alpha$, and it does not require $B$ to be injective.
+\end{proof}
+\subsection{Greedy dimension growth}
+\needspace{5\baselineskip}
+\begin{result}[Dimension gain by adding an image]\label{res:f02-393}
+For finite-dimensional complex vector spaces $V,W$, $A:V\to W$ and $F\subseteq W$, \[\dim(F+\operatorname{im}A)+\dim A^{-1}F=\dim F+\dim V.\]
+\end{result}
+\begin{proof}
+The map $A:A^{-1}F\to F\cap\operatorname{im}A$ is onto by the definition of image and preimage, and its kernel is $\ker A$. Rank--nullity gives $\dim A^{-1}F=\dim(F\cap\operatorname{im}A)+\dim\ker A$. The dimension formula for a sum of subspaces follows from the addition map $F\oplus\operatorname{im}A\to F+\operatorname{im}A$, whose kernel is isomorphic to the intersection via $x\mapsto(x,-x)$. Adding the two formulas and using $\dim\ker A+\dim\operatorname{im}A=\dim V$ gives the result.
+\end{proof}
+\needspace{5\baselineskip}
+\begin{result}[One greedy codimension step]\label{res:f02-407}
+Let $(B_s:V\to W)_{s\in\Theta}$ have spread with parameter $3\epsilon/2$. Suppose $D=\dim W>0$ and $D-\dim F>16\epsilon D$. Then some $s$ satisfies \[D-\dim(F+\operatorname{im}B_s)\le\left(1-\frac{2\dim V}{5D}\right)(D-\dim F).\]
+\end{result}
+\begin{proof}
+Write $d=\dim V$ and $\alpha=\dim F/D$. By spread choose $s$ with $\dim B_s^{-1}F\le((1+\alpha)/2+3\epsilon/2)d$. The strict threshold gives $\epsilon<(1-\alpha)/16$. By Result~\ref{res:f02-393},
+\begin{align*}
+\dim(F+\operatorname{im}B_s)-\dim F
+ &=d-\dim B_s^{-1}F\\
+ &\ge ((1-\alpha)/2-3\epsilon/2)d\\
+ &\ge (13/32)(1-\alpha)d\ge(2/5)(1-\alpha)d.
+\end{align*}
+Here $d\ge0$ and $1-\alpha\ge0$, so the inequalities remain valid for $d=0$. Subtract the gain from $D-\dim F=D(1-\alpha)$. This proves the claim without imposing positivity of $\epsilon$.
+\end{proof}
+\needspace{5\baselineskip}
+\begin{result}[Exponential codimension decay]\label{res:f02-435}
+Under the same spread hypothesis and $D=\dim W>0$, set $a=2\dim V/(5D)$. For every integer $\ell\ge0$, there exists a finite subset $I\subseteq\Theta$ with $|I|\le\ell$ and \[D-\dim\sum_{s\in I}\operatorname{im}B_s\le D\max(16\epsilon,e^{-\ell a}).\]
+\end{result}
+\begin{proof}
+Proceed by induction on $\ell$. For $\ell=0$ the empty set has codimension $D$, which is at most $D\max(16\epsilon,1)$. Suppose $I$ is a set satisfying the assertion at $\ell$ and write $c=D-\dim\sum_{s\in I}\operatorname{im}B_s\ge0$. If $c\le16\epsilon D$, the same $I$ works at $\ell+1$. Otherwise the inductive bound forces $c\le De^{-\ell a}$. Apply Result~\ref{res:f02-407} to $F=\sum_{s\in I}\operatorname{im}B_s$ and adjoin the selected index $s$ to $I$. The new cardinality is at most $\ell+1$ and the new codimension $c'$ satisfies
+\[c'\le(1-a)c\le e^{-a}c\le De^{-(\ell+1)a},\]
+where $1-a\le e^{-a}$ is the elementary exponential inequality, and $c\ge0$. This proof does not multiply an upper bound by a potentially negative $1-a$. Both cases give the stated maximum bound.
+\end{proof}
+\needspace{5\baselineskip}
+\begin{result}[Few maps span almost everything]\label{res:f02-479}
+Let $V\ne0$, $D=\dim W>0$, $0<\epsilon<1/16$, and suppose $(B_s:V\to W)$ has spread with parameter $3\epsilon/2$. There is a finite $I\subseteq\Theta$ such that \[\begin{split}|I|\dim V&\le\tfrac52(1+\log((16\epsilon)^{-1}))D,\\\dim\sum_{s\in I}\operatorname{im}B_s&\ge(1-16\epsilon)D.\end{split}\]
+\end{result}
+\begin{proof}
+Let $d=\dim V>0$, $a=2d/(5D)>0$, and $L=\log((16\epsilon)^{-1})>0$. At $F=0$ the strict threshold of Result~\ref{res:f02-407} holds, so there is an image whose nonnegative codimension is at most $(1-a)D$. Hence $a\le1$. Choose the nonnegative integer $\ell=\lceil L/a\rceil$; then $L\le\ell a\le L+a\le L+1$. By Result~\ref{res:f02-435} there is a set $I$ with $|I|\le\ell$ whose codimension is at most $D\max(16\epsilon,e^{-\ell a})$. Since $e^{-\ell a}\le e^{-L}=16\epsilon$, this gives the required lower bound for the image span. Finally $d=5aD/2$ implies $|I|d\le(5/2)\ell aD\le(5/2)(1+L)D$, the cardinality estimate.
+\end{proof}
+\needspace{5\baselineskip}
+\begin{result}[Span of restricted images]\label{res:f02-522}
+For finite $I\subseteq\Theta$ and a subspace $C\subseteq V$, \[\dim\sum_{s\in I}B_s(C)\le|I|\dim C.\]
+\end{result}
+\begin{proof}
+For a single $s$, rank--nullity applied to $B_s|_C$ yields $\dim B_s(C)\le\dim C$. Beginning with the zero subspace, adjoin these images one at a time. For two subspaces the dimension of their sum is at most the sum of their dimensions by the dimension formula used in Result~\ref{res:f02-393}. After $|I|$ steps the dimension is therefore at most $|I|\dim C$. The empty set case has both sides zero.
+\end{proof}
+\needspace{5\baselineskip}
+\begin{result}[Cost of restricting the source]\label{res:f02-537}
+For finite $I\subseteq\Theta$ and $U\subseteq V$, \[\dim\sum_{s\in I}\operatorname{im}B_s\le\dim\sum_{s\in I}B_s(U)+|I|(\dim V-\dim U).\]
+\end{result}
+\begin{proof}
+Extend a basis of $U$ to a basis of $V$ and let $C$ be the span of the added vectors. Then $V=U\oplus C$ and $\dim C=\dim V-\dim U$. Linearity gives $\operatorname{im}B_s=B_s(U)+B_s(C)$ for each $s$. Consequently
+\[
+\sum_{s\in I}\operatorname{im}B_s=\sum_{s\in I}B_s(U)+\sum_{s\in I}B_s(C).
+\]
+By subadditivity of dimension and Result~\ref{res:f02-522}, the dimension of the right side is at most the dimension of its first summand plus $|I|\dim C$, which is the claimed bound.
+\end{proof}
+
+\subsection{Quantitative endpoint and limitation}
+The positive-type witness in Result~\ref{res:f02-267} is exactly the one required to apply the singular-minor estimate of Section~\ref{sec:f01} to the operator moment. In the other direction, once the arithmetic moment bound and near-isometry have been established, Result~\ref{res:f02-320} supplies spread, and Result~\ref{res:f02-479} selects a finite set of translates. The logarithmic loss is produced by the exponential decay of the missing dimension, not by any assumption of independence of the images. Result~\ref{res:f02-537} then controls the dimension lost by restricting the source. These abstract results do not yet establish the filling hypotheses or exact spanning.
+
+\section{Open main-term energy}\label{sec:f03}
+We now specialize to the filling data. The open-cell moment must retain the same Haar measures as the amplitude formula: the factors of the different, the archimedean norm scales and the unipotent covolume cannot be changed independently. The sieve from C4 provides the saving associated with prescribed fixed vectors.
+
+
+\subsection{Arithmetic and measure conventions}
+Use the filling setting of Section 1. The CM type, the filling datum and its chosen embeddings $\Phi_v$ are fixed. We impose Weil data and admissibility only where the individual statement asks for them. Write $V_f=\operatorname{vol}(\widehat{\mathcal O}_E)$, $\Delta=|\operatorname{disc}E|$, $d_B=\prod_v|I_v|$ for the number of Bessel coordinates and $D_B=\prod_v\deg_v>0$ for the Bessel degree. Put
+\begin{align*}
+ s_{v,a}&=\kappa_v^{2(\rho-a)_+}/N,&\kappa_v&=M\Phi_v(\varpi)/(2\pi i)\in\mathbb R,\\
+ \Lambda&=\prod_{v,a<n}s_{v,a}^{k+2(\rho-a)},& C_a&=V_f/\prod_v s_{v,a}^2,\\
+ C_G&=\frac{\operatorname{vol}U(k)}{\operatorname{vol}U(r)}\frac{2\pi^k}{(k-1)!},&
+ \Theta&=\frac{\operatorname{vol}U(k)}{\operatorname{vol}U(r)}\pi^{(2\rho+1)k}.
+\end{align*}
+Here $\varpi$ generates the different, $U(j)$ is the compact unitary group with the volume convention of the earlier chapters, $r=2\rho+k+1$, and the subscript $+$ means truncation at zero. Write $\mathcal C$ for the source class set, $\bar R$ for the reduction of the Bessel subgroup of integral finite points, $D=\rho(2k+2\rho+1)$, and $e=\rho(k+\rho)$. The constants from C2 and C4 are
+\begin{align*}
+ \nu&=\frac{(M^D/N^k)^f\Delta^{\rho/4}}{V_f^e\Lambda},&
+ c_S&=\left(\frac{\pi^k}{(k-1)!N^k}\right)^f\Delta^{1/4}V_f^k,\\
+ C_{\rm sc}&=|\bar R|M^{fD}|\mathcal C|c_S,&
+ \mathcal M_{\rm id}&=|\bar R|\,|\mathcal C|d_B,\\
+ \mathcal M_{\rm main}&=\frac{(|\mathcal C|d_B)^2}{D_B\,\operatorname{mass}(E,r)},\\
+ C_{\rm decay}&=\prod_v\Theta\left(\frac{|\kappa_v|^{2\rho+1}}{MN}\right)^{(k-n^7)_+}.
+\end{align*}
+The constant $\nu$ is the unipotent covolume with the preceding normalization; its algebraic definition suffices in this section. For each nonnegative integer $h$ define
+\[R_h=\frac1{d_B}\prod_v\left(\sqrt{C_G}\prod_{a<n}s_{v,a}^{h+2(\rho-a)}\right),\qquad L=\frac{V_f^n(d_B/\Lambda)^2}{C_G^f}.\]
+In the sieve application $h=k-1$. The standing bounds used below include $b\ge1000$, $f\le b/1000$, $\rho\ge10^5$, $k\ge1000(2n)^9$, $M\le b^{23}$, $N\le b^{60n}$, $|\kappa_v|\ge1$, $d_B\le b^{2kf}$, and $b^{11kf}\mathcal M_{\rm id}\le\mathcal M_{\rm main}$. The scaled Siegel constant bound is the admissibility assumption $C_{\rm sc}L\le(1+b^{-9})\mathcal M_{\rm main}D_B\nu^2$, not an additional conclusion of the sieve. The concrete instances of these hypotheses belong to C2.
+
+For a rational isometry $\gamma$ write $A(\gamma)$ for its mixed frame Gram and $D_l$ for a leading determinant of order $l$ ($D_0=1$). With $L_{cc'}(\gamma)=h_c^{-1}\gamma_f h_{c'}$, let $\Gamma(c,s,c')$ be the set where this translate lies in the lattice stabilizer $K_f$ and has reduction $s$. The reduced group is the product of general linear groups at chosen residue places. A reduction is open if at one chosen place above $p_0$ every leading minor of order $0,\ldots,\rho$ is nonzero. Denote the rational group fixing the hyperbolic pairs by $G^{(\rho)}(E)$. Use the same lattice and frame bases for all ring maps in the first three results.
+\subsection{Reduction of minors}
+\needspace{5\baselineskip}
+\begin{result}[Base change of frame minors]\label{res:f03-56}
+For any unital homomorphism $\phi:R\to R'$ of commutative rings, any matrix $X$ on the full Bessel index set over $R$, and $0\le l\le n$, let $A_R(X)$ denote the mixed frame Gram using the lattice Gram over $R$. Then
+\[D_l(A_{R'}(\phi X))=\phi(D_l(A_R(X))).\]
+\end{result}
+\begin{proof}
+Let $J_R$ be the lattice Gram and $I_R$ the matrix of the frame inclusion. The mixed Gram is obtained from $J_R,X,I_R$ by matrix multiplication and transpose of the frame inclusion. By C2, Result 2.1, $\phi(J_R)=J_{R'}$; also $\phi(I_R)=I_{R'}$ since its entries are zero or one. Ring homomorphisms commute with finite sums, products and transpose, so $\phi(A_R(X))=A_{R'}(\phi X)$. Taking the leading $l$ rows and columns commutes with applying $\phi$ entrywise. The Leibniz determinant expansion then proves the equality, including $l=0$ when both determinants are one. No conjugation of an arbitrary ring element is needed.
+\end{proof}
+
+\needspace{5\baselineskip}
+\begin{result}[Integral lift of a reduced minor]\label{res:f03-68}
+Let $\gamma\in\Gamma(c,s,c')$. For each $0\le l\le n$ there is a $\delta\in\widehat{\mathcal O}_E$ with $\delta=\iota_f(D_l(A(\gamma)))$ in the finite adeles and, at every chosen $w$ above $p_i$,
+\[\operatorname{red}_w\delta=D_l(A_{\mathbb F_w}(s_{i,w})).\]
+\end{result}
+\begin{proof}
+By the defining membership in $\Gamma(c,s,c')$, the matrix $X$ of $L_{cc'}(\gamma)$ has entries in $\widehat{\mathcal O}_E$ and reduces to $s_{i,w}$ at each designated residue place. Define $\delta=D_l(A_{\widehat{\mathcal O}_E}(X))$. Applying Result~\ref{res:f03-56} to the inclusion into the finite adeles, and then using C2, Result 4.23 (class-independence of the mixed Gram), gives
+\[
+\iota(\delta)=D_l(\iota_f(A(\gamma)))=\iota_f(D_l(A(\gamma))).
+\]
+Here $\iota$ is the inclusion of integral finite adeles, whereas $\iota_f$ denotes the diagonal field map. Applying Result~\ref{res:f03-56} to the homomorphism $\operatorname{red}_w$ gives the required reduction formula. The construction of $\delta$ is independent of $w$.
+\end{proof}
+
+\needspace{5\baselineskip}
+\begin{result}[Open reductions force the big cell]\label{res:f03-90}
+If $s$ is open, then for every $\gamma\in\Gamma(c,s,c')$ and $0\le l<n$, $D_l(A(\gamma))\ne0$.
+\end{result}
+\begin{proof}
+Choose a residue place at which all proper leading minors of the open reduction are nonzero. For any $l<n$ apply Result~\ref{res:f03-68} with this place. If $D_l(A(\gamma))=0$, its finite adelic image is zero. The inclusion of the integral finite adeles is injective, so $\delta=0$, and its reduction is zero. This contradicts the defining nonvanishing at the chosen place. Thus all the specified minors are nonzero; the argument makes no assertion about $D_n$.
+\end{proof}
+
+\subsection{Evaluation of the global constant}
+\needspace{5\baselineskip}
+\begin{result}[Product of small archimedean errors]\label{res:f03-100}
+For admissible filling data, $(1+b^{-10})^f\le1+b^{-9}$.
+\end{result}
+\begin{proof}
+Put $u=f b^{-10}$. The standing bounds give $0\le u\le b^{-9}/1000\le1/1000$. Since $1+x\le e^x$ for real $x$, $(1+b^{-10})^f\le e^u$. For $0\le u\le1/1000$, the mean-value theorem gives $e^u-1\le e^{1/1000}u\le2u$. Hence $e^u\le1+2b^{-9}/1000\le1+b^{-9}$, as required.
+\end{proof}
+
+\needspace{5\baselineskip}
+\begin{result}[Collecting the small error factors]\label{res:f03-116}
+For $0\le u\le1/1000$,
+\[(1+u^6)\bigl((1+u^9)^2(1+u^6)+u^{10}\bigr)\le1+u^4.\]
+\end{result}
+\begin{proof}
+Set $z=u^4/100$. Then $u^2\le10^{-6}\le1/100$ and $u\le1$, so $0\le u^{10},u^9,u^6\le z\le1$. Monotonicity of each nonnegative factor bounds the left side by
+\[
+(1+z)((1+z)^3+z)=1+5z+7z^2+4z^3+z^4.
+\]
+Since $z^j\le z$ for all $j\ge1$, this is at most $1+17z\le1+u^4$.
+\end{proof}
+
+\needspace{5\baselineskip}
+\begin{result}[Exact Poisson normalization]\label{res:f03-150}
+For admissible filling data and $k=h+1$ with $h\in\mathbb Z_{\ge0}$,
+\[\prod_{a=0}^{n-1}C_a=R_h^2\,L,\qquad L=\frac{V_f^n(d_B/\Lambda)^2}{C_G^f}.\]
+\end{result}
+\begin{proof}
+Let $P=\prod_{v,a<n}s_{v,a}^{h+2(\rho-a)}$ and $Q_0=\prod_{v,a<n}s_{v,a}$. Since $k=h+1$, the definition gives $\Lambda=PQ_0$. All the scales, $d_B$, and $C_G$ are strictly positive. Squaring the defining product gives $R_h^2=C_G^fP^2/d_B^2$. Consequently
+\[
+R_h^2 L=\frac{C_G^fP^2}{d_B^2}
+\frac{V_f^n d_B^2}{P^2Q_0^2 C_G^f}
+=\frac{V_f^n}{Q_0^2}=\prod_{a<n}C_a.
+\]
+The last equality follows by multiplying the individual $C_a$ definitions.
+\end{proof}
+
+\needspace{5\baselineskip}
+\begin{result}[Decay constant against the identity moment]\label{res:f03-183}
+For admissible filling data,
+\[C_{\rm sc}\,L\,C_{\rm decay}\le b^{n^9f}d_B\mathcal M_{\rm id}\nu^2.\]
+\end{result}
+\begin{proof}
+Put $s=\sqrt{\mathrm{rd}(E)}$, $Q=Ms^2/(2\pi)$, $x=Q^{2\rho+1}/(MN)$, and $K=k-n^7$. The CM norm of the different gives $\prod_v|\Phi_v\varpi|=\mathrm{rd}(E)^f$; thus $\prod_v|\kappa_v|=Q^f$. The finite additive volume in the normalization used in C2 and C4, Result 11.45, is $V_f=(2/s^2)^f$, and $\Delta^{1/4}=s^f$. We have $s\ge1$, $K\ge0$ by the rank bound, and $Q\ge1$ since $f>0$ and every $|\kappa_v|\ge1$. The covolume exponent is $\sum_{a<\rho}(2a+k+1)=\rho(k+\rho)=e$.
+
+Write $c=|\bar R|\,|\mathcal C|(d_B/\Lambda)^2$. Direct multiplication of the definitions expresses the two quantities to be compared as $C_{\rm sc}LC_{\rm decay}=cA^f$ and $d_B\mathcal M_{\rm id}\nu^2=cB^f$, where
+\begin{align*}
+ A&=\frac{M^D}{N^k}\frac{\pi^k s}{(k-1)!}
+ (2/s^2)^{k+n}\frac{\Theta}{C_G}x^K,\\
+ B&=\left(\frac{M^D}{N^k}(s^2/2)^e s^\rho\right)^2.
+\end{align*}
+All factors apart from the common multiplier $c$ are strictly positive. The group-volume ratio cancels in $\Theta/C_G=\pi^{2\rho k}(k-1)!/2$. Replace $x^K$ by $x^k x^{-n^7}$ and $x^k$ by $(Ms^2/(2\pi))^{(2\rho+1)k}/(MN)^k$. The powers of $\pi$ cancel. The power of $M$ in $A$ is $D+2\rho k=2D-\rho(2\rho+1)$, and that of $N$ is $-2k$. The powers of $2$ and $s$ are respectively $n-2\rho k-1$ and $1-2n+4\rho k$. In $B$ these two powers are $-2e$ and $4e+2\rho$. Subtracting yields the exact identity
+\[
+ A=B\frac{(2/s^2)^{n+2\rho^2}s^{1-2\rho}}
+ {2M^{\rho(2\rho+1)}}x^{-n^7}.
+\]
+As $Q\ge1$, $x^{-1}\le MN\le b^{23+60n}$. Moreover $2/s^2\le2\le b$, $s^{1-2\rho}\le1$, and $2M^{\rho(2\rho+1)}\ge1$. The extra factor is at most $b^H$, where $H=n+2\rho^2+(23+60n)n^7$. For $n\ge100001$ we have $n+2\rho^2\le3n^2\le n^7$ and $24+60n\le n^2$, so $H\le n^9$. Raise $A\le b^{n^9}B$ to the power $f$ and multiply by the nonnegative $c$. No division by the class count or the identity moment is involved.
+\end{proof}
+
+\needspace{5\baselineskip}
+\begin{result}[Global sieve constant comparison]\label{res:f03-273}
+For admissible filling data, $k=h+1$ and an integer $0\le m\le f$,
+\begin{align*}
+ &(1+b^{-6})C_{\rm sc}\left(\prod_{a<n}C_a\right)
+ \left[\frac{(1+b^{-10})^f}{D_B}\frac{1+b^{-6}}{b^{6km}}
+ +b^{2403n^9f}C_{\rm decay}\right]\\
+ &\quad\le R_h^2(1+b^{-4})b^{-6km}\mathcal M_{\rm main}\nu^2.
+\end{align*}
+\end{result}
+\begin{proof}
+By Result~\ref{res:f03-150} the left side equals $R_h^2$ times the expression with $L$ in place of $\prod_a C_a$. Put $y=b^{-6km}\mathcal M_{\rm main}\nu^2\ge0$. By the scaled-Siegel admissibility bound (the concrete instance is C2, Result 16.21), $D_B>0$, and Result~\ref{res:f03-100},
+\begin{align*}
+ C_{\rm sc}L\frac{(1+b^{-10})^f}{D_B}
+ (1+b^{-6})b^{-6km}
+ \le (1+b^{-9})^2(1+b^{-6})y.
+\end{align*}
+For the other summand, Result~\ref{res:f03-183} and $d_B\le b^{2kf}$ give
+\begin{align*}
+ C_{\rm sc}L b^{2403n^9f}C_{\rm decay}
+ &\le b^{2404n^9f+2kf}\mathcal M_{\rm id}\nu^2\\
+ &\le b^{2404n^9f-9kf}\mathcal M_{\rm main}\nu^2.
+\end{align*}
+Indeed $2404n^9f+6km+10\le9kf$: use $m\le f$, $n^9f\ge1$ and $k\ge512000n^9$ to obtain $2404n^9f+10\le2414n^9f\le3kf$. Thus the error is at most $b^{-10}y$. Multiplying the sum of these bounds by $1+b^{-6}$ and applying Result~\ref{res:f03-116} to $u=b^{-1}\in[0,1/1000]$ bounds it by $(1+b^{-4})y$. Multiply by $R_h^2\ge0$. This works also when $y=0$.
+\end{proof}
+
+\needspace{5\baselineskip}
+\begin{result}[Positive normalizing square]\label{res:f03-348}
+For admissible filling data and every nonnegative integer $h$, $R_h^2>0$.
+\end{result}
+\begin{proof}
+The scale $s_{v,a}$ is positive since $N>0$ and $|\kappa_v|\ge1$. The compact group volumes are positive, and the other factors of $C_G$ are positive. Also $d_B>0$ because each local Bessel index set is nonempty by admissibility. Every factor of the defining product for $R_h$ is therefore positive, so $R_h>0$ and $R_h^2>0$.
+\end{proof}
+
+\subsection{Archimedean head weights and Siegel transport}
+At a conjugation-stable finite set $T_f$, put $A_T=\prod_{w\in T_f}E_w$ and use the compatible place datum of C4 with modulus $|\cdot|_A$ and level $g=M_{T_f}$. Off-place units are rational elements whose values and inverses are integral outside $T_f$. For $p\in\mathcal A^\rho$ and $t\in E^\times$ let $[p,t]$ be the head consisting of $p$, then $t$, then ones. Its archimedean components and finite components are
+\[x_{v,a}(p,t)=s_{v,a}\Phi_v([p,t]_a),\qquad y_a(p,t)=[p,t]_{a,T_f}.\]
+These are units, so the unit-or-one convention makes no replacement. Put $d_a=k+1+2(\rho-a-1)$ for $a<\rho$, and
+\begin{align*}
+ d_\rho(y,1)&=\prod_{a<\rho}(|y_a|_A^{1/2})^{d_a},\\
+ \alpha(p,t)&=\prod_v\left[\frac{\sqrt{C_G}\,\sqrt{(|x_{v,\rho}(p,t)|^2-1)_+}^{\,k-1}}{|I_v|}
+                 \prod_{a<\rho}|x_{v,a}(p,t)|^{d_a}\right],\\
+ G(t)&=\left(\prod_v(|\Phi_vt|^2-N^2)\right)^{k-1}.
+\end{align*}
+In weight cancellation $G(t)>0$ by the stipulated strict inequalities. The density $d_\rho$ uses the real value of a positive finite modulus. The cut archimedean orbital tensor $\mathcal J_\infty(\gamma)$ is the integral of $W^\flat(z)\otimes\overline{W^\flat(\gamma_\infty^{-1}z)}$ with the product Haar measure; $J_v(n)$ is the top form of the given local Bessel system. Write $C^\flat_{cc',s}(\gamma)$ for the orbit amplitude, summed over the two rational Bessel unipotents with the block indicator. Use the convergent-sum convention of C4. For a finite family of rational terminal factors and integral lifts, let
+\[ E_i=\left\|\sum_{p\in\mathcal A^\rho}C^\flat_{c_ic_i',\operatorname{red}h_i}(w_{[p,t_i]}\sigma_i)\right\|^2.\]
+For an intermediate group $Z$ with $K(g)\le Z\le K$, write $R_Z=\mu(Z)\mu(K(g))/a_F^2$, where $a_F$ is the unipotent mass. Use the positive finite real value of $R_Z$. With the last-entry density $\mathcal D_{\pi_T}$ of C4 ($\pi_T\bar\pi_T=N$), define
+\begin{align*}
+ \mathcal S_Z(\mathcal A,\mathcal U)=\operatorname{Re}\sum_{t\in\mathcal U}\sum_{p,q\in\mathcal A^\rho}
+ &\left(\prod_v J_v(n;x_v(p,t),x_v(q,t))\right)\\[-2pt]
+ &\cdot \frac{\mathcal D_{\pi_T}(y(p,t),y(q,t))}{R_Z}.
+\end{align*}
+Here $\mathcal U$ is any finite set of last entries; the global sieve additionally requires $\mathcal U\subset\mathcal A$. In the next results $\operatorname{Fix}(S_0,D)$ is the subgroup fixing the nonzero specified frame vectors at each selected place or its conjugate, exactly as in C4. Distinct quadruples always mean distinct class labels, reductions and rational terminal factors, not distinct lifts alone.
+\needspace{5\baselineskip}
+\begin{result}[Head-density product formula]\label{res:f03-368}
+Assume admissibility, Weil data, a compatible finite datum $F$ at $T_f$, and $k=h+1$. Let $\mathcal A\subset E^\times$ be finite with all entries and inverses integral off $T_f$. Let $t\in E^\times$ satisfy $|\Phi_vt|^2>N^2$ for every $v$. For each $p\in\mathcal A^\rho$, use the scaled heads and the scalar $\alpha(p,t)$ defined below. Then
+\[\alpha(p,t)d_\rho(y(p,t),1)=R_h\sqrt{G(t)}.\]
+\end{result}
+\begin{proof}
+For each $a<\rho$, C4, Result 14.19, applies to $p_a$ and its inverse, both integral off $T_f$. Its equality gives $|y_a(p,t)|_A^{1/2}=\prod_v|\Phi_v p_a|^{-1}$. Thus multiplying the defining $\alpha$ by $d_\rho(y(p,t),1)$ cancels every factor $|\Phi_v p_a|^{d_a}$. The remaining factors for $a<\rho$ are $s_{v,a}^{d_a}$, and $d_a=h+2(\rho-a)$. At the last entry, $s_{v,\rho}=1/N$, so
+\[
+\sqrt{(|x_{v,\rho}|^2-1)_+}
+ =s_{v,\rho}\sqrt{|\Phi_vt|^2-N^2}.
+\]
+The equality uses the strict last-entry inequality and the positivity of $N$. Raising to the power $h=k-1$, multiplying over $v$ and using $\prod_v|I_v|=d_B$, we obtain
+\begin{align*}
+\alpha(p,t)d_\rho(y(p,t),1)
+ &=\frac1{d_B}\prod_v\left(\sqrt{C_G}
+ \prod_{a<n}s_{v,a}^{h+2(\rho-a)}\right)\\
+ &\quad\cdot\prod_v\left(|\Phi_vt|^2-N^2\right)^{h/2}.
+\end{align*}
+All radicands are positive, so the last product equals $\sqrt{G(t)}$. The first product is $R_h$.
+\end{proof}
+
+\needspace{5\baselineskip}
+\begin{result}[Product of local band limits is a Gram matrix]\label{res:f03-422}
+Assume admissibility. Let $\mathcal A\subset E^\times$ be finite, $\sigma\in G^{(\rho)}(E)$ and $t\in E^\times$ with $A(\sigma)_{\rho\rho}=t$. Then for $p,q\in\mathcal A^\rho$ the matrix
+\[R(t)_{pq}=\prod_v J_v(n;x_v(p,t),x_v(q,t))\]
+is the Gram matrix of $\alpha(p,t)\mathcal J_\infty(w_{[p,t]}\sigma)$, with the cut Bessel function. Here $\alpha(p,t)$ uses the nonnegative square root convention, including when its radicand is negative.
+\end{result}
+\begin{proof}
+Let $\sigma_v$ be the scaled complex realization of $\sigma$. It fixes the first $\rho$ hyperbolic pairs, and the scaled last corner is $\Phi_v(t)/N$. Both heads at $v$ are unit heads with last entry equal to this corner. By the local Bessel-system top-form identity (C1, local forms and band-limited descent, ``The top form depends on the common last entry''), $J_v(n;x_v(p,t),x_v(q,t))$ is the inner product of the normalized local orbital tensors at $w_{x_v(p,t)}\sigma_v$ and $w_{x_v(q,t)}\sigma_v$. Their real prefactors are respectively the $v$-factors $\alpha_v(p,t)$ and $\alpha_v(q,t)$ of $\alpha$. This identity covers the zero radial factor as well; it requires no lower bound on the last-entry modulus beyond the hypotheses of that local identity.
+
+By C4, Results 12.5--12.6, the local factors of the scaled realization of $w_{[p,t]}\sigma$ are precisely $w_{x_v(p,t)}\sigma_v$. In the given product Haar normalization the cut function is a tensor product of local cut functions. The local orbital coordinates are absolutely integrable by the local orbital-integral input to the top-form identity. In tensor-product bases the integrand of each global coordinate is a product of these integrable functions on the separate factors. Fubini gives the product of their integrals, so the global orbital tensor is the tensor product of the local ones, using the natural identification of the conjugate tensor factors. Therefore
+\begin{align*}
+ &\left\langle \alpha(p,t)\mathcal J_\infty(w_{[p,t]}\sigma),
+ \alpha(q,t)\mathcal J_\infty(w_{[q,t]}\sigma)\right\rangle\\
+ &\qquad=\prod_v J_v(n;x_v(p,t),x_v(q,t))=R(t)_{pq}.
+\end{align*}
+Here the factors are real and the product of inner products is the tensor-product inner product. Neither the off-place unit condition nor the strict last-entry inequality was used.
+\end{proof}
+
+\needspace{5\baselineskip}
+\begin{result}[Siegel step for variable last entries]\label{res:f03-479}
+Assume admissibility, Weil data, a compatible finite datum $F$ at $T_f$, $M^{-1},N^{-1}$ integral off $T_f$ and the lattice basis integral there with integral inverse. Take $Z$ intermediate, $k=h+1$, a finite alphabet $\mathcal A\subset E^\times$ of off-place units, and a finite family of distinct quadruples $(c_i,c_i',\operatorname{red}h_i,\sigma_i)$ with $h_i\in K_f$ projecting to $Z$. Suppose $\sigma_i\in G^{(\rho)}(E)$, $A(\sigma_i)_{\rho\rho}=t_i\in E^\times$, $|\Phi_v t_i|^2>N^2$ at every $v$, and $L_{c_ic_i'}(\sigma_i)$ integral off $T_f$. With $E_i$ and $\mathcal S_Z(\mathcal A,\mathcal U)$ as defined below, one has
+\[R_h^2\sum_i E_i\le (1+b^{-6})C_{\rm sc}\,\mathcal S_Z(\mathcal A,\{t_i:i\}).\]
+\end{result}
+\begin{proof}
+If the index set is empty, its image under $i\mapsto t_i$ is empty, and both sums vanish. Otherwise let $\mathcal U=\{t_i:i\}$ and partition into the nonempty finite sets $I_t=\{i:t_i=t\}$. For fixed $t$, take the rational heads $a_p=[p,t]$, with $p\in\mathcal A^\rho$, and projections $\omega_p=y(p,t)$. Their initial entries and inverses are integral off $T_f$. Result~\ref{res:f03-422} gives the same Gram matrix $R(t)$ for the family $\alpha(p,t)\mathcal J_\infty(w_{a_p}\sigma_i)$ for each $i\in I_t$. Result~\ref{res:f03-368} gives its required weight relation with $r_0=R_h$.
+
+Apply C4, Result 15.23 (class-sum domination by normalized last-entry density), to $I_t$, these heads and scalars. The index set is nonempty, the quadruples remain distinct, and each $\sigma_i$ is in the terminal group with common last pairing $t$ and strict last-entry inequality. Translated integrality, compatible finite data, the two inverse-level integrality conditions, and projection containment in $Z$ are exactly the given hypotheses. Its cut-amplitude convention is the one used to define $E_i$. Thus
+\begin{align*}
+R_h^2\sum_{i\in I_t}E_i
+&\le (1+b^{-6})C_{\rm sc}\operatorname{Re}\sum_{p,q\in\mathcal A^\rho}
+R(t)_{pq}\frac{\mathcal D_{\pi_T}(y(p,t),y(q,t))}{R_Z}.
+\end{align*}
+Summing over $t\in\mathcal U$ is a finite sum of real inequalities. The left side is the original indexed sum, and the right is the defining $\mathcal S_Z(\mathcal A,\mathcal U)$ times the prescribed coefficient. This proves the result.
+\end{proof}
+
+\needspace{5\baselineskip}
+\begin{result}[Main energy for a finite family with fixed vectors]\label{res:f03-561}
+Assume admissibility and Weil data. Let $S_0$ be a subset of the chosen places above $p_0$, with prescribed nonzero frame vectors and choice of residue place or conjugate, denoted $D_w$ for all chosen places. Let the finite family satisfy the distinct-quadruple, floor, last-pairing, strict positivity and off-place conditions of Result~\ref{res:f03-479}, except that a finite datum and intermediate $Z$ need not be given. Instead each $h_i\in K_f$ has reduction in $\operatorname{Fix}(S_0,D)$, and every $t_i\in\mathcal A$. Then
+\[\sum_i E_i\le (1+b^{-4})b^{-6k|S_0|}\mathcal M_{\rm main}\nu^2.\]
+\end{result}
+\begin{proof}
+The rank assumption implies $k\ge1$, so set $h=k-1$. At the stipulated $T_f$ choose the compatible finite datum supplied by C4, Result 12.20. The off-place integrality conditions from the preceding result hold by hypothesis. Apply C4, Result 16.9, with the specified residue choices and fixed vectors, obtaining $Z$ with projection containment for every integral element whose reduction lies in $\operatorname{Fix}(S_0,D)$. Its finite sieve system has bottom bound $m_T=(1+b^{-6})b^{-6k|S_0|}$ by C4, Result 16.7. In particular all $h_i$ project to this same $Z$. Let $\mathcal U=\{t_i:i\}\subset\mathcal A$.
+
+Result~\ref{res:f03-479} gives $R_h^2\sum_i E_i\le (1+b^{-6})C_{\rm sc}\mathcal S_Z(\mathcal A,\mathcal U)$. The finite top form at $n=\rho+1$ in Result 16.9 is exactly $\mathcal D_{\pi_T}/R_Z$. Its remaining sieve hypotheses are those of C4, Result 11.47; the infinite forms are the given Bessel-system forms with degrees $\deg_v$. The alphabet is a finite set of off-place units and $M^{-1}$ is integral there. Thus the global sieve bound of C4, Result 11.47, applies and gives
+\begin{align*}
+\mathcal S_Z(\mathcal A,\mathcal U)\le\left(\prod_{a<n}C_a\right)
+\left[\frac{(1+b^{-10})^f}{D_B}m_T
++b^{2403n^9f}C_{\rm decay}\right].
+\end{align*}
+The multiplying coefficient $(1+b^{-6})C_{\rm sc}$ is nonnegative. Since $m=|S_0|\le f$, Result~\ref{res:f03-273} now bounds the resulting right side by $R_h^2(1+b^{-4})b^{-6km}\mathcal M_{\rm main}\nu^2$. Cancel $R_h^2>0$ by Result~\ref{res:f03-348}. No positivity of the individual orbital amplitudes is necessary.
+\end{proof}
+
+\needspace{5\baselineskip}
+\begin{result}[Open link second moment]\label{res:f03-631}
+Assume admissibility and Weil data. For $S_0$ and $D_w$ as in the preceding result, let $\Omega=\{s\in\operatorname{Fix}(S_0,D):s\text{ open}\}$. Then the nonnegative extended-real link sum satisfies
+\begin{align*}
+ &\sum_{c,c'\in\mathcal C}\sum_{s\in\Omega}\sum_{\ell}
+ \left\|A^\flat_{\ell}(c,s,c')\right\|^2\\
+ &\qquad\le(1+b^{-4})b^{-6k|S_0|}\mathcal M_{\rm main}\nu^2.
+\end{align*}
+The amplitude $A^\flat_{\ell}$ restricts to rational terms of link $\ell$ and nonzero discriminant $D_n\overline{D_n}-N^2D_\rho\overline{D_\rho}$.
+\end{result}
+\begin{proof}
+Use the finite set $\mathcal T\subset E^\times$ of possible bounded head and last entries from C4, and take $\mathcal A=\mathcal T$. C4, Result 12.4, chooses one finite conjugation-stable set $T_f$ such that all these entries and inverses, $M^{-1}$ and $N^{-1}$, and the lattice basis and its inverse have the stipulated off-place integrality. Take any finite set of distinct block indices $(c_i,s_i,c_i',\ell_i)$ in the left-hand sum. Remove the zero-amplitude blocks, which contribute zero. Each remaining $s_i$ is open, so Result~\ref{res:f03-90} gives the proper-minor condition for every rational term of its residue block.
+
+Apply C4, Result 14.16, to each nonzero link block. Its hypotheses hold by admissibility, the choice of $T_f$ and the proper-minor condition. The resulting naming data $t_i,\sigma_i,h_i$ have $\sigma_i\in G^{(\rho)}(E)$, $t_i\in\mathcal T$, last pairing $t_i$ and $N^2<|\Phi_vt_i|^2$ at each $v$. They satisfy $h_i\in K_f$, $\operatorname{red}h_i=s_i$, translated integrality off $T_f$, and $\ell_i=\operatorname{link}(w_{\boldsymbol 1}\sigma_i)$. Their exact head-sum formula identifies the squared norm of the block with $E_i$. The quadruples $(c_i,c_i',s_i,\sigma_i)$ are distinct: equality would also give equality of the links by the naming identity, contradicting distinctness of the original indices. Since $s_i\in\Omega$, all the reductions lie in the required fixed-vector subgroup. The hypotheses of Result~\ref{res:f03-561} are thus met, with $\mathcal A=\mathcal T$, and it gives the uniform bound on the finite partial sum of block energies.
+
+The sum of nonnegative extended-real terms is the supremum of its finite partial sums. The bound is independent of the finite subset, so taking that supremum proves the asserted inequality, with the finite sums over class and residue labels included. This step does not presume a finite link set or an exchange of conditionally convergent sums.
+\end{proof}
+
+\subsection{Role in the second moment}
+The last result supplies the open part of the link moment for each prescribed collection of fixed vectors, with the saving $b^{-6k|S_0|}$. The remaining terms, scalar cosets and singular reductions require their own estimates; the finite-group inequalities of Section~\ref{sec:f01} will be applied to these only after their hypotheses have been obtained. The arithmetic argument uses the stated C2 admissibility conditions and the corresponding C4 results. The combined second moment is established below.
+
+\section{Exclusion of bad finite types}\label{sec:f04}
+The central projection onto good types will cost a small amount of the identity moment. To estimate the cost one must bound the coefficient at the identity, which is weighted by the square of the character degree, not simply count the excluded labels.
+
+The finite fields in this section may be treated independently of the filling data. Write $K$ for a field of order $q$ and use $d$ for the matrix rank (equal to $r$ in the filling application). A label of degree $d$ is a monic squarefree polynomial with degree $d$ and nonzero constant term. It is allowed for $M\ge1$ if it has no root $a\in K$ with $a^M=1$. It is primitive if it is irreducible and has a root of multiplicative order $q^d-1$. Let $\mathcal M_d(K),\mathcal A_d(K,M),\mathcal P_d(K)$ be the sets of monic, allowed and primitive degree-$d$ polynomials, respectively. The weight $m_d(q)=(1-d/q)/q^d$ is used when $d<q$.
+
+For a label $c$, denote its finite general linear group character in Green's parametrization by $\chi_c$. Its normalized idempotent is
+\[e_c=\frac{\chi_c(1)}{|\mathrm{GL}_d(K)|}\sum_{g\in\mathrm{GL}_d(K)}\overline{\chi_c(g)}g.\]
+Write $[1]a$ for the coefficient at the identity of a group-algebra element $a$. For a finite tuple of labels, the tuple idempotent is their tensor product; its coefficient at the identity is the product of the individual coefficients. The exact degree inequality used here is an input from finite character theory, rather than an assumption of uniform weights on irreducible representations.
+\subsection{Polynomial counts}
+\needspace{5\baselineskip}
+\begin{result}[Count of excluded polynomials]\label{res:f04-46}
+Let $K$ be a finite field of order $q$, $M\ge1$ an integer and $d\ge0$. Let $\mathcal A_d(K,M)$ be the allowed degree-$d$ polynomials and $\mathcal M_d(K)$ all monic degree-$d$ polynomials. Then
+\[|\mathcal M_d(K)\setminus\mathcal A_d(K,M)|\le (1+M+d)q^{\max(d-1,0)}.\]
+\end{result}
+\begin{proof}
+The set of forbidden field elements is $R=\{0\}\cup\{a\in K:a^M=1\}$. The polynomial $X^M-1$ is nonzero of degree $M$, so $|R|\le1+M$, even when the characteristic divides $M$. For $d=0$ the unique monic polynomial is $1$, which is allowed, so the assertion holds. Assume $d\ge1$. A monic polynomial of degree $h$ has exactly $h$ freely chosen lower coefficients and hence there are $q^h$ such polynomials. A monic degree-$d$ polynomial with a root in $R$ can be written $(X-a)B$, where $a\in R$ and $B$ is monic of degree $d-1$. The number of such polynomials is at most $(1+M)q^{d-1}$.
+
+Any other nonallowed polynomial must fail squarefreeness. Unique factorization in $K[X]$ then gives a monic irreducible factor $P$ whose square divides the polynomial, so it has the form $P^2B$ with $B$ monic of degree $j=d-2\deg P$. In particular $0\le j<d$. For each fixed $j$, even allowing all monic $P$ of degree $\lfloor(d-j)/2\rfloor$ gives at most $q^{\lfloor(d-j)/2\rfloor+j}$ pairs. The exponent is $\lfloor(d+j)/2\rfloor\le d-1$. If the parity of $d-j$ is odd there are no such exact factorizations, so the bound still holds. The union over all $d$ possible $j$ has size at most $d q^{d-1}$. Adding the two upper bounds, without requiring disjointness, proves the claim.
+\end{proof}
+\needspace{5\baselineskip}
+\begin{result}[Primitive polynomials from generators]\label{res:f04-101}
+For a finite field $K$ of order $q$ and $d\ge1$, let $\mathcal P_d(K)$ be the primitive degree-$d$ polynomials. Then
+\[\varphi(q^d-1)\le d|\mathcal P_d(K)|.\]
+\end{result}
+\begin{proof}
+Inside an algebraic closure take the unique field $K_d$ with $q^d$ elements containing $K$. Its multiplicative group is cyclic of order $D=q^d-1$ and contains exactly $\varphi(D)$ generators (including the trivial group if $D=1$). For every generator $\xi$, the subfield $K(\xi)$ has degree $e\le d$ over $K$ because it is contained in $K_d$. Its group of units has order $q^e-1$, and it contains $\xi$ of order $D$. Thus $q^e-1\ge D=q^d-1$, forcing $e=d$ by strict increase of the powers of $q\ge2$. The minimal polynomial of $\xi$ is monic irreducible of degree $d$, separable because finite fields are perfect, and has nonzero constant term since $\xi\ne0$. It is primitive by the order of $\xi$. A fixed degree-$d$ polynomial has at most $d$ roots in the closure, so each fibre of the map from generators to their minimal polynomials has size at most $d$. Summing the sizes of these fibres proves the inequality.
+\end{proof}
+\needspace{5\baselineskip}
+\begin{result}[Allowed weighted mass]\label{res:f04-137}
+Let $q=|K|$, $M\ge1$, $1<d<q$, and $\epsilon\in\mathbb R$ satisfy $(1+M+2d)/q\le\epsilon$. Write
+\[m_d(q)=\frac{1-d/q}{q^d}.\]
+Then $1-\epsilon\le |\mathcal A_d(K,M)|m_d(q)$.
+\end{result}
+\begin{proof}
+Here $q>0$ and $0<1-d/q<1$. By the monic coefficient count and Result~\ref{res:f04-46},
+\[|\mathcal A_d(K,M)|\ge q^d-(1+M+d)q^{d-1}.\]
+Since $m_d(q)>0$, multiplying preserves the inequality even when its right side before multiplication is negative. Expansion gives
+\begin{align*}
+|\mathcal A_d(K,M)|m_d(q)
+&\ge (1-(1+M+d)/q)(1-d/q)\\
+&=1-\frac{1+M+2d}{q}+\frac{d(1+M+d)}{q^2}\\
+&\ge 1-\frac{1+M+2d}{q}\ge 1-\epsilon.
+\end{align*}
+This uses the stipulated $1<d<q$ and the lower bound on $\epsilon$, with no upper bound on $\epsilon$ needed.
+\end{proof}
+\needspace{5\baselineskip}
+\begin{result}[Exponential bound for nonprimitive mass]\label{res:f04-162}
+Let $q=|K|$ and $1<d<q$. Then
+\[|\mathcal M_d(K)\setminus\mathcal P_d(K)|m_d(q)
+\le \exp\!\left(-\frac{1}{2d(2d\log q+1)}\right).\]
+\end{result}
+\begin{proof}
+Put $D=q^d-1$ and $P=|\mathcal P_d(K)|$. We first record the elementary estimate $D\le\varphi(D)(2\log D+1)$ for positive integers $D$. If $p_1<\cdots<p_j$ are its distinct prime divisors, then $p_i\ge i+1$, and Euler's formula yields
+\[\frac{\varphi(D)}{D}=\prod_{i=1}^j(1-1/p_i)\ge\prod_{i=1}^j\frac{i}{i+1}=\frac1{j+1}.\]
+Also $D\ge2^j$, so $j\le\log D/\log2\le2\log D$, using $\log2=\int_1^2 dt/t\ge1/2$. This proves the estimate, including $D=1$ by empty products.
+
+Under the present hypotheses $q^d\ge2$, hence $q^d\le2D$ and $\log D\le d\log q$. Write $A=2d(2d\log q+1)>0$. Result~\ref{res:f04-101} and the totient estimate give
+\[q^d\le2D\le 2\varphi(D)(2\log D+1)\le AP.\]
+The primitive set is contained in the monic degree-$d$ set of size $q^d$, so $q^d-P\ge0$. Because $m_d(q)\le q^{-d}$,
+\begin{align*}
+(q^d-P)m_d(q)&\le1-P/q^d\\
+&\le1-1/A\le\exp(-1/A).
+\end{align*}
+The last inequality is $1+x\le e^x$ at $x=-1/A$. No asymptotic lower bound on the totient is needed.
+\end{proof}
+\newpage
+\subsection{Complementary projection}
+\needspace{5\baselineskip}
+\begin{result}[Identity coefficient of a tuple idempotent]\label{res:f04-204}
+Let $(K_w)_{w\in I}$ be a finite family of fields of common order $q$, and let $d<q$ be the matrix rank. For each $w$ let $c_w$ be a label of degree $d$. With the tensor idempotent $e_c=\bigotimes_{w\in I}e_{c_w}$ in the group algebra of $\prod_w\mathrm{GL}_d(K_w)$,
+\[\prod_{w\in I}m_d(q)\le\operatorname{Re}[1]e_c.\]
+\end{result}
+\begin{proof}
+We use the squarefree-label degree formula of Green's finite general linear group character theory (the character input to B1's good-family central idempotent theorem, with the degree clause as a separate input). For a monic squarefree label $c$ of degree $d$ and nonzero constant term, factor it into distinct monic irreducibles $P$. With $Q=\prod_{i=0}^{d-1}q^i$ and $B=\prod_{P\mid c}(q^{\deg P}-1)$, that formula gives
+\[\chi_c(1)=\frac{|\mathrm{GL}_d(K)|}{BQ} .\]
+Here the product over $P$ runs over irreducible factors only; $0<B\le q^d$ because their degrees sum to $d$. Both products are $1$ when $d=0$. Counting independent columns gives
+\[|\mathrm{GL}_d(K)|=\prod_{i=0}^{d-1}(q^d-q^i)=Q\prod_{i=1}^d(q^i-1)=Q^2 q^d\prod_{i=1}^d(1-q^{-i}).\]
+Consequently the degree is real and positive, and the coefficient at identity of the normalized idempotent satisfies
+\begin{align*}
+[1]e_c&=\frac{|\chi_c(1)|^2}{|\mathrm{GL}_d(K)|}\\
+&=\frac{q^d}{B^2}\prod_{i=1}^d(1-q^{-i})\\
+&\ge q^{-d}(1-d/q)=m_d(q).
+\end{align*}
+Indeed $0\le q^{-i}\le q^{-1}$, so the product is at least $(1-q^{-1})^d\ge1-d/q$ by Bernoulli's inequality. Every factor used in the comparison is nonnegative since $d<q$. In the product group algebra the tensor coefficient at the tuple identity is the product of the individual coefficients, all real and nonnegative. Multiply the individual bounds. For $I=\varnothing$ both products equal $1$, which proves the result also in that case.
+\end{proof}
+\needspace{5\baselineskip}
+\begin{result}[Complement of the good-type projection]\label{res:f04-228}
+Let $|I|=f$, $|K_w|=q$, $1<d<q$, $M\ge1$. Suppose $\epsilon,L\in\mathbb R$ satisfy
+\[\frac{1+M+2d}{q}\le\epsilon\le1,\qquad
+2d(2d\log q+1)L\le f.\]
+Let $\mathcal G$ consist of the tuples of allowed degree-$d$ labels for $M$ with at least one primitive component. Then
+\[\operatorname{Re}[1]\left(1-\sum_{c\in\mathcal G}e_c\right)
+\le f\epsilon+e^{-L}.\]
+\end{result}
+\begin{proof}
+Write $A=2d(2d\log q+1)>0$, $u=1/A$ and $m=m_d(q)>0$. At each place let $\mathcal A_w$ be the allowed monics and $\mathcal N_w$ all the nonprimitive monics of degree $d$. Assign the common weight $m^f$ to each tuple, with value $1$ when $f=0$. By Result~\ref{res:f04-137}, and because $1-\epsilon\ge0$,
+\[(1-\epsilon)^f\le\prod_w(|\mathcal A_w|m)=|\textstyle\prod_w\mathcal A_w|m^f.\]
+Every allowed tuple is either good or belongs to $\prod_w\mathcal N_w$. Thus the weighted size on the right is at most $|\mathcal G|m^f+|\prod_w\mathcal N_w|m^f$. By Result~\ref{res:f04-162}, the second summand is at most $e^{-fu}$. For each good tuple all components are labels of degree $d$, so Result~\ref{res:f04-204} bounds its weight above by $\operatorname{Re}[1]e_c$. Combining these observations gives
+\[(1-\epsilon)^f\le\sum_{c\in\mathcal G}\operatorname{Re}[1]e_c+e^{-fu}.\]
+The hypotheses imply $0\le\epsilon\le1$; Bernoulli's inequality gives $1-f\epsilon\le(1-\epsilon)^f$. Since $AL\le f$ and $A>0$, we have $fu\ge L$ and $e^{-fu}\le e^{-L}$. Linearity of the identity coefficient and its real part, and $[1]1=1$, now give the required estimate. For the empty family the empty tuple has no primitive component, and the product-count identities still apply; in that case $L\le0$ and the bound is consistent with the complementary identity.
+\end{proof}
+In the regular representation the normalized trace of a group-algebra element is its identity coefficient. The last result controls this coefficient for the complementary central idempotent. Converting it to a loss for the particular Poincar\'e map requires the later amplitude-block and projection estimates; the polynomial count alone is not a spanning theorem.
+
+\section{Square expansion and scalar cosets}\label{sec:f05}
+Expanding the square of an amplitude block produces pairs of rational terms. Scalar translations account for the degenerate part and the remaining terms are organized by links. The flag coordinates and the exact Bessel block identity ensure that these expansions refer to the same group action.
+
+\subsection{Scalar isometries and the frame flag}
+Write $R_B=U H$ for the Bessel subgroup, where $U$ is the Bessel unipotent group and $H$ fixes the basis outside $X_0$. Use $\bar R$ for the reduced image of $R_B(\mathbb A_f)\cap K_f$ in the finite residue group $\mathcal G_{\rm res}$. Here and below $F(g)$ is the matrix with columns $g f_a$, where $f_0,\ldots,f_{n-1}$ is the frame $(e_0,\ldots,e_{\rho-1},z)$. The characterization of $R_B$ is that $g f_a-f_a$ belongs to the span of $f_0,\ldots,f_{a-1}$ for every $a$. Equivalently the entries in rows of level at least $a$ equal those of $F(1)$. For a commutative ring with involution and a matrix $J$, the scalar isometry $C_\zeta=\zeta I$ for $\zeta\bar\zeta=1$ has inverse $\bar\zeta I$ and satisfies $C_\zeta^*JC_\zeta=J$.
+
+For scalars $\alpha,\beta$, write $P_a(g;\alpha,\beta)$ when there are coefficient vectors $x,y$ with $F(1)x=F(g)y$, $x_a=\alpha$, $y_a=\beta$, and $x_b=y_b=0$ for $b>a$. Write $P_{\ge j}(g)$ if one scalar $\zeta$ of norm one satisfies $P_a(g;\zeta,1)$ for every $j\le a<n$. The same scalar must work at all those indices. Use $\Gamma(c,s,d)$ and $L_{cd}$ as in Section~\ref{sec:f03}. An integral finite adele $\zeta$ defines a scalar residue condition $s\in\zeta\bar R$ if there is $t\in\bar R$ with $s_{i,w}=\operatorname{red}_w(\zeta)t_{i,w}$ at every chosen place; the notation denotes this condition even for a scalar not initially known to be a unit. A paired place is a chosen place together with a choice of it or its conjugate. Its action is the ordinary reduced matrix or the prescribed inverse-adjoint component; write $m(s)$ for the product of the residue norms of the paired places at which the frame and its image meet in a nonzero vector.
+
+Unless a result is stated over a general ring or group, the CM field and filling data are as in Section~\ref{sec:f03}. The primitive-root hypothesis means that $E$ contains a primitive $5040$th root of unity. Admissibility and this hypothesis are required only in results explicitly invoking them. The constants $\nu,\mathcal M_{\rm id},\mathcal M_{\rm main}$ are those defined in Section~\ref{sec:f03}.
+
+Write $W_\tau$ for the tensor product of the local Bessel functions on the full or cut side, $\chi_U$ for the finite unipotent character, and $\beta_c$ for the class cutoff on the infinite group. For a set $A$ of rational isometries the block notation means
+\begin{multline*}
+ B_\tau(A;c,s,d)=\sum_{\gamma\in A\cap\Gamma(c,s,d)}\int_{G_\infty}\beta_c(y)\beta_d(\gamma_\infty^{-1}y)\,\cdot\\
+ W_\tau(y)\otimes\overline{W_\tau(\gamma_\infty^{-1}y)}\,dy.
+\end{multline*}
+Use the preceding amplitude summability theorem under its stated hypotheses. A set is stable if membership is preserved in both directions by rational unipotent double translation. Let $X$ be the span of the first $\rho$ frame vectors. The remaining-term set $\Gamma_*$ consists of the terms with nonzero term discriminant $D_n\overline{D_n}-N^2D_\rho\overline{D_\rho}$, together with terms of zero term discriminant whose rational unipotent characters agree and for which $X\ne\gamma X$. Agreement means that $u\gamma=\gamma u'$ for rational unipotents implies $\chi_U(u_f)=\chi_U(u'_f)$.
+\needspace{5\baselineskip}
+\begin{result}[Identity scalar]\label{res:f05-43}
+For a commutative ring with involution and a square matrix $J$, $C_1=1$ in the isometry group of $J$.
+\end{result}
+\begin{proof}
+For each index pair $a,b$, $(C_1)_{ab}=1\delta_{ab}=\delta_{ab}$. Both invertible matrices therefore have the same underlying matrix and hence represent the same isometry.
+\end{proof}
+\needspace{5\baselineskip}
+\begin{result}[Inverse scalar acting on an isometry]\label{res:f05-48}
+If $\zeta\bar\zeta=1$ and $g$ is an isometry of $J$ over a commutative ring with involution, the underlying matrix of $C_\zeta^{-1}g$ is $\bar\zeta g$.
+\end{result}
+\begin{proof}
+The equation $\zeta\bar\zeta=1$ in the commutative ring makes $\bar\zeta$ the multiplicative inverse of $\zeta$. Thus $C_\zeta^{-1}=\bar\zeta I$. The $(a,b)$ entry of its product with $g$ is $\sum_c\bar\zeta\delta_{ac}g_{cb}=\bar\zeta g_{ab}$.
+\end{proof}
+\needspace{5\baselineskip}
+\begin{result}[Vanishing leading minors]\label{res:f05-57}
+Over any commutative ring, let the split form have $\rho>0$. If a full matrix $g$ has zero entries in its column at $f_0$ except possibly the diagonal entry, then every leading minor of its mixed frame Gram of order $1\le l\le n$ vanishes.
+\end{result}
+\begin{proof}
+Let $e=f_0$ and write $g e=ce$, using the column hypothesis. For every frame vector $f_a$, the split form pairs $f_a$ with $e$ by zero: both the isotropic frame part and the last line are orthogonal to $e$. Consequently the entry in row $a$ and first column of the mixed Gram is $f_a^{\mathsf T}Jge=c f_a^{\mathsf T}Je=0$ (the frame vectors are coordinate vectors). Every leading square submatrix of positive order has this zero column. Each determinant term contains an entry from that column and is zero. This calculation requires neither invertibility nor cancellation in the ring.
+\end{proof}
+\needspace{5\baselineskip}
+\begin{result}[Square-root triangle bound]\label{res:f05-69}
+For nonnegative real $x,y$, $\sqrt{x+y}\le\sqrt{x}+\sqrt y$.
+\end{result}
+\begin{proof}
+The right side is nonnegative and its square is $x+y+2\sqrt{x}\sqrt{y}\ge x+y$. Taking the nonnegative square root proves the inequality.
+\end{proof}
+\needspace{5\baselineskip}
+\begin{result}[Maximum at the group identity]\label{res:f05-75}
+Let $G$ be a group, $V$ a complex inner-product space, and $\beta:G\to\mathbb R$. If $\langle u(a),u(b)\rangle=\beta(a^{-1}b)$ for vectors $u(a)\in V$ and all $a,b\in G$, then $\beta(s)\le\beta(1)$ for every $s\in G$.
+\end{result}
+\begin{proof}
+Putting $b=a$ in the hypothesis gives $\|u(a)\|^2=\beta(1)\ge0$ independently of $a$. In particular Cauchy--Schwarz gives
+\[\beta(s)=\Re\langle u(1),u(s)\rangle\le |\langle u(1),u(s)\rangle|\le\|u(1)\|\|u(s)\|=\beta(1).\]
+This includes $\beta(1)=0$ and does not require a finite group.
+\end{proof}
+\needspace{5\baselineskip}
+\begin{result}[Subgroup filter sum]\label{res:f05-87}
+For a finite group $G$, subgroup $H_0$, predicate $Q$ and real function $\beta$,\[\sum_{s\in H_0:Q(s)}\beta(s)=\sum_{s\in G:s\in H_0,\ Q(s)}\beta(s).\]
+\end{result}
+\begin{proof}
+Inclusion identifies the set $\{h\in H_0:Q(h)\}$ bijectively with $\{s\in G:s\in H_0,\ Q(s)\}$. Corresponding summands are the same real number $\beta(s)$, which proves the equality of the finite sums.
+\end{proof}
+\needspace{5\baselineskip}
+\begin{result}[A triangular row calculation]\label{res:f05-93}
+Let $A$ be a matrix over a semiring with finite linearly ordered column set, $x$ a column, and $j,a$ a row and column. Suppose $A_{jb}=0$ for $b<a$, $x_b=0$ for $b>a$, and $x_a=1$. Then $(Ax)_j=A_{ja}$.
+\end{result}
+\begin{proof}
+Expand $(Ax)_j=\sum_b A_{jb}x_b$. The summands with $b<a$ vanish by the row hypothesis, and those with $b>a$ vanish by the column hypothesis. The only remaining summand is $A_{ja}x_a=A_{ja}$.
+\end{proof}
+\needspace{5\baselineskip}
+\begin{result}[Recognition of the Bessel subgroup]\label{res:f05-105}
+If $P_a(\gamma;1,1)$ holds for every $0\le a<n$, then $\gamma\in R_B(E)$.
+\end{result}
+\begin{proof}
+Induct on the frame index $a$ to show $F(\gamma)_{ja}=F(1)_{ja}$ whenever the level of row $j$ is at least $a$. At this step the equalities for all $b<a$ are already known. For such $j$ the coordinate frame gives $F(1)_{jb}=0$ for $b<a$; the induction hypothesis gives $F(\gamma)_{jb}=0$ as well. Choose the witnesses $x,y$ to $P_a(\gamma;1,1)$. Their coordinates above $a$ vanish and both coordinates at $a$ are one. Applying Result~\ref{res:f05-93} to each side of $F(1)x=F(\gamma)y$ yields the required entry equality. The argument includes the initial index with no earlier columns. The frame-column characterization stated at the start of this section then implies $\gamma\in R_B(E)$.
+\end{proof}
+\needspace{5\baselineskip}
+\begin{result}[The first occurrence coefficient]\label{res:f05-124}
+If $P_0(\gamma;\zeta,1)$, then the diagonal entry of $\gamma$ at $f_0$ is $\zeta$.
+\end{result}
+\begin{proof}
+The occurrence at index zero allows no coefficients beyond index zero, so $x=\zeta e_0$ and $y=e_0$ in frame-coordinate space. The witness equality is $\zeta f_0=\gamma f_0$. Its coordinate at the full basis index $f_0$ is exactly $\gamma_{f_0f_0}=\zeta$.
+\end{proof}
+\needspace{5\baselineskip}
+\begin{result}[Removing the common scalar]\label{res:f05-133}
+If $\zeta\bar\zeta=1$ and $P_a(\gamma;\zeta,1)$ for every $0\le a<n$, then $C_\zeta^{-1}\gamma\in R_B(E)$.
+\end{result}
+\begin{proof}
+For each $a$ choose witnesses $x,y$ with the given leading coefficients. Multiplying the equality by $\bar\zeta$ and using Result~\ref{res:f05-48} gives
+\[F(1)(\bar\zeta x)=F(C_\zeta^{-1}\gamma)y.\]
+The new first coefficient at $a$ is $\bar\zeta\zeta=1$, the second is unchanged at one, and every later coordinate on both sides is zero. Thus all the hypotheses of Result~\ref{res:f05-105} hold for $C_\zeta^{-1}\gamma$, proving the assertion.
+\end{proof}
+
+\needspace{8\baselineskip}
+\subsection{Integral scalar cosets}
+\needspace{5\baselineskip}
+\begin{result}[Class translation preserves the Bessel subgroup]\label{res:f05-149}
+If $\gamma\in R_B(E)$, then $L_{cd}(\gamma)\in R_B(\mathbb A_f)$ for all classes $c,d$.
+\end{result}
+\begin{proof}
+Write $\gamma=u\eta$ with $u\in U(E)$ and $\eta$ in the definite block subgroup, using the Bessel factorization stated above. C2, Results 2.6 and 2.7--2.9 (v314), place the finite images of these two factors in the lattice-coordinate unipotent and definite subgroups, respectively. Hence their product $\gamma_f$ belongs to the finite Bessel subgroup. C2, Result 2.12, places each class representative $h_c$ there as well. Since $L_{cd}(\gamma)=h_c^{-1}\gamma_fh_d$, closure under products and inverse proves the claim. No level integrality is used here.
+\end{proof}
+\needspace{5\baselineskip}
+\begin{result}[Integrality of the first diagonal entry]\label{res:f05-163}
+If $k_0\in K_f$ equals $L_{cd}(\gamma)$, then the finite adelic image of $\gamma_{f_0 f_0}$ belongs to $\widehat{\mathcal O}_E$.
+\end{result}
+\begin{proof}
+By the filling hypotheses $\rho>0$, so $f_0$ lies in the initial isotropic block. C2, Result 4.22 (v314), gives $F(k_0)=C_c\iota_f(F(\gamma))$. C3, Result 2.5 (v338), identifies the first block row of $C_c$ as $(I_\rho,0,0)$. Reading the $f_0$ row and column shows $(k_0)_{f_0f_0}=\iota_f(\gamma_{f_0f_0})$. The left side belongs to the integral finite adeles because $k_0\in K_f$.
+\end{proof}
+\needspace{5\baselineskip}
+\begin{result}[Reduction of a scalar matrix]\label{res:f05-180}
+Let $z_0\in K_f$ have matrix $\zeta I$ for $\zeta\in\widehat{\mathcal O}_E$. For each chosen $w$ above $p_i$, $(\operatorname{red}z_0)_{i,w}=\operatorname{red}_w(\zeta)I$.
+\end{result}
+\begin{proof}
+The reduction homomorphism at each chosen place applies the residue ring map entrywise to the integral matrix. The image of its $(a,b)$ entry is $\operatorname{red}_w(\zeta)\delta_{ab}$, since the residue map preserves zero and one. This is the claimed scalar matrix.
+\end{proof}
+\needspace{5\baselineskip}
+\begin{result}[Integral scalar-coset decomposition]\label{res:f05-195}
+If $\gamma\in\Gamma(c,s,d)$ and $P_{\ge0}(\gamma)$, there exist $\zeta\in E$, $\zeta\bar\zeta=1$, $\iota_f(\zeta)\in\widehat{\mathcal O}_E$ and $\gamma_0\in R_B(E)$ with\[\gamma=C_\zeta\gamma_0,\qquad s\in\iota_f(\zeta)\bar R.\]
+\end{result}
+\begin{proof}
+Choose the common scalar $\zeta$ of norm one in $P_{\ge0}(\gamma)$. By Result~\ref{res:f05-124} it is the first diagonal entry. Membership in $\Gamma(c,s,d)$ means $k_0=L_{cd}(\gamma)\in K_f$ with residue $s$, so Result~\ref{res:f05-163} makes $\iota_f(\zeta)$ integral. The integral finite adeles are stable under conjugation, so the inverse scalar $\iota_f(\bar\zeta)$ is integral too. The scalar isometry $z_0=\iota_f(\zeta)I$ therefore belongs to $K_f$. Put $\gamma_0=C_\zeta^{-1}\gamma$. Result~\ref{res:f05-133} puts $\gamma_0$ in $R_B(E)$. Scalar matrices commute with the lattice basis maps and with the class representatives, so
+\[L_{cd}(\gamma_0)=z_0^{-1}L_{cd}(\gamma)=z_0^{-1}k_0.\]
+This element is integral and, by Result~\ref{res:f05-149}, Bessel. If $t$ is its reduction, then $t\in\bar R$. Reducing $k_0=z_0 L_{cd}(\gamma_0)$ and applying Result~\ref{res:f05-180} at each chosen place gives $s_{i,w}=\operatorname{red}_w(\iota_f(\zeta))t_{i,w}$. These are precisely the scalar-coset conditions, and the rational factorization follows from the definition of $\gamma_0$.
+\end{proof}
+\needspace{5\baselineskip}
+\begin{result}[First frame vector is fixed]\label{res:f05-235}
+For $k_0\in K_f\cap R_B(\mathbb A_f)$ and every basis index $j$, $(k_0)_{j,f_0}=I_{j,f_0}$.
+\end{result}
+\begin{proof}
+For the first frame vector the span of earlier frame vectors is the zero subspace. The Bessel frame-column characterization gives $k_0f_0=f_0$. Taking any coordinate $j$ proves the statement.
+\end{proof}
+\needspace{5\baselineskip}
+\begin{result}[First vector after reduction]\label{res:f05-242}
+If $t\in\bar R$, then for every chosen $w$ above $p_i$, $t_{i,w} f_0=f_0$.
+\end{result}
+\begin{proof}
+By the definition of $\bar R$, choose $k_0\in K_f\cap R_B(\mathbb A_f)$ with reduction $t$. Result~\ref{res:f05-235} identifies each entry of its first frame column with the corresponding identity entry. Entrywise reduction at $w$ therefore leaves that identity column unchanged, proving $t_{i,w}f_0=f_0$.
+\end{proof}
+\needspace{5\baselineskip}
+\begin{result}[Meeting at a chosen place and its conjugate]\label{res:f05-254}
+If $t\in\bar R$ and $s_i=t_i$ as tuples above $p_i$, then for every chosen $w$ above $p_i$ and both choices of conjugation, $s$ meets at the corresponding paired place.
+\end{result}
+\begin{proof}
+Lift $t$ to $k_0\in K_f\cap R_B(\mathbb A_f)$. For the chosen place and its conjugate, C2, Result 9.45 (v314), identifies the paired action of the reduction of $k_0$ with its actual entrywise reduction at that place. The equality $s_i=t_i$ gives equal paired actions there: both the direct component and the inverse-adjoint component depend only on this tuple. Result~\ref{res:f05-235} shows that each reduced matrix fixes $f_0$. Selecting the first coordinate vector of the frame on both sides gives an equal nonzero frame image, since $f_0$ is a coordinate basis vector over the residue field. This witnesses a meeting at each of the two places.
+\end{proof}
+\needspace{5\baselineskip}
+\begin{result}[Scalar cosets are not open]\label{res:f05-271}
+For any $\zeta\in\widehat{\mathcal O}_E$ and $s\in\zeta\bar R$, the reduction $s$ is not open.
+\end{result}
+\begin{proof}
+Choose $t\in\bar R$ witnessing the scalar-coset condition. At every chosen place above $p_0$, Result~\ref{res:f05-242} gives $s_{0,w}f_0=\operatorname{red}_w(\zeta) f_0$. Result~\ref{res:f05-57} now makes its leading minor of order one zero. The filling hypotheses give $n=\rho+1>1$, so order one is a proper leading minor. No chosen place above $p_0$ can have all proper leading minors nonzero. Thus $s$ is not open, regardless of whether the original scalar was a unit.
+\end{proof}
+\needspace{5\baselineskip}
+\begin{result}[The identity scalar coset]\label{res:f05-282}
+Every $s\in\bar R$ satisfies $s\in1\bar R$.
+\end{result}
+\begin{proof}
+In the scalar condition choose $t=s$. Each residue map sends one to one, so every component satisfies the defining equation.
+\end{proof}
+\needspace{5\baselineskip}
+\begin{result}[No Bessel contribution away from its image]\label{res:f05-287}
+For either full or cut side $\tau$, if $s\notin\bar R$, then the amplitude block $B_\tau(R_B(E);c,s,d)=0$ for all $c,d$.
+\end{result}
+\begin{proof}
+A rational term $\gamma$ in the indexing set would satisfy $\gamma\in R_B(E)$ and $L_{cd}(\gamma)\in K_f$ with residue $s$. Result~\ref{res:f05-149} gives $L_{cd}(\gamma)\in R_B(\mathbb A_f)$, hence $s\in\bar R$, a contradiction. The indexing set is empty, and its sum is zero on either side.
+\end{proof}
+\needspace{5\baselineskip}
+\begin{result}[Stability of the complement]\label{res:f05-300}
+Under the primitive-root hypothesis, $G_N(E)\setminus R_B(E)$ is stable under rational unipotent double translation: $u^{-1}\gamma u'\in R_B(E)^c$ iff $\gamma\in R_B(E)^c$ for $u,u'\in U(E)$.
+\end{result}
+\begin{proof}
+Since $U(E)\subseteq R_B(E)$, subgroup closure shows that membership of $\gamma$ in $R_B(E)$ implies membership of $u^{-1}\gamma u'$. Conversely, multiplying $u^{-1}\gamma u'$ on the left by $u$ and on the right by $(u')^{-1}$ recovers $\gamma$ and preserves membership. Negating this equivalence gives stability of the complement.
+\end{proof}
+\needspace{5\baselineskip}
+\begin{result}[One-prime scalar rigidity]\label{res:f05-307}
+Assume admissibility and the primitive-root hypothesis. Suppose $\zeta\in E$, $\zeta\bar\zeta=1$, $\iota_f(\zeta)\in\widehat{\mathcal O}_E$, and for one $i\in\{0,1\}$ its residue equals one at every chosen place above $p_i$. Then $\zeta=1$.
+\end{result}
+\begin{proof}
+The scalar $\zeta$ is an element of the rank-one definite unitary group $U(I_1)(E)$. Its finite image and inverse are integral because the integral adeles are conjugation-stable and $\zeta^{-1}=\bar\zeta$. Thus the standard rank-one integral-level condition holds. Its reduction is identity at every chosen place above $p_i$ by assumption. The filling rank satisfies $1\le k$, so C2, Result 2.60 (v314), applies with dimension one and conjugating element the identity. The two standing hypotheses of that theorem are present. It yields $\zeta=1$.
+\end{proof}
+\needspace{5\baselineskip}
+\begin{result}[A lower bound for the dimension product]\label{res:f05-324}
+Every filling datum satisfies $40\le kf$.
+\end{result}
+\begin{proof}
+The filling inequality $k\ge1000(2\rho+2)$, with $\rho\ge0$, gives $k\ge2000\ge40$. The CM field has $f=[E:\mathbb Q]/2\ge1$ infinite places. Hence $kf\ge k\ge40$.
+\end{proof}
+\needspace{5\baselineskip}
+\begin{result}[Avoidance excludes occurrence from zero]\label{res:f05-337}
+Say $\Omega\subseteq\mathcal G_{\rm res}$ avoids nonidentity scalar cosets if no $s\in\Omega$ satisfies $s\in\iota_f(\zeta)\bar R$ for integral norm-one $\zeta\ne1$ in $E$. If $\Omega$ has this property, $\gamma\notin R_B(E)$, $s\in\Omega$, and $\gamma\in\Gamma(c,s,d)$, then $P_{\ge0}(\gamma)$ fails.
+\end{result}
+\begin{proof}
+Suppose instead that $P_{\ge0}(\gamma)$ holds. Result~\ref{res:f05-195} supplies an integral rational norm-one scalar $\zeta$ and a Bessel element $\gamma_0$ with $\gamma=C_\zeta\gamma_0$ and $s\in\iota_f(\zeta)\bar R$. By avoidance and $s\in\Omega$ one must have $\zeta=1$. Result~\ref{res:f05-43} then gives $\gamma=\gamma_0\in R_B(E)$, contradicting the hypothesis.
+\end{proof}
+\needspace{5\baselineskip}
+\begin{result}[Bessel terms have occurrence from zero]\label{res:f05-348}
+If $\gamma\in R_B(E)$ then $P_{\ge0}(\gamma)$.
+\end{result}
+\begin{proof}
+For every $a$ the frame-column characterization writes $\gamma f_a=f_a+\sum_{b<a}x_b f_b$. This is a full-space equality, not merely its projection to the frame, because the characterization gives membership of the difference in the earlier frame span. Take $y$ to be the coordinate vector at $a$, and take $x$ to have these earlier coordinates, coordinate one at $a$, and all later coordinates zero. They witness $P_a(\gamma;1,1)$. The same norm-one scalar one works at every index.
+\end{proof}
+
+\needspace{8\baselineskip}
+\subsection{Covariance and the exact Bessel blocks}
+\needspace{5\baselineskip}
+\begin{result}[Bessel covariance under a split element]\label{res:f05-383}
+Let $u\in U(E)$ and let $\eta\in G_N(E)$ have normalized infinite images $\eta_v=\operatorname{emb}_H(h_v)$ for $h_v\in U(I_k)(\mathbb C)$. For either side $\tau$ and $y\in G_\infty$,
+\[W_\tau((u\eta)_\infty y)=\chi_U(u_f)^{-1}\left(\bigotimes_v\rho_v(h_v)\right)W_\tau(y).\]
+\end{result}
+\begin{proof}
+Apply the rational unipotent transformation law (C2, Result 2.24, v314) with argument $\eta_\infty y$ to obtain
+\[W_\tau((u\eta)_\infty y)=\chi_U(u_f)^{-1}W_\tau(\eta_\infty y).\]
+By the local definite-block covariance of the Bessel functions (the assigned local Bessel covariance input), the factor at $v$ of $W_\tau(\eta_\infty y)$ is $\rho_v(h_v)W_{\tau,v}(y_v)$. The tensor product of these equalities is the action of $\bigotimes_v\rho_v(h_v)$ on $W_\tau(y)$. This proves the formula, with the inverse character occurring only once.
+\end{proof}
+\needspace{5\baselineskip}
+\begin{result}[A Bessel element acts unitarily on values]\label{res:f05-402}
+For any $\gamma\in R_B(E)$ and either side $\tau$, there exists a unitary matrix $Q$ on the $d_B$ Bessel coordinates such that $W_\tau(\gamma_\infty y)=QW_\tau(y)$ for every $y\in G_\infty$.
+\end{result}
+\begin{proof}
+Use the Bessel factorization $\gamma=u\eta$ in the rational unipotent and definite factors. The normalized infinite embedding of the definite block is the corresponding standard definite fixer: its only nonidentity block is $h_v\in U(I_k)(\mathbb C)$ (the normalization acts on the distinguished negative coordinate, not this block). Set
+\[Q=\chi_U(u_f)^{-1}\bigotimes_v\rho_v(h_v).\]
+The local representation matrices are unitary by their defining invariant inner products, and $|\chi_U(u_f)|=1$ by the unit-modulus additive character. Taking the adjoint of the tensor product and multiplying gives $Q^*Q=I=QQ^*$. Result~\ref{res:f05-383} gives the claimed transformation for all $y$.
+\end{proof}
+\needspace{5\baselineskip}
+\begin{result}[Bessel amplitude blocks]\label{res:f05-434}
+Assume admissibility and the primitive-root hypothesis. Let $\gamma\in R_B(E)\cap\Gamma(c,s,c')$ and let $Q$ satisfy $W_{\rm full}(\gamma_\infty y)=QW_{\rm full}(y)$ for every $y$. Then for all classes $d$ and Bessel coordinates $i,j$,
+\[B_{\rm full}(R_B(E);c,s,d)_{ij}=\begin{cases}\nu Q_{ij},&c'=d,\\0,&c'\ne d.\end{cases}\]
+\end{result}
+\begin{proof}
+Write $T=R_B(E)$. It is stable by C2, Result 8.1 (v314). Left multiplication by $\gamma$ preserves membership in $T$ in both directions. For any rational $\delta$ and $y$, the second argument of the kernel of $\gamma\delta$ at $\gamma_\infty y$ is $(\gamma\delta)_\infty^{-1}\gamma_\infty y=\delta_\infty^{-1}y$. Its first Bessel vector is $QW_{\rm full}(y)$. Therefore the tensor kernel transforms by the complex-linear map $Q\otimes I$, with no norm hypothesis on $Q$. Apply C2, Result 8.32, with left translator $\gamma\in\Gamma(c,s,c')$, right translator the identity in $\Gamma(d,1,d)$, and initial residue one. It gives
+\[B_{\rm full}(T;c,s,d)=(Q\otimes I)B_{\rm full}(T;c',1,d).\]
+By C2, Result 8.35, the latter block has coordinates $\nu\delta_{hj}$ when $c'=d$, and zero otherwise. The $(i,j)$ coordinate of the tensor action is $\sum_h Q_{ih}\nu\delta_{hj}=\nu Q_{ij}$ in the first case and zero in the second. This proves the stated formula.
+\end{proof}
+\needspace{5\baselineskip}
+\begin{result}[Adjoint relation for Bessel blocks]\label{res:f05-464}
+Assume admissibility and the primitive-root hypothesis. For all $c,d,s,i,j$,
+\[B_{\rm full}(R_B(E);d,s^{-1},c)_{ji}
+=\overline{B_{\rm full}(R_B(E);c,s,d)_{ij}}.\]
+\end{result}
+\begin{proof}
+If $R_B(E)\cap\Gamma(c,s,d)$ is empty, inversion (C2, Result 2.15, v314) and closure under inverses show that $R_B(E)\cap\Gamma(d,s^{-1},c)$ is empty too. Both blocks then vanish. Otherwise choose $\gamma$ in the forward set. Result~\ref{res:f05-402} gives a unitary $Q$ for its action; substituting $\gamma_\infty^{-1}y$ in the transformation gives the action $Q^{-1}=Q^*$ for $\gamma^{-1}$. Inversion puts that element in the reverse block. Result~\ref{res:f05-434} gives forward block $\nu Q$ and reverse block $\nu Q^*$. Since $\nu$ is real, the reverse $(j,i)$ entry equals the conjugate of the forward $(i,j)$ entry.
+\end{proof}
+\needspace{5\baselineskip}
+\begin{result}[Right block translation]\label{res:f05-489}
+Assume admissibility and the primitive-root hypothesis. Let $A\subseteq G_N(E)$ be stable, let $\delta\in R_B(E)\cap\Gamma(d,t,d')$, and suppose $\gamma\in A$ iff $\gamma\delta^{-1}\in A$ for every $\gamma$. If $W_{\rm full}(\delta_\infty y)=QW_{\rm full}(y)$ for all $y$, then
+\[B_{\rm full}(A;c,st^{-1},d)_{ij}=\sum_h \overline{Q_{jh}}B_{\rm full}(A;c,s,d')_{ih}\]
+for all $c,s,i,j$; in matrix notation the right side is $(B_{\rm full}(A;c,s,d')Q^*)_{ij}$.
+\end{result}
+\begin{proof}
+Take the left translator to be the identity in $\Gamma(c,1,c)$ and the right translator to be $\delta\in\Gamma(d,t,d')$. The membership equivalence in the hypothesis is exactly the transport condition for $A$. The second Bessel vector of the transformed kernel is evaluated at $(\gamma\delta^{-1})_\infty^{-1}y=\delta_\infty\gamma_\infty^{-1}y$; the first is unchanged. Conjugating its covariance relation gives the tensor operator $I\otimes\overline Q$, a continuous complex-linear map on the conjugate coordinates. By C2, Result 8.32 (v314),
+\[B_{\rm full}(A;c,st^{-1},d)=(I\otimes\overline Q)B_{\rm full}(A;c,s,d').\]
+Its $(i,j)$ coordinate is $\sum_h\overline{Q_{jh}}B_{\rm full}(A;c,s,d')_{ih}$, the $(i,j)$ entry of the matrix product by $Q^*$.
+\end{proof}
+
+\needspace{8\baselineskip}
+\subsection{Square expansion and one-prime neighborhoods}
+\needspace{5\baselineskip}
+\begin{result}[The complement reduces to the remaining terms]\label{res:f05-519}
+Assume admissibility and the primitive-root hypothesis. If $\Omega$ avoids nonidentity scalar cosets and $s\in\Omega$, then for all $c,d$ and either side $\tau$, $B_\tau(R_B(E)^c;c,s,d)=B_\tau(\Gamma_*;c,s,d)$, where $\Gamma_*$ is the remaining-term set.
+\end{result}
+\begin{proof}
+By Result~\ref{res:f05-348} every Bessel term has a common norm-one occurrence from zero; C2, Result 13.71 (v314), excludes all such terms from $\Gamma_*$. Thus $\Gamma_*\subseteq R_B(E)^c$. Partition the latter into $\Gamma_*$ and $S=R_B(E)^c\setminus\Gamma_*$. Partition $S$ further into $S_-$ of disagreeing terms and $S_+$ of agreeing terms. Result~\ref{res:f05-300} and C2, Results 13.69 and 13.66, show stability of $S_-$ (complements and intersections preserve two-sided membership invariance). Consequently C2, Result 9.30, makes $B_\tau(S_-;c,s,d)=0$ for either side. An element of $S_+\cap\Gamma(c,s,d)$ would have occurrence from zero by C2, Result 13.72, contradicting Result~\ref{res:f05-337} because $s\in\Omega$ and it is outside $R_B(E)$. Hence this indexing set is empty and its block is zero as well. C3, Result 19.1 (v338), applies to the two disjoint partitions under admissibility and the primitive-root hypothesis; its absolute summability justifies addition of the block sums. Only $B_\tau(\Gamma_*;c,s,d)$ remains.
+\end{proof}
+\needspace{5\baselineskip}
+\begin{result}[Square expansion for the off-Bessel moment]\label{res:f05-559}
+Assume admissibility and the primitive-root hypothesis. For a block family $B$ put $\mathcal E(B;\Omega)=\nu^{-2}\sum_{c,d\in\mathcal C}\sum_{s\in\Omega}\|B(c,s,d)\|^2$. Let $\mathcal L(A;\Omega)$ denote the unnormalized cut link second moment of the set $A$ (the sum of the squared norms of its individual link blocks). Suppose $\Omega$ avoids nonidentity scalar cosets, $C\ge0$ and $\mathcal L(\{\gamma:\operatorname{disc}_{\rm term}(\gamma)\ne0\};\Omega)\le C\nu^2$. Then
+\[\sqrt{\mathcal E(B_{\rm full}(R_B(E)^c);\Omega)}\le\sqrt C+b^{-15}\sqrt{\mathcal M_{\rm id}}.\]
+\end{result}
+\begin{proof}
+Result~\ref{res:f05-519} identifies every off-Bessel block on $\Omega$ with the corresponding remaining-term block. Let $A=B_\flat(\Gamma_*)$ and $D=B_{\rm full}(\Gamma_*)-A$. C3, Result 23.22 (v338), with the given bound on the unnormalized link moment, gives
+\[\mathcal E(A;\Omega)\le C+b^{-kf}\mathcal M_{\rm id}\le C+b^{-40}\mathcal M_{\rm id},\]
+where the last inequality uses Result~\ref{res:f05-324} and $b\ge1000$. C3, Result 19.6, gives $\mathcal E(D;\Omega)\le b^{-40}\mathcal M_{\rm id}$. Use C3, Result 19.3, which is the triangle inequality for the square root of the normalized block moment. Result~\ref{res:f05-69} then gives
+\begin{align*}
+\sqrt{\mathcal E(B_{\rm full}(R_B(E)^c);\Omega)}
+ &\le \sqrt{\mathcal E(A;\Omega)}+\sqrt{\mathcal E(D;\Omega)}\\
+ &\le\sqrt C+2b^{-20}\sqrt{\mathcal M_{\rm id}}\\
+ &\le\sqrt C+b^{-15}\sqrt{\mathcal M_{\rm id}}.
+\end{align*}
+Here all moments and $C$ are nonnegative and $2\le b^5$. The two C3 estimates use the same positive covolume $\nu$; only the block moments are normalized, so the factor $\nu^2$ in the link hypothesis has not been discarded.
+\end{proof}
+\needspace{5\baselineskip}
+\begin{result}[Meeting norm at one level prime]\label{res:f05-599}
+Assume admissibility and the primitive-root hypothesis. If $t\in\bar R$ and $s_i=t_i$ above one $p_i$, then $\prod_{(w,e)\in\mathcal W_i\times\{0,1\}}p_i\le m(s)$, where $\mathcal W_i$ is the chosen-place set above $p_i$.
+\end{result}
+\begin{proof}
+Result~\ref{res:f05-254} shows that the paired-place subset indexed by $\mathcal W_i\times\{0,1\}$ consists entirely of meetings. The chosen places and their conjugate labels give distinct paired indices, all of residue norm $p_i$. Applying C2, Result 9.10 (v314), to this subset yields the claimed product bound. Equivalently each factor in the complementary product over meetings is at least one.
+\end{proof}
+\needspace{5\baselineskip}
+\begin{result}[One-prime avoidance]\label{res:f05-612}
+Assume admissibility and the primitive-root hypothesis. For $i=0,1$ set $\Omega_i=\{s:\exists t\in\bar R,\ s_i=t_i\}$. Then $\Omega_i$ avoids nonidentity scalar cosets.
+\end{result}
+\begin{proof}
+Let $s\in\Omega_i$ and suppose $s\in\iota_f(\zeta)\bar R$ for an integral rational norm-one scalar. Choose $t,t'\in\bar R$ with $s_i=t_i$ and $s_{j,w}=\operatorname{red}_w(\iota_f(\zeta))t'_{j,w}$ at all chosen places. At each $w\in\mathcal W_i$, apply the two expressions for $s_{i,w}$ to $f_0$. By Result~\ref{res:f05-242}, the two expressions are $f_0$ and $\operatorname{red}_w(\iota_f(\zeta))f_0$. Comparing the coordinate at $f_0$ gives residue one at every such place. Result~\ref{res:f05-307} forces $\zeta=1$. This is exactly avoidance of the nonidentity integral norm-one scalar cosets.
+\end{proof}
+\needspace{5\baselineskip}
+\begin{result}[Comparison of level primes]\label{res:f05-626}
+For every filling datum and $i=0,1$, $M/b\le p_i^2$.
+\end{result}
+\begin{proof}
+Let $j$ be the other index. Since $b^{10}\le p_i$ and $p_j\le b^{11}=b\,b^{10}$, we have $p_j\le bp_i$. Multiplying by $p_i>0$ gives $M=p_i p_j\le bp_i^2$; division by $b>0$ gives the assertion.
+\end{proof}
+\needspace{5\baselineskip}
+\begin{result}[Near-Bessel second moment]\label{res:f05-644}
+Assume admissibility and the primitive-root hypothesis. For each $i=0,1$, with $\Omega_i$ as above,
+\[\mathcal E(B_{\rm full}(R_B(E)^c);\Omega_i)\le b^{-12}\mathcal M_{\rm id}.\]
+\end{result}
+\begin{proof}
+Fix $i$ and put $z_0=p_i^{2f}$, the product of the norms at the $2f$ paired places over $p_i$. It is a positive integer. By Result~\ref{res:f05-599}, $z_0\le m(s)$ for each $s\in\Omega_i$. Result~\ref{res:f05-626} gives $z_0\ge(M/b)^f$. C3, Result 23.23 (v338), therefore bounds the unnormalized link moment of the nonzero-discriminant terms on $\Omega_i$ by $C\nu^2$, with
+\[C=(b^{2f}/z_0)^k\mathcal M_{\rm main}\ge0.\]
+The admissibility upper bound on the main moment and the bound on $z_0$ give
+\begin{align*}
+C &\le (b^{3f}/M^f)^k (M/b^6)^{kf}\mathcal M_{\rm id}\\
+  &= b^{-3kf}\mathcal M_{\rm id}\le b^{-30}\mathcal M_{\rm id}.
+\end{align*}
+The last step uses $kf\ge40$ from Result~\ref{res:f05-324} and $b\ge1000$. Result~\ref{res:f05-612} supplies avoidance. Apply Result~\ref{res:f05-559} to obtain an upper bound $2b^{-15}\sqrt{\mathcal M_{\rm id}}$ for the square root of the normalized off-Bessel moment. Both sides are nonnegative; squaring bounds that moment by $4b^{-30}\mathcal M_{\rm id}$. Since $4\le b^{18}$, the desired bound $b^{-12}\mathcal M_{\rm id}$ follows.
+\end{proof}
+The off-Bessel estimate is conditional on the earlier remaining-term estimates at their stated input scope. Its one-prime neighborhood includes reductions agreeing with a Bessel reduction at all chosen places over that prime, not merely one chosen place. The combined moment estimate will now separate these neighborhoods, scalar cosets, open reductions, and singular minors.
+
+\section{Combined second-moment bounds}\label{sec:f06}
+The open contribution and the estimates for the other contributions are combined using the finite stabilizer bounds. The total estimate is initially conditional on a positive-type witness and an identity bound. The next section supplies those properties for the operator under consideration.
+
+\subsection{Normalized moments and scalar reductions}
+Continue the notation of Section~\ref{sec:f05}. Denote the full rational isometry group by $G_N(E)$, the finite residue group by $\mathcal G_{\rm res}$, and the family of all full amplitude blocks by $B=B_{\rm full}(G_N(E))$. For any normed-space-valued block family $A$ put
+\[
+ \mathcal E(A;\Omega)=\nu^{-2}\sum_{c,d\in\mathcal C}\sum_{s\in\Omega}\|A(c,s,d)\|^2,\qquad
+ \beta(s)=\mathcal E(B;\{s\}).
+\]
+Here $\nu>0$ is the unipotent covolume, $D_X=|\mathcal C|d_B$ is the source dimension, $\mathcal M_{\rm id}=|\bar R|D_X$, and $\mathcal M_{\rm main}$ is the main moment. Write $\mathcal W_0,\mathcal W_1$ for the chosen-place sets; both have cardinality $f$. Put $\mathcal S=\{s:\exists\zeta\in\widehat{\mathcal O}_E,\ s\in\zeta\bar R\}$, the union of scalar residue conditions, where $\widehat{\mathcal O}_E$ is the ring of integral finite adeles. In particular this union does not restrict $\zeta$ to rational norm-one scalars. At each chosen $w$, the residue field $\mathbb F_w$ has order $p_i$ for $w\in\mathcal W_i$. A frame-vector datum $D_w$ is a nonzero vector of frame coordinates with a choice of place or conjugate. Write $V(w,D_w)$ for its stabilizer in $\mathcal G_{\rm res}$ and $\operatorname{Fix}(P,D)=\bigcap_{w\in P}V(w,D_w)$ for $P\subseteq\mathcal W_0$. The empty intersection is the whole residue group.
+
+In this section admissibility gives $b\ge1000$, $b^{10}\le p_i\le b^{11}$, $M\le b^{23}$, $2000n\le k$, $n\le b$, and $b^{11kf}\mathcal M_{\rm id}\le\mathcal M_{\rm main}$. Both moments are nonnegative and $f\ge1$. For a selected-place set $P$ abbreviate $C_P=b^{-6k|P|}\mathcal M_{\rm main}$. As before, the primitive-root and Weil-data assumptions are invoked only where needed. The open condition means that for some chosen $w$ above $p_0$ all proper leading minors, including the empty minor of value one, of the reduced mixed frame Gram are nonzero.
+\needspace{5\baselineskip}
+\begin{result}[Moment of a singleton]\label{res:f06-56}
+For a normed-additive-group-valued block family $A$ and $s\in\mathcal G_{\rm res}$,
+\[\mathcal E(A;\{s\})=\sum_{c,d\in\mathcal C}\frac{\|A(c,s,d)\|^2}{\nu^2}.\]
+\end{result}
+\begin{proof}
+The definition of $\mathcal E$ is a finite sum. For $\Omega=\{s\}$ the inner sum is $\|A(c,s,d)\|^2$ for each pair $(c,d)$. Distribute the common factor $\nu^{-2}$ through the remaining two finite sums. Since $\nu>0$, $\nu^{-2}\|A(c,s,d)\|^2=\|A(c,s,d)\|^2/\nu^2$, as required.
+\end{proof}
+\needspace{5\baselineskip}
+\begin{result}[Sum of singleton moments]\label{res:f06-65}
+For any such family $A$ and $\Omega\subseteq\mathcal G_{\rm res}$,
+\[\mathcal E(A;\Omega)=\sum_{s\in\Omega}\mathcal E(A;\{s\}).\]
+\end{result}
+\begin{proof}
+By Result~\ref{res:f06-56}, the right-hand side is
+\[
+\sum_{s\in\Omega}\sum_{c,d\in\mathcal C}\nu^{-2}\|A(c,s,d)\|^2.
+\]
+All three index sets are finite, so reorder the sums to put $s$ innermost and factor out $\nu^{-2}$. The resulting expression is the defining sum for $\mathcal E(A;\Omega)$. The argument includes $\Omega=\varnothing$.
+\end{proof}
+\needspace{5\baselineskip}
+\begin{result}[Removing Bessel terms off the reduced subgroup]\label{res:f06-75}
+Assume admissibility and the primitive-root hypothesis. If $\Omega\cap\bar R=\varnothing$, then
+\[\mathcal E(B;\Omega)=\mathcal E(B_{\rm full}(R_B(E)^c);\Omega).\]
+\end{result}
+\begin{proof}
+Under the two stated hypotheses C3, Result 19.1 (v338), with the parent set $G_N(E)$ and the subset $R_B(E)$ on the full side, gives
+\[
+B(c,s,d)=B_{\rm full}(R_B(E)^c;c,s,d)
+          +B_{\rm full}(R_B(E);c,s,d).
+\]
+For $s\in\Omega$, the disjointness hypothesis gives $s\notin\bar R$. The last summand is zero by Result~\ref{res:f05-287}. Thus the two families in the assertion agree on every index $(c,s,d)$ with $s\in\Omega$. Their squared norms, and hence their finite sums with common normalization $\nu^{-2}$, agree.
+\end{proof}
+\needspace{5\baselineskip}
+\begin{result}[Number of scalar reductions]\label{res:f06-89}
+For the given filling data, $|\mathcal S|\le M^f|\bar R|$.
+\end{result}
+\begin{proof}
+For each $s\in\mathcal S$ choose a witnessing pair $(\zeta_s,t_s)$ from the definition of $\mathcal S$. Let $a_s$ be the tuple of all the residues $\operatorname{red}_w\zeta_s$ for $w\in\mathcal W_i$, $i=0,1$. The map $s\mapsto(a_s,t_s)$ takes values in
+\[
+\left(\prod_{i=0}^1\prod_{w\in\mathcal W_i}\mathbb F_w\right)\times\bar R.
+\]
+If two images coincide, then their corresponding matrix components are equal because $s_{i,w}=(a_s)_{i,w}(t_s)_{i,w}$. All components determine $s$, so the map is injective. The cardinality of the target is $p_0^fp_1^f|\bar R|=M^f|\bar R|$, by C2, Result 9.27 (v314), and $|\mathcal W_i|=f$. Cardinality monotonicity proves the claim. The residue tuple may be constrained, but surjectivity onto the target is unnecessary.
+\end{proof}
+\needspace{5\baselineskip}
+\begin{result}[Absorbing the identity moment]\label{res:f06-113}
+Assume admissibility. For every $P\subseteq\mathcal W_0$,
+\[b^{5kf}\mathcal M_{\rm id}\le C_P.\]
+\end{result}
+\begin{proof}
+By $P\subseteq\mathcal W_0$ we have $|P|\le f$. Hence $5kf+6k|P|\le11kf$. Since $b\ge1$ and $\mathcal M_{\rm id}\ge0$ (C2, Result 4.34, v314),
+\[
+b^{5kf+6k|P|}\mathcal M_{\rm id}
+ \le b^{11kf}\mathcal M_{\rm id}\le\mathcal M_{\rm main}.
+\]
+The second inequality is admissibility. Multiply by $b^{-6k|P|}>0$ and use the definition of $C_P$.
+\end{proof}
+\needspace{5\baselineskip}
+\begin{result}[Meeting norm for all fixed places]\label{res:f06-133}
+Assume admissibility. If $s\in\operatorname{Fix}(\mathcal W_0,D)$, then $p_0^f\le m(s)$.
+\end{result}
+\begin{proof}
+Write $D_w=(\epsilon_w,v_w)$ for the prescribed datum at $w$. By C2, Result 9.12 (v314), membership in the simultaneous fixer implies membership in $V(w,D_w)$ for each chosen $w$. Result 9.9 of C2 then gives a meeting at the paired place $(0,w,\epsilon_w)$. These places form a set of cardinality $f$, since projection onto the label $w$ recovers the distinct chosen place. Each contributes the prime $p_0$ to the meeting norm. Apply C2, Result 9.10, to this subset of all meetings to obtain $p_0^f\le m(s)$. No meeting at the other conjugation choice is needed.
+\end{proof}
+\needspace{5\baselineskip}
+\begin{result}[Moment of scalar reductions]\label{res:f06-151}
+Assume admissibility and the primitive-root hypothesis. If $\beta(s)\le2D_X$ for all $s$, then
+\[\sum_{s\in\mathcal S}\beta(s)\le2M^f\mathcal M_{\rm id}.\]
+\end{result}
+\begin{proof}
+Summing the assumed pointwise bound over the finite set $\mathcal S$ and then applying Result~\ref{res:f06-89} gives
+\[
+\sum_{s\in\mathcal S}\beta(s)\le2D_X|\mathcal S|
+\le2D_X M^f|\bar R|=2M^f\mathcal M_{\rm id}.
+\]
+Here $D_X$ is a finite dimension and is nonnegative, so the cardinality bound can be multiplied by it, even when it is zero.
+\end{proof}
+\needspace{5\baselineskip}
+\begin{result}[Scalar contribution at full saving]\label{res:f06-164}
+Assume admissibility. Then $8M^f\mathcal M_{\rm id}\le C_{\mathcal W_0}$.
+\end{result}
+\begin{proof}
+The inequalities $8\le b$, $M\le b^{23}$ and $f\ge1$ give $8M^f\le b^{23f+1}$. Also $n=\rho+1\ge1$ and $k\ge2000n$, so $23f+1\le24f\le5kf$. Thus $8M^f\le b^{5kf}$. Multiply by $\mathcal M_{\rm id}\ge0$ and apply Result~\ref{res:f06-113} with $P=\mathcal W_0$.
+\end{proof}
+\needspace{5\baselineskip}
+\begin{result}[Link bound at full saving]\label{res:f06-179}
+Assume admissibility. Then
+\[\left(\frac{b^{2f}}{p_0^f}\right)^k\mathcal M_{\rm main}\le\frac{C_{\mathcal W_0}}8.\]
+\end{result}
+\begin{proof}
+Since $p_0\ge b^{10}>0$, we have $b^{2f}/p_0^f\le b^{-8f}$. Raising to the natural power $k$ and multiplying by $\mathcal M_{\rm main}\ge0$ yields
+\[
+(b^{2f}/p_0^f)^k\mathcal M_{\rm main}
+ \le b^{-8kf}\mathcal M_{\rm main}
+ =b^{-2kf}C_{\mathcal W_0}.
+\]
+The equality uses $|\mathcal W_0|=f$. Result~\ref{res:f05-324} gives $kf\ge40$. In particular $b^{2kf}\ge 2^3=8$. As $C_{\mathcal W_0}\ge0$ by C2, Result 4.35 (v314), the final expression is at most $C_{\mathcal W_0}/8$.
+\end{proof}
+
+\clearpage
+\subsection{Moments under stabilizer constraints}
+\needspace{5\baselineskip}
+\begin{result}[Moment with all chosen vectors fixed]\label{res:f06-202}
+Assume admissibility and the primitive-root hypothesis. For all prescribed frame-vector data $D_w$ at the chosen places above $p_0$, suppose $\beta(s)\le2D_X$ for every $s$. Then
+\[\mathcal E(B;\operatorname{Fix}(\mathcal W_0,D))\le C_{\mathcal W_0}.\]
+\end{result}
+\begin{proof}
+Put $Q=\operatorname{Fix}(\mathcal W_0,D)$ and $C=C_{\mathcal W_0}$. Partition $Q$ into $Q\cap\mathcal S$ and $\Omega=Q\setminus\mathcal S$. Each $\beta(s)$ is nonnegative by its definition. Therefore Results~\ref{res:f06-151} and~\ref{res:f06-164} give
+\[
+\sum_{s\in Q\cap\mathcal S}\beta(s)
+ \le2M^f\mathcal M_{\rm id}\le C/4.
+\]
+Result~\ref{res:f05-282} shows $\bar R\subseteq\mathcal S$, and every rational integral norm-one scalar coset lies in $\mathcal S$ by its defining scalar conditions. Consequently $\Omega$ misses $\bar R$ and avoids the nonidentity scalar cosets required in Result~\ref{res:f05-559}. For all $s\in\Omega$, Result~\ref{res:f06-133} gives $m(s)\ge p_0^f$. The integer $z_0=p_0^f$ is strictly positive, so C3, Result 23.23 (v338), supplies
+\[
+\mathcal L(\{\gamma:\operatorname{disc}_{\rm term}(\gamma)\ne0\};\Omega)
+ \le L\nu^2,\qquad L=(b^{2f}/p_0^f)^k\mathcal M_{\rm main}\ge0.
+\]
+This is the unnormalized link moment with precisely the discriminant cut of Result~\ref{res:f05-559}. The latter result and Result~\ref{res:f06-75} give
+\[
+\sqrt{\mathcal E(B;\Omega)}\le\sqrt L+b^{-15}\sqrt{\mathcal M_{\rm id}}.
+\]
+Both sides are nonnegative. On squaring, the inequality $2xy\le x^2+y^2$ bounds the squared right side by $2L+2b^{-30}\mathcal M_{\rm id}$. Result~\ref{res:f06-179} gives $L\le C/8$. Since $b\ge1$, $M^f\ge1$ and $\mathcal M_{\rm id}\ge0$, Result~\ref{res:f06-164} also gives $b^{-30}\mathcal M_{\rm id}\le M^f\mathcal M_{\rm id}\le C/8$. Hence $\mathcal E(B;\Omega)\le C/2$. Finally Result~\ref{res:f06-65} identifies the two partial sums with the moments of their sets. Adding the scalar and nonscalar estimates gives $\mathcal E(B;Q)\le3C/4\le C$, including the case $C=0$.
+\end{proof}
+\needspace{5\baselineskip}
+\begin{result}[Moment of open fixed reductions]\label{res:f06-264}
+Assume admissibility and Weil data. For any selected places $P\subseteq\mathcal W_0$ and frame-vector data $D$,
+\[\mathcal E(B;\{s\in\operatorname{Fix}(P,D):s\text{ open}\})\le(1+4b^{-4})C_P.\]
+\end{result}
+\begin{proof}
+Let $\Omega=\{s\in\operatorname{Fix}(P,D):s\text{ open}\}$ and $x=b^{-4}$. The scalar-coset exclusion of Result~\ref{res:f05-271} implies $\Omega\cap\mathcal S=\varnothing$. It therefore avoids the scalar cosets in Result~\ref{res:f05-559}, and $\Omega\cap\bar R=\varnothing$ by Result~\ref{res:f05-282}. Weil data supply the primitive-root hypothesis. By Result~\ref{res:f06-75} the full and off-Bessel moments on $\Omega$ agree. The open-link estimate of Result~\ref{res:f03-631}, with selected set $P$, gives the required link bound with $C=(1+x)C_P\ge0$. Inserting this into Result~\ref{res:f05-559} gives
+\[
+\sqrt{\mathcal E(B;\Omega)}\le\sqrt{(1+x)C_P}+b^{-15}\sqrt{\mathcal M_{\rm id}}.
+\]
+By Result~\ref{res:f06-113} and $b\ge1$, we have $0\le\mathcal M_{\rm id}\le C_P$. Since $x\ge0$ and $(1+x/2)^2\ge1+x$, one has $\sqrt{1+x}\le1+x/2$. Also $b^{11}\ge2$ implies $b^{-15}\le x/2$. Taking nonnegative square roots and multiplying by $\sqrt{C_P}$ bounds the right-hand side above by $(1+x)\sqrt{C_P}$. Squaring is legitimate, and $0\le x\le1$ yields $(1+x)^2=1+2x+x^2\le1+4x$. This proves the assertion without dividing by the moment.
+\end{proof}
+
+\needspace{8\baselineskip}
+\subsection{Positive-type bounds for singular reductions}
+\needspace{5\baselineskip}
+\begin{result}[Finite-field dimension factor]\label{res:f06-308}
+Assume admissibility. For each integer $0\le l<n$,
+\[p_0^l\sqrt{p_0^r}\le b^{6k}.\]
+\end{result}
+\begin{proof}
+We have $l\le n-1=\rho$ and $r=2\rho+k+1$. Since $44\rho+11\le44(\rho+1)=44n\le k$ by admissibility,
+\[
+11(2l+r)\le11k+44\rho+11\le12k.
+\]
+Using $1\le p_0\le b^{11}$ and $b\ge1$ gives $p_0^{2l+r}\le b^{11(2l+r)}\le b^{12k}$. This is exactly the inequality between the squares of the two nonnegative expressions in the assertion. Taking their nonnegative square roots gives the desired result.
+\end{proof}
+\needspace{5\baselineskip}
+\begin{result}[A singular-minor contribution]\label{res:f06-330}
+Assume admissibility. Let $\Theta:\mathcal G_{\rm res}\to\mathbb R_{\ge0}$ have positive type with a complex inner-product witness, let $\Gamma\le\mathcal G_{\rm res}$, and fix $w\in\mathcal W_0$. Set $L=\sum_{s\in\Gamma}\Theta(s)$. Suppose that for every frame-vector datum $d$ at $w$ (either conjugation choice),
+\[\sum_{s\in\Gamma\cap V(w,d)}\Theta(s)\le L/b^{6k}.\]
+For $0\le l<n$, let $\delta_{l,w}(s)$ be the leading minor of order $l$ of the mixed frame Gram of the component $s_{0,w}$. Then
+\[\sum_{s\in\Gamma:\delta_{l,w}(s)=0}\Theta(s)\le3L/b^{10}.\]
+\end{result}
+\begin{proof}
+If $l=0$, the empty minor has determinant one and the singular set is empty; the right-hand side is nonnegative. Assume $l>0$. Put $K=\mathbb F_w$ and $q=p_0=|K|$ by C2, Result 9.27 (v314). Let $e:K^l\to K^r$ be the first $l$ columns of the frame inclusion $F:K^n\to K^r$. The reduced lattice Gram $J_w$ is symmetric by the explicit split matrix of C2, Result 2.1 (v314). Thus by the definition of the mixed frame Gram,
+\[
+\delta_{l,w}(s)=\det(e^{\mathsf t}J_w s_{0,w}e)
+ =\det((J_we)^{\mathsf t}\pi(s)e),\qquad \pi(s)=s_{0,w}.
+\]
+The component projection restricts to a representation of the finite subgroup $\Gamma$. For $v\in K^l\setminus\{0\}$ let $\widetilde v\in K^n$ be $v$ padded by zeros. It is nonzero and $F\widetilde v=ev$. C2, Results 9.5 and 9.6, identify the stabilizers in $\Gamma$ as follows:
+\begin{align*}
+\{s\in\Gamma:\pi(s)ev=ev\}&=\Gamma\cap V(w,(0,\widetilde v)),\\
+\{s\in\Gamma:\pi(s)^{-\mathsf t}J_wev=J_wev\}
+ &=\Gamma\cap V(w,(1,\widetilde v)).
+\end{align*}
+The two sums of $\Theta$ over these sets are at most $Y=L/b^{6k}$ by hypothesis. This $Y$ is nonnegative, since $b>0$ and $L$ is a sum of nonnegative weights. The positive-type witness on the ambient group restricts to $\Gamma$. Apply Result~\ref{res:f01-153} to the group $\Gamma$, matrices $A_0=e$, $A_1=J_we$ and this $Y$. It gives
+\[
+q\sum_{\substack{s\in\Gamma\\\delta_{l,w}(s)=0}}\Theta(s)
+ \le2L+q^l\sqrt{q^r}\,Y\le3L,
+\]
+where Result~\ref{res:f06-308} bounds the factor of $Y$ by $b^{6k}$. Divide by $q>0$ and use $q\ge b^{10}$ and $L\ge0$ to finish.
+\end{proof}
+\needspace{5\baselineskip}
+\begin{result}[Mass of nonopen reductions]\label{res:f06-399}
+Under all the assumptions of Result~\ref{res:f06-330} at one fixed $w$, one has
+\[\sum_{s\in\Gamma:\,s\text{ not open}}\Theta(s)\le b^{-4}L.\]
+\end{result}
+\begin{proof}
+Fix the chosen $w$ supplied in the hypothesis. If $s$ is not open then not all the $n$ leading minors at this particular $w$ are nonzero. Thus the nonopen subset of $\Gamma$ is contained in the union over $l=0,\ldots,n-1$ of the sets $\{s\in\Gamma:\delta_{l,w}(s)=0\}$. Since $\Theta\ge0$, summing over that union gives at most the sum of the masses of the individual sets. Result~\ref{res:f06-330} bounds this by $3nL/b^{10}$. Admissibility gives $n\le b$, and $b\ge1000$ gives $3\le b^5$; hence $3n/b^{10}\le b^{-4}$. Multiplication by $L\ge0$ completes the proof. Overlap of the singular sets cannot increase the mass of their union beyond the sum.
+\end{proof}
+\needspace{5\baselineskip}
+\begin{result}[Closing the self-referential inequality]\label{res:f06-430}
+If $x,C,Q\in\mathbb R$, $0\le x\le1/10$, $C\ge0$, and $Q\le(1+4x)C+xQ$, then $Q\le(1+9x)C$.
+\end{result}
+\begin{proof}
+Rearrangement of the hypothesis gives $(1-x)Q\le(1+4x)C$. Now
+\[
+(1-x)(1+9x)-(1+4x)=x(4-9x)\ge0
+\]
+because $0\le x\le1/10$. Multiply this inequality by $C\ge0$ and combine the two inequalities. Since $1-x\ge9/10>0$, dividing by $1-x$ yields the conclusion. No sign assumption on $Q$ is needed.
+\end{proof}
+
+\needspace{8\baselineskip}
+\subsection{The total moment bound}
+\needspace{5\baselineskip}
+\begin{result}[Total second moment]\label{res:f06-441}
+Assume admissibility and Weil data. Suppose that $\beta(s)=\mathcal E(B;\{s\})$ has positive type: there is a map $u$ from $\mathcal G_{\rm res}$ to a complex inner-product space with $\langle u(a),u(d)\rangle=\beta(a^{-1}d)$ for all $a,d$. Suppose also that $\beta(1)\le2D_X$. Then
+\[\sum_{s\in\mathcal G_{\rm res}}\beta(s)\le(1+9b^{-4})\mathcal M_{\rm main}.\]
+\end{result}
+\begin{proof}
+Write $G=\mathcal G_{\rm res}$, $h=b^{6k}>0$, $x=b^{-4}$, and for each possible pair $(P,D)$ define
+\[
+L(P,D)=\sum_{s\in\operatorname{Fix}(P,D)}\beta(s).
+\]
+The weights $\beta(s)$ are nonnegative by the moment definition. Each frame-vector datum is chosen from a finite nonempty set (the two conjugation choices and the nonzero vectors of the $n$-dimensional residue frame, with $n\ge1$). The family of all pairs $(P,D)$ is therefore finite and nonempty, including pairs with $P=\varnothing$. Choose one maximizing $h^{|P|}L(P,D)$ and put $Q=L(P,D)$. Comparison with the empty selected set gives
+\[
+\sum_{s\in G}\beta(s)\le h^{|P|}Q.
+\]
+It suffices to prove $Q\le(1+9x)C_P$, because $h^{|P|}C_P=\mathcal M_{\rm main}$.
+
+First suppose $P=\mathcal W_0$. The positive-type identity in the hypothesis and Result~\ref{res:f05-75} give $\beta(s)\le\beta(1)\le2D_X$ for all $s$. Weil data give the primitive-root hypothesis. Applying Result~\ref{res:f06-202} and the singleton decomposition of Result~\ref{res:f06-65} yields $Q\le C_P$. As $C_P\ge0$ and $x\ge0$, this suffices.
+
+Otherwise choose $w\in\mathcal W_0\setminus P$. Set $\Gamma=\operatorname{Fix}(P,D)$, a subgroup as an intersection of vector stabilizers. For any permitted frame-vector datum $d$ at $w$, form $D'$ by replacing $D_w$ by $d$, leaving all other data unchanged. By C2, Result 9.14 (v314),
+\[
+\operatorname{Fix}(P\cup\{w\},D')=\Gamma\cap V(w,d).
+\]
+Maximality gives
+\[
+h^{|P|+1}\sum_{s\in\Gamma\cap V(w,d)}\beta(s)
+ \le h^{|P|}Q.
+\]
+Cancel the strictly positive factor $h^{|P|+1}$. Thus every such intersection has mass at most $Q/h$, with no assumption that $Q>0$. Subgroup sums agree with their ambient filtered sums by Result~\ref{res:f05-87}. Apply Result~\ref{res:f06-399} to $\Theta=\beta$, $\Gamma$ and $w$ with $L=Q$; the positive-type witness is the one assumed and the nonnegativity has already been checked. The nonopen mass is at most $xQ$. By Result~\ref{res:f06-264} and the singleton decomposition, the open mass is at most $(1+4x)C_P$. The two sets partition $\Gamma$, so
+\[
+Q\le(1+4x)C_P+xQ.
+\]
+Admissibility gives $0\le x\le1/10$, and $C_P\ge0$. Result~\ref{res:f06-430} implies $Q\le(1+9x)C_P$. This proves the requisite bound in both cases. Multiplying by $h^{|P|}$ and using the initial comparison establishes the total moment estimate. The positive-type witness and the bound at identity are hypotheses throughout; their construction for the actual amplitude blocks is deferred to the operator results.
+\end{proof}
+The next section establishes the operator identities and estimates for the central projection.
+
+\section{Amplitude blocks and central projections}\label{sec:f07}
+We pass from the scalar amplitude blocks to operators between finite-dimensional spaces. The Hilbert--Schmidt norm is the norm of the tuple of all columns in an orthonormal basis. A central idempotent acts as an orthogonal projection in the unitary representation. The loss from this projection is estimated using the reduced characters and the complementary coefficient bound.
+
+\subsection{Amplitude blocks and the model operator}
+Write $X=\mathbb C^{\mathcal C\times I}$, where $I$ is the set of Bessel coordinates, with its standard orthonormal basis $e_x$. Thus $D_X=|\mathcal C||I|$. Let $V$ be a complex inner-product space, finite-dimensional for the operator arguments below, $\pi:\mathcal G_{\rm res}\to\operatorname{GL}(V)$ a representation and $P:X\to V$ linear. Retain the full amplitude family $B(c,s,d)$, the Bessel-only family $B_R=B_{\rm full}(R_B(E))$, $\bar R$ and the positive covolume $\nu$ from the preceding sections. Use the conjugate-linear-first convention. Put $P_s=P^*\pi(s)P$, and use $\|\cdot\|_{\rm HS}$ for the norm of Section~\ref{sec:f02}. The amplitude-block hypothesis on $P$ is
+\[
+ \langle\pi(s)Pe_y,Pe_x\rangle=B(c,s,d)_{ij}/\nu,
+ \qquad x=(c,i),\ y=(d,j).
+\]
+It is an identity of inner products, so the ordinary matrix entry of $P_s$ is the \emph{conjugate} of the right-hand side. Define $R_s:X\to X$ by its matrix entries
+\[
+ (R_s)_{(c,i),(d,j)}=\overline{B_R(c,s,d)_{ij}/\nu}.
+\]
+The notation $\Omega_i$ means $\{s:\exists t\in\bar R,\ s_{i+1}=t_{i+1}\}$, with $i+1$ taken modulo two. This is the neighborhood at the other level prime, requiring agreement at every chosen place over that prime. Admissibility is assumed in this section except where expressly unnecessary; the primitive 5040th root and Weil-data hypotheses are stated when used. Unitarity of $\pi$ is an additional hypothesis, not part of the amplitude-block identity.
+\needspace{5\baselineskip}
+\begin{result}[Central idempotents act as orthogonal projections]\label{res:f07-73}
+Let $H$ be a finite group acting unitarily on a complex inner-product space $V$ by $\pi$. If $z\in\mathbb C[H]$ is an idempotent with class-function coefficients, then $\pi(z)$ is a symmetric idempotent, hence an orthogonal projection.
+\end{result}
+\begin{proof}
+Write $T=\pi(z)$ for the linear extension of the representation. Its adjoint exists even without a completeness or finite-dimensionality assumption: it is the finite sum $\sum_h\overline{z_h}\pi(h^{-1})$. This follows by expanding the inner product and using unitarity. The class-function condition implies $hzh^{-1}=z$ for every $h\in H$, so $z$ commutes with every group-algebra element. Consequently $T$ commutes with $T^*$, and $T^2=T$ by multiplicativity. In particular
+\[\|Tv\|^2=\langle v,T^*Tv\rangle=\langle v,TT^*v\rangle=\|T^*v\|^2.\]
+Thus $T^*$ vanishes on $\ker T$. For $u=Ta$ and $v\in\ker T$, the adjoint relation gives $\langle u,v\rangle=\langle a,T^*v\rangle=0$. Every vector $a$ decomposes as $Ta+(a-Ta)$, with the second summand in $\ker T$. This is an orthogonal decomposition; $T$ is identity on its image and zero on its kernel. Hence it is symmetric and is the orthogonal projection onto its image. The proof uses only the finite group-algebra sum and not any filling hypothesis.
+\end{proof}
+\needspace{5\baselineskip}
+\begin{result}[Block rescaling]\label{res:f07-112}
+Assume neither admissibility nor finite-dimensionality of $V$ is needed. Suppose $c_0>0$ and
+\[\langle\pi(s)Pe_y,Pe_x\rangle=c_0 B(c,s,d)_{ij}\quad\text{for all }s,x,y.\]
+Then $(\sqrt{c_0\nu})^{-1}P$ satisfies the amplitude-block hypothesis.
+\end{result}
+\begin{proof}
+Let $a=(\sqrt{c_0\nu})^{-1}$. Positivity of $c_0$ and of the unipotent covolume $\nu$ gives $a\in\mathbb R_{>0}$ and $a^2c_0=\nu^{-1}$. By linearity of $\pi(s)$ and sesquilinearity, for each pair of indices,
+\[
+\langle\pi(s)(aP)e_y,(aP)e_x\rangle
+=a^2\langle\pi(s)Pe_y,Pe_x\rangle=\nu^{-1}B(c,s,d)_{ij}.
+\]
+This is the amplitude-block identity for $aP$. No adjoint of $\pi(s)$ or finite-dimensionality of its target is used.
+\end{proof}
+\needspace{5\baselineskip}
+\begin{result}[Moment as a Hilbert--Schmidt norm]\label{res:f07-137}
+Assume the amplitude-block hypothesis, without requiring admissibility or unitarity. For every $s$,
+\[\|P_s\|_{\rm HS}^2=\mathcal E(B;\{s\}).\]
+\end{result}
+\begin{proof}
+Since the source is finite-dimensional, the adjoint of $P$ is defined by its finitely many coordinate pairings. By that relation,
+\[\langle P_s e_y,e_x\rangle=\langle\pi(s)Pe_y,Pe_x\rangle=\nu^{-1}B(c,s,d)_{ij}.\]
+Apply Result~\ref{res:f02-92} to $P_s$ on $X$. Splitting both basis indices into their class and Bessel coordinates gives
+\[
+\|P_s\|_{\rm HS}^2=\sum_{c,d}\nu^{-2}\sum_{i,j}|B(c,s,d)_{ij}|^2
+=\sum_{c,d}\nu^{-2}\|B(c,s,d)\|^2.
+\]
+The Euclidean block norm is the one used in the moment definition. Result~\ref{res:f06-56} identifies the last sum with the desired singleton moment.
+\end{proof}
+\needspace{5\baselineskip}
+\begin{result}[Support of the Bessel-only operator]\label{res:f07-169}
+Without requiring admissibility, if $s\notin\bar R$, then $R_s=0$.
+\end{result}
+\begin{proof}
+By Result~\ref{res:f05-287}, for $s\notin\bar R$ each Bessel-only block $B_R(c,s,d)$ is zero. Therefore each standard matrix entry $\overline{B_R(c,s,d)_{ij}/\nu}$ of $R_s$ is zero. A linear operator on $X$ is determined by those entries, so $R_s=0$.
+\end{proof}
+\needspace{5\baselineskip}
+\begin{result}[Action on one class row]\label{res:f07-184}
+Assume the primitive-root hypothesis. Let $\gamma\in R_B(E)$ be a term over $(c,s,d)$ and suppose the full Bessel vector transforms by a matrix $M_\gamma$: $W(\gamma_\infty y)=M_\gamma W(y)$ for all $y$. For every $\phi\in X$,
+\[(R_s\phi)_{c,i}=\sum_{j\in I}\overline{(M_\gamma)_{ij}}\,\phi_{d,j}.\]
+\end{result}
+\begin{proof}
+Under the standing admissibility and the stated primitive-root assumption, apply Result~\ref{res:f05-434} to $\gamma$ and $M_\gamma$. The block with row class $c$ and column class $d'$ is $\nu M_\gamma$ if $d'=d$, and zero otherwise. Since $\nu$ is a nonzero real number, the corresponding blocks of $R_s$ are $\overline{M_\gamma}$ and zero, respectively. Hence its product with a column $\phi$ has row coordinate
+\[(R_s\phi)_{c,i}=\sum_{j\in I}\overline{(M_\gamma)_{ij}}\phi_{d,j}.\]
+The conjugation here is entrywise, without a transpose.
+\end{proof}
+\needspace{5\baselineskip}
+\begin{result}[Bessel identity]\label{res:f07-197}
+Assume the primitive-root hypothesis. Then $R_1=I_X$.
+\end{result}
+\begin{proof}
+For every class $c$, the rational identity belongs to $R_B(E)$ and to $\Gamma(c,1,c)$ because $h_c^{-1}1_fh_c=1$ has identity reduction. Its infinite action on $W$ is given by the identity matrix. Result~\ref{res:f07-184} therefore gives $(R_1\phi)_{c,i}=\phi_{c,i}$ at every coordinate. This proves the operator identity, including the empty-coordinate case.
+\end{proof}
+\needspace{5\baselineskip}
+\begin{result}[Bessel multiplication]\label{res:f07-207}
+Assume the primitive-root hypothesis. For $s,t\in\bar R$, $R_{st}=R_sR_t$.
+\end{result}
+\begin{proof}
+Fix $c$. The rational realization theorem (C2, Result 2.59, v314) supplies $d$ and $\gamma\in R_B(E)\cap\Gamma(c,s,d)$. Apply it again at class $d$ and residue $t$ to choose $e$ and $\delta\in R_B(E)\cap\Gamma(d,t,e)$. The composition identity (C2, Result 2.14) puts $\gamma\delta$ in $\Gamma(c,st,e)$; it is Bessel since the Bessel set is a subgroup. By Result~\ref{res:f05-402} the infinite actions of $\gamma$ and $\delta$ on the full Bessel vector have matrices $M$ and $N$. Evaluating successively shows that $\gamma\delta$ has action matrix $MN$. For every $\phi$ the row formula of Result~\ref{res:f07-184} gives
+\begin{align*}
+(R_sR_t\phi)_{c,i}
+ &=\sum_h\overline{M_{ih}}(R_t\phi)_{d,h}\\
+ &=\sum_{h,j}\overline{M_{ih}}\,\overline{N_{hj}}\phi_{e,j}\\
+ &=\sum_j\overline{(MN)_{ij}}\phi_{e,j}=(R_{st}\phi)_{c,i}.
+\end{align*}
+The argument works for each $c,i$ independently and does not require the choices of rational representatives to form a homomorphism.
+\end{proof}
+\needspace{5\baselineskip}
+\begin{result}[Multiplication with a supported left factor]\label{res:f07-231}
+Assume the primitive-root hypothesis. If $t\in\bar R$, then $R_{ts}=R_tR_s$ for every $s\in\mathcal G_{\rm res}$.
+\end{result}
+\begin{proof}
+If $s\in\bar R$, use Result~\ref{res:f07-207}. Otherwise $ts\notin\bar R$, since membership of $ts$ in the subgroup would imply membership of $t^{-1}(ts)=s$. By Result~\ref{res:f07-169} both $R_s$ and $R_{ts}$ vanish. This proves the identity for the entire residue group.
+\end{proof}
+\needspace{5\baselineskip}
+\begin{result}[Adjoint of the Bessel operator]\label{res:f07-242}
+Assume the primitive-root hypothesis. For every $s$, $R_s^*=R_{s^{-1}}$.
+\end{result}
+\begin{proof}
+For $x=(c,i)$ and $y=(d,j)$ the $(x,y)$ entry of $R_s^*$ is
+\[\overline{(R_s)_{y,x}}=\nu^{-1}B_R(d,s,c)_{ji}.\]
+By Result~\ref{res:f05-464} the latter block entry is $\nu^{-1}\overline{B_R(c,s^{-1},d)_{ij}}$, which is the $(x,y)$ entry of $R_{s^{-1}}$. Equality at every matrix entry proves the assertion.
+\end{proof}
+\needspace{5\baselineskip}
+\begin{result}[Norm preservation by a Bessel translate]\label{res:f07-256}
+Assume the primitive-root hypothesis. For $t\in\bar R$ and $A\in\operatorname{End}(X)$, $\|R_t A\|_{\rm HS}=\|A\|_{\rm HS}$.
+\end{result}
+\begin{proof}
+For $t\in\bar R$, Results~\ref{res:f07-242}, \ref{res:f07-207} and \ref{res:f07-197} imply $R_t^*R_t=R_{t^{-1}}R_t=R_1=I_X$. Thus $\|R_tv\|^2=\langle v,R_t^*R_tv\rangle=\|v\|^2$ for all $v\in X$. In particular this holds at each $v=Ae_y$. Summing over the orthonormal basis and using Result~\ref{res:f02-84} gives equality of squared Hilbert--Schmidt norms. Both norms are nonnegative, so the norms themselves agree.
+\end{proof}
+\needspace{5\baselineskip}
+\begin{result}[Trace of the Bessel operator]\label{res:f07-275}
+Assume the primitive-root hypothesis. For every $s$,
+\[\operatorname{tr}R_s=\nu^{-1}\sum_{c\in\mathcal C}\sum_{j\in I}B_R(c,s^{-1},c)_{jj}.\]
+\end{result}
+\begin{proof}
+Sum the diagonal entries of $R_s$. At equal class and coordinate indices, Result~\ref{res:f05-464} says $B_R(c,s^{-1},c)_{jj}=\overline{B_R(c,s,c)_{jj}}$. As $\nu$ is real, the defining diagonal entry of $R_s$ is consequently $B_R(c,s^{-1},c)_{jj}/\nu$. The trace is their sum, yielding the formula.
+\end{proof}
+
+\needspace{8\baselineskip}
+\subsection{Equivariance and the complementary moment}
+\needspace{5\baselineskip}
+\begin{result}[Right equivariance of operator blocks]\label{res:f07-298}
+Assume the primitive-root hypothesis and the amplitude-block hypothesis. For all $s$ and $t\in\bar R$, $P_{st}=P_s R_t$. No unitarity of $\pi$ is needed.
+\end{result}
+\begin{proof}
+Fix a column $y=(d,j)$. By C2, Result 2.59 (v314), choose a class $d'$ and a Bessel element $\delta\in\Gamma(d,t^{-1},d')$. Result~\ref{res:f05-402} provides its full Bessel transformation matrix $N$. The row formula, Result~\ref{res:f07-184}, determines row $(d,j)$ of $R_{t^{-1}}$: its only nonzero possible entries are $\overline{N_{jh}}$ in columns $(d',h)$. Since $R_t=R_{t^{-1}}^*$ by Result~\ref{res:f07-242}, the column $R_te_{(d,j)}$ equals $\sum_h N_{jh}e_{(d',h)}$. The whole rational group is stable under the right translation by $\delta^{-1}$. Apply Result~\ref{res:f05-489} with translator of residue $t^{-1}$, obtaining
+\[B(c,st,d)_{ij}=\sum_h\overline{N_{jh}}B(c,s,d')_{ih}.\]
+The block hypothesis at $st$ makes the left side divided by $\nu$ equal to $\langle P_{st}e_y,e_{(c,i)}\rangle$. On the other hand, by conjugate linearity in the first slot,
+\begin{align*}
+\langle P_sR_te_y,e_{(c,i)}\rangle
+ &=\sum_h\overline{N_{jh}}\langle P_se_{(d',h)},e_{(c,i)}\rangle\\
+ &=\nu^{-1}\sum_h\overline{N_{jh}}B(c,s,d')_{ih}.
+\end{align*}
+These pairings agree for every row and every column, proving the operator identity. No step took an adjoint of the target representation.
+\end{proof}
+\needspace{5\baselineskip}
+\begin{result}[Equivariance of the map itself]\label{res:f07-347}
+Under the primitive-root and amplitude-block hypotheses, if $\pi$ is unitary then $\pi(t)P=PR_t$ for every $t\in\bar R$.
+\end{result}
+\begin{proof}
+Take any $\phi\in X$ and set $d=\pi(t)P\phi-PR_t\phi$. For each $s\in\mathcal G_{\rm res}$, Result~\ref{res:f07-298} gives
+\[P^*\pi(s^{-1})d=(P_{s^{-1}t}-P_{s^{-1}}R_t)\phi=0.\]
+For every $\phi'\in X$, unitarity and the adjoint relation imply
+\[\langle\pi(s)P\phi',d\rangle=\langle\phi',P^*\pi(s^{-1})d\rangle=0.\]
+Choose first $s=t,\phi'=\phi$ and then $s=1,\phi'=R_t\phi$. Subtract the second equality from the first. The result is $\langle d,d\rangle=0$, hence $d=0$. This holds for all $\phi$, proving equivariance without a spanning or injectivity assumption on $P$.
+\end{proof}
+\needspace{5\baselineskip}
+\begin{result}[Left equivariance of operator blocks]\label{res:f07-382}
+Under the primitive-root and amplitude-block hypotheses, if $\pi$ is unitary then $P_{ts}=R_tP_s$ for every $t\in\bar R$ and every $s$.
+\end{result}
+\begin{proof}
+Apply Result~\ref{res:f07-347} to $t^{-1}\in\bar R$, giving $\pi(t^{-1})P=PR_{t^{-1}}$. Taking adjoints and using Result~\ref{res:f02-257} for the unitary representation and Result~\ref{res:f07-242} for $R$ yields $P^*\pi(t)=R_tP^*$. Composing on the right with $\pi(s)P$ and using $\pi(t)\pi(s)=\pi(ts)$ gives $P_{ts}=R_tP_s$.
+\end{proof}
+\needspace{5\baselineskip}
+\begin{result}[Off-Bessel defect and its moment]\label{res:f07-404}
+Assume the primitive-root and amplitude-block hypotheses. Then for every $s$,
+\[\|P_s-R_s\|_{\rm HS}^2=\mathcal E(B_{\rm full}(R_B(E)^c);\{s\}).\]
+\end{result}
+\begin{proof}
+By the disjoint amplitude partition (C3, Result 19.1, v338), under the standing admissibility and primitive-root hypotheses,
+\[B=B_R+B_{\rm full}(R_B(E)^c).\]
+Here the partition is of the whole rational isometry group; absolute summability in the cited result permits this addition. The block identity and the entrywise definition of $R_s$ show that for every $x=(c,i)$ and $y=(d,j)$,
+\[\langle(P_s-R_s)e_y,e_x\rangle=\nu^{-1}B_{\rm full}(R_B(E)^c;c,s,d)_{ij}.\]
+Apply Result~\ref{res:f02-92} and sum the squared moduli over $i,j$ to form the Euclidean block norms. Summing over $c,d$ and applying Result~\ref{res:f06-56} gives the asserted equality.
+\end{proof}
+
+\needspace{8\baselineskip}
+\subsection{Identity defect and total operator moment}
+\needspace{5\baselineskip}
+\begin{result}[One-prime defect moment]\label{res:f07-446}
+Assume the primitive-root and amplitude-block hypotheses. For $i=0,1$,
+\[\sum_{s\in\Omega_i}\|P_s-R_s\|_{\rm HS}^2\le b^{-12}\mathcal M_{\rm id}.\]
+\end{result}
+\begin{proof}
+Put $A=B_{\rm full}(R_B(E)^c)$. By Result~\ref{res:f07-404} and the finite singleton summation identity of Result~\ref{res:f06-65},
+\[\sum_{s\in\Omega_i}\|P_s-R_s\|_{\rm HS}^2=\mathcal E(A;\Omega_i).\]
+The neighborhood $\Omega_i$ here is the set of residues agreeing with some element of $\bar R$ at the whole factor indexed by $i+1$ modulo two. It is therefore precisely the neighborhood of Result~\ref{res:f05-644} with that index, not the neighborhood there with index $i$. Its moment is at most $b^{-12}\mathcal M_{\rm id}$ by that result.
+\end{proof}
+\needspace{5\baselineskip}
+\begin{result}[Cancel the reduced subgroup cardinality]\label{res:f07-460}
+Without requiring admissibility, for a real $y$, if $|\bar R|y\le b^{-12}\mathcal M_{\rm id}$, then $y\le D_X/b^{12}$.
+\end{result}
+\begin{proof}
+By the definition of the identity moment, $\mathcal M_{\rm id}=|\bar R|D_X$. The finite subgroup $\bar R$ contains the identity, so $|\bar R|$ is a strictly positive real number when used in this inequality. Substitute the identity moment and divide both sides by $|\bar R|$. This gives $y\le b^{-12}D_X=D_X/b^{12}$. Only the cardinality is cancelled, so no admissibility estimate is needed.
+\end{proof}
+\needspace{5\baselineskip}
+\begin{result}[Near-isometry defect at the identity]\label{res:f07-480}
+Assume the primitive-root and amplitude-block hypotheses. Then
+\[\|P^*P-I_X\|_{\rm HS}^2\le D_X/b^{12}.\]
+\end{result}
+\begin{proof}
+Let $D=P^*P-I_X$. For $t\in\bar R$, Result~\ref{res:f07-298} with $s=1$ yields $P_t=P^*P R_t$, hence $P_t-R_t=DR_t$. By adjoint invariance (Result~\ref{res:f02-98}) and Results~\ref{res:f07-242} and \ref{res:f07-256},
+\[\|DR_t\|_{\rm HS}=\|R_{t^{-1}}D^*\|_{\rm HS}=\|D^*\|_{\rm HS}=\|D\|_{\rm HS}.\]
+Thus the sum of the squared defects over $\bar R$ is $|\bar R|\|D\|_{\rm HS}^2$. Since every $t\in\bar R$ agrees with itself at factor one, $\bar R\subseteq\Omega_0$. All summands are nonnegative, so Result~\ref{res:f07-446} gives
+\[|\bar R|\|D\|_{\rm HS}^2\le b^{-12}\mathcal M_{\rm id}.\]
+Result~\ref{res:f07-460} cancels the cardinality and gives the desired inequality. In particular unitarity of $\pi$ was unnecessary; only the unitary model $R$ on its subgroup was used.
+\end{proof}
+\needspace{5\baselineskip}
+\begin{result}[Norm of the identity]\label{res:f07-511}
+Without requiring admissibility, $\|I_X\|_{\rm HS}^2=D_X$.
+\end{result}
+\begin{proof}
+Use Result~\ref{res:f02-84} with the standard orthonormal basis indexed by $\mathcal C\times I$. Every summand $\|I_Xe_x\|^2$ equals one. The number of indices is $D_X$, so their sum is $D_X$. The empty basis contributes zero.
+\end{proof}
+\needspace{5\baselineskip}
+\begin{result}[Identity moment bound]\label{res:f07-529}
+Assume the primitive-root and amplitude-block hypotheses. Then $\|P^*P\|_{\rm HS}^2\le2D_X$.
+\end{result}
+\begin{proof}
+By Results~\ref{res:f07-480} and \ref{res:f07-511},
+\[\|P^*P-I_X\|_{\rm HS}^2\le b^{-12}D_X=b^{-12}\|I_X\|_{\rm HS}^2.\]
+Since $b\ge1000$, $b^{-12}\le1/9$. Taking the nonnegative square roots proves $\|P^*P-I_X\|_{\rm HS}\le\|I_X\|_{\rm HS}/3$. The triangle inequality in the Hilbert--Schmidt evaluation space gives $\|P^*P\|_{\rm HS}\le(4/3)\|I_X\|_{\rm HS}$. Squaring and using $16/9\le2$ proves the stated bound. No division by $D_X$ occurs.
+\end{proof}
+\needspace{5\baselineskip}
+\begin{result}[Total Hilbert--Schmidt second moment]\label{res:f07-567}
+Assume Weil data, the amplitude-block hypothesis, and unitarity of $\pi$. Then
+\[\sum_{s\in\mathcal G_{\rm res}}\|P_s\|_{\rm HS}^2\le(1+9b^{-4})\mathcal M_{\rm main}.\]
+\end{result}
+\begin{proof}
+Define $X_a=\pi(a)P$ and $u(a)=h(X_aX_a^*)$ in the Hilbert--Schmidt evaluation space of $V$. By Result~\ref{res:f02-267},
+\[\langle u(a),u(d)\rangle=\|P^*\pi(a^{-1}d)P\|_{\rm HS}^2=\beta(a^{-1}d),\]
+where the second equality is Result~\ref{res:f07-137} and $\beta(s)=\mathcal E(B;\{s\})$. This is the required positive-type witness, with nonnegative real values. At the identity, Result~\ref{res:f07-137} again gives $\beta(1)=\|P^*P\|_{\rm HS}^2\le2D_X$ by Result~\ref{res:f07-529}; the primitive-root hypothesis needed there follows from Weil data. All hypotheses of Result~\ref{res:f06-441} now hold under the standing admissibility. Applying it and replacing each $\beta(s)$ by the corresponding squared operator norm proves the claimed total moment bound. The amplitude-block hypothesis on $P$ has been used throughout; the actual Poincar\'e realization is not needed for this conditional theorem.
+\end{proof}
+
+\needspace{6\baselineskip}
+\subsection{Reduced-character and central-projection estimates}
+For the following estimates write $\mathcal G_{\rm res}=G_0\times G_1$ and let $\iota_i:G_i\to\mathcal G_{\rm res}$ insert the element at factor $i$ and the identity at the other factor. Denote the full integral finite-adelic lattice stabilizer by $K_f$, its reduction by $\operatorname{red}$, and the unipotent subgroup by $U$. Write $\bar U=\operatorname{red}(K_f\cap U)$ and $\chi_U$ for the finite unipotent character. Define
+\[
+ \psi_U(s)=\begin{cases}\chi_U(u),&s=\operatorname{red}(u),\quad u\in K_f\cap U,\\0,&s\notin\bar U,\end{cases}\qquad
+ \psi_U^{\natural}(s)=\frac1{|\mathcal G_{\rm res}|}\sum_g\psi_U(gsg^{-1}).
+\]
+For the first expression one may initially choose a representative; the character comparison below establishes independence of that choice. For a group-algebra element $x$, write $x_t$ for its coefficient at $t$; $\pi(x)$ denotes its linear extension. In the local comparisons, $T_f$ is a finite conjugation-stable set of finite places, $A=\prod_{w\in T_f}E_w$, and $\operatorname{pr}_{T_f}$ is projection to these places in the lattice basis. The local filling datum $F$ is as in C4, with $g=M_{T_f}$, integral group $K$, principal level $K(g)$, Haar measure $\mu$, and extended character $\chi_g$. Denote the chosen places together with their conjugates by $T_*$. Unless an exception is specified, the local comparison assumes $M^{-1}$ integral off $T_f$. The self-dual character normalization is the one in the filling datum; no arbitrary probability normalization of $\mu$ is made.
+\needspace{5\baselineskip}
+\begin{result}[Contraction of the group-algebra remainder]\label{res:f07-607}
+Assume the primitive-root hypothesis, the amplitude-block identity, and unitarity of $\pi$. For $i\in\{0,1\}$ and a central idempotent $x\in\mathbb C[G_i]$,
+\[\left\|\sum_{t\in G_i}x_t(P_{\iota_i(t)}-R_{\iota_i(t)})\right\|_{\rm HS}^2\le b^{-12}D_X.\]
+\end{result}
+\begin{proof}
+Write $G=\mathcal G_{\rm res}$ and $D(s)=P_s-R_s$. Equip the space of functions $G\to\operatorname{End}(X)$ with the sum of the Hilbert--Schmidt inner products over $G$. Define $f(s)=D(s)$ on $\Omega_i$ and zero outside it. The operators $T_t$ on this space defined by $(T_t f)(s)=f(s\iota_i(t))$ form a unitary representation of $G_i$: indeed $T_tT_u=T_{tu}$, and the change of argument is a permutation of $G$. By Result~\ref{res:f07-73}, $T(x)=\sum_t x_tT_t$ is an orthogonal projection and hence a contraction. Set $A=\sum_t x_tD(\iota_i(t))$. If $s\in\bar R$, then $s\iota_i(t)$ agrees with $s$ at the other factor, so it lies in $\Omega_i$. Left covariance from Results~\ref{res:f07-382} and \ref{res:f07-231} gives
+\[(T(x)f)(s)=\sum_t x_tD(s\iota_i(t))=R_s A.\]
+Its squared norm is $\|A\|_{\rm HS}^2$ by Result~\ref{res:f07-256}. Restricting the sum of nonnegative squared norms to $\bar R$, then applying the contraction and Result~\ref{res:f07-446}, yields
+\begin{align*}
+|\bar R|\|A\|_{\rm HS}^2
+ &\le\sum_{s\in G}\|(T(x)f)(s)\|_{\rm HS}^2\\
+ &\le\sum_{s\in G}\|f(s)\|_{\rm HS}^2
+ =\sum_{s\in\Omega_i}\|D(s)\|_{\rm HS}^2
+ \le b^{-12}\mathcal M_{\rm id}.
+\end{align*}
+Apply Result~\ref{res:f07-460} with $y=\|A\|_{\rm HS}^2$. This establishes the claimed estimate without a coefficientwise absolute-value bound on $x$.
+\end{proof}
+
+\needspace{8\baselineskip}
+\subsection{Reduced-character trace and local mass}
+\needspace{5\baselineskip}
+\begin{result}[Coefficient norm of a central idempotent]\label{res:f07-682}
+For any finite group $H$ and central idempotent $x\in\mathbb C[H]$ (no filling hypotheses),
+\[\sum_{s\in H}|x_s|^2=\Re x_1.\]
+\end{result}
+\begin{proof}
+Use the left regular unitary representation $\lambda$ on $\mathbb C^H$, with orthonormal basis $(e_s)_{s\in H}$, so $\lambda(t)e_s=e_{ts}$. By Result~\ref{res:f07-73}, $Q=\lambda(x)$ is an orthogonal projection. In particular $\|Qe_1\|^2=\langle e_1,Q^*Qe_1\rangle=\langle e_1,Qe_1\rangle$. Since $Qe_1=\sum_s x_s e_s$, the left side is $\sum_s|x_s|^2$ and the right side is $x_1$. Taking real parts gives the identity, with no assumption that $x$ is a primitive central idempotent.
+\end{proof}
+\needspace{5\baselineskip}
+\begin{result}[One-prime trivial reduction forces unipotence]\label{res:f07-696}
+Assume Weil data and admissibility. Let $\gamma\in R_B(E)$, $l=h_c^{-1}\gamma_f h_c\in K_f$, and $\operatorname{red}(l)_j=1$ at the whole factor $G_j$. Then $l\in U(\mathbb A_f)$.
+\end{result}
+\begin{proof}
+Use the Bessel factorization and class-coordinate formula established in C2, Result 2.56 (v314). Write $\gamma=u\widetilde\delta$ with $u\in U(E)$ and $\delta\in U(I_k)(E)$. If $c_0$ is the finite definite representative of $c$, put $y=c_0^{-1}\delta_f^{\rm std}c_0$ and $h=\iota_H(y)$. The class-conjugation identity (C2, Result 2.13) gives $l=u'h$ with $u'$ unipotent. As in C2, Result 2.56, the middle block of $l$ is that of $h$, and all remaining entries of $h$ are identity entries. The same comparison holds for $l^{-1}=(h^{-1}(u')^{-1}h)h^{-1}$, because the definite group normalizes $U$. Thus both $h$ and its inverse have integral entries and $h\in K_f$. At every chosen place over $p_j$, the same entry comparison shows that $h$ reduces to identity. C2, Result 9.24, implies that $y$ lies in the standard integral definite level. C2, Result 9.25, applies at each of these chosen places (their primes differ from $N$), giving identity reduction of $y$. Weil data supply the primitive $5040$th root, and admissibility supplies the size and level hypotheses of C2, Result 2.60. Apply that one-prime freeness result with definite rank $k$, conjugating element $c_0$, and rational element $\delta$. It follows that $\delta=1$, so $h=1$ and $l=u'\in U(\mathbb A_f)$.
+\end{proof}
+\needspace{5\baselineskip}
+\begin{result}[The conjugacy mean is a class function]\label{res:f07-742}
+Without admissibility or Weil-data assumptions, for all $a,s\in\mathcal G_{\rm res}$,
+\[\psi_U^{\natural}(asa^{-1})=\psi_U^{\natural}(s).\]
+\end{result}
+\begin{proof}
+In the defining finite sum for $\psi_U^{\natural}(asa^{-1})$, the conjugated argument is $(ga)s(ga)^{-1}$. Right multiplication by $a$ is a bijection on $\mathcal G_{\rm res}$. Therefore this sum is exactly the defining sum for $\psi_U^{\natural}(s)$, with the same positive denominator $|\mathcal G_{\rm res}|$. This reindexing does not require any property of the function being averaged.
+\end{proof}
+\needspace{5\baselineskip}
+\begin{result}[Bessel trace at one prime]\label{res:f07-751}
+Assume Weil data and admissibility. If $s_j=1$ for either factor $j$, then
+\[\operatorname{tr}R_s=D_X\psi_U(s).\]
+\end{result}
+\begin{proof}
+Write $B_R$ for the full Bessel-only block. Result~\ref{res:f07-275} expresses the trace as the sum of $B_R(c,s^{-1},c)_{jj}/\nu$. First suppose $s=\operatorname{red}(u)$ for some $u\in K_f\cap U$. The finite character is independent of this choice by C2, Result 2.53, with the conjugating definite element equal to identity and with $K_f(M)$ the kernel of reduction. The set $R_B(E)$ is stable under the rational unipotent translations used in C2, Result 8.33. Apply that covariance with left factor identity and right factor $u$ to obtain
+\[B_R(c,s^{-1},c)=\chi_U(u)B_R(c,1,c).\]
+At residue $1$ all terms of the full block are rational unipotents by C2, Result 2.56; hence the Bessel-only block equals the full identity block of C2, Result 8.35. Thus $B_R(c,1,c)_{jj}=\nu$, and the trace formula gives $D_X\chi_U(u)=D_X\psi_U(s)$. Here the primitive-root hypothesis of the two block results is supplied by Weil data.
+
+If $s\notin\bar U$, any term $\gamma\in R_B(E)\cap\Gamma(c,s^{-1},c)$ would have $l=h_c^{-1}\gamma_fh_c\in K_f$ and $\operatorname{red}(l)_j=1$. Result~\ref{res:f07-696} would imply $l\in U$, so $l^{-1}\in K_f\cap U$ would have reduction $s$. This contradicts the case assumption. Each such block is therefore the empty sum, giving trace zero, equal to $D_X\psi_U(s)$.
+\end{proof}
+\needspace{5\baselineskip}
+\begin{result}[Comparison of local and reduced characters]\label{res:f07-791}
+Assume a local filling datum as above and $M^{-1}$ integral off $T_f$. Neither global admissibility nor Weil data need be imposed separately. For every $l\in K_f$,
+\[\chi_g(\operatorname{pr}_{T_f}l)=\psi_U(\operatorname{red}(l)).\]
+\end{result}
+\begin{proof}
+Put $z=\operatorname{pr}_{T_f}(l)\in K$. Suppose first that $s=\operatorname{red}(l)$ lies in $\bar U$. Choose any $u\in K_f\cap U$ with reduction $s$. Under the compatible local hypotheses, C4, Result 14.21 (v356), gives $(\operatorname{pr}_{T_f}u)^{-1}z\in K(g)$. Its projection is unipotent, so C4, Result 3.4, evaluates the character on $z$ as $\psi(g^{-1}\sigma_U(\operatorname{pr}_{T_f}u))$. By C4, Result 14.22, this equals $\chi_U(u)$: the integral lift is integral off $T_f$ and the local character and level are those of the compatible datum. As the argument works for every representative, it also proves independence of the chosen value in $\psi_U(s)$.
+
+If $s\notin\bar U$ but $\chi_g(z)\ne0$, C4, Result 3.2, supplies $v\in U(A)$ with $v^{-1}z=q\in K(g)$. Thus $v=zq^{-1}\in K$, since both factors lie in the integral group. Extend $v$ by identity off $T_f$ using C4, Result 12.7. This gives an adelic unipotent $u$; its inverse is also integral outside $T_f$. Result 12.9 puts $u$ in $K_f$. Now $(\operatorname{pr}_{T_f}u)^{-1}z=q\in K(g)$, so Result 14.21 yields $\operatorname{red}(u)=s$, contradicting $s\notin\bar U$. Therefore $\chi_g(z)=0=\psi_U(s)$ in this case. Only the local compatibility and off-place inverse-level hypotheses are used.
+\end{proof}
+\needspace{5\baselineskip}
+\begin{result}[Local conjugacy integral]\label{res:f07-840}
+Assume admissibility and the local filling hypotheses; Weil data are not required. For $l\in K_f$,
+\[\int_K\chi_g(y\operatorname{pr}_{T_f}(l)y^{-1})\,d\mu(y)
+=\mu(K)\psi_U^{\natural}(\operatorname{red}l).\]
+\end{result}
+\begin{proof}
+Let $G=\mathcal G_{\rm res}$ and $z=\operatorname{pr}_{T_f}l$. By surjectivity of reduction in the filling datum choose $l_a\in K_f$ reducing to $a$, for each $a\in G$, and write $y_a=\operatorname{pr}_{T_f}l_a\in K$. The map $y\mapsto\chi_g(yzy^{-1})$ is continuous by C4, Result 3.8, and is bounded by one in modulus. Thus its integral on compact $K$ exists; the same holds after translation. Left invariance of the compatible Haar measure gives
+\[|G|\int_K\chi_g(yzy^{-1})\,d\mu(y)
+=\int_K\sum_{a\in G}\chi_g(y_a y z y^{-1}y_a^{-1})\,d\mu(y).\]
+For each fixed $y\in K$, extend $y$ by identity off $T_f$. C4, Results 12.7 and 12.9, yield $k_y\in K_f$ with projection $y$. Put $d=\operatorname{red}(k_y)$ and $s=\operatorname{red}(l)$. The integrand's summand equals $\psi_U(adsd^{-1}a^{-1})$ by Result~\ref{res:f07-791}, applied to $l_a k_y l k_y^{-1}l_a^{-1}$. Summing and using Result~\ref{res:f07-742} makes the integrand the constant $|G|\psi_U^{\natural}(s)$. Its integral is $|G|\mu(K)\psi_U^{\natural}(s)$. Cancellation of the nonzero finite group order gives the formula. No measurable choice of $k_y$ is needed, since the computation of the finite sum is pointwise.
+\end{proof}
+\needspace{5\baselineskip}
+\begin{result}[Squared local conjugacy integrals]\label{res:f07-900}
+Assume Weil data, admissibility and the local filling hypotheses, with $T_f\subseteq T_*$. For a finite indexed family $l_a\in K_f$ with pairwise distinct reductions, write $A(z)=\int_K\chi_g(yzy^{-1})d\mu(y)$. Then
+\[\sum_a|A(\operatorname{pr}_{T_f}l_a)|^2\le 2\mu(K)^2.\]
+\end{result}
+\begin{proof}
+Write $z_a=\operatorname{pr}_{T_f}l_a$. The congruence subgroup $K(g)$ is normal in $K$: conjugating a difference from identity with entries in $gO$ by an integral invertible matrix preserves that entry condition. For $q\in K(g)$ and $y\in K$, one has $yqy^{-1}\in K(g)$, so C4, Result 3.6, implies
+\[\chi_g(yz_a q y^{-1})=\chi_g(yz_a y^{-1}).\]
+Consequently $A$ is constant on $C_a=z_aK(g)$. These cosets are pairwise disjoint by C4, Result 14.21, and each has Haar mass $\mu(K(g))$. All integrals over $K$ defining $A$ exist because the character is bounded and continuous and $\mu(K)<\infty$. In particular the finite union of the cosets contributes exactly
+\[\mu(K(g))\sum_a |A(z_a)|^2\le\varkappa_F(K)=\int_G |A(z)|^2\,d\mu(z),\]
+where $G$ on the right denotes the local isometry group; the integral is nonnegative. The group $K$ is the upper endpoint of the intermediate-subgroup range of C4. Use C4, Result 5.20, with $Z=K$, $Q=2$, $t=n$. Its proper-ideal hypothesis is Result 5.15, and its rank hypothesis follows from the standing $n\ge 10^5$, $k\ge1000(2n)^9$: indeed $512000n^5\ge 2\cdot10^9+1$ and $n\le n^4$, so $n+2\cdot10^9n^4\le k$. Therefore
+\[\varkappa_F(K)\le\mu(K)\mu(K(g))(\mu(K)+2^{-n}).\]
+By C4, Result 13.4, the nonunit volume is at most $b^{-9}\le1/2$ under $T_f\subseteq T_*$; Result 4.1 with $B=b^9$ gives $\mu(K)\ge2^{-n}$. The last bound is at most $2\mu(K)^2\mu(K(g))$. Both congruence groups are nonempty open compact subgroups in the Haar measure, so their measures are finite and strictly positive (C4, Section 3). Thus we may pass to finite real masses and cancel $\mu(K(g))$, proving the stated inequality.
+\end{proof}
+\needspace{5\baselineskip}
+\begin{result}[Inverse level is integral off the chosen places]\label{res:f07-968}
+Let $T_f$ be any finite set containing all chosen places and their conjugates (not necessarily conjugation-stable). No admissibility or Weil data are required. Then $M^{-1}\in\operatorname{integralOff}(T_f)$.
+\end{result}
+\begin{proof}
+Define $e\in\widehat{\mathcal O}_E$ componentwise by $e_w=0$ on $T_f$ and $e_w=1$ elsewhere. This is an integral idempotent. For every chosen $w$, both $w$ and its conjugate belong to $T_f$, so both $e_w$ and $(\bar e)_w$ vanish. The two residue conditions in C2, Result 2.43 (v314), hold for $e$ at every chosen place, and that divisibility criterion gives $M^{-1}e\in\widehat{\mathcal O}_E$. Outside $T_f$ its component is exactly $(M^{-1})_w$. Hence $M^{-1}$ is integral outside $T_f$. The argument needs neither conjugation stability of all of $T_f$ nor admissibility.
+\end{proof}
+\needspace{5\baselineskip}
+\begin{result}[Mean-square bound for the reduced character]\label{res:f07-991}
+Assume admissibility and Weil data. The \emph{unnormalized} sum satisfies
+\[\sum_{s\in\mathcal G_{\rm res}}|\psi_U^{\natural}(s)|^2\le2.\]
+\end{result}
+\begin{proof}
+Take $T_f=T_*$, the finite union of the chosen places and their conjugates. It is stable under conjugation, and Result~\ref{res:f07-968} gives off-place integrality of $M^{-1}$. C4, Result 12.20 (v356), supplies the large compatible local filling datum with the stated level and character. Surjectivity of reduction provides a family $(l_s)_{s\in\mathcal G_{\rm res}}$ with $\operatorname{red}(l_s)=s$; its reductions are pairwise distinct. Apply Result~\ref{res:f07-900} to this family, using $T_f\subseteq T_*$. Then Result~\ref{res:f07-840} identifies each integral with $\mu(K)\psi_U^{\natural}(s)$. Consequently
+\[\mu(K)^2\sum_{s\in\mathcal G_{\rm res}}|\psi_U^{\natural}(s)|^2\le2\mu(K)^2.\]
+The Haar mass of the compact open group $K$ is positive and finite. Cancel its square to get the asserted unnormalized sum, without division by the residue-group order.
+\end{proof}
+
+\needspace{8\baselineskip}
+\subsection{Central projections and their losses}
+\needspace{5\baselineskip}
+\begin{result}[Trace against a small central idempotent]\label{res:f07-1033}
+Assume Weil data and admissibility. Let $x\in\mathbb C[G_i]$ be a central idempotent with $\Re x_1\le b^{-8}/2$. Then
+\[\Re\sum_{t\in G_i}x_t\operatorname{tr}R_{\iota_i(t)}\le b^{-4}D_X.\]
+\end{result}
+\begin{proof}
+By Result~\ref{res:f07-751}, every trace in the sum equals $D_X\psi_U(\iota_i(t))$, because its other prime factor is identity. Put $S=\sum_{t\in G_i}x_t\psi_U(\iota_i(t))$. For each $a\in\mathcal G_{\rm res}$, conjugating $\iota_i(t)$ by $a$ gives $\iota_i(a_i t a_i^{-1})$. The coefficients of a central group-algebra element are a class function, as follows by comparing coefficients in $a_i x a_i^{-1}=x$. Reindexing $t$ thus gives
+\[\sum_t x_t\psi_U(a\iota_i(t)a^{-1})=S.\]
+Average this identity over $a$ to obtain $S=\sum_t x_t\psi_U^{\natural}(\iota_i(t))$. By Result~\ref{res:f07-682}, the squared coefficient norm is $\Re x_1\le b^{-8}/2$. Since $\iota_i$ is injective, Result~\ref{res:f07-991} bounds the sum of squared character values on its image by two. Cauchy--Schwarz applied to moduli now yields
+\[|S|\le(b^{-8}/2)^{1/2}2^{1/2}=b^{-4}.\]
+As $D_X\ge0$, multiplying by $D_X$ and taking real parts proves the desired inequality.
+\end{proof}
+\needspace{5\baselineskip}
+\begin{result}[Loss at one prime]\label{res:f07-1107}
+Assume Weil data, the amplitude-block hypothesis and unitarity of $\pi$. If $x\in\mathbb C[G_i]$ is a central idempotent with $\Re x_1\le b^{-8}/2$, let $e=\sum_t x_t\pi(\iota_i(t))$. Then
+\[\|eP\|_{\rm HS}^2\le2b^{-4}D_X.\]
+\end{result}
+\begin{proof}
+By Result~\ref{res:f07-73}, applied to the restricted unitary representation $t\mapsto\pi(\iota_i(t))$, the operator $e$ is self-adjoint idempotent. Result~\ref{res:f02-78} gives $\|eP\|_{\rm HS}^2=\Re\operatorname{tr}(P^*eP)$. Define $D_x=\sum_t x_t(P_{\iota_i(t)}-R_{\iota_i(t)})$. Linearity of the finite group-algebra action and of composition gives
+\[P^*eP=\sum_t x_tR_{\iota_i(t)}+D_x.\]
+The first term has real trace at most $b^{-4}D_X$ by Result~\ref{res:f07-1033}. Weil data supply the primitive-root assumption for Result~\ref{res:f07-607}, so $\|D_x\|_{\rm HS}^2\le b^{-12}D_X$. By the Hilbert--Schmidt pairing with $I_X$ in Result~\ref{res:f02-73} and Result~\ref{res:f07-511},
+\[|\operatorname{tr}D_x|\le\|I_X\|_{\rm HS}\|D_x\|_{\rm HS}\le b^{-6}D_X\le b^{-4}D_X.\]
+The last inequality uses $b\ge1000$ and $D_X\ge0$. Adding the two trace bounds gives $\|eP\|_{\rm HS}^2\le2b^{-4}D_X$.
+\end{proof}
+\needspace{5\baselineskip}
+\begin{result}[Dimension of the source]\label{res:f07-1166}
+For the filling source $X$, $\dim_{\mathbb C}X=D_X$ (without admissibility or a finite-dimensionality assumption on $V$).
+\end{result}
+\begin{proof}
+The vector space $X$ is the complex coordinate space with orthonormal basis indexed by $\mathcal C\times I$. Its dimension is the cardinality of this finite set, $|\mathcal C||I|=D_X$, by the definition of the source size. This includes the empty index set and makes no assertion about the dimension of $V$.
+\end{proof}
+\needspace{5\baselineskip}
+\begin{result}[Loss at both primes]\label{res:f07-1187}
+Assume Weil data, the amplitude-block hypothesis and unitarity of $\pi$. Let $g_i\in\mathbb C[G_i]$ be central idempotents such that $\Re(1-g_i)_1\le b^{-8}/2$ for $i=0,1$. Put $e_0=\pi(g_0\otimes g_1)$. Then
+\[\|(1-e_0)P\|_{\rm HS}^2\le4b^{-4}D_X.\]
+\end{result}
+\begin{proof}
+For $i=0,1$ let $e^{(i)}=\sum_t(g_i)_t\pi(\iota_i(t))$. Each is an orthogonal projection by Result~\ref{res:f07-73}. The elements of the two group factors commute. Expanding the product of the two finite sums and using multiplicativity of $\pi$ gives $e^{(0)}e^{(1)}=\pi(g_0\otimes g_1)=e_0$. Since $g_i$ is central idempotent, $(1-g_i)^2=1-g_i$ and $1-g_i$ is central. Its image under the restricted representation is $I-e^{(i)}$. The assumed coefficient bound permits Result~\ref{res:f07-1107} for each complement, so
+\[\|(I-e^{(i)})P\|_{\rm HS}^2\le2b^{-4}D_X\qquad(i=0,1).\]
+Apply Result~\ref{res:f02-216} with the successive projections $e^{(0)},e^{(1)}$ and map $P$. It bounds $\|(I-e_0)P\|_{\rm HS}^2$ by the sum of the displayed losses, namely $4b^{-4}D_X$. The same expansion also shows $e_0$ is a self-adjoint idempotent, since the two commuting factors are such.
+\end{proof}
+\needspace{5\baselineskip}
+\begin{result}[Projected near-isometry]\label{res:f07-1230}
+Under all hypotheses of the preceding result, $e_0P$ is a near-isometry from below with error $5b^{-4}$. Explicitly, for every subspace $L\subseteq X$ with orthogonal projection $\operatorname{pr}_L$,
+\[\dim L-5b^{-4}D_X\le\|e_0P\operatorname{pr}_L\|_{\rm HS}^2.\]
+\end{result}
+\begin{proof}
+Use Result~\ref{res:f07-480} with the amplitude-block and primitive-root hypotheses (the latter follows from Weil data). Together with Result~\ref{res:f07-1166} and $b\ge1$, it yields
+\[\|P^*P-I_X\|_{\rm HS}^2\le b^{-12}D_X\le (b^{-4})^2\dim X.\]
+By Result~\ref{res:f02-157}, $P$ is a near-isometry from below with error $b^{-4}$. The factorization in Result~\ref{res:f07-1187} gives the orthogonal projection $e_0$ and the loss bound $\|(I-e_0)P\|_{\rm HS}^2\le4b^{-4}\dim X$. Apply Result~\ref{res:f02-239} with $\epsilon=b^{-4}$ and $\delta=4b^{-4}$. For every subspace $L$ the resulting inequality is
+\[\|e_0P\operatorname{pr}_L\|_{\rm HS}^2\ge\dim L-5b^{-4}D_X.\]
+Neither this estimate nor the preceding losses require the actual amplitude-block map to have been constructed; that application is supplied in the next section.
+\end{proof}
+
+\section{Good Poincare map and near-spanning}\label{sec:f08}
+Finally the actual Poincar\'e map is identified with the normalized block operator, and the dimension of the good target is compared to the mass. The two dimension estimates and the near-isometry verify the hypotheses of the abstract spread theorem. The result concerns all target subspaces, so it is suitable for the successive selection in C6.
+
+Fix the admissible arithmetic datum $D$, with its associated filling $S$ and the same size $b$. Write $I_D$ for the row index set, $r=|I_D|$, $\ell_v$ for the doubled target parameter, and $a(i)$ for the basis numbering from $0$ to $r-1$. Let $W_m$ denote the final, positive definite row space, and $Y_0$ the initial row space. Write $\mathcal V_W$ and $\mathcal V$ for their spaces of principal-level forms. Put $\mathcal G$, the product of the chosen residue groups, and $\pi_D$ for its unitary action on $\mathcal V$. The curried group of the filling is $\mathcal G_{\rm res}=G_0\times G_1$ as in the preceding section. Uncurrying is the group isomorphism $u:\mathcal G_{\rm res}\to\mathcal G$ that reads the component at $(i,w)$ as the $w$-component of factor $i$; put $\pi_S=\pi_D\circ u$. Let $e_D$ denote the good central idempotent of $\mathbb C[\mathcal G]$, $E_D=\pi_D(e_D)$, $\mathcal T=\operatorname{im}E_D$ and $d_T=\dim\mathcal T$. Write $m_r=\operatorname{mass}(E,r)>0$, $d_B>0$ (the product of the local Bessel degrees). The source $\mathcal X_D$ of the actual Poincar\'e map $\Pi:\mathcal X_D\to\mathcal V$ has the coordinate isomorphism $c_D:\mathcal X_D\simeq X=\mathbb C^{\mathcal C\times I}$ supplied by C2. Let $J_0$ be the principal level of the filling's standard space, with the Petersson measure normalization of C2, and $\nu$ the unipotent covolume. Define the real scale and the map in source coordinates by
+\[
+ \lambda=(\operatorname{vol}(J_0)\nu)^{-1/2},\qquad L=\lambda\Pi c_D^{-1},\qquad B_s=|\mathcal G| E_D\pi_D(s)\Pi:\mathcal X_D\longrightarrow\mathcal T.
+\]
+The last map has codomain the range of the good projection, and $E_D$ in this formula is read with that codomain. Let $Q_2$ be the arithmetic parameter specifying the excluded roots of unity (the value $q_2$ at the tower exponent of $D$). For factor $i$ let $g_i$ be the sum of tensor label idempotents over the good tuples of degree $r$ at that prime: all polynomials allowed with exponent $Q_2$, at least one primitive. Thus $g_i\in\mathbb C[G_i]$. All statements in this section use the actual admissible datum, not an arbitrary abstract filling or a free choice of level and weight.
+
+\needspace{8\baselineskip}
+\subsection{The dimension of the target}
+\needspace{5\baselineskip}
+\begin{result}[Position of the doubled parameter]\label{res:f08-61}
+For every infinite place $v$ and row index $i\in I_D$,
+\[\#\{j\in I_D:\ell_v(j)>\ell_v(i)\}=a(i).\]
+\end{result}
+\begin{proof}
+For the fixed doubled parameters the strict order comparison of B1, Theorem B1.10.27, gives
+\[\ell_v(j)>\ell_v(i)\quad\Longleftrightarrow\quad a(j)<a(i).\]
+The map $j\mapsto a(j)$ is a bijection onto $\{0,\ldots,r-1\}$. Restricting it to the indicated set therefore gives a bijection onto $\{0,\ldots,a(i)-1\}$, of cardinality $a(i)$, including $a(i)=0$. This is also the interval count of B1, Theorem B1.10.26, with lower endpoint zero.
+\end{proof}
+\needspace{5\baselineskip}
+\begin{result}[Dimension at the definite row space]\label{res:f08-69}
+Writing $d_v^+=\operatorname{fdeg}(\ell_v,+)$ for the compact formal degree with the all-positive signs and the stated parameter,
+\[\dim\mathcal V_W=|\mathcal G|m_r\prod_v d_v^+.\]
+\end{result}
+\begin{proof}
+The actual row space $W_m$ is definite of rank $r$, with the common doubled parameter and prescribed principal level. The regularity assertion B1, Theorem B1.10.20, and the weight-existence theorem B1.13.7 supply a weight with precisely this parameter for the definite signs. Use the compact automorphic--algebraic comparison at this weight (the assigned compact comparison input). Let $H$ be the resulting finite-dimensional coefficient space. By the compact weight-degree identity in that same normalization, $\dim H=\prod_v d_v^+$. In particular the degrees here use the compact measure of the comparison, not an arbitrarily rescaled Haar measure.
+
+Write $K$ for the standard integral level of this definite row space and $J$ for the chosen principal level. The joint split residue map from $K$ is onto $\mathcal G$ with kernel $J$ (the integral lift construction of B1, Section 8, used in B2, Theorem B2.4.24). Hence $[K:J]=|\mathcal G|$. The freeness theorem B1.7.27 applies to $J$: the row rank $r$ is at most $2n_m$ by the rank bounds of A4. All rational stabilizers of its classes are therefore trivial.
+
+For a standard-level class with representative $x$, its finite stabilizer $A_x=x^{-1}G(E)x\cap K$ acts on the finite coset space $K/J$. The orbits are precisely the principal-level classes above this class. The orbit stabilizers are conjugates of the corresponding principal-level stabilizers, hence trivial. Each orbit has $|A_x|$ elements, so the number of finer classes above $x$ is $[K:J]/|A_x|$. The mass $m_r$ of the standard genus is the sum of $|A_x|^{-1}$ over the standard classes (the definite mass normalization of C2, Result 16.13). Thus the total number of classes at $J$ is $|\mathcal G|m_r$.
+
+Evaluation on one representative of each principal-level class identifies the algebraic form space with a copy of $H$ for each class: the equivariance condition on a value is exactly invariance under the class stabilizer, which here imposes no restriction. Conversely arbitrary values extend by rational equivariance and right-level invariance, consistently because the stabilizers are trivial. The compact comparison identifies this space linearly with $\mathcal V_W$. Multiplication of the class count and the coefficient dimension gives the formula.
+\end{proof}
+\needspace{5\baselineskip}
+\begin{result}[Upper bound for the target dimension]\label{res:f08-93}
+\[d_T\le|\mathcal G|d_Bm_r.\]
+\end{result}
+\begin{proof}
+B2, Theorem B2.9.17, compares the good spaces of the actual initial and final row spaces at their common chosen level. Their dimensions are equal, so $d_T=\dim F^{\rm good}(W_m)\le\dim\mathcal V_W$. This uses equality of dimensions, not a chosen isomorphism of good spaces.
+
+For each $v$ the actual fit of C2, Result 16.1, retains the local Bessel system of C2, Results 11.16 and 11.20, of the same doubled parameter $\ell_v$. Its degree is the Weyl dimension polynomial $\mathcal D(\ell_v)$ (with halved differences). For the all-positive signs the assigned compact formal-degree identity gives the same $\mathcal D(\ell_v)$: the regularity and weight existence used in Result~\ref{res:f08-69} verify its gap hypothesis. Consequently $\prod_v d_v^+=d_B$, where $d_B$ in this section denotes the product of the local formal degrees, not the number of Bessel coordinates. Result~\ref{res:f08-69} now bounds $d_T$ by $|\mathcal G|m_rd_B$.
+\end{proof}
+
+\needspace{8\baselineskip}
+\subsection{The concrete normalized map}
+\needspace{5\baselineskip}
+\begin{result}[Action under uncurrying]\label{res:f08-132}
+For $s\in\mathcal G_{\rm res}$, $\pi_S(s)=\pi_D(u(s))$.
+\end{result}
+\begin{proof}
+For $s\in\mathcal G_{\rm res}$ the $w$-entry at the pair $(i,w)$ of $u(s)$ is the $w$-entry of $s_i$. Thus the action defined by the composite $\pi_S=\pi_D\circ u$ evaluates at $s$ as $\pi_D(u(s))$. This is a group homomorphism since the multiplication on the two sides is componentwise.
+\end{proof}
+\needspace{5\baselineskip}
+\begin{result}[Unitary level representation]\label{res:f08-137}
+For all $s\in\mathcal G_{\rm res}$ and $x,y\in\mathcal V$, $\langle\pi_S(s)x,\pi_S(s)y\rangle=\langle x,y\rangle$ for the Petersson inner product.
+\end{result}
+\begin{proof}
+Fix $s$ and choose an integral lift $k$ of $u(s)$. The action $\pi_D(u(s))$ is $R(k)$ on the principal-level space by B2, Theorem B2.4.24; two lifts act identically because their quotient lies in the level. Right translation preserves the Petersson pairing: in the quotient integral for $\langle R(k)x,R(k)y\rangle$, substitute the translated quotient point, using right invariance of the quotient measure of the unimodular unitary group. The translated functions remain principal-level forms because the level is a normal kernel in the integral group. Therefore the pairing equals $\langle x,y\rangle$. Apply Result~\ref{res:f08-132} to transfer this assertion to $\pi_S$.
+\end{proof}
+\needspace{5\baselineskip}
+\begin{result}[Positive Poincare normalization]\label{res:f08-147}
+$\lambda>0$.
+\end{result}
+\begin{proof}
+The standard chosen-place level $J_0$ is a nonempty compact open subgroup, being the kernel of reduction in the compact integral group (C2, Section 10). Its Haar volume is finite by compactness and positive by openness. The explicit unipotent covolume $\nu$ is finite and positive: every factor in the formula of C2, Result 7.18, is finite and strictly positive, and C2, Result 7.35, identifies the same constant with the quotient normalization. Hence $\operatorname{vol}(J_0)\nu>0$; the inverse square root defining $\lambda$ exists in the positive reals.
+\end{proof}
+\needspace{5\baselineskip}
+\begin{result}[Amplitude blocks of the scaled map]\label{res:f08-168}
+For $s\in\mathcal G_{\rm res}$ and basis vectors $e_x,e_y$ of $X$ indexed by $x=(c,i)$ and $y=(c',j)$,
+\[\langle\pi_S(s)Le_y,Le_x\rangle=\nu^{-1} A(c,s,c')_{i,j},\]
+where $A$ is the full amplitude sum over all rational terms in the indicated block. Thus $L$ has the amplitude-block property of Section~\ref{sec:f07}.
+\end{result}
+\begin{proof}
+The coordinate isomorphism of C2, Result 16.4, is $c_D$, and C2, Result 17.31, states the equality of linear maps $\Pi=\mathbf P\circ c_D$. Hence $\Pi c_D^{-1}=\mathbf P$. For each $s\in\mathcal G_{\rm res}$ choose an integral lift of $u(s)$; the finite action on principal-level forms is its right translation by B2, Theorem B2.4.24. The fitted principal-level realization in C2 uses the same residue coordinates and level $J_0$. Its translated Petersson identity, C2, Result 10.40, gives
+\[
+ \langle\pi_S(s)\mathbf P e_y,\mathbf P e_x\rangle
+ =\operatorname{vol}(J_0) A(c,s,c')_{i,j}.
+\]
+The order of $x$ and $y$ in this pairing is the one in that identity, and $A$ uses the full Bessel function. By Result~\ref{res:f08-147}, $\lambda$ is real positive. Sesquilinearity, or Result~\ref{res:f07-112} with $c_0=\operatorname{vol}(J_0)$, therefore gives
+\[
+ \langle\pi_S(s)Le_y,Le_x\rangle
+ =\lambda^2\operatorname{vol}(J_0)A(c,s,c')_{i,j}
+ =\nu^{-1}A(c,s,c')_{i,j}.
+\]
+The equality holds for every pair of coordinate vectors and every residue element. It is exactly the amplitude-block hypothesis, with no replacement of the full amplitude by a cut or a main term.
+\end{proof}
+
+\needspace{8\baselineskip}
+\subsection{Good finite types}
+\needspace{5\baselineskip}
+\begin{result}[Central idempotents above each prime]\label{res:f08-191}
+For $i=0,1$, $g_i$ is a central idempotent of $\mathbb C[G_i]$.
+\end{result}
+\begin{proof}
+For a good tuple $c$ write $e_c=\bigotimes_w e_{c_w}$. The label-idempotent input of B1, Theorem B1.3.15, gives central orthogonal primitive idempotents for distinct allowed labels of the fixed degree. Tensor multiplication is componentwise; hence $e_c$ is central idempotent, and if $c\ne d$ there is a place with $e_{c_w}e_{d_w}=0$, so $e_ce_d=0$. The good tuples form a finite set. Their sum $g_i$ is central and its square is $\sum_c e_c^2=\sum_c e_c=g_i$. The empty sum is the zero idempotent and also satisfies the conclusion.
+\end{proof}
+\needspace{5\baselineskip}
+\begin{result}[Identification of the good projection]\label{res:f08-197}
+\[\pi_S(g_0\otimes g_1)=E_D=\pi_D(e_D).\]
+\end{result}
+\begin{proof}
+Extend the bijection $u$ linearly to the group-algebra isomorphism $u_*:\mathbb C[\mathcal G_{\rm res}]\to\mathbb C[\mathcal G]$. By B1, Theorem B1.3.14, a good family over all the chosen places is exactly a pair of good tuples at the two primes. Under $u_*$ the tensor of their label idempotents is the label idempotent of the joined family: at $u(s)$ the coefficient is the product over all $(i,w)$ of the corresponding one-place coefficients. Distributing the two finite sums shows
+\[
+ u_*(g_0\otimes g_1)=\sum_{\text{good families }c}e_c=e_D.
+\]
+Result~\ref{res:f08-132} extends by linearity to $\pi_S=\pi_D\circ u_*$ on group-algebra elements. Applying it to the displayed equality gives the identity of operators. In particular this does not merely compare dimensions of two projector images.
+\end{proof}
+\needspace{5\baselineskip}
+\begin{result}[Small complementary coefficients]\label{res:f08-221}
+For each prime factor $i$,
+\[\Re(1-g_i)_1\le\frac{b^{-8}}2.\]
+\end{result}
+\begin{proof}
+Put $L_b=\log b$ and let $Y,Z,C_P,q_0,d$ be the fixed arithmetic scales and constants of A4, Section 2.3. The rank and prime bounds there give $e^{5Y}\le r\le3e^{5Y}$ and $e^{10L_b}\le p_i\le e^{11L_b}$. A4, Theorem A4.9.12, gives
+\[
+ e^{11Y}\le f\le\exp(11Y+(\log L_b)/5+C_P).
+\]
+Also $Q_2\le\exp(33q_0dY)$ by A4, Theorem A4.12.14, and $q_0,d\le C_P\le Y$, $Y\ge100$, $L_b\ge10^{12}Y$, $L_b\ge Z^6\ge(10^6Y)^6$, and $100\log L_b\le Y$ follow from the defining scale inequalities. In particular $\log f\le12Y$ (use $C_P\le(\log L_b)/10^{12}$), $\log r\le6Y$, and $\log Q_2\le33Y^3$. Each of these is at most $L_b/4$. It follows that $1<r<p_i$ and, for $\epsilon=(1+Q_2+2r)/p_i$,
+\[
+ \epsilon\le4e^{-39L_b/4}\le1,\qquad f\epsilon\le4e^{-19L_b/2}.
+\]
+The other numerical hypothesis for the good-tuple estimate is verified as follows (using $rL_b\ge1$):
+\begin{align*}
+ 2r(2r\log p_i+1)9L_b&\le414r^2L_b^2\\
+ &\le3726e^{10Y}L_b^2\le e^{11Y}\le f.
+\end{align*}
+Indeed $\log3726+2\log L_b\le Y$ by $Y\ge100$ and $100\log L_b\le Y$. There are $f$ chosen places above this prime by B1.7.13; their residue fields have size $p_i$ by C2, Result 9.27. Apply Result~\ref{res:f04-228} with $q=p_i$, degree $r$, $M=Q_2$, this $\epsilon$, and $L_0=9L_b$. It gives
+\[
+ \Re(1-g_i)_1\le f\epsilon+e^{-9L_b}
+ \le b^{-8}(4b^{-3/2}+b^{-1})\le b^{-8}/2,
+\]
+since $b\ge1000$. All the bounds apply separately to each of the actual primes, with the same datum and auxiliary modulus.
+\end{proof}
+\needspace{5\baselineskip}
+\begin{result}[Bad types are rare]\label{res:f08-244}
+The two $g_i$ are central idempotents, their tensor acts as $E_D$, and $\Re(1-g_i)_1\le b^{-8}/2$ for both $i$.
+\end{result}
+\begin{proof}
+Result~\ref{res:f08-191} gives central idempotence for each $i$. Result~\ref{res:f08-197} gives their tensor's action, and Result~\ref{res:f08-221} gives the real identity-coefficient bound for each separate complement. Taking the conjunction of these three assertions yields precisely the stated properties.
+\end{proof}
+
+\needspace{8\baselineskip}
+\subsection{The spread conclusion}
+\needspace{5\baselineskip}
+\begin{result}[Near-isometry of the good map]\label{res:f08-257}
+$E_DL$ is a near-isometry from below with error $5b^{-4}$. In particular for every subspace $U_0\subseteq X$,
+\[\|E_DL\operatorname{pr}_{U_0}\|_{\rm HS}^2\ge\dim U_0-5b^{-4}D_X.\]
+\end{result}
+\begin{proof}
+The constructed filling of the admissible arithmetic datum satisfies the standing filling admissibility and Weil-data hypotheses (C2, Results 11.19 and 16.28, with the prescribed cyclotomic CM field). For $P=L$ and $\pi=\pi_S$, Results~\ref{res:f08-137} and~\ref{res:f08-168} verify unitarity and the full amplitude-block hypothesis. The two elements $g_i$ meet the central-idempotent and coefficient hypotheses of Result~\ref{res:f07-1187} by Result~\ref{res:f08-244}. Its projection $e_0$ is $E_D$ by Result~\ref{res:f08-197}. Applying Result~\ref{res:f07-1230} therefore gives, for every $U_0\subseteq X$,
+\[\|E_DL\operatorname{pr}_{U_0}\|_{\rm HS}^2\ge\dim U_0-5b^{-4}D_X.\]
+This is the near-isometry assertion, since $D_X=\dim X$ by Result~\ref{res:f07-1166}.
+\end{proof}
+\needspace{5\baselineskip}
+\begin{result}[Total moment of the scaled map]\label{res:f08-270}
+\[\sum_{s\in\mathcal G}\|L^*\pi_D(s)L\|_{\rm HS}^2\le(1+9b^{-4})\mathcal M_{\rm main},\qquad \mathcal M_{\rm main}=\frac{D_X^2}{d_Bm_r}.\]
+\end{result}
+\begin{proof}
+The actual filling is admissible by C2, Result 16.28, and uses the specified Weil data on the same CM field. Results~\ref{res:f08-137} and~\ref{res:f08-168} allow Result~\ref{res:f07-567} to be applied to $L$ and $\pi_S$, yielding the stated bound for the sum over $\mathcal G_{\rm res}$. The map $u$ is a bijection and Result~\ref{res:f08-132} identifies each operator with the corresponding $L^*\pi_D(u(s))L$. Thus the sum is exactly the counting sum over $\mathcal G$, with no group-order factor introduced. By the definition of the main moment and the actual row rank (B1.3.12), its denominator is the product of the Bessel formal degrees times the standard rank-$r$ mass, namely $d_Bm_r$ in the notation of this section.
+\end{proof}
+\needspace{5\baselineskip}
+\begin{result}[Dimension-weighted moment]\label{res:f08-288}
+\[d_T\sum_{s\in\mathcal G}\|L^*\pi_D(s)L\|_{\rm HS}^2\le|\mathcal G|(1+9b^{-4})D_X^2.\]
+\end{result}
+\begin{proof}
+All Hilbert--Schmidt squared norms in the finite sum are nonnegative, and $d_T\ge0$. The mass $m_r$ and product $d_B$ are positive. Multiplying the two upper bounds in Results~\ref{res:f08-93} and~\ref{res:f08-270} consequently gives
+\begin{align*}
+ d_T\sum_s\|L^*\pi_D(s)L\|_{\rm HS}^2
+ &\le |\mathcal G|d_Bm_r(1+9b^{-4})\frac{D_X^2}{d_Bm_r}\\
+ &=|\mathcal G|(1+9b^{-4})D_X^2.
+\end{align*}
+Cancellation is justified by $d_Bm_r>0$.
+\end{proof}
+\needspace{5\baselineskip}
+\begin{result}[Nonzero target]\label{res:f08-307}
+$\dim\mathcal T>0$ (equivalently, its dimension is nonzero).
+\end{result}
+\begin{proof}
+The class set $\mathcal C$ contains the identity class, and every local Bessel coordinate set is nonempty, so their finite product $I$ is nonempty. Equivalently C2, Result 10.57, proves the positive fitted source dimension. Hence $\dim X=D_X>0$. Since $b\ge1000$, $5b^{-4}<1$. Result~\ref{res:f08-257} verifies the hypothesis of Result~\ref{res:f02-196} with $S=X$, $P=E_D$ and $B=L$. Its conclusion is $\dim\operatorname{im}E_D>0$, i.e. $d_T>0$.
+\end{proof}
+\needspace{5\baselineskip}
+\begin{result}[Preimages and normalization]\label{res:f08-314}
+For $s\in\mathcal G$ and a linear subspace $F\subseteq\mathcal T$, let $E_D^{\rm rng}:\mathcal V\to\mathcal T$ denote the range-restricted good projection. Then
+\[ (E_D^{\rm rng}\pi_D(s)L)^{-1}(F)
+ =c_D\bigl(B_s^{-1}(F)\bigr)\subseteq X.\]
+\end{result}
+\begin{proof}
+Fix $x\in X$ and set $z=c_D^{-1}x$ and $y=E_D^{\rm rng}\pi_D(s)\Pi z\in\mathcal T$. By the two map definitions,
+\[
+ E_D^{\rm rng}\pi_D(s)Lx=\lambda y,\qquad B_sz=|\mathcal G|y.
+\]
+Both scalars are nonzero, the first by Result~\ref{res:f08-147} and the second because the finite group contains identity. For a complex linear subspace $F$, membership of $y$ is equivalent to membership of any nonzero scalar multiple of $y$. Thus $x$ lies in the preimage on the left exactly when $c_D^{-1}x\in B_s^{-1}(F)$, which is equivalent to $x\in c_D(B_s^{-1}(F))$. This proves equality of the subspaces; $c_D$ is only required to be a linear isomorphism.
+\end{proof}
+\needspace{5\baselineskip}
+\begin{result}[Spread of the good Poincare translates]\label{res:f08-339}
+Put $\epsilon_0=(8b^2)^{-1}$. For every linear subspace $F\subseteq\mathcal T$ with $\alpha=\dim F/d_T$, there is $s\in\mathcal G$ such that
+\[\dim B_s^{-1}(F)\le\frac{1+\alpha+3\epsilon_0}{2}\dim\mathcal X_D.\]
+Equivalently, the actual family $B_s$ spreads with error parameter $3\epsilon_0/2=3/(16b^2)$.
+\end{result}
+\begin{proof}
+By B1.3.15, $e_D$ is a central idempotent. The representation $\pi_D$ is unitary by Result~\ref{res:f08-137} and surjectivity of $u$. Hence $E_D$ is a self-adjoint idempotent by Result~\ref{res:f07-73}, and it commutes with every $\pi_D(s)$ by centrality. Its range $\mathcal T$ has positive dimension by Result~\ref{res:f08-307}. The scalar $\epsilon_0=(8b^2)^{-1}$ is positive; the elementary comparisons
+\[
+ 5b^{-4}\le\epsilon_0,\qquad 9b^{-4}\le\epsilon_0
+\]
+follow from $b^2\ge72$, since $b\ge1000$. Apply Result~\ref{res:f02-190} to Result~\ref{res:f08-257} to get the near-isometry with error $\epsilon_0$. Using $D_X=\dim X$ and Result~\ref{res:f08-288} gives
+\[
+ d_T\sum_s\|L^*\pi_D(s)L\|_{\rm HS}^2
+ \le |\mathcal G|(1+\epsilon_0)(\dim X)^2.
+\]
+All assumptions of Result~\ref{res:f02-320} now hold for $\Gamma=\mathcal G$, $B=L$, $P_0=E_D$. For the given subspace $F$ it supplies an $s$ with
+\[
+ \dim(E_D^{\rm rng}\pi_D(s)L)^{-1}(F)
+ \le\tfrac12(1+\alpha+3\epsilon_0)\dim X.
+\]
+Result~\ref{res:f08-314} and the linear isomorphism $c_D$ preserve both the preimage dimension and the source dimension, so the same inequality is the claimed one for $B_s$. The excess over $(1+\alpha)/2$ in the normalized dimension is $3\epsilon_0/2=3/(16b^2)$. The result gives a translate for every subspace, with the subsequent selection of arithmetic translates left to C6.
+\end{proof}
+
+\needspace{10\baselineskip}
+\section{Mathematical inputs and references}
+The positive-type, Hilbert--Schmidt and greedy dimension estimates above are derived directly; the historical references \cite{Petersson1932,Welch1974,Wolsey1982} provide background rather than the quantitative constants. The formal-degree and compact comparison identities use the preceding automorphic theory; see \cite{HarishChandra1966,Bump1997}. The open-energy computation uses the exact C2 and C4 normalizations, with classical context in \cite{Siegel1935,JacquetYe1999}. In Section~\ref{sec:f04} the squarefree-label degree formula from Green's finite general linear group character theory \cite{Green1955} is used as an input. The other finite character and automorphic comparison inputs retain their stated hypotheses.
+
+The final spread bound is $3/(16b^2)$ for the good Poincar\'e translates. In C6 this is combined with the short-form and integral lattice estimates to obtain the arithmetic near-spanning family. In particular, the present theorem is a spread statement, not a claim that a single translate spans the target.
+\newpage
+\begin{thebibliography}{9}
+\bibitem{Petersson1932} H. Petersson, \emph{\"Uber die Entwicklungskoeffizienten der automorphen Formen}, Acta Math. 58 (1932), 169--215. \href{https://doi.org/10.1007/BF02547776}{DOI}.
+\bibitem{HarishChandra1966} Harish-Chandra, \emph{Discrete series for semisimple Lie groups. II: Explicit determination of the characters}, Acta Math. 116 (1966). \href{https://doi.org/10.1007/BF02392813}{DOI}.
+\bibitem{Welch1974} L. R. Welch, \emph{Lower bounds on the maximum cross correlation of signals}, IEEE Trans. Inf. Theory 20 (1974), 397--399. \href{https://doi.org/10.1109/TIT.1974.1055219}{DOI}.
+\bibitem{Wolsey1982} L. A. Wolsey, \emph{An analysis of the greedy algorithm for the submodular set covering problem}, Combinatorica 2 (1982), 385--393. \href{https://doi.org/10.1007/BF02579435}{DOI}.
+\bibitem{Bump1997} D. Bump, \emph{Automorphic Forms and Representations}, Cambridge University Press, 1997. \href{https://doi.org/10.1017/CBO9780511609572}{DOI}.
+\bibitem{Siegel1935} C. L. Siegel, \emph{\"Uber die analytische Theorie der quadratischen Formen}, Ann. of Math. 36 (1935), 527--606. \href{https://doi.org/10.2307/1968644}{DOI}.
+\bibitem{JacquetYe1999} H. Jacquet and Y. Ye, \emph{Germs of Kloosterman integrals for GL(3)}, Trans. Amer. Math. Soc. 351 (1999), 1227--1255. \href{https://doi.org/10.1090/S0002-9947-99-02031-0}{DOI}.
+\bibitem{Green1955} J. A. Green, \emph{The characters of the finite general linear groups}, Trans. Amer. Math. Soc. 80 (1955), 402--447. \href{https://doi.org/10.1090/S0002-9947-1955-0072878-2}{DOI}.
+\end{thebibliography}
+\end{document}

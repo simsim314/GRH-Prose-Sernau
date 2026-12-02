@@ -1,0 +1,377 @@
+\clearpage
+\section{Removing hyperbolic planes}\label{unit-16}
+
+We retain the fixed CM field, Weil data, real Fock models, characters, normalized quotient measures and standard data of Units~3--4 and~14. The group of a pointed space $W$ with rational Gram matrix $J_W$ and adelic point $x_W$ is written $G_W$ (the standard sign group), with rational subgroup $\Gamma_W=x_W^{-1}U(J_W)(E)x_W$. All rational matrices in adelic equations are diagonally embedded. Write $[W]=\Gamma_W\backslash G_W$. The real slice $\operatorname{sl}_{A,U}(x)y$ is the normalized slice of Unit~15 for a source splitting $A$ and target $U$. We use $\Psi_Z(Y)=\mathbf1_{\mathrm{int}}(Y)\chi^{[-1]}(\det ZY)$ and $\Phi_{\sigma,Z}(Y)$ for the column and row data of Unit~14; $\chi^{[-1]}$ is the inverse character on integral units and zero elsewhere. The integral on the small side uses the transposed function with conjugate reading. The symbols $\Theta_L,\Theta_S$, $\gamma_j^\pm$ and $L_*(e)$ have exactly the definitions following Lemmas~\ref{res-B3.F14.L337} and~\ref{res-B3.F14.L387}. The exchange relation means the relation defined in Unit~14, with a real constant independent of the character, without any nonzero condition on its comparison scalar. In transport statements involving arbitrary data, retain the given convention that an integral is zero when its integrand is not integrable.
+
+\subsection{Opposite forms and changes of point}
+\begin{lemma}[The rational group of the opposite space]\label{res-B3.F16.L61}
+For the prescribed opposite pointed space $W^-$, the same-matrix isomorphism $\iota_-:G_W\longrightarrow G_{W^-}$ satisfies $\iota_-(g)\in\Gamma_{W^-}$ if and only if $g\in\Gamma_W$.
+\end{lemma}
+\begin{proof}
+The rational form is $-J_W$ and its point is a fixed nonzero scalar multiple of $x_W$ (the scalar normalizes the finite form back to the identity). Multiplying a form by $-1$ leaves its unitary group unchanged. Conjugation by a scalar multiple of $x_W$ is the same as conjugation by $x_W$. At infinity, the standard matrices preserving $J_s$ are precisely those preserving $-J_s$; the finite form is unchanged. This proves the equivalence for every matrix, including the rank-zero group.
+\end{proof}
+
+\begin{lemma}[Forms and integration under opposite signs]\label{res-B3.F16.L70}
+Let $W,S$ have opposite sign vectors $s,-s$, on the same index set, and suppose $\iota_-$ identifies their rational subgroups. For every family $l$ of integer vectors at infinity and every function $F:G_S\to\mathbb C$, the pullback $F\circ\iota_-$ is a form of type $e_{l,s}$ on $W$ if and only if $F$ is a form of type $e_{l,-s}$ on $S$. Also, for every such $F$,
+\[
+ \int_{[S]} F(h)\,dh=\int_{[W]}F(\iota_-(g))\,dg.
+\]
+\end{lemma}
+\begin{proof}
+The real Haar normalization is important here. In the defining invariant volume density on $U(J)$ the tangent form is $Jg^{-1}dg$ in skew-Hermitian coordinates (or $iJg^{-1}dg$ in Hermitian coordinates). Replacing $J$ by $-J$ negates this form. Negation has absolute real determinant one in this space of dimension $n^2$; the normalizing constant in the prescribed Cayley-chart measure is the same constant depending only on $n$. Equivalently, in that chart the Hermitian coordinate changes to its negative, and the Cayley map and Jacobian density are transported by this change. Thus the same-matrix identification preserves the specified Haar measure, not merely its measure class. This applies at every place at infinity; the finite measure is unchanged. The probability Haar measure of the compact subgroup is unchanged because the subgroup itself is unchanged. Quotient integration is then transported by the rational-subgroup identification and the counting measures on the rational subgroups (unfold compactly supported functions and use uniqueness of quotient Haar measure).
+
+For the kernel, the sign-block projection keeps the entries with $s_i=s_j$, exactly the same entries for $-s$. The lowest compact weight is defined from the root counts for all roots and for the same-sign roots; neither count changes. The principal-minor products in the defining integral of the coefficient therefore agree, as do the probability compact measure and its squared-weight integral. The two defining coefficient functions, their squared integrals on the group, their reciprocal formal-degree factors and their conjugate-coefficient kernels are identical under $\iota_-$. This comparison uses the defining formulas (as in Unit~13), not the identification of the coefficient with a genuine discrete series under gap hypotheses. Thus it holds even for arbitrary integer vectors $l$ for which the totalized expressions are used. Product kernels over the infinite places agree. Continuity, left rational invariance, finite-level invariance and boundedness are preserved by the homeomorphic group identification. The right real convolution has exactly the same kernel and measure in both spaces, so the fixed-convolution condition (when the kernel is integrable) is preserved in both directions. The equality of quotient integrals follows for all integrable functions by substitution; integrability and nonintegrability correspond, which also verifies the totalized assertion.
+\end{proof}
+
+\begin{lemma}[Rational vectors under changes of frame]\label{res-B3.F16.L105}
+Suppose $W,W_1$ and $V,V_1$ have the same respective signs, and
+\[
+ x_W=c^{-1}x_{W_1}k,\qquad x_V=(c')^{-1}x_{V_1}k'
+\]
+with $c,c'$ rational invertible matrices and $k,k'$ adelic unitary points in the respective standard groups. Every rational hom-vector for $(W,V)$ is rational for $(W_1\cdot k,V_1\cdot k')$, where moving the point multiplies the frame on the right.
+\end{lemma}
+\begin{proof}
+A standard-coordinate matrix $Y$ is rational for $(W,V)$ exactly when $x_VYx_W^{-1}=R$ for a rational matrix $R$. The corresponding expression in the moved frames is
+\[
+ x_{V_1}k'Y(x_{W_1}k)^{-1}=c'R c^{-1},
+\]
+which is rational. The inverse calculation also proves equality of the rational hom-vector sets. Neither assertion needs a volume or integrability condition.
+\end{proof}
+
+\begin{lemma}[Transport of the general theta integral]\label{res-B3.F16.L131}
+Let $W,W_1$ have the same signs and $x_W=c^{-1}x_{W_1}k$ as above. Let $V,V_1$ have the same target signs. Fix arbitrary norm-one automorphic characters $\alpha,\beta$ and a semilocal reading $\pi$ at a conjugation-disjoint finite set. There exists a complex scalar $u$ of modulus one, independent of the real vector $v$, the semilocal function $\Phi$ and $g$, such that
+\begin{align*}
+ &\Theta^{W,V}_{\alpha,\beta}(\operatorname{loc}(W,V;v,\Phi,\pi);g)\\
+ &\hspace{9mm}=u\,\Theta^{W_1,V_1}_{\alpha,\beta}(\operatorname{loc}(W_1,V_1;v,\Phi,\pi);kg).
+\end{align*}
+Here $\Theta_{\alpha,\beta}$ denotes the integral of the pair theta kernel over the target quotient. There is no Schwartz or support hypothesis on $v,\Phi$ beyond membership in the prescribed real model and the definition of the datum.
+\end{lemma}
+\begin{proof}
+Use the same Landherr local--global isometry input as in Unit~8 and the canonical theta normalization in Unit~10: the frames of $V,V_1$ identify their forms locally at every place, so there is a rational isometry $c'$ with $(c')^*J_{V_1}c'=J_V$. Then $k'=x_{V_1}^{-1}c'x_V$ belongs to the standard unitary group by the frame Gram identities. Conjugating rational isometries by $c'$ gives $\Gamma_{V_1}=k'\Gamma_V(k')^{-1}$. Lemma~\ref{res-B3.F16.L105} identifies the rational hom-vectors of $(W,V)$ with those of the moved pair. Their signed Heisenberg models are the same, and the canonical theta functional depends only on the rational hom-vectors in that model: transport the fixed sum of signed lines to these vectors by the same isometry as in the canonical normalization of Unit~10. Rational invariance makes that transport independent of the transporting isometry. Hence the equality here is exact, not a separately chosen phase. The vacuum and the named-vector insertion operator on the underlying signed model, including the chosen linear extension to arbitrary functions used in its definition, depend only on the signs and reading. Thus the two $\operatorname{loc}$ data agree in the common model.
+
+On hom-matrices a change of points by $(k,k')$ acts by $Y\mapsto k'Yk^{-1}$. The point of the moved hom-space is the old one composed with this isometry; its theta functional is the old functional precomposed with the corresponding untwisted Weil action by canonical normalization. The twisted pair operator at $(g,h)$ has scalar $\alpha(\det h)\beta(\det g)^{-1}$ times the untwisted one. Multiplying operators in the pair representation and taking the quotient of the two character factors gives the exact kernel identity
+\[
+ K_{W,V}(g,h)=\frac{\beta(\det k)}{\alpha(\det k')}
+                 K_{W_1,V_1}(kg,k'h).
+\]
+This is valid on every datum in the common model. The scalar is the required $u$. The map $h\mapsto k'h$ from $[V]$ to $[V_1]$ transports the quotient measures: it transports Haar measure on the adelic group by left invariance and the two rational counting measures by the conjugation just established. The substitution preserves integrability in both directions and preserves the normalized value of the integral. Therefore the kernel identity integrates to the asserted equality, including the given totalization convention.
+\end{proof}
+
+\begin{lemma}[Transport of the large integral]\label{res-B3.F16.L187}
+Under the frame and signature hypotheses of Lemma~\ref{res-B3.F16.L131}, for each split tame character $\mathfrak c$ there exists $u\in\mathbb C$, $|u|=1$, such that for every real vector, semilocal function at its ramified places and $g$,
+\[
+ \Theta_L^{W,V}(v,\Phi;g)=u\,\Theta_L^{W_1,V_1}(v,\Phi;kg).
+\]
+\end{lemma}
+\begin{proof}
+Apply Lemma~\ref{res-B3.F16.L131} with both characters equal to $\gamma^-_{\mathrm{rk}W}$ and the reading at the ramified places. The ranks agree, so these are also the prescribed characters on the other pair. The scalar is fixed before all the data and $g$.
+\end{proof}
+
+\begin{lemma}[A common translation for the two sides]\label{res-B3.F16.L202}
+Let $W,W_1$, $V,V_1$, $U,U_1$ have the same respective signs. There exists a point $k$ of the standard source group depending only on $W,W_1$ such that for every weight and every split tame character of that weight there exist $u_L,u_S$ of modulus one satisfying
+\begin{align*}
+ \Theta_L^{W_1,V_1}(v,\Phi;g)&=u_L\Theta_L^{W,V}(v,\Phi;kg),\\
+ \Theta_S^{W_1,U_1}(y,\Psi;g)&=u_S\Theta_S^{W,U}(y,\Psi;kg)
+\end{align*}
+for all real vectors, all corresponding semilocal functions and all $g$.
+\end{lemma}
+\begin{proof}
+Landherr's theorem gives a rational isometry $c$ from $J_{W_1}$ to $J_W$, as in the preceding proof. Thus $x_{W_1}=c^{-1}x_W k$ for $k=x_W^{-1}cx_{W_1}$, which is unitary. Make this choice before the weight and character. The large assertion is Lemma~\ref{res-B3.F16.L187} with the spaces in this order. The small assertion is Lemma~\ref{res-B3.F16.L131} with characters $(\gamma^+_{\mathrm{rk}W},\upsilon_1^{\mathrm{rk}U})$, conjugate reading, and the function on transposes of the column matrix. Both use the same fixed $k$ and independently chosen circle factors. This proves the simultaneous assertion with the required order of quantifiers.
+\end{proof}
+
+\subsection{Adapted splittings and composition of slices}
+For a hyperbolic frame we write $(l,k,i)$ for its two dual isotropic column frames and the embedding of the residual space. Base adaptation means that its matrix in adelic coordinates, with the residual frame included, is orthonormal in Euclidean coordinates at infinity and integral with integral inverse at finite places. These are the adaptation conventions of Unit~4.
+
+\begin{lemma}[Existence of an adapted splitting with prescribed signs]\label{res-B3.F16.L245}
+Let $W$ have rank $n$ and signs $s$. Given a finite plane-index set $P$ and signs $t$ of length $n+2|P|$ with $\operatorname{neg}(t)=\operatorname{neg}(s)+|P|$, there exists a pointed space of signs $t$ with a base-adapted splitting over $W$ indexed by $P$.
+\end{lemma}
+\begin{proof}
+Take the orthogonal sum of $W$ and the prescribed standard $|P|$ hyperbolic planes, using the standard adapted hyperbolic frame of Unit~4. In the rational frame the forms on the two planes' isotropic blocks are zero and their mutual Gram block is the identity; the point makes their adelic frame orthonormal at infinity and integral at finite places. The two sign vectors have the same cardinality of each sign fiber: the negative counts agree by hypothesis and the total counts agree. Choose a bijection of the basis index sets separately on these two fibers. Relabel the space and its rational frames by this bijection, using the same basis permutation on the standard group. The Gram identities remain true; the permutation matrices are Euclidean unitary at infinity and integral with integral inverses at finite places. The residual embedding is that of the given $W$. This is the required adapted splitting, including the case of no planes.
+\end{proof}
+
+\begin{lemma}[Independence of the zero slice from the specified frame relabelling]\label{res-B3.F16.L263}
+Let $A,B$ be base-adapted splittings of $W'$ over $W$, with $B.k$ obtained by selecting the columns of $A.k$ along a map of index sets and $B.i=A.i$. For every pointed target $U$, the two maps $\operatorname{sl}_{A,U}(0)$ and $\operatorname{sl}_{B,U}(0)$ agree.
+\end{lemma}
+\begin{proof}
+Both splittings have the same number of planes by the dimension formula, and their isotropic frames have independent columns by the dual Gram identity. The column-selection map is therefore injective and, by equal cardinalities, bijective. The two rational isotropic subspaces coincide; the residual embedding is the same. In the source hom-splitting the isotropic directions averaged at zero depend on the isotropic frame via the row $k^*J$ and the target dual frame. Hence they span the same rational subspace in both constructions. The zero term of the adelic datum is integration over that subspace modulo rational points with probability Haar measure, evaluated along the same middle embedding. A bijective reparametrization of this compact quotient preserves probability Haar, so the adelic zero terms agree as bounded maps on the model.
+
+To extract the real slice use the adapted slice factorization at zero (Unit~14, proof of Lemma~\ref{res-B3.F14.L194}): insertion of a real vector into a datum with real vacuum is carried to insertion of its real zero slice into the adelic zero term of that vacuum datum. Apply this with the full vacuum as the fixed finite datum. The two common adelic zero terms of the vacuum equal a nonzero multiple of the residual vacuum, since base adaptation gives a nonzero vacuum factor and the normalized real vacuum slice at zero is the residual real vacuum. Insertion of the real vector into this nonzero finite vacuum datum is injective: its positive definite pairing is the real Fock pairing times the squared norm of that vacuum. The equality of the adelic maps thus gives equality of the normalized real slices, without requiring a comparison of separately chosen phases.
+\end{proof}
+
+\begin{lemma}[Composition of zero slices]\label{res-B3.F16.L279}
+Let $A$ be an adapted splitting of $W'$ over $W$ and $B$ an adapted splitting of $W$ over $V$, with any finite numbers of planes. Their composite is adapted. For every real vector $y$ of $(W',U)$,
+\[
+ \operatorname{sl}_{A\circ B,U}(0)y
+ =\operatorname{sl}_{B,U}(0)\bigl(\operatorname{sl}_{A,U}(0)y\bigr).
+\]
+\end{lemma}
+\begin{proof}
+The composite frame is the frame of $A$ multiplied by the block diagonal matrix of the identity on its two isotropic blocks and the frame of $B$ on the middle block, followed by a permutation of the plane columns. Thus it retains adaptation. In the source hom-space the averaged isotropic subspace of the composite is the direct sum of the directions for $A$ and the embedded directions for $B$; they are orthogonal for the bicharacter, and their rational points are the direct sum of the two rational coordinate lattices. The probability quotient measure of this direct sum is the product. Fubini on the compact additive quotients proves that the composite adelic zero term equals the successive zero terms, with the middle embedding composed. The adapted factorization at zero from the preceding proof applies at both stages. On the large vacuum, the intermediate real vector is the real vacuum, so each intermediate finite datum is its adelic vacuum zero term. Its final value is nonzero by composite adaptation. Inserting an arbitrary real vector into the same large vacuum and comparing the two orders gives insertions of the two real expressions in the statement into this identical final finite datum. Injectivity of real insertion into the nonzero datum proves the equality.
+\end{proof}
+
+\subsection{The column datum and the small-side constant term}
+Fix an adapted splitting $A$ of one plane from $W'$, with residual space $W$ of rank $n$. Let $U$ have rank $b$. At the ramified split places $S$ of $\mathfrak c$ let $K,I,L$ be the blocks of the adapted source frame, with inverse rows $K',I',L'$. The notation is for the reading at $S$ unless conjugate reading is indicated. The scalar $\kappa_{A,U}\ne0$ is the exact vacuum factor for the source hom-splitting of $(W',U)$ (Unit~14). The letter $\alpha_0$ denotes the fixed scale idele, not a character or a vacuum factor.
+
+\begin{lemma}[Support of the column datum after extending the source]\label{res-B3.F16.L303}
+For integral $Z\in M_{b,n}(O_S)$ the function on $M_{b,n+2}(F_S)$ given by $w\mapsto\Psi_{ZI'}(w^{\mathsf T})$ is Schwartz--Bruhat and supported where $w^{\mathsf T}$ has a left inverse over $F_S$.
+\end{lemma}
+\begin{proof}
+The inverse frame row block $I'$ is integral. Therefore $ZI'$ is integral. The standard column-function support and local constancy follow from the compact integral box and the tame residue-character cutoff, exactly as for the block datum of Unit~2. On its nonzero locus the matrix $ZI'w^{\mathsf T}$ is invertible over $O_S$ and hence over $F_S$. Its inverse times $ZI'$ is a left inverse of $w^{\mathsf T}$. Transposition is an additive homeomorphism, so the resulting function is locally constant and compactly supported. The support condition refers to the nonzero locus; since the function is locally constant its support is this same closed nonzero locus.
+\end{proof}
+
+\begin{lemma}[Slice of the extended column datum]\label{res-B3.F16.L321}
+Let $Z$ be integral and $y$ an arbitrary real vector of $(W',U)$. For every adelic $x\in M_{b,1}(\mathbb A_E)$ the mixed slice of the datum
+\[
+ f'=\operatorname{loc}(W',U;y,\Psi_{ZI'}\circ\mathsf T,\bar\pi)
+\]
+at $\alpha_0x$ is
+\begin{equation}\label{b3-remove-small-slice}
+ \mathbf1_{\mathrm{int}}(x_f)\,\kappa_{A,U}\,
+ \operatorname{loc}(W,U;\operatorname{sl}_{A,U}(x)y,\Psi_Z\circ\mathsf T,\bar\pi).
+\end{equation}
+\end{lemma}
+\begin{proof}
+At finite places the standard forms are identity matrices. Consequently the inverse coordinate row $I'$ for the middle embedding is its conjugate transpose there; evaluated at $S$, it equals the ordinary transpose of the block $I$ evaluated through conjugate reading. In conjugate coordinates the matrix $w$ has block columns $wK,wI,wL$, and
+\[
+ ZI'w^{\mathsf T}=Z(wI)^{\mathsf T}.
+\]
+Integrality of $w$ is equivalent to integrality of all three blocks because the frame and inverse frame are integral. Thus in this frame the function is the integral-box cutoff times the function $G(wK,wI)=\chi^{[-1]}(\det Z(wI)^{\mathsf T})$, independent of the last block $wL$. The partial Fourier formula for an adapted standard datum proved in Unit~14, in the proof of Lemma~\ref{res-B3.F14.L194}, applies by Lemma~\ref{res-B3.F16.L303}. At the selected places the integral over the last integral block is the indicator that the conjugate of the fixed first block is integral, by conductor normalization and unit additive volume. The first-block cutoff requires integrality there as well; the vacuum away from the conjugate closure supplies the remaining integrality condition. This gives $\mathbf1_{\mathrm{int}}(x_f)$. The real slice is precisely the normalized slice at $x$ because the adelic input is $\alpha_0 x$. The remaining finite function is the standard datum of $Z$ on the middle block, through the same conjugate reading, and the nonzero scalar is the prescribed vacuum factor. This proves the full identity, including its zero cases, for arbitrary $y$.
+\end{proof}
+
+\begin{lemma}[An isotropic target zero term vanishes]\label{res-B3.F16.L361}
+Let $B$ split a hyperbolic plane from $U$ over $U_0$ (no base-adaptation hypothesis on $B$). Let $Z$ be integral and $v$ any real vector of $(W,U)$. With $\alpha,\beta$ arbitrary automorphic characters, for all $g,h$ in the two groups,
+\[
+ \theta_{W,U_0}\!\left(Z_B^{\rm tar}\omega_{\alpha,\beta}(g,h)
+ \operatorname{loc}(W,U;v,\Psi_Z\circ\mathsf T,\bar\pi)\right)=0,
+\]
+where $Z_B^{\rm tar}$ is the adelic target zero term along the isotropic column of $B$.
+\end{lemma}
+\begin{proof}
+Let $\lambda$ be the bounded linear functional consisting of the displayed Weil action, target zero term and smaller theta evaluation. Put $x=h^{-1}k_B^{\mathbb A}$, a nonzero adelic column whose component at every place is nonzero (the rational column is nonzero and the coordinate changes are invertible). It is isotropic. The zero term is invariant under Heisenberg translation in its averaged isotropic directions. By covariance of the Heisenberg operators, $\lambda$ is invariant under all translations along the matrices $x a$, where $a$ is an arbitrary adelic row of length $n$. Indeed the pair action transforms such a matrix to $k_B^{\mathbb A}a g^{-1}$; as $a$ varies this is exactly the span of the target hom-splitting's averaged frame, with the source dual-frame coordinate change invertible. The determinant twists are scalars and do not change the invariance.
+
+On the support of the named function through $\bar\pi$, the local matrix $Y$ has full row rank at every selected place (the corresponding $w^{\mathsf T}$ has a left inverse, by the determinant argument in Lemma~\ref{res-B3.F16.L303}). The finite row $x_f^*Y$ cannot vanish: at any read place the nonzero conjugate component of $x$ pairs with a matrix of full row rank. At least one read place exists. The finite multiplier law of Unit~4 for a conjugation-disjoint reading now kills the named datum under $\lambda$. For precision, choose a finite translation $xa$ supported at the conjugate of a read place and an entry of the row $a$ for which the corresponding additive character of the nonzero pairing is not one. In the named model it acts by multiplication by that character of the matrix variable; it does not change the real vector or the unselected vacuum coordinates. This character is locally constant, so on a neighborhood of each support point the multiplier differs from one. The support in the semilocal coordinates is compact. A finite cover and a disjoint compact-open refinement express the function as a finite sum of restrictions on each of which one can choose such a translation with a constant multiplier different from one. Invariance of $\lambda$ forces its value on each named restriction to be zero. The real insertion commutes with these finite translations, as in Unit~4. This proves vanishing for the original datum. No convergence of a target quotient integral or Schwartz condition on $v$ is used in this pointwise assertion.
+\end{proof}
+
+\begin{lemma}[One-plane constant term on the small side]\label{res-B3.F16.L413}
+For every Schwartz real vector $y$ of $(W',U)$ and every integral $Z$, with the prescribed normalized radical mean at a point of the Levi with line parameter one,
+\begin{align*}
+ &\operatorname{CT}_A\Theta_S^{W',U}(y,\Psi_{ZI'};m_A(1,g))\\
+ &\hspace{8mm}=\kappa_{A,U}\,
+ \Theta_S^{W,U}(\operatorname{sl}_{A,U}(0)y,\Psi_Z;g).
+\end{align*}
+The factor is the same nonzero vacuum factor as in Lemma~\ref{res-B3.F16.L321}, independent of the character and $Z$.
+\end{lemma}
+\begin{proof}
+By Lemma~\ref{res-B3.F16.L303} the support is full row rank on transposed coordinates. The fixed-source short-pair estimate \eqref{b3-cone-fixed-absolute} and its locally uniform version proved in Unit~14 give absolute integration of the kernel over the target quotient and the compact radical quotient. In fact the proof applies to the whole compact set of source points representing this radical translate: choose a common denominator and bound for the coordinates of a rational source basis on that compact set, then apply the same short-vector estimate with target height. This justifies Fubini. For each fixed target point $h$, the central radical average of the rational slice expansion kills all rational columns $r$ with $r^*J_Ur\ne0$ by additive trace-character orthogonality, as in Lemma~\ref{res-B3.F14.L194} and the constant-term calculation of Lemma~\ref{res-B3.F14.L387}. Termwise averaging is valid at each $h$: the norms of the slices of the moved datum are summable, and the remaining translations are isometric Heisenberg translations, giving a summable bound independent of the radical variable. The source Levi law with line parameter one changes the source character $\gamma^+_{n+2}=\gamma^+_n\upsilon_1$ to $\gamma^+_n$, with scalar one, and moves a standard-coordinate column to $h^{-1}$ times that column. The second character $\upsilon_1^b$ remains unchanged.
+
+For a nonzero rational isotropic column $r$, complete it to a rational hyperbolic frame $B$ in $U$ by nondegeneracy, isotropy and Witt decomposition. (One may choose a dual column and subtract half of its norm times $r$ to make it isotropic.) The remaining noncentral average of this term is the target zero term on the column $r$ of its source slice: the average runs over the conjugate rational rows multiplying $r$ and is exactly the probability quotient mean in that target hom-splitting, as in Unit~14's line-unfolding calculation. The source slice is a scalar times a small-pair datum with column function $\Psi_Z$ by Lemma~\ref{res-B3.F16.L321}, applied at the argument after the Levi motion divided by $\alpha_0$. Lemma~\ref{res-B3.F16.L361} shows that its target zero term has theta evaluation zero, for any such real slice and any $h$. Therefore only the term at $r=0$ remains; there the noncentral translations vanish and the source slice at zero has factor $\kappa_{A,U}$ by Lemma~\ref{res-B3.F16.L321}. Its theta value is exactly the smaller twisted pair kernel. Integrate it over $[U]$ to get the claimed small integral, with all changes of integrals justified above. No nonzero isotropic vector is needed in $U$ for this proof; if there is none, the central average already leaves only zero.
+\end{proof}
+
+\begin{lemma}[Change of the second space in the exchange relation]\label{res-B3.F16.L473}
+If the exchange relation holds for $(W,V,U,\mu,\sigma,x,y,\ell)$ and $V_1$ has the same signs as $V$, then it holds with $V_1$ replacing $V$ and all other parameters unchanged.
+\end{lemma}
+\begin{proof}
+Apply Lemma~\ref{res-B3.F16.L187} with identical source frames, so that $k=1$. For each character it multiplies the large integral by one fixed $a$ with $|a|=1$, independently of $Z$ and $g$. The exchange scalar $c$ is replaced by $ac$; its squared modulus is unchanged. The rank and the signed Fock model are unchanged, so the same two Schwartz vectors and the same real normalization constant work, with the identical multiplier $\ell$.
+\end{proof}
+
+\subsection{Both real cone operators and the quantitative constant term}
+Now let $A$ and $B$ be base-adapted splittings of one hyperbolic plane from $W'$ and $V'$, respectively over $W$ and $V$. Write $n=\mathrm{rk}W$, $r=\mathrm{rk}V$, $b=\mathrm{rk}U$, with row orderings $\sigma:U\sqcup V\simeq W$ and $\sigma':U\sqcup V'\simeq W'$. Thus $b+r=n$. Let $K_{V'}^{\max}$ be the specified maximal compact group, the product of the real sign-block compact and the finite standard level. For $\epsilon=+,-$, let $S^\epsilon_a$ denote the normalized real line slice of the two-plane hom-space model of Unit~14 (its coordinates are zero except for the last, $a$). The two signs choose the two opposite slices in the last hyperbolic pair, after the common zero directions. In the $+$ model this is exactly the successive slicing in \eqref{b3-cone-composed}. Define, for a fixed weight $\mu$ and $z>0$,
+\begin{align}
+ C_\epsilon(z)x &=\int_{K_{V'}^{\max}}\int_{E_\infty^\times}
+ C_\epsilon(z;x;k,a)\,d^\times a\,dk,\label{b3-remove-cone}\\
+ C_\epsilon(z;x;k,a)&=
+  \prod_{w\mid\infty}(a_w/|a_w|)^{2\mu_w}
+ |a|_\infty^z\,S^\epsilon_a R(\lfloor(n+2)/2\rfloor-\mu,0;1,k_\infty)x.\nonumber
+\end{align}
+Here $|a|_\infty=\prod_w|a_w|^2$ and the real representation is the prescribed determinant-twisted action of Unit~4. The two operators are the cone and the dual cone, respectively, with the original Haar measures.
+
+\begin{auxlemma}[All moments of both cone integrals]\label{b3-remove-cone-moments}
+For every real $z>0$ and every real vector $x$ of finite moments of all orders, the integral \eqref{b3-remove-cone} exists in the Fock Banach model and has all moments finite. At $z$ in a compact subinterval of $(0,\infty)$ the moment bounds can be taken uniformly in $z$, with an integrable majorant for the integrands at each fixed input $x$. The zero slice $\operatorname{sl}_{A,U}(0)$ also preserves the all-moment condition.
+\end{auxlemma}
+\begin{proof}
+Use the adapted compound frame and the coherent-state calculation \eqref{b3-large-line-moment} in Unit~14. For completeness the bound extends to $0<z<1$ as follows. Decompose a coherent translation parameter $y$ into the two isotropic blocks and the middle block of this frame. The slice of $H_ye'$ at the parameter $(0,a)$ has a Gaussian in $(0,a)+u_y$, a unit-modulus phase, and the residual coherent state $H_{w_y}e$. The lengths of $u_y,w_y$ are bounded by a constant times $\|y\|$. Rotating first by $k_\infty$ is a Euclidean orthonormal change of the coherent parameter and a unit-modulus scalar. For each integer $N\ge0$, the residual state's moment is bounded by $C_N(1+\|y\|)^N$. The normalized measures on real coordinates are fixed constants times Lebesgue measures. In a single last complex coordinate the weight $|a|^{2z}d^\times a$ is a constant times $|a|^{2z-2}d^2a$. On $|a|\le1$ bound the Gaussian by one and integrate $|a|^{2z-2}$, giving a finite bound for $z>0$ independent of its translated center. On $|a|>1$ the weight is bounded by $(1+|a|)^{2\max(z-1,0)}$. Translate the Gaussian there and use $(1+|a|)\le (1+|a+u|)(1+|u|)$ to obtain a polynomial bound in $1+|u|$. The other fixed-zero Gaussian coordinates have modulus at most one. Multiplying these bounds over the finite set of infinite places yields, for some integer $M$ depending on $z$ and the dimension,
+\[
+ \int_{K_{V'}^{\max}}\!\int_{E_\infty^\times}
+ m_N(C_\epsilon(z;H_ye';k,a))\,d^\times a\,dk
+ \le c_{N,z}(1+\|y\|)^{N+M}.
+\]
+For an interval $z\in[z_0,z_1]$ with $z_0>0$, the weight is bounded pointwise by the sum of the two endpoint weights, giving the asserted majorant after coherent superposition. Integrating the reproducing formula \eqref{b3-neg-reproduce} against these estimates, using the triangle inequality and Tonelli for absolute values, gives a finite bound by $c_{N,z}m_{N+M}(x)$. Both real line slices depend continuously on their coordinates by their mixed translation law, and the compact group action is strongly continuous. Thus the Banach-valued integral exists using $N=0$, and bounded point evaluation, Tonelli and the moment estimates show that its every moment is finite. The same Gaussian calculation with the parameter fixed at zero (no multiplicative integral) gives $m_N(\operatorname{sl}_{A,U}(0)y)\le c_N m_N(y)$ for finite-moment $y$. Both conclusions use the given reproducing model, not an extra differentiability assumption on its vectors.
+\end{proof}
+
+\begin{auxlemma}[Quantitative one-plane formula on the large side]\label{b3-remove-large-ct}
+Assume that $n$ is even, put $e=r-n/2$, and let the real vector $x$ of $(W',V')$ be Schwartz. Set $d=e+1$ and choose
+\[
+ (\epsilon,t)=\begin{cases}(+,e+1),&e\ge0,\\(-,-e),&e<0.\end{cases}
+\]
+For each fixed weight $\mu$ there is a positive $A_{\epsilon,t}$ independent of the split tame character $\mathfrak c$ of this weight, and a complex scalar $\zeta_{\mathfrak c}$ for each such character, such that
+\begin{align}
+ |\zeta_{\mathfrak c}|&= A_{\epsilon,t}\,L^\sharp_{\mathfrak c}(t),\label{b3-remove-ct-modulus}\\
+ \operatorname{CT}_A\Theta_L^{W',V'}(x,\Phi_{\sigma',ZI'};m_A(1,g))
+ &=\zeta_{\mathfrak c}\,\Theta_L^{W,V}(C_\epsilon(t)x,\Phi_{\sigma,Z};g)\label{b3-remove-ct-exact}
+\end{align}
+for every integral $Z$ at the ramified places and every $g$. Here
+$L^\sharp_{\mathfrak c}(t)=Q^{t-1/2}|L^S(t,\nu)|$ and $Q=\prod_{w\in S}q_w$.
+\end{auxlemma}
+\begin{proof}
+We give the exact finite and measure factors extending the convergence proof of Lemma~\ref{res-B3.F14.L387}. The integral on the left is the specified probability mean in the additive radical coordinates, with the column coordinate read in the rational middle frame and the central parameter scaled by two, as in Unit~14. The notation $\operatorname{CT}_A$ always means this mean.
+
+\paragraph{Adapted frames and the local partial Fourier integral.}
+Let $f=\operatorname{loc}(W',V';x,\Phi_{\sigma',ZI'},\pi)$, where $I'$ is the middle inverse row of the adapted source frame. In the rational hyperbolic block coordinates of the two splittings, the common zero term and the two final line models are exactly the ones described in the proof of \eqref{b3-large-line-poisson}. That construction uses only the two Gram identities for the hyperbolic pairs and the two middle forms, not equality of the two middle ranks. The common translation blocks are $(l,I),(l,k),(I,k)$, with dual averaged blocks $(k,I),(k,l),(I,l)$; the final line translation and dual blocks are $(k,k),(l,l)$ or the reverse, and the residual block is $(I,I)$. Their paired Gram blocks are nonsingular by the middle Gram identities and the hyperbolic duality. Selecting these coordinate blocks gives the compound frame: it is a reordering of the Kronecker products of the two adapted frames, with sign matrices on the dual blocks. At infinity these signs and the frame transformations preserve Euclidean norms; at finite places the sign form is identity, and the frames and inverse coordinate rows are integral. Hence it is precisely the adapted line-slice frame used in \eqref{b3-remove-cone}. The two opposite slices expand the same common zero term, so \eqref{b3-large-line-poisson} holds also in the unequal-rank case, with smaller theta functional $\theta_{W,V}$.
+
+We check the finite determinant in this frame. Write the variable matrix in the two adapted frames with fixed line coordinate $a$ (and the other three fixed off-diagonal coordinates zero). Its lower off-diagonal blocks are zero; its middle block is a matrix $Y$ of size $r\times n$. Add the $b$ prescribed rows $ZI'$ of the large row datum. In the source frame these rows are $(0,Z,0)$. In the target frame the variable rows are the two line rows and the $r$ middle rows. Reorder the stacked rows so that the first line row is first, the $b$ prescribed and $r$ middle rows are next in order $\sigma$, and the last line row is last. In these coordinates the entire square determinant is upper block triangular:
+\[
+ \begin{pmatrix}
+ a&u&z_1\\ 0&(Z;Y)_\sigma&z_2\\0&0&c
+ \end{pmatrix}
+ \quad\text{or}\quad
+ \begin{pmatrix}
+ c&u&z_1\\ 0&(Z;Y)_\sigma&z_2\\0&0&a
+ \end{pmatrix}.
+\]
+The part of $z_2$ in prescribed rows is zero. The inverse frame converts this matrix back to the stacked rows in order $\sigma'$. More explicitly the left frame consists of the identity on the prescribed rows and the adapted target frame on the variable rows, with the above row permutation; the right frame is the inverse of the adapted source frame. Both matrices and their inverses are integral (they are square because $b+r=n$). Thus integrality is equivalent to that of the displayed blocks. The determinant changes by an integral unit independent of $a,c,Y,u,z_1,z_2$ and of $Z$; its inverse-character value is a scalar $\eta_\epsilon$ of modulus one. The two triangular determinants are $ac\det((Z;Y)_\sigma)$. Hence the standard row function factors in the two models into the smaller row function, the indicators of the free off-diagonal integral coordinates, and the two inverse-character factors in the line coordinates $a,c$.
+
+The partial Fourier formula of Unit~14 integrates each off-diagonal coordinate over its integral box, with mass one and trivial additive phase. In the final coordinate it evaluates, at every $w\in S$, the integral
+\[
+ I_w(d)=\int_{O_w^\times}\chi_w(c)^{-1}\psi_w(dc)\,dc,
+ \qquad d=\bar a_w,
+\]
+with the normalized coordinate character $\psi_w$ of integral conductor and $O_w$ of mass one. At both line models the coordinate order just checked is the one of the normalized dual pairing, so it is the conjugate fixed coordinate that multiplies $c$. Fixed changes of integral unit in the frame may equally be absorbed in $\eta_\epsilon$. As in Unit~14, the integral is zero if $d\notin\varpi_w^{-1}O_w^\times$. For $d=\varpi_w^{-1}u$, $u$ a unit, it equals $\chi_w(u)\gamma_w$, where
+\[
+ \gamma_w=q_w^{-1}\sum_{c\in k_w^\times}
+      \chi_w(c)^{-1}\psi_w(\varpi_w^{-1}c).
+\]
+Indeed the integrand is constant on each residue class of measure $q_w^{-1}$, and multiplication by $u$ permutes the nonzero classes. The additive character on $k_w$ in this sum is nontrivial. The multiplicative character is nontrivial on $k_w^\times$ by split tameness. The primitive finite Fourier calculation of Unit~9 (in dimension one) gives $|\gamma_w|^2=q_w^{-1}$: the transform at zero vanishes, and at every nonzero frequency it has the same squared modulus; Parseval with counting measure gives $(q_w-1)|q_w\gamma_w|^2=q_w(q_w-1)$. Thus $\gamma_S=\prod_{w\in S}\gamma_w$ is nonzero with $|\gamma_S|=Q^{-1/2}$. This exact factor, not only its bound, is needed for descent.
+
+The vacuum away from the conjugate closure contributes the indicator of integrality there and the nonzero adapted vacuum factor $\lambda_\epsilon$ for the compound splitting. It depends only on the two pointed splittings and on the chosen model, not on $\mathfrak c$. Let
+\[
+ D(a_f)=\begin{cases}
+ \chi(a_S)^{-1}\chi(\varpi\bar a_S),&
+ a\text{ integral off }S\cup\bar S,\ a_S,\varpi\bar a_S\in O_S^\times,\\
+ 0,&\text{otherwise}.
+ \end{cases}
+\]
+Here $a_S$ and $\bar a_S$ denote the read components of the finite adele and its conjugate. The line slice at $\alpha_0 a$ of $f$ is therefore exactly
+\begin{equation}\label{b3-remove-line-factor}
+ \lambda_\epsilon\eta_\epsilon\gamma_S\,D(a_f)
+ \operatorname{loc}(W,V;S^\epsilon_{a_\infty}x,\Phi_{\sigma,Z},\pi).
+\end{equation}
+This follows as an equality of vectors from the adapted partial Fourier law, by the block factorization and integrals just verified. In particular both sides of the line Poisson sum vanish at line coordinate zero. The formula allows empty middle blocks, with the determinant of the empty matrix equal to one. For all $k\in K_{V'}^{\max}$ the finite component fixes the large datum: the integral target substitution preserves the integral box and its row determinant contributes the factor $\chi(\det k_S)$, cancelled by the character $\gamma^-_{n+2}(\det k)$; the splitting character on finite integral determinants is trivial. Consequently \eqref{b3-remove-line-factor} for the moved datum holds with the real action on $x$ in \eqref{b3-remove-cone}. This check uses integrality of $Z$ and the adapted projection and is independent of the particular $Z$.
+
+\paragraph{Unfolded integrand and its two sides.}
+Let $V_\epsilon(\xi;g,h,k)$ be the scalar theta value of the line term at $\xi$ of $\omega_{\gamma^-_{n+2},\gamma^-_{n+2}}(1,k)f$, moved in the residual pair by $(g,h)$ with characters $\gamma^-_n,\gamma^-_n$. At source Levi line parameter one and target Levi $\ell_B(a,h)=m_B(a^{-1},h)$, moving the two line translations through the Weil operator changes their arguments to $\xi a$ and $\xi\bar a^{-1}$, respectively. The source zero-term character changes by removing one $\upsilon_1$; its line multiplier at one contributes scalar one. The target zero-term law, with the target line multiplier $a^{-1}$, contributes $(\gamma_j^-)_{[j]}(a)^{-1}|a|^{-j/2}$ where $j=n$ if the source zero term was first, and $j=n+2$ if the target zero term was first. The identity $(\gamma_j^-)_{[j]}=(\nu^{\rm bc})^{-1}$ holds for even $j$: the base change of $\upsilon_1$ is $\upsilon^2$ and the correction $\upsilon^{-j}$ cancels it. The inverse parabolic modulus in Iwasawa coordinates is $|a|^{r+1}$, since the radical has a column of length $r$ over $E$ and one self-adjoint coordinate over $E^+$. Thus the product scalars are $\nu^{\rm bc}(a)|a|^{e+1}$ and $\nu^{\rm bc}(a)|a|^{e}$, with $e=r-n/2$. This calculation generalizes the two Levi factors of Unit~14 without imposing equality of the middle ranks. Applying the exact common line expansion \eqref{b3-large-line-poisson} to the moved datum, omitting the zero terms by \eqref{b3-remove-line-factor}, and cancelling the nonzero common factor gives
+\begin{equation}\label{b3-remove-poisson}
+ |a|\sum_{\xi\in E^\times} V_+(\xi a;g,h,k)
+ =\sum_{\xi\in E^\times} V_-(\xi\bar a^{-1};g,h,k).
+\end{equation}
+For fixed variables the series converge absolutely by the mixed rational slice expansion of Unit~3.
+
+Define the Mellin integrand on the idele class group times $[V]\times K_{V'}^{\max}$ by
+\[
+ Z_s(a,h,k)=\nu^{\rm bc}(a)|a|^s
+       \sum_{\xi\in E^\times}V_+(\xi a;g,h,k).
+\]
+The character and modulus are trivial on principal ideles. Also $\nu^{\rm bc}(\bar a^{-1})=\nu^{\rm bc}(a)$ and $|\bar a^{-1}|=|a|^{-1}$. Consequently $Z_s$ for $s>1$ and $Z_{1-s}$ for $s>1$ are the periodized integrands on the respective two sides with the positive exponent $s$ in the variables $a$ and $\bar a^{-1}$. For either side, absolute convergence follows as in Unit~14: unfold the sum against counting measure on $E^\times$ and quotient Haar measure to integrate the absolute values over the full ideles. The support of $D$ fixes the valuations at the exceptional pairs; off them the absolute integral is bounded by the Euler product for the Dedekind zeta function at $s>1$. In the real part the fixed-source theta bound \eqref{b3-cone-fixed-absolute} applies because the residual standard row datum is supported on full row rank: its stack is integral invertible. Its kernel is bounded on $[V]$ by a fixed constant times a finite moment of the input real vector. The finite volume and the moment estimate of the previous auxiliary lemma give absolute integration of the real cone kernel. Thus the unfolded integrals on both sides are absolutely convergent for $s>1$, and $Z_s$ and $Z_{1-s}$ are integrable. This does not assert absolute convergence of the individual rational-vector Euler sums at exponent one.
+
+The original integrand is of the form $Z_s=|a|^s Z_0$. For any bounded real interval choose $R>1$ so that it lies strictly inside $(1-R,R)$. Its absolute value on the interval is dominated by $|Z_R|+|Z_{1-R}|$, already integrable. In particular $Z_d$ is integrable at every integer $d$, including $d=0,1$. The integral depends continuously on $s$ and is real analytic, by dominated differentiation or the uniformly dominated exponential series on strictly smaller complex strips (each logarithmic power is bounded by the two endpoint powers with a smaller positive margin). This interpolation uses the two periodized integrands, after Poisson, not the sum of absolute values on the negative side.
+
+\paragraph{Equality with the large constant term.}
+The justification of the radical averaging and line unfolding in the proof of \eqref{b3-large-torus-constant} applies here with $V'$ in the role of the enlarged target. For clarity, the stack with prescribed integral $ZI'$ is invertible on support, so the variable block has full row rank. The short-pair argument of Unit~4 with the full source basis therefore gives a locally uniform target bound on compact source sets, exactly as in that proof. Compactness of the radical modulo rational points gives the integrable full kernel on the radical mean times $[V']$. For fixed $h'$ the rational slice norms are summable; central averaging leaves only isotropic columns and the noncentral average on each nonzero column is the target zero term by the rational additive coordinate substitution described there. The zero-column term vanishes: the finite stack at this slice annihilates the source $K$-column, since $I'K=0$ and the variable block has zero $K$-coordinate. Thus it cannot be invertible. This is unchanged by the source Levi with parameter one and by the target motion at a zero slice. By rational Witt extension the nonzero isotropic lines of $V'$ form one orbit, represented by the column of $B$. Group the terms by their lines, and within that line use the sum over $E^\times$ of the $+$ line theta values. This function is left invariant under the line radical (which fixes its frame and residual quotient) and under the rational line stabilizer (rational covariance). The Iwasawa decomposition and quotient measure argument of Unit~14 are valid for this target splitting as well, with inverse modulus $|a|^{r+1}$. The radical has compact rational quotient by Unit~13; integral completion of its primitive isotropic line at finite places uses Unit~8 and the same finite hypotheses of the project. The resulting grouped integral on the rational line stabilizer quotient is absolutely integrable because its Iwasawa-coordinate integrand is $Z_{e+1}$, just proved integrable. Unfolding the orbit of rational lines by Tonelli for absolute values of the grouped line terms, followed by linearity, now gives
+\begin{equation}\label{b3-remove-ct-unfold}
+ \operatorname{CT}_A\Theta_L^{W',V'}(x,\Phi_{\sigma',ZI'};m_A(1,g))
+ =c_0\int Z_d(a,h,k)\,d^\times[a]\,d[h] \,dk,
+\end{equation}
+where $c_0>0$ depends only on the two splittings and the fixed Haar normalizations. More explicitly it is the Iwasawa Haar constant times the rational radical covolume and the quotient measure conversion in the line-stabilizer unfolding. Each is positive, finite and independent of the character, row datum, and points; all other variables use exactly the measures of the source integral. Neither orbit grouping nor the interpolation required an equality of middle ranks.
+
+\paragraph{Evaluation of the Mellin factor.}
+Let $c_f$ be the finite idele with components one away from $\bar S$ and with conjugate components $\varpi_w$ at $S$. It satisfies $|c_f|=Q^{-1}$. The function $D$ of \eqref{b3-remove-line-factor} satisfies $D(a_f)=D_1(a_fc_f)$, where $D_1$ is the same function with $\varpi$ replaced by one. Put $\Delta=\alpha_0 c_f^{-1}$, so $|\Delta|=|\alpha_0|Q$. The change of variable $b\mapsto b\Delta$ in the unfolded ideles is multiplicative Haar preserving and removes the shift in the finite factor. At integral finite ideles that are units everywhere,
+\[
+ D_1(b_f)\nu^{\rm bc}_f(b_f)=1,
+\]
+because the character on $b_f/\bar b_f$ is $\chi(b_S)/\chi(\bar b_S)$ by the tame-character identity of Unit~14. The support of $D_1$ is the unit condition at $S\cup\bar S$ and integrality outside it. At other places $\nu_f^{\rm bc}$ is unramified, and the support and $D_1$ depend only on the indicated unit components. Thus for $s>1$ the finite integral with weight $|b_f|^s$, evaluated by the valuation cosets, is
+\begin{equation}\label{b3-remove-finite-tate}
+ \int D_1(b_f)\nu^{\rm bc}_f(b_f)|b_f|^s\,d^\times b_f
+ =v_\epsilon L^S(s,\nu),
+\end{equation}
+where $v_\epsilon>0$ is the finite unit-idele volume for the Haar splitting used on that side. Indeed the unit coset contributes $v_\epsilon$; each permitted nonnegative valuation multiplies its integral by $\nu^{\rm bc}_w(\varpi_w)q_w^{-s}$ per unit of valuation, while the exceptional places contribute only the unit integral. This is exactly the partial $L$-function of Unit~12, with $S$ and its conjugates omitted. Absolute convergence at $s>1$ was checked above. The Haar measure on ideles under either $a\mapsto a$ or $a\mapsto\bar a^{-1}$ splits into the prescribed real multiplicative Haar and a positive multiple of the fixed finite Haar, by uniqueness of Haar on the product. That multiple is included in $v_\epsilon$ and is independent of $S,\mathfrak c$ and $Z$.
+
+Unfold the periodized expression for $Z_s$ or $Z_{1-s}$ on its respective side. The fixed shift $\Delta$ contributes $\nu^{\rm bc}(\Delta)|\Delta|^s$. The real character is $\prod_w(b_w/|b_w|)^{2\mu_w}$ and its norm weight is $|b|_\infty^s$. By \eqref{b3-remove-line-factor}, Fubini and the bounded residual theta evaluation, its real factor integrated over $[V]$ is $\Theta_L^{W,V}(C_\epsilon(s)x,\Phi_{\sigma,Z};g)$. All these integrals are absolutely convergent by the estimates above, and bounded evaluations commute with the Bochner cone integral. Hence, writing $s_+=s$, $s_-=1-s$, we obtain
+\begin{align*}
+ c_0\int Z_{s_\epsilon}
+  &=c_0 v_\epsilon\lambda_\epsilon\eta_\epsilon\gamma_S\,
+     \nu^{\rm bc}(\Delta)|\Delta|^s\,L^S(s,\nu)\\
+  &\hspace{9mm}\cdot\Theta_L^{W,V}(C_\epsilon(s)x,\Phi_{\sigma,Z};g),\qquad s>1.
+\end{align*}
+This equality also holds at $s=1$. The left side is continuous there by the two-sided bound above. For the right side, the local-uniform moment bound for the cone integrands on a compact subinterval of $(0,\infty)$ gives continuity of their theta integral by the fixed-source estimate and dominated convergence on $[V]\times K_{V'}^{\max}\times E_\infty^\times$. The nontrivial infinity type of the split tame character ensures continuity of its partial Hecke $L$-function at one by the Hecke theorem stated in B2.8.7 (pp.~55--56 of the v78 reading edition, with the endpoint interpreted as a right limit), also used in Unit~12; no Euler product convergence at one is assumed. The other factors are continuous. Take the limit from $s>1$ to prove the endpoint identity.
+
+For the chosen $t$, $d=t$ in the $+$ case and $d=1-t$ in the $-$ case. Combine this evaluation at $t$ with \eqref{b3-remove-ct-unfold}. The scalar in \eqref{b3-remove-ct-exact} is the displayed scalar on the evaluated side. Its modulus is
+\[
+ c_0v_\epsilon|\lambda_\epsilon|\,|\alpha_0|^t\,
+ Q^{t-1/2}|L^S(t,\nu)|,
+\]
+by $|\eta_\epsilon|=|\nu^{\rm bc}(\Delta)|=1$ and the exact Gauss factor. Define $A_{\epsilon,t}=c_0v_\epsilon|\lambda_\epsilon||\alpha_0|^t>0$. This is independent of the character and all integral prescribed rows $Z$, the real vector and $g$. This proves both equations. In particular the rank-zero residual case and the integer exponents zero and one of the grouped Mellin integral were included; no nonvanishing of any theta period was used.
+\end{proof}
+
+\subsection{Descent of the normalized exchange identity}
+\begin{lemma}[Abstract one-plane descent]\label{res-B3.F16.L508}
+Let $A,B$ be the two adapted one-plane splittings with orderings as above, but do not assume $n$ even in this lemma. Let $z>0$, choose either model $\epsilon$, and suppose the exchange relation holds for $(W',V',U,\mu,\sigma',x,y,\ell)$. Assume that a real $C$ independent of $\mathfrak c$ exists such that for every split tame character of weight $\mu$ there is $\zeta\ne0$ satisfying, with $e=r-\lfloor n/2\rfloor$,
+\begin{align*}
+ |\zeta|^2 L_*(e)&= C L_*(e+1),\\
+ \operatorname{CT}_A\Theta_L^{W',V'}(x,\Phi_{\sigma',ZI'};m_A(1,g))
+ &=\zeta\Theta_L^{W,V}(C_\epsilon(z)x,\Phi_{\sigma,Z};g)
+\end{align*}
+for every integral $Z$ and every $g$. Then the exchange relation holds for $(W,V,U)$, with weight $\mu$, ordering $\sigma$, vectors $C_\epsilon(z)x$ and $\operatorname{sl}_{A,U}(0)y$, and multiplier $\ell$.
+\end{lemma}
+\begin{proof}
+The all-moment conclusions for the new vectors follow from the first auxiliary lemma, valid for either model and all integer weights and $z>0$, independently of parity. Let $D_0$ be the original real normalization constant, and $c$ its scalar for a fixed character. For any integral $Z$, $ZI'$ is integral. Take the normalized radical constant term of the original functional identity with that prescribed row matrix at the source Levi parameter one. The original identity is pointwise for all group arguments; both sides are integrable over the compact radical quotient by the bounds proved above (or continuity and compact quotient). The assumed large constant-term identity and Lemma~\ref{res-B3.F16.L413} for the small side give
+\[
+ \zeta\Theta_L^{W,V}(C_\epsilon(z)x,\Phi_{\sigma,Z};g)
+ =c\kappa_{A,U}\Theta_S^{W,U}(\operatorname{sl}_{A,U}(0)y,\Psi_Z;g).
+\]
+Since $\zeta\ne0$, the new scalar is $c_0'=c\kappa_{A,U}/\zeta$. The new real normalization constant is $D_0'=D_0 C/|\kappa_{A,U}|^2$, independent of the character. The rank difference in the old identity is $r+2-\lfloor(n+2)/2\rfloor=e+1$. Hence
+\begin{align*}
+ D_0'|c_0'|^2
+ &= \frac{C D_0|c|^2}{|\zeta|^2}
+ = \frac{C L_*(e+1)\ell(\mathfrak c)}{|\zeta|^2}
+ = L_*(e)\ell(\mathfrak c).
+\end{align*}
+Only $\zeta$ and the vacuum factor were divided out, both nonzero. Thus the result holds without requiring $c,D_0$ or $\ell$ to be nonzero. Every vector and the real constant have been fixed before varying the character, except for the allowed comparison scalar. This proves the original exchange relation at the new ranks.
+\end{proof}
+
+For a split tame character, $L_*(j)>0$ for every integer $j$ by Unit~12, since the infinity weight is positive and $L^S(i,\nu)\ne0$ for $i\ge1$. For $t\ge1$ the definition $L^\sharp(t)=Q^{t-1/2}|L^S(t,\nu)|$ gives a positive value. In particular, for $j\ge0$ the product definition and its reciprocal extension imply the two recursions
+\begin{equation}\label{b3-remove-l-recurrence}
+ L_*(j+1)=L^\sharp(j+1)^2 L_*(j),\qquad
+ L_*(-j)=L^\sharp(j+1)^2 L_*(-j-1).
+\end{equation}
+The exponent difference of the two powers of $Q$ is $(j+1)^2-j^2=2j+1$; the second identity follows by inversion of the first. These are the original normalizations, including $j=0$.
+
+\begin{lemma}[Ordinary cone descent]\label{res-B3.F16.L562}
+Under the two adapted splitting and exchange hypotheses of the preceding lemma, assume $n$ is even and $e=r-n/2=j\ge0$. Then the exchange relation descends to $(W,V,U)$ with the same multiplier $\ell$ at $C_+(j+1)x$ and $\operatorname{sl}_{A,U}(0)y$.
+\end{lemma}
+\begin{proof}
+The quantitative auxiliary lemma supplies $\zeta$ with modulus $A_{+,j+1}L^\sharp(j+1)>0$ and the required functional constant term. The first recursion \eqref{b3-remove-l-recurrence} gives
+$|\zeta|^2L_*(e)=A_{+,j+1}^2L_*(e+1)$.
+Thus the hypotheses of Lemma~\ref{res-B3.F16.L508} hold with $C=A_{+,j+1}^2$, $z=j+1>0$ and the ordinary cone model. Apply that lemma to obtain the result. This includes $j=0$ because the grouped Mellin integral was justified at one.
+\end{proof}
+
+\begin{lemma}[Dual cone descent]\label{res-B3.F16.L590}
+Under the same two adapted splitting and exchange hypotheses with $n$ even and $e=-(j+1)$ for $j\ge0$, the exchange relation descends with the same multiplier $\ell$ at $C_-(j+1)x$ and $\operatorname{sl}_{A,U}(0)y$.
+\end{lemma}
+\begin{proof}
+The quantitative auxiliary lemma gives the dual-cone formula with $|\zeta|=A_{-,j+1}L^\sharp(j+1)>0$. Now use the second identity \eqref{b3-remove-l-recurrence}: $|\zeta|^2L_*(-j-1)=A_{-,j+1}^2L_*(-j)$. Since $e+1=-j$, this is the required scalar identity of Lemma~\ref{res-B3.F16.L508}, with $C=A_{-,j+1}^2$ and $z=j+1>0$. Apply it on the dual side. No functional equation for an $L$-value at a negative integer has been invoked; the Poisson switch precedes the evaluation at the positive argument $j+1$.
+\end{proof}
+
+\begin{lemma}[One-plane descent without a prechosen target splitting]\label{res-B3.F16.L621}
+Let $A$ be an adapted splitting of one plane from $W'$ over $W$ of even rank. Let $U,V,V'$ be pointed spaces with row orderings $U\sqcup V\simeq W$, $U\sqcup V'\simeq W'$, and suppose the signs of $V'$ have one more negative sign than those of $V$. If the exchange relation for $(W',V',U)$ holds at $x,y$ with multiplier $\ell$, there exists a real vector $x_0$ for $(W,V)$ such that the exchange relation holds at $x_0,\operatorname{sl}_{A,U}(0)y$ with the same multiplier.
+\end{lemma}
+\begin{proof}
+The orderings and source rank formula give $\mathrm{rk}V'=\mathrm{rk}V+2$. Lemma~\ref{res-B3.F16.L245} constructs a space $V_1$ with exactly the signs of $V'$ and an adapted splitting over $V$ of one plane. Lemma~\ref{res-B3.F16.L473} transports the exchange relation to $V_1$ with unchanged real vectors and normalization. The integer $e=\mathrm{rk}V-\mathrm{rk}W/2$ is either $j\ge0$ or $-(j+1)$ with $j\ge0$. Apply respectively Lemma~\ref{res-B3.F16.L562} or Lemma~\ref{res-B3.F16.L590} to this pair of splittings. Take $x_0$ to be the resulting cone or dual cone vector. It depends on the fixed weight, splittings and input vector, not the individual character. The small vector is the prescribed zero slice in both cases, and $\ell$ has not changed.
+\end{proof}
+
+\begin{lemma}[Removing an arbitrary positive number of planes]\label{res-B3.F16.L646}
+Let $A$ be an adapted splitting of $P$ hyperbolic planes from $W'$ over $W$, where $p=|P|\ge1$ and $W$ has even rank. Let the row orderings identify $U\sqcup V\simeq W$ and $U\sqcup V'\simeq W'$, and suppose $\operatorname{neg}(V')=p+\operatorname{neg}(V)$. If the exchange relation holds for $(W',V',U)$ at $x,y$ with multiplier $\ell$, then for some real vector $x_0$ of $(W,V)$ it holds for $(W,V,U)$ at $x_0,\operatorname{sl}_{A,U}(0)y$, with the identical multiplier.
+\end{lemma}
+\begin{proof}
+We show explicitly how the chosen splitting is respected. For $p=1$, reindex the unique plane by a singleton. Permuting the two dual columns together preserves their Gram blocks and adaptation, and the embedding of $W$ is unchanged. Apply the one-plane lemma and Lemma~\ref{res-B3.F16.L263} to identify the zero slice. For $p>1$, split the indices into $P_0$ of size $p-1$ and one last plane. The rational frame of $A$ identifies $W'$ with the sum of the first $p-1$ hyperbolic planes and $\widetilde W=W\perp H$ for the remaining plane. Give $\widetilde W$ its standard pointed hyperbolic sum. In the frame for the resulting splitting $A_0$ of $W'$ over $\widetilde W$, the original columns are regrouped, and the middle block for the last plane is changed by its standard hyperbolic point matrix. This matrix is Euclidean orthonormal at infinity and integral invertible at finite places by the prescribed hyperbolic construction. The regrouped frame is thus still adapted. The tautological splitting $A_1$ of $\widetilde W$ over $W$ is adapted, and $A_0\circ A_1$ has precisely the original isotropic columns of $A$ in the regrouped order and precisely its middle embedding. This verifies the exact frame comparison, not only isometry of the complement.
+
+Let $\widetilde V=V\perp H$ be the analogous target space. The orderings and rank formula give an ordering $U\sqcup\widetilde V\simeq\widetilde W$ since both sides have cardinality $n+2$; choose one. The negative count of $\widetilde V$ is $1+\operatorname{neg}(V)$, so the original target has $p-1$ more negative signs than $\widetilde V$. The rank of $\widetilde W$ is even. Induction on $p$ applied to $A_0$ descends the relation to $(\widetilde W,\widetilde V,U)$ at some $x_1$ and $\operatorname{sl}_{A_0,U}(0)y$. Apply the one-plane lemma for $A_1$ to obtain $x_0$ and $\operatorname{sl}_{A_1,U}(0)\operatorname{sl}_{A_0,U}(0)y$ at $(W,V,U)$. Lemmas~\ref{res-B3.F16.L279} and~\ref{res-B3.F16.L263} identify this second vector with $\operatorname{sl}_{A,U}(0)y$. The normalization relation is preserved at each stage by Lemma~\ref{res-B3.F16.L508}, so the multiplier remains exactly $\ell$. All choices of spaces, frames and cone vectors are uniform in the character of the fixed weight. This completes the induction.
+\end{proof}

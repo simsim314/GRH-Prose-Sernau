@@ -1,0 +1,321 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathrsfs}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{3em}
+\newtheorem{result}{Result}[section]
+\title{E4: Regular families of twists and all required denominator bounds}
+\author{}\date{2 December 2026}
+\begin{document}\maketitle
+\tableofcontents
+\section{Purpose and mathematical role}
+The goal is to construct a regular family of $m$-fold twists, indexed by primes and identifications of the complex field with the algebraic closure of the local field. Each chosen twist must simultaneously control its first $m$ powers, all prescribed critical pairs, and the denominators of the orthogonal projections onto good-lift spaces and rank-one lift lines. The same twist need not serve different primes or identifications.
+
+The numerical estimates in Section~3 bound sums over rational primes. Sections~4 and 5 construct the main summands and transfer the simultaneous Selmer bounds of E3 to projection denominators. Section~6 combines the local choices into a single family. This is the regularity assertion used in the determinant estimates of E5.
+
+\paragraph{Hypotheses.} We assume the admissible arithmetic data and the earlier theorems at their stated hypotheses. In particular, the original Galois attachment, trace and local--global compatibility conditions, main-summand hypotheses, analytic and integral-period identities, crystalline comparisons, class-field theory, Hecke-polynomial transfer and Selmer and projection-denominator theorems are used under their respective assumptions. The argument does not independently establish those inputs and does not assert an unconditional proof of the generalized Riemann hypothesis.
+\section{Notation and inherited arithmetic bounds}
+For the fixed admissible datum $D$, write $x,x_1,b$ for the three scales, $B=\log b$, $m$ for the number of lifts, $r$ for the rank of the row index set, $k=r+1-m$ for the initial rank, $t=5r$, $f$ for the number of infinite places of the CM field $E$, $h=r^8$, $M=p_0p_1$, and $a=xb$. The natural weight equals $b$ as a real number. The common group order $H_D$ is the order of the product of $\mathrm{GL}_{rt}(k_w)$ over the chosen residue fields, and $X_D$ denotes the positive integer supplied by the uniform odd-class bound. The conductor $N_c=q_1d$ of the cyclotomic field containing $E$ is distinct from the auxiliary level prime $N$. Write $\nu_\ell$ for the prime factorization exponent of a positive integer. All logarithms of positive real arguments are the ordinary real logarithm.\par
+We use the inherited joint scale inequalities $10^{12}C_P\le\log B$, $100\log B\le\log x$, $10^6\log x\le\log x_1$, $10^6\log x_1\le B$ and $6\log\log x_1\le\log B$, with $C_P\ge64$ and $d\le C_P$. Thus $x\ge e^{100}$, $B\ge e^{200}$, $b\ge x^{10^{12}}$, and $B^{100}\le x$. In particular $d\le C_P\le\log B\le B\le x$. We also use $\sqrt x\le m\le2\sqrt x$, $x^5\le r\le3x^5$, $0<k\le r$, $f\le q_1\le x^{12}$, and $b^{20}\le M\le b^{22}$. These imply $f\ge1$, $t\le x^6$, $h\le x^{41}$, and $N_c\le x^{13}$. The inherited class-number and group-order estimates are $\log h_E\le x^{30}$ and $\log H_D\le x^{32}$. The rank-one unitary class count at the chosen level is bounded by the mixed-principal-level class-count theorem. These are the exact arithmetic inputs used below, not further asymptotic assumptions.
+\section{Projection clearing and prime-summed allowances}
+\begin{result}[Projection clearing with a weakened determinant budget]\label{res:f01-51}
+Fix an admissible datum $D$, a prime $\ell$, an isomorphism $\iota:\mathbb C\simeq\overline{\mathbb Q}_\ell$, a twist $\vartheta$, and $j\in\mathbb N$. Put $Z=\operatorname{im}(\Theta^{\rm good}_{\vartheta,j})$. Suppose the denominator condition for the descent pair, idempotent $e_0$, space $Z$ and real budget $\beta$ holds: an endomorphism $\Lambda$ of $Z$ satisfies
+\[\exp(-\dim_{\mathbb C}Z\,r\beta)\le |\iota(\det\Lambda)|_\ell,\]
+and for each form $y$ integral at $\iota$ and orthogonal to the false lifts in $Z^\perp$ (in the image of $e_0$, with the prescribed Hecke test), $\Lambda P_Zy$ is integral at $\iota$. The denominator condition additionally bounds the absolute values at $\iota$ of its pairings with forms integral at every embedding above $\ell$. For every real $\beta'\ge\beta$, the same endomorphism clears the projection to $Z$ in the sense of the weakened determinant bound with $\beta'$ and the stated integrality condition.
+\end{result}
+\begin{proof}
+Choose the endomorphism $\Lambda$ furnished by the denominator condition. B1, Theorem 3.12 (p.~10), identifies the cardinality of the row index set with $r$. Put $d=\dim_{\mathbb C}Z$. Since $dr\ge0$ and $\beta'\ge\beta$, one has $-dr\beta'\le-dr\beta$. Hence
+\[\exp(-dr\beta')\le\exp(-dr\beta)\le |\iota(\det\Lambda)|_\ell.\]
+The required integrality condition on $\Lambda P_Zy$ is exactly the first clause of the given condition for the same $y$ and the same orthogonality and Hecke test. No change of $Z$, its projection, or the chosen endomorphism is made. The second pairing clause of the stronger condition is unnecessary here. This reasoning also applies when $d=0$.
+\end{proof}
+
+\begin{result}[Weighted sum of prime valuations]\label{res:f01-65}
+Let $\mathcal T$ be a finite set of rational primes and $a,b_0$ nonnegative integers with $a\le b_0$. Then
+\[\sum_{\ell\in\mathcal T}\nu_\ell(a)\log\ell\le\log b_0.\]
+For this elementary statement alone extend the integer factorization exponent by $\nu_\ell(0)=0$ and the real logarithm by $\log0=0$. These zero conventions do not replace the usual extended valuation of zero in the other Selmer statements.
+\end{result}
+\begin{proof}
+If $a=0$, all the summands vanish by the stated convention. The right side is nonnegative, since either $b_0=0$ or $b_0\ge1$. Suppose $a>0$; then $b_0>0$. Unique prime factorization gives
+\[a=\prod_{\ell\mid a}\ell^{\nu_\ell(a)},\qquad \log a=\sum_{\ell\mid a}\nu_\ell(a)\log\ell.\]
+Each summand is nonnegative and terms at primes not dividing $a$ are zero. Restricting to the finite set $\mathcal T$ can therefore only decrease this sum. The ordinary monotonicity of the real logarithm gives $\log a\le\log b_0$. For $a=1$ the product is empty and the same argument yields zero.
+\end{proof}
+
+\begin{result}[Geometric tail budget]\label{res:f01-78}
+For any finite set $\mathcal T\subset\mathbb N$,
+\[\sum_{l\in\mathcal T}2^{-l}\log l\le2,\]
+using $\log0=0$ in this statement.
+\end{result}
+\begin{proof}
+For every positive integer $l$, the elementary inequality $\log l\le l-1\le l$ holds. At zero the chosen logarithm is zero. Thus termwise
+\[\sum_{l\in\mathcal T}2^{-l}\log l\le\sum_{l\in\mathcal T} l2^{-l}\le\sum_{l=0}^{\infty}l2^{-l}.\]
+The last inequality uses nonnegative summands. The power series $\sum_{l\ge0}z^l=(1-z)^{-1}$ is differentiable for $|z|<1$, so $\sum_{l\ge0}lz^l=z/(1-z)^2$. At $z=1/2$ its value is $2$, proving the bound without a primality condition.
+\end{proof}
+
+\begin{result}[Product of the short weight interval]\label{res:f01-90}
+Let $b$ be the positive integer weight, identified with its real scale, $h=r^8$, and
+\[\Pi=\prod_{\max(b-30h^3,0)<n\le b+30h^3}n\quad(n\in\mathbb N).\]
+Then $\Pi\le (b+30h^3)^{60h^3}$.
+\end{result}
+\begin{proof}
+Let $u=b+30h^3$ and $v=\max(b-30h^3,0)$. These are integers with $0\le v\le u$, and the interval in the product contains exactly $u-v$ positive integers. If $b\ge30h^3$, then $u-v=60h^3$. Otherwise $u-v=b+30h^3<60h^3$. Every factor is at most $u$, which is at least one. Consequently
+\[\Pi\le u^{u-v}\le u^{60h^3}.\]
+The same comparison is valid for the empty product, if present.
+\end{proof}
+
+\begin{result}[Prime sum of the crystalline defect unit]\label{res:f01-109}
+For any admissible datum and finite set of primes $\mathcal T$, let $M=p_0p_1$, $m$ be the lift count, $k=r+1-m>0$, and
+\[A_0=(2b)!\,\Pi^{h^3},\qquad d_\ell=10^6\frac m k\bigl(b\nu_\ell(M)+\nu_\ell(A_0)\bigr).\]
+Then
+\[\sum_{\ell\in\mathcal T}d_\ell\log\ell\le10^6\frac m k\left(b\log M+\log\big((2b)! (b+30h^3)^{60h^6}\big)\right).\]
+\end{result}
+\begin{proof}
+By Result~\ref{res:f01-90},
+\[A_0=(2b)!\Pi^{h^3}\le(2b)!(b+30h^3)^{60h^6}.\]
+All these integers, and $M$, are positive. Distributing the finite sum in the definition of $d_\ell$ gives
+\[\sum_{\ell\in\mathcal T}d_\ell\log\ell=10^6\frac m k\left(b\sum_{\ell\in\mathcal T}\nu_\ell(M)\log\ell+\sum_{\ell\in\mathcal T}\nu_\ell(A_0)\log\ell\right).\]
+Apply Result~\ref{res:f01-65} to $M$ with upper bound $M$, and to $A_0$ with the integer bound above. The real multipliers $b$ and $10^6m/k$ are nonnegative, since $k>0$. The resulting inequality is exactly the assertion. In particular the proof uses no pointwise monotonicity of a prime valuation under numerical order.
+\end{proof}
+
+\begin{result}[Global allowance for the local defect]\label{res:f01-137}
+With $f$ the number of infinite places of $E$, set $L_\ell=4f\,d_\ell$ and $B=\log b$. Then for any finite prime set $\mathcal T$,
+\[\sum_{\ell\in\mathcal T}L_\ell\log\ell\le4\cdot10^6 e^{180}\,f\frac m k bB.\]
+\end{result}
+\begin{proof}
+The inherited joint scale inequalities (A4, Theorem 7.2, p.~17) give $B\ge10^6\log x_1\ge10^{12}\log x$ and $x\ge e^{100}$. Together with $h\le x^{41}$ these imply $30h^3\le b$ and $60h^6\le b$: indeed $30x^{123},60x^{246}\le x^{10^{12}}\le b$. Also $B\ge\log2$, and the inherited level bound gives $\log M\le22B$. The factorial is at most $(2b)^{2b}$, so
+\[\log((2b)!)\le2b(B+\log2)\le4bB.\]
+The other factor in the upper bound of Result~\ref{res:f01-109} has logarithm at most
+\[60h^6\log(b+30h^3)\le b\log(2b)\le2bB.\]
+Adding the term $b\log M$ bounds the bracket in that result by $(22+4+2)bB=28bB\le e^{180}bB$. Multiplication by $4f$, as required by the definition of $L_\ell$, proves the displayed estimate.
+\end{proof}
+
+\begin{result}[Negligibility of the odd-class allowance]\label{res:f01-158}
+Let $X_D$ be the positive integer chosen as the uniform odd-class bound, $N_c$ the cyclotomic conductor of $E$, and $h_E$ its ideal class number. The sequence $\nu_\ell(X_D)$ is nonnegative and, for every finite prime set $\mathcal T$,
+\[\sum_{\ell\in\mathcal T}\nu_\ell(X_D)\log\ell\le x^{2000}.\]
+\end{result}
+\begin{proof}
+Use the single positive witness $X_D$ of E2, Result 11.3 (p.~96), with conductor $N_c$ and parameter $t$. Its hypotheses are those of the prescribed datum. It gives
+\[X_D\le2^{4(N_c+t+3)^{27}}h_E.\]
+Result~\ref{res:f01-65}, with $a=X_D$, and monotonicity of the logarithm then bound the prime sum by $4(N_c+t+3)^{27}\log2+\log h_E$. The bounds on $f,q_1,h_E$ from A4, Theorems 12.11, 12.13 and 12.15, and $d\le x$, give $N_c=q_1d\le x^{13}$ and $\log h_E\le x^{30}$. Since $t\le x^6$ and $x\ge e^{100}$,
+\[N_c+t+3\le x^{13}+x^6+3\le x^{14},\qquad 4\log 2\le x.\]
+The expression is at most $x^{379}+x^{30}\le x^{380}\le x^{2000}$. Nonnegativity follows from $X_D$ being a positive integer. The existence and size bound of the same odd-class witness remain the earlier input; no new witness is selected for individual primes.
+\end{proof}
+
+\begin{result}[Negligibility of the twisting error]\label{res:f01-176}
+Let $H_D$ be the order of the common product of general linear groups over the chosen residue fields. Set
+\[e'_\ell=(4f+3)r\nu_\ell(H_D)+2^{-\ell}.\]
+This sequence is nonnegative and satisfies $\sum_{\ell\in\mathcal T}e'_\ell\log\ell\le x^{999}$ for each finite prime set $\mathcal T$.
+\end{result}
+\begin{proof}
+Nonnegativity is immediate from the positive common group order and the positive geometric term. Apply Results~\ref{res:f01-65} and~\ref{res:f01-78} separately to the two terms of $e'_\ell$:
+\[\sum_{\ell\in\mathcal T}e'_\ell\log\ell\le (4f+3)r\log H_D+2.\]
+B1, Theorem 7.32 (p.~56), gives the required estimate $\log H_D\le x^{32}$ for this very group order. Moreover
+\[(4f+3)r\le(4x^{12}+3)3x^5\le21x^{17}\le x^{18},\]
+where $x\ge e^{100}$. Hence the bound is at most $x^{50}+2\le x^{51}\le x^{999}$. The geometric contribution is present even at primes not dividing $H_D$; no assertion of finite support is used.
+\end{proof}
+
+\begin{result}[Negligibility of the denominator error]\label{res:f01-192}
+Let
+\[c_D=8ft+2+(4t+1)h^{22}+h,\qquad e_\ell=t\nu_\ell(X_D)+c_D\nu_\ell(H_D).\]
+The denominator error equals this finite natural-number expression. Its sequence of real values is nonnegative, with
+\[\sum_{\ell\in\mathcal T}e_\ell\log\ell\le x^{4000}\]
+for each finite prime set $\mathcal T$.
+\end{result}
+\begin{proof}
+E2, Result 11.7 (p.~97), identifies the extended nonnegative denominator error with the finite natural-number expression here, on taking its parameters $T=t$, $B=h$, $o=\nu_\ell(X_D)$ and $v=\nu_\ell(H_D)$. Thus there is no issue involving infinite values, and all terms are nonnegative. By Results~\ref{res:f01-65} and~\ref{res:f01-158},
+\[\sum_{\ell\in\mathcal T} e_\ell\log\ell\le t x^{2000}+c_D\log H_D.\]
+From the inherited bounds and $x\ge e^{100}$ we get
+\[8ft\le 8x^{18}\le x^{19},\qquad (4t+1)h^{22}\le(4x^6+1)x^{902}\le x^{909}.\]
+Consequently $c_D\le x^{19}+2+x^{909}+x^{41}\le x^{910}$. Using the same B1 group-order estimate and $t\le x^6$, the sum is bounded by $x^{2006}+x^{942}\le x^{2007}\le x^{4000}$. This is the denominator error alone, before the additional clearing terms.
+\end{proof}
+
+\begin{result}[Negligibility of the chosen-level rank-one class count]\label{res:f01-213}
+Write $C_D=|U(1)(E)\backslash U(1)(\mathbb A_{E,f})/K_{\rm chosen}|$, where $K_{\rm chosen}$ is the actual chosen congruence level of the datum on the standard definite rank-one space. Then $C_D>0$ and the sequence $\nu_\ell(C_D)$ is nonnegative, satisfying
+\[\sum_{\ell\in\mathcal T}\nu_\ell(C_D)\log\ell\le x^{30}\]
+for every finite prime set $\mathcal T$.
+\end{result}
+\begin{proof}
+In B1, Theorem 7.25 (p.~54), the chosen subgroup contains the principal congruence subgroup of every level divisible by $\pi_M$. Taking the level $\pi_M\pi_N$ gives precisely the containment needed for B4, Theorem 15.17 (p.~125), whose rank condition is $s\le n_m$. Here $s=1$ is permitted by the positive last-rank hypothesis. That mixed-level class-count theorem therefore gives $C_D\le\exp(x^{30})$ for the actual chosen-level double-coset set. The identity element supplies a class, hence $C_D\ge1$. By Result~\ref{res:f01-65} with $a=b_0=C_D$, the prime sum is at most $\log C_D\le x^{30}$. These are the unitary classes for the chosen level, not the ideal classes of $E$.
+\end{proof}
+
+\begin{result}[Total logarithmic denominator budget]\label{res:f01-232}
+Let the clearing allowance per rank be
+\[\beta_\ell=L_\ell+(1+2t)e'_\ell+e_\ell+\nu_\ell(H_D).\]
+Here $L_\ell,e'_\ell,e_\ell$ and $C_D$ have the preceding meanings. Put $a=xb$ and $\mathcal B_D=faB^3/(mk)$, where $B=\log b$. For every finite set of primes $\mathcal T$,
+\[\sum_{\ell\in\mathcal T}\bigl(\beta_\ell+\nu_\ell(C_D)\bigr)\log\ell\le\mathcal B_D.\]
+\end{result}
+\begin{proof}
+Distribute the sum and use Results~\ref{res:f01-137}, \ref{res:f01-176}, \ref{res:f01-192} and \ref{res:f01-213}, and Result~\ref{res:f01-65} for $H_D$. All the coefficients are finite and nonnegative. The sum is at most $A+R$, where
+\begin{align*}
+ A&=4\cdot10^6 e^{180} f(m/k)bB,\\
+ R&=(1+2t)x^{999}+x^{4000}+\log H_D+x^{30}.
+\end{align*}
+The target $\mathcal B_D=fxbB^3/(mk)$ is positive. By $m\le2\sqrt x$ and $B\ge e^{200}$,
+\[\frac A{\mathcal B_D}=4\cdot10^6 e^{180}\frac{m^2}{xB^2}\le16\cdot10^6e^{-220}<\tfrac12.\]
+In the remainder, $1+2t\le x^7$ and $\log H_D\le x^{32}$, so $R\le x^{1006}+x^{4000}+x^{32}+x^{30}\le x^{4001}$. The inequality $mk\le(2\sqrt x)(3x^5)\le x^6$ holds since $x\ge e^{100}$. Hence $f\ge1$, $B\ge1$ and $b\ge x^{10^{12}}$ imply
+\[\mathcal B_D\ge\frac b{x^5}\ge x^{10^{12}-5}\ge2x^{4001}.\]
+Thus $R\le\mathcal B_D/2$ and $A\le\mathcal B_D/2$, giving $A+R\le\mathcal B_D$. All summations are over the same arbitrary finite set of rational primes. No multiplicity from embeddings above a prime is introduced.
+\end{proof}
+
+\section{Realization of the main summands and lift generators}
+We now use the assigned Galois realization and local compatibility results, the theta-lift Hecke polynomial transfer, the good-form eigenspace comparison and the two denominator inputs. These establish the existence of the particular generators to which the preceding numerical budget applies. The rank-one source, the row rank $r$, the target rank $2z$ of a main-pair lift, and the target rank $r+t$ of a good lift are not interchangeable.
+For clarity, the denominator condition used throughout includes the determinant lower bound per dimension and source rank, integrality of the cleared orthogonal projection, and the pairing bound against every form integral at all embeddings above $\ell$. Its false lifts at a split off-level place are the intersection of the idempotent range, the kernel of the Hecke polynomial operator at the prescribed lift root, and the orthogonal complement of the specified lift subspace. Only the determinant and output integrality clauses are needed for projection clearing itself.
+\begin{result}[The trivial representation has rank-one labelled type]\label{res:f01-265}
+Fix admissible data, a prime $\ell$, an identification $\iota$, and any descent pair $O$ with rank-one source and finite target coordinate set. The trivial rank-one representation of $G_E$ is of type with self-duality parameter $1$, empty extra level, the singleton jump $0$ at every complex embedding, and labels $X-1$ at every chosen place of $O$. Here the type condition includes continuity, nondegeneracy of the trace form on the span of the image, the specified conjugate self-duality trace identity and all local conditions of the conjugate self-dual representation of that level, including the labelled inertia condition at every place above a chosen place.
+\end{result}
+\begin{proof}
+Put $K=\overline{\mathbb Q}_\ell$ and let $U(g)=1$ on the one-dimensional $K$-space for every $g\in G_E$. The constant map is continuous. The linear span of the image is $K\cdot1$; its trace form is $(a,b)\mapsto ab$, which has zero radical because pairing with $1$ detects every nonzero $a$. The conjugate self-duality trace identity at parameter $1$ has cyclotomic exponent $1-1=0$; on either side the trace is $1$.
+
+At each place $A$ of the algebraic closure, the character $\mu=1$ is continuous and its image on inertia is the singleton $\{1\}$. The assigned local rank-one character theorem for continuous characters of finite inertia image therefore gives finite type at $A$, the singleton jump $0$ at every embedding in the fixed identification, and the local polynomial-killing condition for $X-1$ at every $g\in G_E$. This last condition is the local one, including its crystalline interpretation above $\ell$; it is not replaced by a matrix calculation on the global representation at those places. The local goodness criterion uses finite type and this polynomial condition on inertia, so $U$ is good at every $A$. These statements verify all local conditions for empty extra level, including the required places above $\ell$ and those at which goodness is required.
+
+At a chosen place let $T$ be the prescribed multiplicative character of the residue field. For every permitted tame exponent $a$ and corresponding Galois element $g$, the label polynomial transported by the local labelling rule is the product over the roots of $X-1$ with their multiplicities. The sole root is $1$, of multiplicity one, and $T(1)^a=1$. Thus the transported polynomial is $X-\iota(1)=X-1$. The preceding local polynomial condition holds for this $g$, at every place above the chosen place. All the labelled conditions follow, without imposing a restriction on the target rank.
+\end{proof}
+
+\begin{result}[A main summand for each main pair]\label{res:f01-297}
+Let $p=(\nu,z)$ be a critical pair which is main for an index $j\in[1,m]$: $m<z\le r$, its tame part is the $j$-th power of the fixed chosen-place character, and its negative weight $c_v$ satisfies $w_j(v)+r-t\le c_v\le w_j(v)$ at every infinite place. Let $O_p^0$ be the descent pair for the untwisted rank-one theta lift of $\nu$ to rank $2z$. Then there is a rank-one representation $T_p$ which is a main summand for $O_p^0$ and the constant Hecke system $1$.
+
+In particular, the main-summand assertion includes the full main-summand-like conditions with parameter $2z-1$ for some jump family. It also includes the universal trace assertion: for every tame twist $\vartheta$, descent pair $V$ of the same ranks with character $\mu_V=\mu_{O_p^0}\vartheta$, form $y$ lifting the indicated system and having Hecke polynomials to which a representation $S$ is attached, the prescribed normalized representation $S^{\rm norm}$ satisfies
+\[
+\operatorname{tr}S^{\rm norm}(g)=\psi_\vartheta(g)\operatorname{tr}T_p(g)+\sum_{e=0}^{2z-2}\chi_\ell(g)^{-e},\qquad g\in G_E.
+\]
+Here $\psi_\vartheta$ denotes the inverse avatar and $\chi_\ell$ the cyclotomic character.
+\end{result}
+\begin{proof}
+Fix the main pair and its index. D6, Result 2.3 (p.~3), supplies the lift setting for $O_p^0$, the trivial twist and the constant label family $X-1$. Its source rank is $d=1$, target rank $2z$, and rank difference $t_0=2z-1$. In particular $z\ge2$. Result~\ref{res:f01-265} gives a representation $U$ of exactly this type, with $J_\sigma=\{0\}$ and empty extra level. For the constant system $b(w,i)=1$, the function on Frobenius data $x\mapsto\iota(b(w_x,1))$ is identically one. It converges to $1=\operatorname{tr}U(g)$ along the specified Frobenius filter at each $g$.
+
+The remaining hypothesis of D6, Result 5.12 (p.~37), is its shifted-jump condition. The negative weight $c_v$ satisfies $c_v\ge z$ by the critical-pair conditions. Thus the row length $c_v-z$ is nonnegative and the normalized negative weight is $(c_v-z)+(2z)/2=c_v$; the descent weight is $-c_v$. The integer half-difference is $(1-(2z-1))/2=1-z$. At each embedding $\sigma$ above $v$, the required shift of the single jump is therefore
+\[
+ 0-\bigl(1-z-\varepsilon_\sigma(-c_v)\bigr)
+   =z-1-\varepsilon_\sigma c_v.
+\]
+D6, Result 5.7 (p.~34), proves the main-summand weight conditions for exactly this singleton family, with rank one and string length $2z-1$. The same main-pair index $j$ is used at every embedding.
+
+All hypotheses of D6, Result 5.12, now hold. It constructs the rank-one $T_p$, with main-summand-like conditions for parameter $2z-1$, and gives its trace identity for every tame twist and every descent pair $V$ of these ranks with the prescribed product character. For such a lifted eigenform and its attached representation, its cyclotomic string has length $t_0=2z-1$, hence exponents $0,\ldots,2z-2$ of the inverse cyclotomic character. This is precisely the asserted trace identity. In particular $T_p$ is chosen before, and independently of, any later auxiliary twist.
+\end{proof}
+
+\begin{result}[Spanning the actual spaces of good lifts]\label{res:f01-326}
+For a lift index $1\le j\le m$ and a twist $\vartheta$, let $O_j^\vartheta$ be its descent pair, $Z_j^\vartheta$ the range of the good-form theta lift and $P_c$ the type projection for a family of chosen-place label polynomials $c$. Let $\mathcal E_m$ be the set of all Hecke systems $q=(q(w,i))$ with
+\[\mathcal G(W_m)\cap\mathcal E(W_m,q)\ne\{0\},\]
+where $\mathcal G$ and $\mathcal E$ denote the good-form subspace and joint eigenspace of principal-level forms. Then $Z_j^\vartheta$ is spanned by those $y\in Z_j^\vartheta$ for which (i) some family $c$ is a lift setting for $(O_j^\vartheta,\vartheta)$, $y\in\operatorname{im}P_c$, and $\operatorname{im}P_c\subseteq\operatorname{im}(e_0)$ for the target's chosen-residue group-algebra action; and (ii) for some $q\in\mathcal E_m$ the form $y$ has the lift Hecke polynomials of $q$ for that descent pair. The lift-polynomial requirement includes the appropriate spherical condition and the prescribed Hecke eigenrelations at all split places outside its level.
+\end{result}
+\begin{proof}
+Let $S$ be the set of generators described in the statement and let $N$ be its complex linear span. Apply B3, Lemma 23.20 (p.~275), to the actual single lift $L_j^\vartheta$ and $N$. To check its hypothesis, take a good joint eigenform $u\in\mathcal G(W_j)\cap\mathcal E(W_j,q)$, a good label family $c$, and suppose $L_j^\vartheta u\in\operatorname{im}P_c$. If $u=0$, its image is zero and belongs to $N$ even if $S$ is empty.
+
+If $u\ne0$, its joint eigenspace intersects the good space on $W_j$ nontrivially. The fixed row spaces $W_j,W_m$ satisfy the prescribed parameter gaps for B2, Theorem B2.9.16 (p.~66). If the good $q$-space on $W_m$ vanished, that theorem would force the one on $W_j$ to vanish, contrary to $u\ne0$. Hence $q\in\mathcal E_m$. The image $y=L_j^\vartheta u$ lies in $Z_j^\vartheta$ by definition of the restricted good lift. D6, Result 2.2 (p.~3), makes the same good label family a lift setting for $(O_j^\vartheta,\vartheta)$. B3, Lemma 23.18 (p.~274), for the target action of the chosen residue group algebra, gives $\operatorname{im}P_c\subseteq\operatorname{im}(e_0)$: the product of the good projector with this tuple idempotent is the tuple idempotent itself. Finally B2, Theorem B2.5.47 (p.~42), applied to $u$ and the actual twist, gives the full lift Hecke polynomial condition for $y$, including spherical invariance at the admitted split places. Thus $y\in S\subseteq N$.
+
+The spanning criterion just cited now gives $Z_j^\vartheta\subseteq N$. Every member of $S$ already belongs to $Z_j^\vartheta$, a linear subspace, so $N\subseteq Z_j^\vartheta$. This proves equality. The reduction uses the decomposition of source forms into joint eigenspaces and the sum of good tuple projectors; it does not assert that an arbitrary good lift is itself a joint eigenform.
+\end{proof}
+
+\section{Simultaneous twisting and denominator transfer}
+\begin{result}[One twist for both ranks and all critical ratios]\label{res:f01-377}
+Fix $D,\ell,\iota$. Suppose $(R_a)_{a\in A}$ and $(R'_b)_{b\in B_1}$ are two finite families of $\ell$-adic representations of ranks $r$ and $1$, respectively. For each member assume the main-summand-like conditions for some self-duality parameter and jump multisets. Then one $m$-fold twist $\tau$ exists such that for every $1\le j\le m$, with $\vartheta=\tau^j$ and $\psi=\psi_\vartheta$, the following all hold.
+\begin{enumerate}
+\item The auxiliary-twist condition holds at allowance $e'_\ell$: $Q$ is auxiliary for the bad places dividing $\ell p_0p_1N$, $\psi$ comes from the norm-one torus, is trivial above $\ell$, and its sum of tame-generator valuations over $Q$ is at most $e'_\ell$ with the prescribed family of generators.
+\item For every $a\in A$ and every $b\in B_1$ there are an inertial element $\gamma$ away from $\ell$ and an integral scalar $\zeta$ giving the eventual twisted-lattice and normalized divisible crystalline Selmer-length bound $e'_\ell$ for that representation. The bound means that over all sufficiently large coefficient rings the specified twisted lattice has scalar $\zeta$ at $\gamma$, with $\zeta-1$ a unit, and the length (normalized by $\operatorname{len}(O/\ell)=1$) of its locally constant divisible-coefficient cocycles, unramified outside $\ell p_0p_1,Q,\bar Q$, obeying the crystalline relations above $\ell$ and vanishing at $\gamma$, is at most $e'_\ell$.
+\item For every ramified critical pair $p=(\nu,z)$ of $D$ and both signs $s\in\{1,-1\}$, let $R_{p,s}(\vartheta)$ be the ratio $|L(z,(\nu\vartheta^s)^{-1})|/|L(z,\nu^{-1})|$ of partial Hecke $L$-values, omitting the chosen places and their conjugates in both, and also $Q,\bar Q$ in the numerator. Then
+\[|\iota(R_{p,s}(\vartheta)^{-1})|_\ell\le \exp(e'_\ell\log\ell).\]
+\end{enumerate}
+The same twist works for all the indicated indices and pairs.
+\end{result}
+\begin{proof}
+Index one family by the finite disjoint union $I=A\sqcup B_1$. On $A$ use the actual row coordinate space of rank $r$ and the representations $R_a$; on $B_1$ use the one-dimensional coordinate space and $R'_b$. Each member has the assumed main-summand-like parameter and jumps; they need not agree across indices. E3, Result 17.11 (pp.~102--103), applies to such a finite family with individual ranks and parameters, with the present $D,\ell,\iota$ and the same allowance
+\[
+ e'_\ell=(4f+3)r\nu_\ell(H_D)+2^{-\ell}.
+\]
+Its single $m$-fold twist $\tau$ supplies, for each indicated power, the auxiliary condition and the eventual lattice, normalizing scalar and element, and divisible crystalline Selmer-length bound for every member of $I$. Restricting these conclusions to $A$ and $B_1$ gives precisely the two families of length bounds, with no further choice of twist. Empty families cause no exception.
+
+The same theorem gives the nonnegative extended valuation bound $v_\ell(\iota R_{p,s}(\vartheta))\le e'_\ell$ for all ramified critical pairs and both signs, with the same Euler factors removed as in the statement. The allowance is finite and nonnegative. By E3, Result 17.1 (p.~98), the ratio is nonzero and
+\[
+ |\iota(R_{p,s}(\vartheta)^{-1})|_\ell
+ \le \ell^{e'_\ell}=\exp(e'_\ell\log\ell).
+\]
+Indeed the ordinary negative logarithm of the norm is bounded above by its clipped valuation, so the estimate applies also when the norm exceeds one. All the assertions are consequences for one $\tau$, not separate existence statements for the two ranks, powers or signs.
+\end{proof}
+
+\begin{result}[Clearing denominators on the good-lift space]\label{res:f01-415}
+Fix $D,\ell,\iota$, a twist $\vartheta$ and $1\le j\le m$. Suppose $\vartheta$ satisfies the auxiliary-twist condition with allowance $e'_\ell$. For every $q\in\mathcal E_m$, assume there is a rank-$r$ main summand for $(O_j^0,q)$ whose twist by $\psi_\vartheta$ has the eventual twisted-lattice and normalized divisible crystalline Selmer-length bound $e'_\ell$ for some normalizing element and scalar. Then the denominator condition on $Z_j^\vartheta$ for $O_j^\vartheta$ and $e_0$ holds with logarithmic allowance $\beta_\ell\log\ell$.
+
+Precisely, some endomorphism $\Lambda$ of $Z_j^\vartheta$ has
+\[|\iota(\det\Lambda)|_\ell\ge\exp(-\dim Z_j^\vartheta\,r\,\beta_\ell\log\ell).\]
+For every integral form at $\iota$ orthogonal to the specified false lifts in $(Z_j^\vartheta)^\perp$, $\Lambda P_{Z_j^\vartheta}y$ is integral at $\iota$, and its pairing with any form integral at every $\ell$-adic embedding has norm at most one there.
+\end{result}
+\begin{proof}
+Use Result~\ref{res:f01-326} to span $Z=Z_j^\vartheta$ by its indicated generators. Consider one such $y$ and retain its label family $c$ and Hecke system $q\in\mathcal E_m$. By hypothesis choose a main summand $R$ for $(O_j^0,q)$ and witnesses $\gamma,\zeta$ for its eventual twisted-lattice and divisible crystalline Selmer-length bound. The character of the actual twisted descent pair is the untwisted character multiplied by the twist,
+\[
+ \mu_{O_j^\vartheta}=\mu_{O_j^0}\vartheta,
+\]
+by the product-character definition of the descent pair. The two ranks are unchanged.
+
+In the lift-generator definition of E2, Definition 13.20, the required conditions are membership in $Z$, membership in the type projection with a lift setting, containment of its range in the good-projector range, the lift Hecke polynomial for the smaller-rank system, a main summand for the untwisted pair with the displayed character relation, and the eventual Selmer bound. The first four are supplied by Result~\ref{res:f01-326}, and the last two by the chosen $R$ and its witnesses. Thus $y$ is a lift generator of allowance $e'_\ell$ for the exact $Z$, descent pair and $e_0$ in the assertion.
+
+It follows that the entire $Z$ is spanned by lift generators of this allowance (all such generators are in $Z$ by definition). The given auxiliary condition has the same allowance $e'_\ell$. Apply E2, Result 13.39 (p.~124), with that subspace, idempotent and twist. The logarithmic budget is $\beta_\ell\log\ell$; the rank of its smaller coordinate space is $r$ by B1, Theorem 3.12 (p.~10). The result supplies the asserted determinant bound and both integrality conditions for the very same $\Lambda$, including the pairing bound for all forms integral at every embedding above $\ell$. This applies equally when the space is zero.
+\end{proof}
+
+\begin{result}[Clearing denominators on the rank-one main-pair line]\label{res:f01-444}
+Let $p=(\nu,z)$ be main for $j$ and let $Y$ denote the data of the theta lift of $\nu\vartheta$ from rank one to rank $2z$, with descent pair $O_p^\vartheta$ and normalized lift of the constant form $\Phi_p^\vartheta$. Put $L_p^\vartheta=\mathbb C\Phi_p^\vartheta$. Suppose $\vartheta$ is an auxiliary twist at allowance $e'_\ell$, and that a rank-one main summand for $(O_p^0,1)$ has, after twisting by $\psi_\vartheta$, the eventual twisted-lattice and normalized divisible crystalline Selmer-length bound $e'_\ell$ for some normalizing element and scalar. Then the denominator condition for $(\iota,O_p^\vartheta,e_{X-1},L_p^\vartheta)$ holds with allowance $\beta_\ell\log\ell$, where $e_{X-1}$ is the tuple idempotent with every label $X-1$. In particular the determinant lower bound is $\exp(-\dim L_p^\vartheta\,\beta_\ell\log\ell)$, and the two integrality conclusions are those of the denominator condition.
+\end{result}
+\begin{proof}
+Set $\phi=\Phi_p^\vartheta$ and $L=\mathbb C\phi$. The definition of the descent data for $\nu\vartheta$ gives $\mu_{O_p^\vartheta}=\mu_{O_p^0}\vartheta$ with unchanged ranks $1,2z$. To use E2, Result 13.39 (p.~124), it suffices to check that $\phi$ is a lift generator of allowance $e'_\ell$ for $L$, $O_p^\vartheta$ and $e_{X-1}$.
+
+Membership in $L$ is immediate. D6, Result 2.3 (p.~3), shows that the constant labels $X-1$ form a lift setting for this main pair and twist. D6, Result 2.4 (p.~4), places the normalized constant-source lift $\phi$ in the range of its type projection. The chosen group-algebra element is exactly this tuple idempotent, so the required inclusion of the type range in its range is equality. B2, Theorem B2.6.7 (p.~46), gives the full lifted Hecke polynomial for the constant system $1$: the source polynomial is $1-X$ and the theorem transfers it with the actual character and level, preserving the spherical and Hecke conditions of the normalized lift. The supplied main summand for $O_p^0$ and system $1$, the character identity above, and its supplied eventual lattice and Selmer-length witnesses give the remaining clauses of E2, Definition 13.20.
+
+Consequently $L$ is spanned by its lift generators of allowance $e'_\ell$, since it is spanned by $\phi$ itself. The auxiliary condition holds with this allowance, so E2, Result 13.39, gives the full denominator condition at $\beta_\ell\log\ell$. Here the smaller rank is one; hence the determinant lower bound is $\exp(-\dim L\,\beta_\ell\log\ell)$, and both integrality clauses follow from that same theorem. If $\phi=0$, this argument still applies to the zero subspace with the determinant of the zero-dimensional endomorphism equal to one.
+\end{proof}
+
+\begin{result}[Existence of a twist with both denominator bounds at one prime]\label{res:f01-475}
+For each admissible $D$, prime $\ell$ and identification $\iota$, there is an $m$-fold twist $\tau$ with modulus $Q$ satisfying
+\begin{enumerate}
+\item $\gcd(\ell,\prod_{w\in Q}Nw)=1$;
+\item for every $1\le j\le m$, every ramified critical pair $p$ and both signs $s$, the inverse ratio satisfies $|\iota(R_{p,s}(\tau^j)^{-1})|_\ell\le\exp(e'_\ell\log\ell)$;
+\item for every $1\le j\le m$, the two denominator bounds for $\vartheta=\tau^j$ hold with
+\[\gamma_\ell=(\beta_\ell+\nu_\ell(C_D))\log\ell.\]
+The first is the projection-clearing condition on $Z_j^\vartheta$ with determinant lower bound $\exp(-\dim Z_j^\vartheta\,r\gamma_\ell)$ and integral outputs for all the required integral test inputs. The second is that for every main pair $p$ for $j$ and every two test forms $\Xi,\Xi'$ for its twisted rank-one lift,
+\[|\iota\langle P_{L_p^\vartheta}\Xi,P_{L_p^\vartheta}\Xi'\rangle|_\ell\le\exp(\gamma_\ell).\]
+Here a test form is integral at every embedding above $\ell$ and orthogonal to the false lifts in the kernel of the normalized descent (the lift adjoint), with tuple idempotent $e_{X-1}$; for each split off-level place the false-lift subspace is the intersection of that idempotent's range, the kernel of the Hecke polynomial operator at its prescribed lift root, and the kernel of the normalized descent. The projections are orthogonal projections for the given inner product. $C_D$ is the rank-one class count at the chosen level, not the ordinary field class number.
+\end{enumerate}
+\end{result}
+\begin{proof}
+The principal-level space on $W_m$ is finite-dimensional. B2, Theorem B2.4.34 (p.~26), applied to its good subspace, shows that the set $\mathcal E_m$ is finite: distinct simultaneous eigenspaces are independent, and each occurring system has a nonzero vector in its good intersection. For every pair $(j,q)$ with $1\le j\le m$ and $q\in\mathcal E_m$, choose a rank-$r$ main summand for $(O_j^0,q)$ by D6, Result 5.15 (p.~39). The second finite family is indexed by the main pairs together with their indices $j$. Finiteness follows from the critical-pair finiteness input used in E3, Result 17.11: the allowed critical integers, integral weight vectors and chosen-place residue characters form finite sets, with finitely many characters for each such fixed choice. For each main pair and index, Result~\ref{res:f01-297} supplies a rank-one main summand for the untwisted pair and system $1$.
+
+Both families satisfy the main-summand-like conditions by the definition of a main summand. Apply Result~\ref{res:f01-377} once to these chosen families. It provides one $m$-fold twist $\tau$ for every required power, both families of Selmer bounds and all the inverse-ratio bounds of clause 2. Since $m\ge1$, its first power is auxiliary; the modulus $Q$ is the same for the indicated powers. Every place of $Q$ has rational prime norm and is outside the places above $\ell$. Its norm is therefore different from $\ell$, and so the product of all its norms is coprime to $\ell$, also for the empty product. This is clause 1.
+
+Fix $j$ and write $\vartheta=\tau^j$. For every $q\in\mathcal E_m$, the chosen rank-$r$ main summand for $(j,q)$ now has the required eventual length bound at this $\vartheta$. Result~\ref{res:f01-415} gives the denominator condition on $Z_j^\vartheta$ with exponent $\beta_\ell\log\ell$. The integer $C_D$ is positive (the chosen-level class set contains the identity class), so $\nu_\ell(C_D)\log\ell\ge0$. Apply Result~\ref{res:f01-51} with the enlarged budget
+\[
+ \gamma_\ell=\beta_\ell\log\ell+\nu_\ell(C_D)\log\ell.
+\]
+This yields the first projection-clearing condition of clause 3.
+
+For any main pair for this same $j$, use its chosen rank-one main summand and length bound in Result~\ref{res:f01-444}. This gives the full denominator condition for its line, its $X-1$ tuple idempotent and exponent $\beta_\ell\log\ell$. The rank-one source chosen level is the prescribed common chosen level. B1, Theorem B1.7.27 (p.~54), with coordinate size $1\le2n_m$ and subgroup equal to that chosen level, gives trivial rational stabilizers for every class. D4, Results 4.13--4.14 (pp.~20--21), therefore apply to the normalized line and precisely the test forms in the statement: they are integral at every embedding above $\ell$ and orthogonal to the false-lift spaces in the kernel of the normalized descent. The class number in that theorem is $C_D$, not the ideal class number. For any such $\Xi,\Xi'$ it gives
+\[
+ |\iota\langle P_{L_p^\vartheta}\Xi,P_{L_p^\vartheta}\Xi'\rangle|_\ell
+ \le\exp(\beta_\ell\log\ell+\nu_\ell(C_D)\log\ell).
+\]
+This is the second condition of clause 3 and also holds for the zero line, whose projection vanishes. The class-number loss is added once. The chosen twist and the bound $\gamma_\ell$ are the same for all pairs and all $j$, as required.
+\end{proof}
+
+\section{The regular family}
+\begin{result}[Existence of a regular family of twists]\label{res:f01-517}
+Every admissible datum $D$ has a regular family $\theta=(\theta_{\ell,\iota})$ indexed by all pairs consisting of a rational prime $\ell$ and a field identification $\iota:\mathbb C\simeq\overline{\mathbb Q}_\ell$. Its members are $m$-fold twists. For each pair $(\ell,\iota)$ the modulus of $\theta_{\ell,\iota}$ is prime to $\ell$. For each $j\in[1,m]$, each ramified critical pair $p$ and each sign $s$, the family of inverse ratios
+\[y_{\ell,\iota}=R_{p,s}(\theta_{\ell,\iota}^j)^{-1}\]
+has height at most $x_1$. Here a height bound $c$ means there is a nonzero multiplier $H\in\mathbb C$, a real $\alpha$ and a nonnegative function $h_l$ of the prime, with $|\sigma H|\le e^\alpha$ for all complex automorphisms $\sigma$, $|\iota(Hy_{\ell,\iota})|_\ell\le\ell^{h_\ell}$ for all $(\ell,\iota)$, and $\alpha+\sum_{\ell\in\mathcal T}h_\ell\log\ell\le c$ for every finite prime set $\mathcal T$.
+
+For each $j\in[1,m]$ there is a real function $\gamma_\ell$ of the prime alone with $\sum_{\ell\in\mathcal T}\gamma_\ell\le\mathcal B_D$ for every finite prime set. For every $(\ell,\iota)$ both denominator bounds of Result~\ref{res:f01-475} hold for the $j$-th power of $\theta_{\ell,\iota}$ with allowance $\gamma_\ell$. In fact one may take the same $\gamma_\ell=(\beta_\ell+\nu_\ell(C_D))\log\ell$ for all $j$.
+\end{result}
+\begin{proof}
+For each index $(\ell,\iota)$, Result~\ref{res:f01-475} gives a nonempty set of $m$-fold twists with the three local properties stated there. Choose one from each set and denote it by $\theta_{\ell,\iota}$. The prime-to-modulus condition holds for every index by that result.
+
+Fix an indicated $j$, ramified critical pair $p$ and sign $s$. For its family of inverse ratios use the multiplier $H=1$, archimedean allowance $\alpha=0$, and prime function $h_\ell=e'_\ell$ in the stated height definition. All complex automorphisms fix $1$, and the second conclusion of Result~\ref{res:f01-475} gives
+\[
+ |\iota(Hy_{\ell,\iota})|_\ell\le\ell^{e'_\ell}
+\]
+for every identification at the prime $\ell$. Result~\ref{res:f01-176} bounds $\sum_{\ell\in\mathcal T}e'_\ell\log\ell$ by $x^{999}$ for every finite prime set $\mathcal T$. Since $x\ge1$ and the inherited scale inequality gives $x^{10^6}\le x_1$, this is at most $x_1$. Thus the height condition holds, with a prime function independent of the identification.
+
+For the denominator conditions use the real function
+\[
+ \gamma_\ell=(\beta_\ell+\nu_\ell(C_D))\log\ell
+\]
+for each $j$. The final arithmetic budget, Result~\ref{res:f01-232}, gives $\sum_{\ell\in\mathcal T}\gamma_\ell\le\mathcal B_D$ for every finite prime set. The third conclusion of Result~\ref{res:f01-475} supplies the two local denominator conditions with this exact function at every $(\ell,\iota)$ and every $j$. This establishes all three requirements of a regular family. Only finite sums over rational primes have been used; neither a sum over all identifications nor a common twist between different indices is required. The conclusion holds under the admissible-data and preceding mathematical hypotheses.
+\end{proof}
+
+\section{Literature context}
+Ribet, \emph{A modular construction of unramified $p$-extensions of $\mathbb Q(\mu_p)$}, Invent. Math. 34 (1976), 151--162; Mazur--Wiles, \emph{Class fields of abelian extensions of $\mathbb Q$}, Invent. Math. 76 (1984), 179--330. These references provide background on the relation between congruences and unramified extensions. The quantitative projection-denominator and arithmetic estimates used here are the preceding theorems under their stated hypotheses.
+\end{document}

@@ -1,0 +1,23 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[margin=24mm,top=25mm,bottom=24mm]{geometry}
+\usepackage{enumitem,xcolor,fancyhdr}
+\usepackage[colorlinks=true,linkcolor=blue!40!black,citecolor=blue!40!black,urlcolor=blue!40!black]{hyperref}
+\usepackage{bookmark,pdfpages,needspace}
+\definecolor{ink}{HTML}{253B50}
+\definecolor{muted}{HTML}{52616C}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt plus 1pt}
+\setlist[enumerate]{leftmargin=*,itemsep=3pt,topsep=3pt}
+\setlist[itemize]{leftmargin=*,itemsep=2pt,topsep=3pt}
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}\fancyhf{}\lhead{\small\textcolor{muted}{GRH Reconstruction / Expanded edition}}\rhead{\small\textcolor{muted}{\paperid}}\cfoot{\thepage}
+\newcommand{\paperid}{}
+\newtheorem{theorem}{Theorem}[section]
+\renewcommand{\theHsection}{\paperid.\arabic{section}}
+\providecommand{\theHtheorem}{}
+\renewcommand{\theHtheorem}{\theHsection.\arabic{theorem}}
+\newcommand{\paperheading}[3]{\renewcommand{\paperid}{#1}\setcounter{section}{0}\setcounter{theorem}{0}\renewcommand{\thesection}{#1.\arabic{section}}\phantomsection\pdfbookmark[1]{#1: #2}{paper.#1}\noindent{\small\bfseries\color{muted} TOME #3\quad /\quad MANUSCRIPT #1}\par\vspace{7pt}{\LARGE\bfseries\color{ink} #2\par}\vspace{6pt}\noindent\textit{\ifnum\pdfstrcmp{#1}{A1}=0 Mathematical proofs accepted at registered scope; independent formal replay and transitive axiom audit remain outstanding.\else\ifnum\pdfstrcmp{#1}{A2}=0 Mathematical proofs accepted at registered scope; independent formal replay and transitive axiom audit remain outstanding.\else\ifnum\pdfstrcmp{#1}{A3}=0 Mathematical proofs accepted at registered scope; formal replay and transitive axiom audit remain outstanding.\else\ifnum\pdfstrcmp{#1}{A4}=0 Accepted at registered mathematical scope; formal replay and axiom audit pending.\else\ifnum\pdfstrcmp{#1}{A5}=0 Accepted at registered mathematical scope; formal replay and axiom audit pending.\else\ifnum\pdfstrcmp{#1}{A6}=0 Accepted at registered mathematical scope; formal replay and axiom audit pending.\else\ifnum\pdfstrcmp{#1}{B1}=0 Mathematical proofs accepted at their stated scopes; independent formal replay and axiom audit pending.\else\ifnum\pdfstrcmp{#1}{B2}=0 Mathematical proofs accepted at their stated scopes; independent formal replay and axiom audit pending.\else Expanded mathematical exposition; full proof verification is incomplete.\fi\fi\fi\fi\fi\fi\fi\fi}\par\medskip}
+\newenvironment{readinglist}{\begin{list}{}{\setlength{\leftmargin}{1.7em}\setlength{\itemindent}{-1.7em}\setlength{\itemsep}{3pt}}}{\end{list}}
+\emergencystretch=1em

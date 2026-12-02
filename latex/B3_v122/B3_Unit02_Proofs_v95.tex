@@ -1,0 +1,329 @@
+\clearpage
+\section{Matched partners and sections}\label{unit-2}
+\subsection{Matrices attached to complementary frames}
+A central difficulty in the exchange argument is to compare two different kinds of rectangular matrix data. One consists of rows of an inverse frame, the other of columns of the frame itself. The determinant character supplies their precise relative normalization. We first treat the finite algebra without any topological assumptions, then build the sections that allow the comparison to extend beyond integral frames.
+
+Let $R$ be a commutative ring with identity. The finite index sets $b,a,n$ come with a fixed bijection $e:b\sqcup a\simeq n$. We use this order for blocks, writing $a,b,n$ also for the cardinalities when indicating matrix sizes. Simultaneous relabelling of rows and columns by $e$ does not change a determinant. Write $K_d(O)=\mathrm{GL}_d(O)$ inside $\mathrm{GL}_d(R)$ for a unital subring $O\subseteq R$. This means that both the matrix and its inverse have entries in $O$. If $k\in\mathrm{GL}_n(R)$, let $Y_k$ be its first $b$ columns, $U_k$ the first $b$ rows of $k^{-1}$, and $X_k$ the last $a$ rows of $k^{-1}$, in the prescribed order. Then $X_kY_k=0$ and $U_kY_k=I_b$. All empty matrices and empty determinants have their usual meanings; in particular an empty determinant is one.
+
+A multiplicative character $\chi$ of a commutative ring in this chapter is a multiplicative map to $\mathbb C$ whose restriction to the units is a group character and whose value on every nonunit is zero. Its inverse character $\chi^{-1}$ is the inverse on units and zero elsewhere. A pair of functions $(\Phi,\Psi)$ on $M_{a,n}(R)$ and $M_{n,b}(R)$ is \emph{matched over $O$} if
+\begin{enumerate}
+\item $\Phi(x)\ne0$ implies $x=X_k$ for some $k\in K_n(O)$;
+\item $\Psi(y)\ne0$ implies $y=Y_k$ for some $k\in K_n(O)$;
+\item for every $k\in K_n(O)$, $\Phi(X_k)=\chi(\det k)\Psi(Y_k)$.
+\end{enumerate}
+A matrix $y\in M_{d,c}(R)$ is \emph{primitive over $O$} if its entries and those of some left inverse lie in $O$. A left inverse without the qualification ``integral'' is over the ambient ring. We use the elementary adjugate criterion for invertibility and Jacobi's complementary-minor identity at their full commutative-ring scope; see Caracciolo--Sokal--Sportiello, \emph{Algebraic/combinatorial proofs of Cayley-type identities for derivatives of determinants and pfaffians}, Adv. Appl. Math. 50 (2013), 474--594, \href{https://arxiv.org/pdf/1105.6270v2#page=96}{arXiv:1105.6270v2, Lemma A.1(d),(e), equations (A.5)--(A.7)}, with the latter proved by Theorem A.16(b),(c), pp.~116--118. In particular no field hypothesis is needed for either identity.
+
+For an arbitrary function $f:M_{a,b}(R)\to\mathbb C$, define the two block functions by
+\[
+ \Phi(x_1\;x_2)=\chi^{-1}(\det x_2)f(x_2^{-1}x_1),\qquad
+ \Psi\!\begin{pmatrix}y_1\\y_2\end{pmatrix}=\chi^{-1}(\det y_1)f(-y_2y_1^{-1}).
+\]
+The first formula is taken on the cell where $x_2$ is invertible, and the second where $y_1$ is invertible; they are zero on the respective complementary cells. This is equivalent to using any totalized inverse there, since the character multiplier is zero.
+
+\begin{lemma}[Block matching]\label{b3-partner-74}\label{res-B3.F02.L74}
+For every commutative unital ring $R$, splitting $e$, multiplicative character $\chi$ and function $f$ as above, these two functions are matched over $O=R$.
+\end{lemma}
+\begin{proof}
+Suppose first that $\Phi(x)\ne0$. Then $\det x_2$ is a unit, so $x_2$ is invertible by the adjugate criterion. The matrix $H=\left(\begin{smallmatrix}I_b&0\\x_1&x_2\end{smallmatrix}\right)$ is invertible; setting $k=H^{-1}$ gives $X_k=x$. If $\Psi(y)\ne0$, the matrix $k=\left(\begin{smallmatrix}y_1&0\\y_2&I_a\end{smallmatrix}\right)$ is invertible and has $Y_k=y$. This proves both support conditions, with the given index relabelling understood.
+
+For an arbitrary $k\in\mathrm{GL}_n(R)$ write $X_k=(x_1\;x_2)$ and $Y_k=(y_1^t\;y_2^t)^t$. Apply the cited Jacobi identity with $I=J$ equal to the last $a$ indices. Its sign is $+1$ and transposition does not alter the principal determinant. Thus
+\[
+ \det y_1=\det x_2\,\det k,\qquad x_1y_1+x_2y_2=0,
+\]
+where the second equality follows from $X_kY_k=0$. Since $\det k$ is a unit, $\det x_2$ and $\det y_1$ are units simultaneously. If they are nonunits, both block functions vanish. Otherwise multiply the matrix equation by $x_2^{-1}$ on the left and $y_1^{-1}$ on the right; this gives $x_2^{-1}x_1=-y_2y_1^{-1}$. In that case multiplicativity gives
+\begin{align*}
+ \chi(\det k)\Psi(Y_k)
+ &=\chi(\det k)\chi^{-1}(\det x_2\det k) f(x_2^{-1}x_1)\\
+ &=\chi^{-1}(\det x_2)f(x_2^{-1}x_1)=\Phi(X_k).
+\end{align*}
+Thus the last matching condition also holds. The empty-block cases obey the same equations, with determinant one.
+\end{proof}
+
+\begin{lemma}[Algebraic extension of finite sums]\label{b3-partner-136}\label{res-B3.F02.L136}
+For any set $I$ there is a complex-linear functional $L:\mathbb C^I\to\mathbb C$ such that for every finite $T\subseteq I$ and every $f$ vanishing off $T$, $L(f)=\sum_{i\in T}f(i)$.
+\end{lemma}
+\begin{proof}
+Let $V_0$ be the subspace of functions on $I$ having finite support. Their coordinate sum defines a linear functional $L_0$ on $V_0$: for two functions choose the union of their finite supports to check addition and scalar multiplication in a single finite sum. The point indicators constitute a basis of $V_0$, including the empty basis if $I$ is empty. Extend it to a basis of $\mathbb C^I$ by the algebraic basis-extension theorem (equivalently, apply Zorn's lemma to linearly independent subsets containing these indicators; a maximal such set spans, since otherwise an outside vector can be added). Define $L$ on the added basis elements to be zero and on the indicators to be one, and extend linearly. Its restriction to $V_0$ is $L_0$. Extra indices of $T$ contribute zero. No topology, convergence or continuous extension is asserted.
+\end{proof}
+
+\subsection{Semilocal hypotheses and the choice of sections}
+For the following arguments except Lemma~\ref{b3-partner-507}, let $F$ be a semilocal ring in the following precise sense: a commutative Hausdorff topological ring whose topology is Polish and locally compact, with its Borel measurable structure and an additive Haar measure. It has a compact open unital subring $O$ of Haar mass one and an element $\varpi\in O\cap F^\times$ with $\varpi^j\to0$. Moreover, for each $u,v\in F$ there is an idempotent $p\in O$ such that both $u$ and $v$ are $O$-multiples of $(1-p)u+pv$. This last condition is the valuation-pair property. The intended examples are finite products of nonarchimedean local fields, but we will use the stated abstract condition.
+
+Here are the normal-form boundaries used below. For a valuation pair $(F,O)$, every square matrix $B$ over $F$ has a factorization $B=UDV$ with $U,V\in K_d(O)$ and $D$ diagonal over $F$. No divisibility ordering of the diagonal is required. For an injection $\iota$ from the column index set into the row index set, each rectangular matrix $B$ has a factorization $B=U_\iota D$ where $U$ is integral invertible, $U_\iota$ consists of its columns indexed by $\iota$, and $D$ is the corresponding square row block of $U^{-1}B$. We need only this unweighted Hermite form. These are the exact valuation-pair normal forms in the accompanying references (V1 and V2); their scope is not restricted to a principal ideal domain. The padded version implies that every matrix $y$ over $F$ with a left inverse can be made primitive by $yu$ for some $u\in\mathrm{GL}_b(F)$ (reference V3). We explain the needed consequences when applying them. We include the needed ordinary-mathematics specializations below, with the broader proved references recorded in the reference notes.
+
+
+\paragraph{Proofs of the normal-form inputs used here.}
+For square diagonalization, take a matrix $B$ of positive size $d$ and fix a pivot position $(1,1)$. For two pairs of integral invertible row and column operations $(U,V)$ and $(U',V')$, apply the valuation-pair property to their pivot entries $p_0=(UBV)_{11}$ and $p_1=(U'BV')_{11}$. For the resulting idempotent $e$, the matrices $\widehat U=(1-e)U+eU'$ and $\widehat V=(1-e)V+eV'$ are integral invertible, with inverses obtained by patching the two respective inverses. Since $e(1-e)=0$, the pivot of $\widehat U B\widehat V$ equals $(1-e)p_0+ep_1$; both original pivots are integral multiples of it. Every entry of $B$ can be moved to the pivot by row and column permutations. Applying the patching operation successively to this finite list yields a single pair of integral invertible operations for which the pivot generates an $O$-module containing every original entry. Every transformed entry is an $O$-linear combination of the original entries, hence also a multiple of the pivot. Subtract integral multiples of the first row to clear the rest of the first column; the first row is unchanged. Subtract integral multiples of the first column to clear the rest of the first row, without altering the cleared column or the lower-right block. These operations require only the existence of multiples, not division or cancellation by the pivot. Induction on the remaining square block diagonalizes the matrix, starting with the empty matrix. Inverting the integral operations gives the factorization in V1.
+
+For rectangular Hermite form with a prescribed injection $\iota$, enumerate the columns, using their prescribed pivot rows $\iota(j)$. To clear one entry in a row other than the chosen pivot row, let $u,v$ be the entries of those two rows in the current column. Use the valuation-pair idempotent $e$ so that both are multiples of $d=(1-e)u+ev$. On these two rows apply the patched permutation $(1-e)I_2+eS$, where $S$ interchanges the rows; it is integral and its own inverse. The new pivot is $d$, and the other entry $(1-e)v+eu$ is an integral multiple of $d$. An integral row subtraction clears that entry. Repeating clears the current column outside the pivot rows used up to this stage. All these operations involve only rows outside the earlier pivot rows, where every earlier column was zero. They therefore preserve the earlier columns. At the end the transformed matrix is zero outside the image of $\iota$; writing $U$ for the inverse of the product of operations and $D$ for the selected row block gives $B=U_\iota D$. This proves the unweighted specialization of V2 with no assertion that any chosen pivot is nonzero.
+
+For primitive normalization, use the preceding rectangular result on the zero-padded matrix $\binom{y}{0}$ with row indices $n\sqcup b$, choosing the final $b$ rows as pivot rows. It gives $\binom{y}{0}=\binom{A}{B}D$ where $\binom{A}{B}$ is the last column block of an integral invertible matrix $U$. If $Ly=I_b$, then $(LA)D=I_b$, so taking determinants and using the adjugate criterion over the commutative ambient ring makes $D$ invertible. If $(C\;E)$ is the final row block of $U^{-1}$, multiplying the factorization by it gives $Cy=D$. Thus $yD^{-1}=A$ is integral and $CA=I_b$ with $C$ integral. This proves precisely the primitive normalization V3. The use of padding avoids assuming an inequality between the two numbers of indices.
+
+For any fixed $n,b$ put $G_b=\mathrm{GL}_b(F)$, $K_b=K_b(O)$, and $Q_b=G_b/K_b$, the set of cosets $gK_b$ (no quotient-group structure is used). A choice of representatives $r:Q_b\to G_b$ is called \emph{common} if $r(q)K_b=q$, and for every $y\in M_{n,b}(F)$ with a left inverse exactly one $q$ makes $yr(q)$ primitive and exactly one $q$ makes $yr(q)^{-1}$ primitive. The second requirement is why an arbitrary section of the coset projection will not suffice.
+
+
+\begin{lemma}[Existence of common representatives]\label{b3-partner-165}\label{res-B3.F02.L165}
+For every $F,b,n$ with the stated semilocal hypotheses there exists a common system $r:Q_b\to G_b$.
+\end{lemma}
+\begin{proof}
+For each coset choose $g\in G_b$ in it. Apply the valuation-pair square diagonalization V1 to $g=UDV$ with $U,V\in K_b$. Multiplication on the right by $h=V^{-1}U^t\in K_b$ gives $gh=UDU^t$, which is symmetric. This is the same symmetric representative construction as in the transpose-conjugacy boundary V4. Choose one such symmetric representative $r(q)$ in every coset.
+
+Fix any $y\in M_{n,b}(F)$ with a left inverse. By V3 choose $u\in G_b$ such that $v=yu$ is primitive. For $g\in G_b$, we claim
+\[
+ yg\text{ is primitive}\quad\Longleftrightarrow\quad u^{-1}g\in K_b.\tag{2.1}
+\]
+The primitive-matrix argument of B2, Theorem B2.5.25 (v78, p.~36), is used here at its purely algebraic scope: if both a local matrix $x$ and $xk$ are primitive, left inverses show that $k$ and $k^{-1}$ are integral. Explicitly, let $L$ and $L'$ be integral left inverses of $v$ and $v k$ for $k=u^{-1}g$; then $k=L(vk)$ and $k^{-1}=L'v$ have entries in $O$. Conversely, if $k\in K_b$, the entries of $vk$ are integral and $k^{-1}L$ is an integral left inverse. This proves (2.1).
+
+For $g=r(q)$ condition (2.1) is exactly $q=uK_b$, giving the first uniqueness. For $g=r(q)^{-1}$ it becomes $u^{-1}r(q)^{-1}\in K_b$. Inverse transpose is a group automorphism preserving $K_b$. Applying it and using $r(q)^t=r(q)$ makes this condition $u^t r(q)\in K_b$, equivalently $q=u^{-t}K_b$. This gives the other uniqueness. The representatives were chosen independently of $y$; both conclusions therefore hold for every such $y$ with the same choice.
+\end{proof}
+
+\begin{lemma}[Simultaneous choice of the sum and representatives]\label{b3-partner-201}\label{res-B3.F02.L201}
+There are a linear functional $\ell:\mathbb C^{G_b}\to\mathbb C$ and a common system $r:Q_b\to G_b$ such that for any finite $T\subseteq Q_b$ and $f:G_b\to\mathbb C$ with $f(r(q))=0$ for $q\notin T$,
+\[\ell(f)=\sum_{q\in T}f(r(q)).\]
+\end{lemma}
+\begin{proof}
+Choose $r$ by Lemma~\ref{b3-partner-165}. Choose $L$ on $\mathbb C^{Q_b}$ by Lemma~\ref{b3-partner-136} and set $\ell(f)=L(f\circ r)$. Restriction along $r$ is linear, so $\ell$ is linear. The stated condition says exactly that $f\circ r$ is supported in $T$. The finite-sum identity follows from the defining property of $L$. The common-system properties of $r$ are unchanged. In particular no condition is imposed on values of $f$ away from the representatives.
+\end{proof}
+
+\begin{lemma}[Evaluation of the chosen sum]\label{b3-partner-226}\label{res-B3.F02.L226}
+Fix once and for all the pair $(\ell_{n,b},r_{n,b})$ supplied by Lemma~\ref{b3-partner-201} for each $F,n,b$. Then for every $f:G_b\to\mathbb C$ and finite $T\subseteq Q_b$ satisfying $f(r_{n,b}(q))=0$ off $T$,
+\[\ell_{n,b}(f)=\sum_{q\in T}f(r_{n,b}(q)).\]
+\end{lemma}
+\begin{proof}
+The joint choice is of a pair satisfying both the sum identity and the common-system contract. Applying its sum identity with the given $f,T$ gives the assertion. No new choice or summability argument is required.
+\end{proof}
+
+\begin{lemma}[Common-system property of the chosen representatives]\label{b3-partner-234}\label{res-B3.F02.L234}
+The chosen $r_{n,b}$ is a common system of coset representatives.
+\end{lemma}
+\begin{proof}
+This is the other clause of the joint choice in Lemma~\ref{b3-partner-201}. In particular it includes the coset equality and both uniqueness clauses for every matrix with a left inverse.
+\end{proof}
+
+\begin{lemma}[Unique representative making a matrix primitive]\label{b3-partner-239}\label{res-B3.F02.L239}
+For every $y\in M_{n,b}(F)$ with a left inverse there is exactly one $q\in Q_b$ such that $yr_{n,b}(q)$ is primitive.
+\end{lemma}
+\begin{proof}
+Apply the multiplication clause of the common-system property proved in Lemma~\ref{b3-partner-234} to this $y$. The hypothesis is precisely the left-inverse hypothesis of that clause.
+\end{proof}
+
+\begin{lemma}[Unique inverse representative making a matrix primitive]\label{b3-partner-246}\label{res-B3.F02.L246}
+For every $y\in M_{n,b}(F)$ with a left inverse there is exactly one $q\in Q_b$ such that $yr_{n,b}(q)^{-1}$ is primitive.
+\end{lemma}
+\begin{proof}
+Apply the inverse-multiplication clause of Lemma~\ref{b3-partner-234} to this $y$. This uses the same representatives as Lemma~\ref{b3-partner-239}, not a new transversal.
+\end{proof}
+
+With these choices, for any multiplicative character $\chi$ of $F$ and $y\in M_{n,b}(F)$ define the algebraic section functional on all functions $\Psi:M_{n,b}(F)\to\mathbb C$ by
+\[
+ \mathcal L^{n,b}_\chi(y)\Psi
+ =\ell_{n,b}\bigl(g\longmapsto\chi(\det g)\Psi(yg)\bigr).
+\]
+It is linear in $\Psi$ by composition of linear restriction, multiplication by a fixed scalar-valued function, and the chosen functional. Nothing requires the sampled values to have finite support in this definition. Its justified finite-sum evaluation is the following lemma.
+
+
+\begin{lemma}[Finite evaluation of a section]\label{b3-partner-261}\label{res-B3.F02.L261}
+For every $\chi,y,\Psi$ and finite $T\subseteq Q_b$ such that $\Psi(yr_{n,b}(q))=0$ for $q\notin T$,
+\[\mathcal L^{n,b}_\chi(y)\Psi=\sum_{q\in T}\chi(\det r_{n,b}(q))\Psi(yr_{n,b}(q)).\]
+\end{lemma}
+\begin{proof}
+The defining function on $G_b$ is $g\mapsto\chi(\det g)\Psi(yg)$. Its value at $r_{n,b}(q)$ is zero for $q\notin T$, because the second factor is zero. Apply Lemma~\ref{b3-partner-226} to this function and $T$. No left-inverse condition on $y$ is needed.
+\end{proof}
+
+\subsection{The same-section subspace}
+For a subset $U$ of a matrix space over $F$, denote by $\mathcal S(U)$ the functions that are locally constant, compactly supported, and vanish outside $U$. Here locally constant means that the inverse image of every subset of $\mathbb C$ is open. In particular the nonzero locus of such a function is closed as well as open. These functions form a complex vector space, since the support of a sum lies in the union of the two supports. Let $\mathcal S_a$ be the space on $M_{a,n}(F)$ supported where $x^t$ has a left inverse, and $\mathcal S_b$ the space on $M_{n,b}(F)$ supported where $y$ has a left inverse. Write $\Phi^t(y)=\Phi(y^t)$ for the function on $M_{n,a}(F)$.
+
+The subspace $\mathcal M_\chi(e)$ of same-section pairs is the intersection of $\mathcal S_a\times\mathcal S_b$ with the kernel of the linear map into $\mathbb C^{\mathrm{GL}_n(F)}$ whose component at $k$ is
+\[
+ (\Phi,\Psi)\longmapsto\mathcal L^{n,a}_\chi(X_k^t)\Phi^t
+      -\chi(\det k)\mathcal L^{n,b}_\chi(Y_k)\Psi.
+\]
+The chosen systems for $a$ and $b$ columns are those fixed above with their respective dimensions; no relation between the two choices is presumed. The subspace is well-defined because each section is algebraically linear.
+
+
+\begin{lemma}[Membership in the same-section subspace]\label{b3-partner-285}\label{res-B3.F02.L285}
+For every $\chi,e,\Phi,\Psi$, the assertion $(\Phi,\Psi)\in\mathcal M_\chi(e)$ is equivalent to $\Phi\in\mathcal S_a$, $\Psi\in\mathcal S_b$, and for all $k\in\mathrm{GL}_n(F)$,
+\[\mathcal L^{n,a}_\chi(X_k^t)\Phi^t=\chi(\det k)\mathcal L^{n,b}_\chi(Y_k)\Psi.\]
+\end{lemma}
+\begin{proof}
+Membership in the intersection requires membership of each component in its displayed Schwartz space and vanishing of the linear map. A function on $\mathrm{GL}_n(F)$ is zero if and only if each component is zero. The displayed section equation is precisely the vanishing of its component at $k$. This proves both directions.
+\end{proof}
+
+\begin{lemma}[Multiplication and the first columns]\label{b3-partner-297}\label{res-B3.F02.L297}
+For $g,k\in\mathrm{GL}_n(F)$ one has $gY_k=Y_{gk}$.
+\end{lemma}
+\begin{proof}
+If $J$ denotes the inclusion matrix for the first block, then $Y_k=kJ$ by definition. Associativity gives $gY_k=(gk)J=Y_{gk}$.
+\end{proof}
+
+\begin{lemma}[Translation of same-section pairs]\label{b3-partner-303}\label{res-B3.F02.L303}
+If $(\Phi,\Psi)\in\mathcal M_\chi(e)$ and $g\in\mathrm{GL}_n(F)$, then
+\[\bigl(\Phi_g,\Psi_g\bigr)\in\mathcal M_\chi(e),\quad
+ \Phi_g(x)=\chi(\det g)\Phi(xg),\quad \Psi_g(y)=\Psi(g^{-1}y).\]
+\end{lemma}
+\begin{proof}
+Multiplication by an invertible matrix is a homeomorphism of the appropriate matrix space, so the two precompositions preserve local constancy and compact support. If $(xg)^t=g^tx^t$ has a left inverse $L$, then $Lg^t$ is a left inverse of $x^t$. If $g^{-1}y$ has left inverse $L$, then $Lg^{-1}$ is a left inverse of $y$. Hence $\Phi_g\in\mathcal S_a$ and $\Psi_g\in\mathcal S_b$.
+
+For every $k$, the inverse relation $(g^{-1}k)^{-1}=k^{-1}g$ gives $X_{g^{-1}k}=X_kg$, while Lemma~\ref{b3-partner-297} gives $Y_{g^{-1}k}=g^{-1}Y_k$. To compare sections, use the very same defining functionals: for the row section the sampled function at $h\in G_a$ is
+\[\chi(\det h)\Phi_g((X_k^th)^t)=\chi(\det g)\chi(\det h)\Phi(h^tX_kg).\]
+For the column section it is $\chi(\det h)\Psi(g^{-1}Y_kh)$ at $h\in G_b$. These are the defining functions of the old sections at $g^{-1}k$, with the row multiplied by $\chi(\det g)$. Thus Lemma~\ref{b3-partner-285} for the original pair gives
+\begin{align*}
+ \mathcal L^{n,a}_\chi(X_k^t)\Phi_g^t
+ &=\chi(\det g)\mathcal L^{n,a}_\chi(X_{g^{-1}k}^t)\Phi^t\\
+ &=\chi(\det g)\chi(\det(g^{-1}k))\mathcal L^{n,b}_\chi(Y_{g^{-1}k})\Psi\\
+ &=\chi(\det k)\mathcal L^{n,b}_\chi(Y_k)\Psi_g.
+\end{align*}
+Only linearity and equality of the sampled functions were used, not a change of variables in a possibly infinite coset sum. The claimed membership follows from Lemma~\ref{b3-partner-285}.
+\end{proof}
+
+\begin{lemma}[One-term section on primitive support]\label{b3-partner-330}\label{res-B3.F02.L330}
+For every $\chi$ and $y\in M_{n,b}(F)$ with a left inverse there exists $g\in G_b$ such that $yg$ is primitive and, simultaneously for all functions $\Psi$ vanishing off the primitive matrices,
+\[\mathcal L^{n,b}_\chi(y)\Psi=\chi(\det g)\Psi(yg).\]
+\end{lemma}
+\begin{proof}
+By Lemma~\ref{b3-partner-239}, let $q$ be the unique coset whose chosen representative makes $y$ primitive after multiplication, and set $g=r_{n,b}(q)$. This choice is made without reference to $\Psi$. For every function in the statement, its nonzero samples $\Psi(yr_{n,b}(p))$ can occur only at $p=q$, by uniqueness. Lemma~\ref{b3-partner-261} with $T=\{q\}$ proves the identity, including the case that the single sample is zero.
+\end{proof}
+
+\begin{lemma}[Integral units near one]\label{b3-partner-342}\label{res-B3.F02.L342}
+For every $t\in O$, the element $1-\varpi t$ lies in $O^\times$.
+\end{lemma}
+\begin{proof}
+Put $x=\varpi t\in O$. The image $O(1-x)$ of the compact set $O$ under continuous multiplication is compact and hence closed in the Hausdorff ring $F$. For every integer $j\ge0$, the finite geometric-sum identity gives
+\[1-x^j=(1-x)\sum_{h=0}^{j-1}x^h\in O(1-x).\]
+We claim $x^j\to0$. Indeed, for any neighborhood $W$ of $0$, continuity of multiplication at each $(0,u)$, $u\in O$, gives neighborhoods $V_u$ of $0$ and $W_u$ of $u$ with $V_uW_u\subseteq W$. Compactness of $O$ gives finitely many $W_u$ covering it; intersecting the corresponding $V_u$ yields a neighborhood $V$ with $VO\subseteq W$. For sufficiently large $j$ we have $\varpi^j\in V$, and $t^j\in O$, so $x^j=\varpi^jt^j\in W$. This proves the claim. As $O(1-x)$ is closed, it contains the limit $1$ of $1-x^j$. Thus $(1-x)s=1$ for some $s\in O$, and $1-x\in O$. Commutativity now gives $1-x\in O^\times$.
+\end{proof}
+
+\begin{lemma}[Openness of integral units]\label{b3-partner-365}\label{res-B3.F02.L365}
+The subset $O^\times$ of $F$ is open.
+\end{lemma}
+\begin{proof}
+Fix $x\in O^\times$ with $sx=1$ for $s\in O$. The set of $z$ satisfying $z\in O$ and $\varpi^{-1}(1-sz)\in O$ is open by continuity of multiplication and subtraction and openness of $O$. It contains $x$. On this neighborhood write $sz=1-\varpi t$ with $t\in O$. Lemma~\ref{b3-partner-342} gives $w\in O$ such that $wsz=1$. Therefore $z$ has integral inverse $ws$, so it lies in $O^\times$. Every unit has such an open neighborhood, proving the assertion.
+\end{proof}
+
+\begin{lemma}[The primitive locus is clopen]\label{b3-partner-379}\label{res-B3.F02.L379}
+For arbitrary finite $n,a$, the set $\mathcal P_{n,a}(O)$ of primitive matrices in $M_{n,a}(F)$ is compact, closed and open; in particular it is clopen.
+\end{lemma}
+\begin{proof}
+In $M_{n,a}(O)\times M_{a,n}(O)$, a compact product, the condition $Ly=I_a$ defines a closed subset by continuity of multiplication and Hausdorffness. Its projection onto the first factor is exactly $\mathcal P_{n,a}(O)$, so this set is compact and closed in the ambient Hausdorff matrix space.
+
+For openness, fix a primitive $y$ with integral left inverse $L$. The conditions $z\in M_{n,a}(O)$ and $\det(Lz)\in O^\times$ define an open neighborhood of $y$, since $Ly=I_a$ and Lemma~\ref{b3-partner-365} applies. For such $z$, the square matrix $Lz$ has entries in $O$ and unit determinant there, so $(Lz)^{-1}$ has entries in $O$ by the cited adjugate criterion. Then $(Lz)^{-1}L$ is an integral left inverse of $z$. The neighborhood lies inside the primitive locus, proving openness.
+\end{proof}
+
+\begin{lemma}[Completion of inverse rows]\label{b3-partner-401}\label{res-B3.F02.L401}
+For every splitting $e$ and $x\in M_{a,n}(F)$, there exists $k\in K_n(O)$ with $x=X_k$ if and only if $x^t$ is primitive.
+\end{lemma}
+\begin{proof}
+If $x=X_k$ with $k\in K_n(O)$, then its transpose consists of the last $a$ columns of $(k^{-1})^t\in K_n(O)$. Such a column block has an integral left inverse given by the corresponding rows of the inverse. Hence $x^t$ is primitive.
+
+Conversely apply the valuation-pair completion theorem V5 to the injection of the last $a$ indices in $n$ and to the primitive matrix $x^t$. This theorem follows from the Hermite boundary V2: if $x^t=U_\iota D$ and $Lx^t=I_a$ with $L$ integral, then $D$ is integral since $D$ is a row block of $U^{-1}x^t$; the matrix $LU_\iota$ is an integral left inverse of $D$, so $D$ is invertible over $O$ by determinants and the adjugate criterion. Multiplying $U$ on the right by the block-diagonal matrix having $D$ on the columns $\iota$ and identity on the complement gives an integral invertible matrix $H$ with those columns equal to $x^t$. Take $k=(H^t)^{-1}\in K_n(O)$. The last $a$ rows of $k^{-1}=H^t$ are exactly $x$. All operations use the given splitting, so no permutation sign or determinant factor is introduced.
+\end{proof}
+
+\begin{lemma}[Finite cover by primitive normalizations]\label{b3-partner-409}\label{res-B3.F02.L409}
+If $\Phi\in\mathcal S_a$, there is a finite $T\subset Q_a$ such that for every $x$ with $\Phi(x)\ne0$, some $q\in T$ makes $x^t r_{n,a}(q)^{-1}$ primitive.
+\end{lemma}
+\begin{proof}
+For $q\in Q_a$ let $U_q=\{x:x^t r_{n,a}(q)^{-1}\text{ is primitive}\}$. By Lemma~\ref{b3-partner-379} each $U_q$ is open (indeed clopen), as the transpose-multiplication map is continuous. The nonzero locus of $\Phi$ is closed because $\Phi$ is locally constant, and it lies in the compact support of $\Phi$, hence is compact. On this locus $x^t$ has a left inverse by definition of $\mathcal S_a$, so Lemma~\ref{b3-partner-246} gives a $q$ with $x\in U_q$. Thus the $U_q$ form an open cover of that compact locus. A finite subcover provides $T$; if $\Phi=0$ one can take $T=\varnothing$.
+\end{proof}
+
+\begin{lemma}[Factorization through the column partner]\label{b3-partner-428}\label{res-B3.F02.L428}
+Let $X$ be any set and let $\Lambda:\mathbb C^{M_{a,n}(F)}\to\mathbb C^X$ be algebraic linear. Suppose that for every $g\in G_a$ and $\Phi\in\mathcal S_a$,
+\[\chi(\det g)\Lambda(x\mapsto\Phi(gx))=\Lambda(\Phi).\]
+Then there is a linear map $T:\mathbb C^{M_{n,b}(F)}\to\mathbb C^X$ such that $T\Psi=\Lambda\Phi$ for every $(\Phi,\Psi)\in\mathcal M_\chi(e)$.
+\end{lemma}
+\begin{proof}
+For every $x$ with primitive $x^t$ fix one $k_x\in K_n(O)$ such that $X_{k_x}=x$, using Lemma~\ref{b3-partner-401}. Define, for all column functions, the recovered row function
+\[
+ (\mathcal R\Psi)(x)=\begin{cases}
+ \chi(\det k_x)\mathcal L^{n,b}_\chi(Y_{k_x})\Psi,&x^t\text{ primitive},\\
+ 0,&\text{otherwise}.
+ \end{cases}
+\]
+For each $x$ the right hand side is linear in $\Psi$, hence $\mathcal R$ is a linear map into all row functions. In particular we need not assert that $\mathcal R\Psi$ is Schwartz for arbitrary $\Psi$. Set $T=\Lambda\circ\mathcal R$. This choice is independent of any same-section pair.
+
+Now fix $(\Phi,\Psi)\in\mathcal M_\chi(e)$. In this proof abbreviate $r(q)=r_{n,a}(q)$. By Lemma~\ref{b3-partner-409} choose finite $J\subset Q_a$ covering the nonzero locus of $\Phi$ by the normalization sets. Define
+\[
+ \Phi_q(x)=\begin{cases}\Phi(x),&x^t r(q)^{-1}\text{ primitive},\\0,&\text{otherwise}.\end{cases}
+\]
+The normalization sets are clopen by Lemma~\ref{b3-partner-379}, so each $\Phi_q$ is locally constant. It vanishes wherever $\Phi$ does and has compact support: its closed nonzero locus is contained in the compact support of $\Phi$. Thus $\Phi_q\in\mathcal S_a$. For $\Phi(x)\ne0$, the covering property and the inverse uniqueness of Lemma~\ref{b3-partner-246} imply that precisely one $q\in J$ contributes $\Phi(x)$. For $\Phi(x)=0$ all contributions are zero. Consequently $\Phi=\sum_{q\in J}\Phi_q$ as functions.
+
+Fix $x$ with primitive $x^t$. If $\Phi(r(q)^tx)\ne0$, set $x'=r(q)^tx$. Then $(x')^tr(q)^{-1}=x^t$ is primitive. By the covering property there is also a $q'\in J$ with $(x')^tr(q')^{-1}$ primitive. Inverse uniqueness yields $q=q'\in J$. Lemma~\ref{b3-partner-261} therefore gives
+\[
+ \mathcal L^{n,a}_\chi(x^t)\Phi^t
+ =\sum_{q\in J}\chi(\det r(q))\Phi(r(q)^t x).
+\]
+Membership of the pair in the same-section subspace (Lemma~\ref{b3-partner-285}) at $k_x$ identifies this with $(\mathcal R\Psi)(x)$. Furthermore $\Phi_q(r(q)^tx)=\Phi(r(q)^tx)$ whenever $x^t$ is primitive, since $(r(q)^tx)^tr(q)^{-1}=x^t$. If $x^t$ is not primitive, both $\mathcal R\Psi(x)$ and every $\Phi_q(r(q)^tx)$ are zero by definition. We have proved the global identity
+\[
+ \mathcal R\Psi=\sum_{q\in J}\chi(\det r(q))\,[x\mapsto\Phi_q(r(q)^tx)].
+\]
+Finally apply $\Lambda$. Its assumed covariance applies to each $\Phi_q\in\mathcal S_a$ with $g=r(q)^t\in G_a$ and $\det g=\det r(q)$, so each weighted summand has image $\Lambda(\Phi_q)$. Hence
+\[T\Psi=\Lambda(\mathcal R\Psi)=\sum_{q\in J}\Lambda(\Phi_q)=\Lambda\Phi.\]
+All sums used here have a justified finite index set. The claimed factor is an algebraic linear map on all column functions, and no continuity or infinite reindexing was invoked.
+\end{proof}
+
+\begin{lemma}[Matching at a partially integral frame]\label{b3-partner-507}\label{res-B3.F02.L507}
+Return to any commutative unital ring $R$ and unital subring $O$. Let $(\Phi,\Psi)$ be matched over $O$ for $\chi,e$. If $i\in K_n(O)$, $j\in\mathrm{GL}_n(R)$, $X_j=X_i$ and $Y_j$ is primitive over $O$, then $\Phi(X_j)=\chi(\det j)\Psi(Y_j)$.
+\end{lemma}
+\begin{proof}
+Use the first-row matrices $U_i,U_j$ of the respective inverses. For any vector $v$ with $X_jv=0$, the last $a$ coordinates of $j^{-1}v$ vanish, so $v=Y_jU_jv$. This works for every column of $Y_i$ because $X_jY_i=X_iY_i=0$. Thus $Y_i=Y_jU_jY_i$. Interchanging $i,j$ gives $Y_j=Y_iU_iY_j$. Put $g=U_jY_i$ and $g'=U_iY_j$. The two identities, together with $U_iY_i=U_jY_j=I_b$, give $gg'=g'g=I_b$, so $g$ is invertible and $Y_jg=Y_i$. The columns of the integral frame $i$ are primitive, as are $Y_j$ by hypothesis. The integral-left-inverse argument used in the proof of Lemma~\ref{b3-partner-165} is purely algebraic: take integral $A,B$ with $AY_j=I_b$ and $BY_i=I_b$. Then $g=AY_i$ and $g^{-1}=BY_j$, so both are integral. Hence $g\in K_b(O)$.
+
+The last rows of $j^{-1}i$ are $X_ji=X_ii=(0\;I_a)$ in the ordered coordinates; its first $b$ rows in the first $b$ columns are $U_jY_i=g$. Thus $j^{-1}i$ is block upper triangular with diagonal blocks $g,I_a$. Taking its determinant gives $\det i=\det j\det g$.
+
+For completeness, the matching condition for integral frames implies the right covariance needed here. Put $h=\operatorname{diag}(g,I_a)$ in the ordered coordinates. Then $ih^{-1}\in K_n(O)$, its first columns are $Y_i g^{-1}=Y_j$, and its inverse last rows equal $X_i=X_j$. Its determinant is $\det i/\det g=\det j$. Matching at $ih^{-1}$ therefore gives directly
+\[\Phi(X_j)=\Phi(X_{ih^{-1}})=\chi(\det(ih^{-1}))\Psi(Y_{ih^{-1}})=\chi(\det j)\Psi(Y_j).\]
+This derives the required covariance from the integral frame relation itself. The proof does not assume that $j$ or its inverse is integral, and no valuation or field assumption is used.
+\end{proof}
+
+\subsection{From matched functions to same-section pairs}
+We again use the semilocal hypotheses on $F,O,\varpi$. Say $\chi$ is tame if there exist a finite commutative unital ring $A$, a surjective ring homomorphism $\pi:O\to A$ with kernel $\varpi O$, and a multiplicative character $\eta$ of $A$ satisfying the following two conditions. It is primitive in the sense that for every $a\ne0$ in $A$ some $c\in A$ has $\eta(1+ca)$ neither zero nor one; and for each $t\in O$, $\eta(\pi(t))$ is $\chi(t)^{-1}$ when $t\in O^\times$ and zero otherwise. This is the tame hypothesis on the actual semilocal ring; no stronger ramification or single-place condition is imposed. In particular, the inverse of $\chi$ on integral units is locally constant there: it factors through the finite quotient, whose fibers are cosets of the open subgroup $\varpi O$. The latter is open because multiplication by $\varpi\in F^\times$ is a homeomorphism. Hence $\chi$ itself is locally constant on $O^\times$ as well. Extending the inverse by zero outside the units preserves local constancy on $F$: on $O$ this follows from the stated factorization, and off $O$ from the openness of $F\setminus O$ (an open additive subgroup is closed). This is the exact specialization of the local tame-character reference V6.
+
+
+\begin{lemma}[Primitive support of transposed rows]\label{b3-partner-547}\label{res-B3.F02.L547}
+If $(\Phi,\Psi)$ is matched over $O$, then for every $y\in M_{n,a}(F)$, $\Phi(y^t)\ne0$ implies that $y$ is primitive.
+\end{lemma}
+\begin{proof}
+By matched support there is $k\in K_n(O)$ with $y^t=X_k$. Lemma~\ref{b3-partner-401} makes $(y^t)^t$ primitive, and this matrix equals $y$.
+\end{proof}
+
+\begin{lemma}[Local constancy of the row partner]\label{b3-partner-556}\label{res-B3.F02.L556}
+For a tame $\chi$, if $(\Phi,\Psi)$ is matched over $O$ and $\Psi$ is locally constant, then $y\mapsto\Phi(y^t)$ on $M_{n,a}(F)$ is locally constant.
+\end{lemma}
+\begin{proof}
+Let $\mathcal P=\mathcal P_{n,a}(O)$. It is clopen by Lemma~\ref{b3-partner-379}. The map $k\mapsto X_k^t$ from $K_n(O)$ onto $\mathcal P$ is surjective by Lemma~\ref{b3-partner-401} and continuous. Here $\mathrm{GL}_n(F)$ is given the topology induced by $k\mapsto(k,k^{-1})$ in the product of the two matrix spaces; in particular the inverse and column maps are continuous. The subset of pairs of integral matrices satisfying both inverse identities is a closed subset of the compact product $M_n(O)\times M_n(O)$. Its identification with $K_n(O)$ shows that the latter is compact (reference V7). This checks compactness in the group topology even without treating $F$ as a field.
+
+By matching, the pullback of $y\mapsto\Phi(y^t)$ to $K_n(O)$ is the function $k\mapsto\chi(\det k)\Psi(Y_k)$. This function is locally constant: the determinant takes values in $O^\times$, the tame property just established makes the character locally constant there, and the continuous column map pulls back the locally constant function $\Psi$.
+
+For an arbitrary subset $B\subset\mathbb C$, the set of $k\in K_n(O)$ where the pullback takes values outside $B$ is closed in the compact group and hence compact. Its image under the continuous row-transpose map is therefore closed in the Hausdorff matrix space. By surjectivity and matching, this image is exactly the set of primitive $y$ with $\Phi(y^t)\notin B$. On $\mathcal P$ the inverse image of $B$ is thus the difference of the open set $\mathcal P$ and this closed set. Off $\mathcal P$ the row function is zero by Lemma~\ref{b3-partner-547}. If $0\in B$, adjoin the open complement of $\mathcal P$; otherwise do not adjoin it. In either case the full inverse image of $B$ is open. This proves local constancy without assuming a continuous choice of integral completing frames.
+\end{proof}
+
+\begin{lemma}[Matched partners have the same sections]\label{b3-partner-602}\label{res-B3.F02.L602}
+If $\chi$ is tame, $(\Phi,\Psi)$ is matched over $O$, and $\Psi$ is locally constant, then $(\Phi,\Psi)\in\mathcal M_\chi(e)$.
+\end{lemma}
+\begin{proof}
+By Lemma~\ref{b3-partner-547}, the nonzero locus of $\Phi^t$ is contained in the primitive matrices. The same assertion for $\Psi$ follows from matched support: the columns of an integral invertible frame admit the corresponding integral inverse rows as a left inverse. Both primitive loci are compact by Lemma~\ref{b3-partner-379}. By Lemma~\ref{b3-partner-556}, $\Phi^t$ is locally constant; $\Psi$ is so by hypothesis. Hence their closed supports are contained in the compact primitive loci. Transpose is a homeomorphism, so $\Phi\in\mathcal S_a$ and $\Psi\in\mathcal S_b$.
+
+Fix any $k\in\mathrm{GL}_n(F)$. The matrix $Y_k$ has left inverse $U_k$. Also $X_k^t$ has a left inverse: transpose the last columns of $k$, whose product with $X_k$ is $I_a$. By Lemma~\ref{b3-partner-330}, choose $g\in G_a$ and $u\in G_b$ making $X_k^tg$ and $Y_ku$ primitive, respectively, and giving the one-term section formulas for all functions on primitive support. In the prescribed splitting form the invertible matrix
+\[j=k\operatorname{diag}(u,(g^t)^{-1}).\]
+It satisfies
+\[Y_j=Y_ku,\qquad X_j=g^tX_k,\qquad \det j\det g=\det k\det u.\]
+In particular both $Y_j$ and $X_j^t$ are primitive. Lemma~\ref{b3-partner-401} supplies an integral $i\in K_n(O)$ with $X_i=X_j$. Lemma~\ref{b3-partner-507} therefore gives $\Phi(X_j)=\chi(\det j)\Psi(Y_j)$. Apply the two one-term section formulas:
+\begin{align*}
+ \mathcal L^{n,a}_\chi(X_k^t)\Phi^t
+ &=\chi(\det g)\Phi(X_j)\\
+ &=\chi(\det g\det j)\Psi(Y_j)\\
+ &=\chi(\det k)\chi(\det u)\Psi(Y_ku)\\
+ &=\chi(\det k)\mathcal L^{n,b}_\chi(Y_k)\Psi.
+\end{align*}
+All factors here are evaluated at actual invertible matrices; the determinant identity fixes the direction of the character. Since the equality holds for every $k$ and the two Schwartz conditions have been proved, Lemma~\ref{b3-partner-285} gives the required membership.
+\end{proof}
+\subsection{Integral linear-algebra and topological inputs}
+The following results specify the algebraic and topological inputs used above. Their exact proof references and specialization checks are given in the separate reference companion; the general valuation-pair statements must not be replaced by the corresponding assertions for a field or a discrete valuation ring.
+\begin{description}\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}
+\item[V1.] Valuation-pair square diagonalization. The pivot is obtained by patching along integral idempotents and then eliminating with integral row and column operations. No domain or PID assumption.
+\item[V2.] Valuation-pair rectangular Hermite form. The injection of pivot rows is arbitrary; we take the constant weight.
+\item[V3.] Primitive normalization with a left inverse over the ambient ring. This uses the zero-padded Hermite factorization so does not assume an unproved rank inequality.
+\item[V4.] Integral symmetric representative of an invertible-matrix coset. The symmetric representative is $UDU^t$ for the factorization in V1.
+\item[V5.] Primitive-column completion in a valuation pair. Applied with the injection of last indices in Lemma~\ref{b3-partner-401}.
+\item[V6.] The inverse tame character extended by zero is locally constant. The direct finite-quotient explanation above uses exactly its definition.
+\item[V7.] Compactness of the integral general linear group; the inverse-pair model explicitly verifies the specialization.
+\end{description}
+The key output is that the matching of primitive finite functions gives the same sections on the entire group, and that an invariant linear functional on the row functions then factors through the column functions. This is the bridge used by the later equivariant-difference argument. It is independent of the analytic theta-kernel equality that those later chapters must establish.

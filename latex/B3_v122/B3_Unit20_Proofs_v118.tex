@@ -1,0 +1,621 @@
+\clearpage
+\section{Explicit determinant matching}\label{unit-20}
+
+\subsection{Mathematical purpose and
+notation}
+
+The general exchange theorem constructs an archimedean Schwartz vector
+but does not prescribe a polynomial for it. Here the positive definite
+member of the pair permits a more explicit comparison: a circle average
+removes the unwanted columns, the compact unitary average selects a
+determinant character, and polarization transfers the resulting equality
+to arbitrary products of determinants. The class-sum identity obtained
+this way is used in subsequent arithmetic exchange arguments. The scalar
+introduced by the archimedean comparison may vanish. It must not be
+confused with the nonzero scalar furnished by the general exchange
+theorem.
+
+Write \(A,B,M,N,P,L\) for finite index sets, and \(a,b,m,n,p,l\) for
+their cardinalities. Where these occur in matrices, the index sets,
+rather than just their cardinalities, are understood. Fix bijections
+\(f:P\sqcup L\to B\), \(j:M\sqcup L\to N\) and \(e:P\sqcup A\to M\);
+hence \(b=p+l\), \(n=m+l\), \(m=p+a\). Denote by \(s_f,s_j\) the signs
+that are positive on the first block and negative on the second. Write $j_M,j_L,f_P,f_L,e_P,e_A$ for the restrictions of these bijections to their indicated summands. Let $G_\infty(s)=\prod_\tau U(\operatorname{diag}s)$. Let
+\(\mathcal T\) be the set of infinite places of the number field \(E\),
+and \(I_\tau\) a finite set with \(d_\tau=|I_\tau|\) at each
+\(\tau\in\mathcal T\). All complex determinant formulas below use these
+bijections to order the square matrices; thus no additional permutation
+sign is suppressed. The purely real construction only requires a number
+field, with its finite set of places at infinity. The adelic part
+requires the CM structure and the prescribed Weil data, including the
+splitting character \(\upsilon_1\) on norm-one ideles.
+
+For matrices \(\eta_{\tau i}\in M_{P,M}(\mathbb C)\) define \[
+ S_e(\eta)=\prod_{\tau\in\mathcal T}\prod_{i\in I_\tau}
+       \det_e\begin{pmatrix}\eta_{\tau i}\\ X_\tau\end{pmatrix},
+ \qquad X_\tau\in M_{A,M}(\mathbb C[X]).
+\] Here \(\det_e\) uses the columns in the order prescribed by \(e\).
+Read \(S_e\) as a polynomial in all \(A\times N\) entries via the
+positive columns \(j|_M\). Write \(v_H\) for the Fock vector of a
+polynomial \(H\), and \(v^+_H\) for the vector after this
+positive-column inclusion. In the other Fock space, write
+\[Y^+_\tau=(Y_{\tau,j_M(i),f_P(k)})_{i\in M,k\in P},\qquad Y^-_\tau=(Y_{\tau,j_L(i),f_L(k)})_{i,k\in L}.\] Define the matched polynomial \[
+ Q_{f,j}(\eta)=\prod_\tau\det(Y^-_\tau)^{(d_\tau+n)\dotminus 2l}
+                 \prod_{\tau,i}\det(\eta_{\tau i}Y^+_\tau).
+\] The symbol \(x\dotminus y=\max(x-y,0)\) denotes subtraction on
+nonnegative integers. The exponent retains this truncated convention in the real matching statements. Under the final rank
+bounds it is the ordinary nonnegative difference. Let \(J(k)\) embed
+\(k=(k_\tau)_\tau\in\prod_\tau U(m)\) as
+\(\operatorname{diag}(k_\tau,1_L)\) through \(j\). Let \(F_e\) be the
+\(P\times M\) row frame of the identity, selecting \(e(P)\), and let
+\(t_e(z)\), for \(z\in U(1)\), be diagonal with entries \(z^{-2}\) on
+\(e(P)\) and \(z^{-1}\) on \(e(A)\) at every infinite place. Write $\eta_0$ for the family with value $F_e$ at every index. Empty determinants and empty products are one.
+
+\subsection{A. The compact-block
+formulas}
+
+\begin{lemma}[Inverse of the embedded positive block]\label{res-B3.F20.L93}
+For every \(\tau\) and \(k\in\prod_\tau U(m)\), \[
+ (J(k)_\tau)^{-1}=J(k^{-1})_\tau.
+\]
+\end{lemma}
+\begin{proof}
+Indeed the positive block of the inverse
+is \(k_\tau^{-1}\), the negative block is the identity, and permutation
+of coordinates preserves multiplication and inverse. The embedding is a
+group homomorphism by its block definition.
+\end{proof}
+
+\begin{lemma}[Preservation of the sign blocks]\label{res-B3.F20.L101}
+For every \(\tau,k\) as above, \(J(k)_\tau\) belongs to the algebra of
+matrices commuting with \(\operatorname{diag}(s_j)\).
+\end{lemma}
+\begin{proof}
+In the coordinates
+\(M\sqcup L\), the embedded matrix is block diagonal for these two
+signs. Conjugating both matrices by the same permutation preserves
+commutation.
+\end{proof}
+
+\begin{lemma}[Positive principal minor]\label{res-B3.F20.L108}
+For every \(\tau,k\), the principal minor of \(J(k)_\tau\) selected by
+the signs \(s_j=+1\) equals \(\det k_\tau\).
+\end{lemma}
+\begin{proof}
+The positive block, in the
+transported basis, is exactly \(k_\tau\); any simultaneous reordering of
+its rows and columns leaves the determinant unchanged.
+\end{proof}
+
+\begin{lemma}[Negative principal minor]\label{res-B3.F20.L116}
+For the same points, the principal minor selected by \(s_j=-1\) equals
+\(1\).
+\end{lemma}
+\begin{proof}
+The block on \(L\) is the identity, including when \(L\) is
+empty. These two minor formulas determine the vacuum multipliers of the
+compact Weil action.
+\end{proof}
+
+\begin{lemma}[Number of negative signs]\label{res-B3.F20.L123}
+For the sign decomposition \(f:P\sqcup L\to B\), the number of
+\(i\in B\) with \(s_f(i)=-1\) is exactly \(l\).
+\end{lemma}
+\begin{proof}
+The restricted map
+\(f|_L\) is a bijection onto that subset. This is a cardinality
+equality, not a statement about a particular ordering of the negative
+coordinates.
+\end{proof}
+
+\begin{lemma}[Continuity of the block embedding]\label{res-B3.F20.L127}
+The homomorphism \(J:\prod_\tau U(m)\to\prod_\tau U(s_j)\) is
+continuous.
+\end{lemma}
+\begin{proof}
+In matrix coordinates at every place, each entry of the
+image is either a coordinate of \(k\), zero, or a fixed identity entry.
+The group topologies are the matrix subspace topologies, and the product
+topology gives the claim.
+\end{proof}
+
+\begin{lemma}[Homogeneity in the frame matrices]\label{res-B3.F20.L145}
+For every family \(\eta\) and \(w\in\mathbb C\), \[
+ Q_{f,j}(w\eta)=\left(\prod_\tau (w^p)^{d_\tau}\right)Q_{f,j}(\eta).
+\]
+\end{lemma}
+\begin{proof}
+The negative block is independent of \(\eta\), and each determinant
+in the second product has size \(p\). This also holds when \(w=0\) or
+the determinant has size zero, with the empty determinant equal to one.
+\end{proof}
+
+\begin{lemma}[Polynomial dependence on a dilation]\label{res-B3.F20.L162}
+For any variable set \(D\), complex-linear functional \(L_0\) on
+\(\mathbb C[X_d:d\in D]\), exponent function \(w:D\to\mathbb N\) and
+polynomial \(H\), the function \[
+ z\longmapsto L_0\bigl(H((z^{w(d)}X_d)_{d\in D})\bigr)
+\] is complex differentiable on all of \(\mathbb C\).
+\end{lemma}
+\begin{proof}
+Every polynomial
+has finite monomial support; its substitution is a finite sum of
+nonnegative powers of \(z\) with polynomial coefficients. Applying
+\(L_0\) leaves a scalar polynomial. No topological continuity assumption
+on \(L_0\) is needed.
+\end{proof}
+
+\subsection{B. The two archimedean
+transformations}
+
+Use the real Weil representation \(\omega_{\gamma,\gamma'}\) with
+determinant twists \(\gamma\) on the target and \(-\gamma'\) on the
+source. In the following two statements take \(\gamma(\tau)=l-d_\tau\)
+and \(\gamma'=0\). We use the compact action from Unit~3, equations \eqref{b3-neg-basic-action} and \eqref{b3-neg-multiplier}. For source signs $s$, target signs $t$, block diagonal points $x,y$ and twists $(\gamma,\gamma')$, the vacuum multiplier at a place is
+\[
+ \prod_{\epsilon=\pm1}(\det y_\epsilon)^{\gamma-|s^{-1}(-\epsilon)|}
+      (\det x_\epsilon)^{|t^{-1}(-\epsilon)|-\gamma'}.
+\]
+Indeed the untwisted multiplier is the inverse negative-block determinant of $y\otimes x^{-t}$; its factors are $\det y_\epsilon$ repeated $|s^{-1}(-\epsilon)|$ times and $\det x_{\epsilon}^{-1}$ repeated $|t^{-1}(-\epsilon)|$ times. The determinant twists give the displayed powers. On an equal-sign variable $X_{ab}$ the substitution is $\sum_{i,k}y_{ia}(x^{-1})_{bk}X_{ik}$; on an opposite-sign variable it is $\sum_{i,k}(y^{-1})_{ai}x_{kb}X_{ik}$. This follows by using the transpose action on the conjugate holomorphic coordinates and the inverse action on the other coordinates, as in the stated Unit~3 formula. The two substitutions and the vacuum scalar follow from the same signed Fock convention; neither discards the multiplier. We apply them placewise.
+
+\begin{lemma}[Action on the stacked determinant product]\label{res-B3.F20.L180}
+For all \(\eta\), \(k\in\prod_\tau U(m)\) and \(u\in\prod_\tau U(a)\),
+put \(\eta'_{\tau i}=\eta_{\tau i}(k_\tau^{-1})^t\). Then \[
+ \omega_{\gamma,0}(J(k),u)v^+_{S_e(\eta')}
+ =\left(\prod_\tau\det(k_\tau)^{d_\tau}\right)^{-1}
+    v^+_{S_e(\eta)}.
+\]
+\end{lemma}
+\begin{proof}
+For an arbitrary polynomial in the positive columns, the block action
+substitutes \(X_\tau\mapsto u_\tau^t X_\tau(k_\tau^{-1})^t\). Its scalar
+is \(\prod_\tau\det(u_\tau)^{-d_\tau}\): the target weight is
+\(l-d_\tau\), and the opposite-sign source block has dimension \(l\).
+The source positive block has vacuum exponent zero, and the negative
+block of \(J(k)\) is the identity. Use the two-sided stacked-determinant
+identity established in Unit 11: for each \(\tau\) the simultaneous
+transformed frame and variables supply
+\((\det u_\tau\det k_\tau^{-1})^{d_\tau}\). The factors involving \(u\)
+cancel exactly. In particular the stacked determinant vector is
+invariant under the entire real group of the positive definite target
+when \(k=1\).
+\end{proof}
+
+\begin{lemma}[Action on the matched polynomial]\label{res-B3.F20.L210}
+For all \(\eta,k\), \[
+ \omega_{\gamma,0}(1,J(k))v_{Q_{f,j}(\eta)}
+  =\left(\prod_\tau\det(k_\tau)^{d_\tau}\right)^{-1}
+       v_{Q_{f,j}(\eta k^t)},
+ \qquad (\eta k^t)_{\tau i}=\eta_{\tau i}k_\tau^t.
+\]
+\end{lemma}
+\begin{proof}
+The source has signs \(s_f\) and the target signs \(s_j\). The target
+positive block has vacuum exponent \((l-d_\tau)-l=-d_\tau\); the
+negative block of the target point is the identity. The source point is
+the identity. The action on the positive-positive matrix of variables is
+\(Y^+_\tau\mapsto k_\tau^t Y^+_\tau\), whereas \(Y^-_\tau\) is
+unchanged. Matrix associativity gives \(\eta(k^tY^+)=(\eta k^t)Y^+\),
+and hence the displayed identity. The two transformation formulas are
+deliberately in opposite directions of the transpose action.
+\end{proof}
+
+\begin{lemma}[Determinant of the circle torus]\label{res-B3.F20.L247}
+For every \(z\in U(1)\) and infinite place \(\tau\), \[
+ \det(t_e(z)_\tau)=(z^{-1})^{2p+a}.
+\]
+\end{lemma}
+\begin{proof}
+Multiply the diagonal entries in the two blocks, using \(p\) copies
+of \(z^{-2}\) and \(a\) copies of \(z^{-1}\). The exponent does not
+depend on \(\tau\).
+\end{proof}
+
+\begin{lemma}[Stacked determinant at the standard frame]\label{res-B3.F20.L254}
+For every \(\tau\), the single stacked determinant with frame \(F_e\)
+equals the minor of \(X_\tau\) in the \(A\) columns \(e(A)\), ordered by
+the given bijection.
+\end{lemma}
+\begin{proof}
+Indeed after column ordering by \(e\), the matrix
+is \[
+ \begin{pmatrix}1_P&0\\ X_{\tau,e(P)}&X_{\tau,e(A)}\end{pmatrix}.
+\] Its determinant is that of the lower-right square block. Thus at the
+family \(\eta_0\) constant in \(i\) with value \(F_e\), \(S_e(\eta_0)\)
+is the product of these minors to the powers \(d_\tau\).
+\end{proof}
+
+\subsection{C. Circle projection and simultaneous
+polarization}
+
+\begin{lemma}[A universal circle-average scalar]\label{res-B3.F20.L275}
+Let \(y\) be any real Fock vector for \((s_j,1_A)\), and let
+\(\Omega:U(1)\to\mathcal F(s_j,1_A)\) satisfy, for every \(z\in U(1)\),
+\[
+ \Omega(z)=z^{-a\sum_\tau d_\tau}\,
+       \omega_{\gamma,0}(J(t_e(z)),z^{-1}1_A)y.
+\] The scalar target point is taken at every infinite place. There is
+\(\kappa\in\mathbb C\), depending on \(y\) and the fixed real data, such
+that for \textbf{every} continuous complex-linear functional \(\lambda\)
+on this Fock space invariant under \(\omega_{\gamma,0}(1,u)\) for every
+\(u\in\prod_\tau U(a)\), \[
+ \kappa\lambda(v^+_{S_e(\eta_0)})
+ =\frac1{2\pi}\int_0^{2\pi}\lambda(\Omega(e^{i\theta}))\,d\theta.
+\] There is no Schwartz hypothesis on \(y\) and no nonzero condition on
+\(\kappa\). The invariant functionals are all considered at once.
+\end{lemma}
+\begin{proof}
+Let $C=j_M(e_A(A))$ be the selected columns, and write $D=\sum_\tau d_\tau$. First take $y=v_H$ for a polynomial $H$. In the compact signed action, the target scalar $z^{-1}1_A$ contributes $(z^{-a})^{-d_\tau}$ at each place; the source positive block has exponent zero and its negative block is the identity. The exterior scalar $z^{-aD}$ therefore cancels the vacuum multiplier. Equal-sign variables in a column of $e(P)$ are scaled by $z^{-1}z^2=z$; those in $e(A)$ by $z^{-1}z=1$. Unequal-sign variables in negative source columns use the inverse of the target point and the source point, giving $z$. Thus the resulting polynomial is $H$ with every variable outside $C$ multiplied by $z$. The circle average of its evaluation by a linear functional is the constant coefficient (integrate each nonnegative power of $e^{i\theta}$). It equals the evaluation of $H_0$, the polynomial obtained by setting variables outside $C$ to zero.
+
+View $H_0$ as a polynomial in square $A\times A$ matrices $Z_\tau$. Let $M$ be evaluation by $\lambda$ after the corresponding variable inclusion and Fock insertion. By invariance and the compact action,
+\[
+ M\bigl(H_0((u_\tau^tZ_\tau)_\tau)\bigr)
+ =\prod_\tau\det(u_\tau)^{d_\tau}M(H_0).
+\]
+On this polynomial space take the coefficientwise compact average
+\[
+ H_1(Z)=\int_{\prod_\tau U(a)}
+   \prod_\tau\det(u_\tau)^{-d_\tau}\,H_0((u_\tau^t Z_\tau)_\tau)\,du,
+\]
+using probability Haar measure. The degrees of the integrand are bounded by the degree of $H_0$, so it is a finite-dimensional integral and $M(H_1)=M(H_0)$. By Haar invariance, $H_1((u_\tau^tZ_\tau)_\tau)=\prod_\tau\det(u_\tau)^{d_\tau} H_1(Z)$. This polynomial covariance extends to arbitrary complex matrices $u_\tau$: the unitary group is Zariski dense in the complex matrix algebra. Indeed a complex polynomial vanishing on $U(a)$ vanishes on $\exp(\sum_j t_j B_j)$ for real $t_j$, where the $B_j$ are a real basis of skew-Hermitian matrices. This basis is a complex basis of all complex matrices. The holomorphic identity theorem applied in one variable at a time extends the vanishing to a complex neighbourhood of $t=0$; the derivative of the exponential map there is the identity in these coordinates. Hence the polynomial vanishes on a complex open set and is identically zero. The same argument applies to the finite product, including the trivial rank-zero factor. Evaluate the covariance at $Z_\tau=1$ and $u_\tau^t=Z'_\tau$ to obtain
+\[
+ H_1(Z')=H_1(1)\prod_\tau\det(Z'_\tau)^{d_\tau}.
+\]
+With $\kappa=H_1(1)$ the identity $M(H_0)=M(H_1)$ and Lemma~\ref{res-B3.F20.L254} prove the assertion for $v_H$ with the same scalar for every invariant $\lambda$.
+
+For general $y$, polynomial Fock vectors are norm-dense: the coherent translates of the vacuum span densely by the reproducing integral of Unit~3, each translate has all moments finite by the Gaussian bound, and the all-moment approximation of Unit~19 approximates each translate in moment zero, which is the Fock norm. The operators in the circle action are strongly continuous and uniformly bounded on the compact circle. Consequently every averaged functional of $y$ is continuous in norm. Write $\rho(\lambda)=\lambda(v^+_{S_e(\eta_0)})$. If all invariant $\lambda$ have $\rho(\lambda)=0$, all their averages vanish by density, and choose $\kappa=0$. Otherwise fix one $\lambda_*$ with $\rho(\lambda_*)\ne0$. For a sequence of polynomial vectors tending to $y$, the scalars already constructed are their averages against $\lambda_*$ divided by $\rho(\lambda_*)$; they converge to one scalar. Passing to the limit for every other invariant functional proves the assertion. No moment condition is imposed on $y$.
+\end{proof}
+
+\begin{lemma}[Evaluation of one stacked determinant by a complementary matrix]\label{res-B3.F20.L361}
+For every column ordering \(e:P\sqcup A\simeq M\), place \(\tau\) and
+point \(x\) of the \(A\times M\) polynomial variables at all places,
+there are \(Y\in M_{M,P}(\mathbb C)\) and \(d\in\mathbb C\) such that
+for every \(\xi\in M_{P,M}(\mathbb C)\), \[
+ S_{e,\tau}(\xi)(x)=d\det(\xi Y),
+\] where \(S_{e,\tau}\) is the single stacked determinant at \(\tau\).
+\end{lemma}
+\begin{proof}
+We give the complementary determinant calculation in row coordinates (equivalently transpose the argument of Lemma~\ref{res-B3.F11.L39}). At the chosen point, let $X$ be the fixed $a\times m$ lower matrix. If $\operatorname{rk}X<a$, the stacked determinant vanishes for every $\xi$; take $d=0$ and any $Y$. Otherwise choose $p$ columns of a matrix $Y$ forming a basis of $\ker X$, and $a$ further columns of a matrix $Z$ with $XZ=1_A$. Then $T=(Y\ Z)$ is invertible: applying $X$ to a dependence first kills the coefficients of $Z$, then the independence of $Y$ kills the others. In any fixed ordering of $M$, $\det\binom{\xi}{X} \det T=\det\left(\begin{smallmatrix}\xi Y&\xi Z\\0&1_A\end{smallmatrix}\right)=\det(\xi Y)$. The column permutation prescribed by $e$ is a fixed sign, so incorporate it and $1/\det T$ into $d$. This includes empty matrices; the same $d,Y$ work for every $\xi$.
+\end{proof}
+
+\begin{lemma}[A simultaneous finite expansion by unitary frames]\label{res-B3.F20.L384}
+Assume \(A\) is nonempty, so \(p<m\). For every family
+\(\xi_{\tau i}\in M_{P,M}(\mathbb C)\) there exists a finitely supported
+family of complex numbers \((c_k)\) indexed by \(k\in\prod_\tau U(m)\)
+such that, writing \(\eta(k)_{\tau i}=F_e k_\tau^t\) for every \(i\), \[
+ S_e(\xi)=\sum_k c_k S_e(\eta(k)),\qquad
+ Q_{f,j}(\xi)=\sum_k c_k Q_{f,j}(\eta(k)).
+\] The \textbf{same} coefficients occur in both identities.
+\end{lemma}
+\begin{proof}
+Here is a direct simultaneous polarization argument. At a single place let $V=\mathbb C^M$ with its ordinary positive Hermitian form and put $H=\bigwedge^p V$. Write $q=d_\tau$. For an $m\times p$ matrix $Y$, let $w(Y)\in H$ be the exterior product of its columns. For a $p\times m$ matrix $\xi$, its rows give an element $\ell_\xi\in H^*$ by exterior multiplication, so $\ell_\xi(w(Y))=\det(\xi Y)$. Let
+\[
+ C_q=\operatorname{span}_{\mathbb C}\{w(Y)^{\otimes q}:Y\in M_{M,P}(\mathbb C)\}
+       \subset H^{\otimes q}.
+\]
+For $q=0$ take $C_0=\mathbb C$. In the case $q>0$, every nonzero decomposable wedge is a scalar multiple of the wedge of an orthonormal $p$-frame by Gram--Schmidt; such a frame extends to a unitary basis of $V$. Thus $C_q$ is already spanned by $q$-th tensor powers of wedges of orthonormal frames. The Hermitian tensor product form is positive definite on $C_q$. The restrictions to $C_q$ of the linear functionals $v\mapsto\langle w^{\otimes q},v\rangle$ for these wedges span its dual, because their common annihilator is orthogonal to a spanning set and is zero. We use the convention linear in the second argument. Each such functional, evaluated on $w(Y)^{\otimes q}$, is $\det(F_e k^tY)^q$ for a suitable $k\in U(m)$: the conjugate transposes of the orthonormal columns are orthonormal rows, and these rows extend to a unitary matrix with rows at $e(P)$. Transposition preserves unitarity. Conversely these are all such row frames. The claim for $p=0$ or $q=0$ is the same one-dimensional assertion with determinant or tensor power one.
+
+For an arbitrary family $\xi_i$, the tensor $\bigotimes_i\ell_{\xi_i}$ restricts to a linear functional on $C_q$. It is therefore a finite linear combination of the stated frame functionals. Evaluating at $w(Y)^{\otimes q}$ gives a polynomial identity for every complex matrix $Y$. Polynomial equality at all complex points implies equality of coefficients; thus substitution into any commutative complex algebra preserves it. Multiply the finite expansions over the places to obtain one finitely supported family $c_k$ on the product of unitary groups such that
+\[
+ \prod_{\tau,i}\det(\xi_{\tau i}Y_\tau)
+   =\sum_k c_k\prod_{\tau,i}\det(F_e k_\tau^t Y_\tau).
+\]
+The coefficients are independent of the substituted matrices and algebra. For the stacked polynomial evaluate at an arbitrary point $x$ and apply Lemma~\ref{res-B3.F20.L361} at each place. Both sides receive the identical multiplier $\prod_\tau d(x,\tau)^{d_\tau}$ (with zero powers equal to one). This gives the first asserted polynomial equality. For the second, substitute the polynomial matrices $Y^+_\tau$ and multiply by the common negative-block determinant powers. These are the same coefficients, as required; no unproved irreducibility assertion is needed.
+\end{proof}
+
+\begin{lemma}[Transfer from one polynomial to all matched polynomials]\label{res-B3.F20.L422}
+Under \(A\ne\varnothing\) and \(\gamma(\tau)=l-d_\tau\), there exists a
+polynomial \(Q_0\) on the \(N\times B\) variables such that, for every
+real vector \(v\in\mathcal F(s_j,1_A)\), there is \(\kappa\in\mathbb C\)
+with the following property. Let \(\lambda_g\) be continuous
+complex-linear functionals on \(\mathcal F(s_j,1_A)\) indexed by
+\(g\in G_\infty(s_j)\), and let \(\lambda'\) be any complex-linear form
+on the \(N\times B\) polynomial space. Suppose \[
+ \lambda_g(\omega_{\gamma,0}(x,u)w)=\lambda_{gx}(w)
+\] for every \(g,x\in G_\infty(s_j)\), \(u\in G_\infty(1_A)\) and real
+vector \(w\), and suppose for every \(x\) and polynomial \(H\), \[
+ \omega_{\gamma,0}(1,x)v_{Q_0}=v_H
+     \quad\Longrightarrow\quad \lambda_x(v)=\lambda'(H).
+\] In the second formula the representation is that of the pair
+\((s_f,s_j)\). Then for all \(\eta\), \[
+ \kappa\lambda_1(v^+_{S_e(\eta)})=\lambda'(Q_{f,j}(\eta)).
+\]
+\end{lemma}
+\begin{proof}
+Choose \(Q_0=Q_{f,j}(\eta_0)\), and choose \(\kappa\) by Lemma~\ref{res-B3.F20.L275} for
+\(y=v\) before choosing the functionals. First prove the assertion for
+\(\eta(k)\). Lemma~\ref{res-B3.F20.L180} at \(k^{-1}\) writes the left side as the
+circle average tested against the invariant functional
+\(\bigl(\prod_\tau\det(k_\tau)^{d_\tau}\bigr)\lambda_{J(k)}\). By
+covariance the test of \(\Omega(z)\) is the prefactor
+\(z^{-a\sum d_\tau}\) times the evaluation of \(\lambda_{J(kt_e(z))}\)
+at \(v\). Lemma~\ref{res-B3.F20.L210} gives a polynomial translate of \(Q_0\) whose
+frame is \(z^{-2}\eta(k)\) and whose multiplier is
+\(\prod_\tau\det(k_\tau t_e(z)_\tau)^{-d_\tau}\). Hence the second
+hypothesis applies to this translated polynomial. Combining Lemma~\ref{res-B3.F20.L145} and
+Lemma~\ref{res-B3.F20.L247}, the power of \(z\) at each place is \[
+ -a d_\tau+(2p+a)d_\tau-2p d_\tau=0.
+\] The factors involving \(\det k_\tau\) cancel as well. Thus the
+normalized mean is exactly \(\lambda'(Q_{f,j}(\eta(k)))\). Apply the
+common expansion of Lemma~\ref{res-B3.F20.L384} and linearity to extend from unitary frames to
+arbitrary \(\eta\). The dependence of the two chosen witnesses is
+essential: \(Q_0\) precedes \(v\), and \(\kappa\) precedes every family
+of test functionals.
+\end{proof}
+
+\subsection{D. Application to theta
+integrals}
+
+For the remaining results, assume a CM field with the fixed Weil data.
+For a Hermitian space \(S\) write
+\([S]=U(S)(E)\backslash U(S)(\mathbb A)\) with its prescribed quotient
+measure. Let \(I_a\) be the positive definite standard space, and
+\(K_{S,T}^{\alpha,\beta}(\Phi,H;g,h)\) denote the theta kernel with
+finite function \(\Phi\) modulo the specified modulus \(\mathfrak m\),
+polynomial \(H\) at infinity, and vacuum elsewhere. The corresponding
+kernel with an arbitrary Fock vector \(w\) is denoted
+\(\Theta_{S,T}^{\alpha,\beta}(\Phi,w;g,h)\). The first character acts on
+the target determinant and the inverse of the second on the source
+determinant. All occurrences use this same convention. Let
+\(\mathcal C_a(F)\) denote the finite class sum on the standard integral
+subgroup of \(U(I_a)\): \[
+ \mathcal C_a(F)=\sum_{[h]\in\Gamma_f\backslash G_f/K_0}
+    \frac{F(h)}{|\Gamma_f\cap hK_0h^{-1}|}.
+\] For a fixed \(g\), the finite restriction of a kernel is its value at
+\(h=(1,h_f)\). The class-sum normalization is the real Haar probability
+measure, the standard finite level of volume one, and the rational
+counting measure.
+
+\begin{lemma}[Continuous dependence on the definite-side real datum]\label{res-B3.F20.L513}
+For any space \(S\) of rank \(n\) and signs \(s\), any modulus
+\(\mathfrak m\), characters \(\alpha,\beta\) and function
+\(\Phi:M_{A,N}(\mathcal O_E/\mathfrak m)\to\mathbb C\), there exists a
+family of continuous complex-linear maps
+\(L_g:\mathcal F(s,1_A)\to\mathbb C\) for all \(g\in U(S)(\mathbb A)\),
+with \[
+ L_g(w)=\int_{[I_a]}\Theta_{S,I_a}^{\alpha,\beta}(\Phi,w;g,h)\,dh
+\] for every \(w\).
+\end{lemma}
+\begin{proof}
+The rational quotient of $U(I_a)$ has compact representatives. Indeed the finite adelic double cosets of the rational group modulo $K_0$ are finite by the finite class result of Unit~4. For each representative $h_i$, the set $\prod_\tau U(a)\times h_i K_0$ is compact and their finite union meets every rational left orbit: the finite part can be brought to $h_iK_0$ by a rational point, whose real part remains in the compact real group. This holds also for $a=0$. The total quotient mass is finite by Unit~4. Fix $g$. On this compact set of representatives the operators of the pair are uniformly bounded on the Banach data space by strong continuity and uniform boundedness. The canonical theta functional is bounded and rational invariance makes its value independent of representatives. Hence for the full datum $F$ there is $C_g<\infty$ with $|\theta(\omega_{\alpha,\beta}(g,h)F)|\le C_g\|F\|$ for every $h$. Integration on the quotient is a bounded complex-linear map of $F$. The finite function on the finite residue ring gives a fixed named finite vector, and its integrated real insertion is bounded and complex-linear by the norm estimate of Unit~3 (also used for arbitrary modular functions in Unit~10). Compose the two bounded maps. This constructs $L_g$ for arbitrary Fock vectors and arbitrary finite functions, not just Schwartz vectors or data supported on full-rank matrices.
+\end{proof}
+
+\begin{lemma}[Linear dependence of the complementary integral on its polynomial]\label{res-B3.F20.L536}
+Let \(S,T\) have ranks \(b,n\) and arbitrary signs. Suppose
+\(\mathfrak m\) has a prime divisor, \(\sigma:B\sqcup A\simeq N\) and
+\(\Phi,\Psi\) over the residue ring are matched for \(\chi\). For any
+characters \(\alpha,\beta\) and fixed \(g\in U(T)(\mathbb A)\) there is
+a complex-linear functional \(\lambda'\) on the \(N\times B\) polynomial
+space with \[
+ \lambda'(Q)=\int_{[S]} K_{S,T}^{\alpha,\beta}(\Psi,Q;x,g)\,dx.
+\]
+\end{lemma}
+\begin{proof}
+Every matrix in the nonzero support of \(\Psi\) is the first block of
+columns of an invertible residue matrix, and its left inverse is the
+corresponding first block of inverse rows (Unit 19). Thus the
+rapid-decay result, Lemma~\ref{res-B3.F10.L168}, applies for each polynomial, with the
+modulus nontrivial. Its integrable kernel has finite moments as a
+polynomial Fock vector. Integration is linear on these integrable
+functions. This justifies linearity, rather than assuming convergence
+for arbitrary residue functions.
+\end{proof}
+
+\begin{lemma}[Definite integral equals the weighted class sum]\label{res-B3.F20.L564}
+Let \(W\) have signs \(s_j\), take \(\sigma:B\sqcup A\simeq N\), and let
+\(\alpha\) be tame for \((\mathfrak m,\chi)\) of weight
+\(\tau\mapsto l-d_\tau\). Suppose \(\Phi,\Psi\) are matched for
+\(\chi^{-1}\). For every \(\eta\) and \(g\), \[
+ \int_{[I_a]}K_{W,I_a}^{\alpha,1}(\Phi,S_e(\eta)^+;g,h)\,dh
+ =\mathcal C_a\bigl(h_f\mapsto
+ K_{W,I_a}^{\alpha,1}(\Phi,S_e(\eta)^+;g,(1,h_f))\bigr).
+\] Here the superscript \(+\) on the polynomial denotes its inclusion
+into the positive columns.
+\end{lemma}
+\begin{proof}
+By Lemma~\ref{res-B3.F20.L180} at \(k=1\), the real vector is
+invariant under the compact real target group, so its real Haar average
+is its value at the identity. The target finite action of an integral
+element \(k\) has multiplier \(\alpha(\det_f k)\) and sends the naming
+function to \(z\mapsto\Phi(\bar k^{-1}z)\), where \(\bar k\) denotes
+reduction modulo \(\mathfrak m\). Tameness gives
+\(\alpha(\det_f k)=\chi(\det\bar k)\). The matched row covariance for
+\(\chi^{-1}\) gives \(\Phi(\bar k^{-1}z)=\chi(\det\bar k)^{-1}\Phi(z)\).
+Hence the finite restriction is invariant under the standard level.
+Rational left invariance and continuity follow from the theta kernel.
+We spell out the measure comparison at exactly this level. The rational group $\Gamma$ projects injectively onto $\Gamma_f$ because a rational matrix is determined by its finite adelic image. As in Lemma~\ref{res-B3.F20.L513}, the compact pieces $G_\infty\times h_iK_0$ meet every orbit, with different double classes having disjoint images. The subgroup of $\Gamma$ taking this piece into itself is the finite group projecting bijectively onto $\Gamma_f\cap h_iK_0h_i^{-1}$, since the real component of every rational point is in the compact group. Finiteness follows from discreteness of rational matrices and compactness of the piece of the group containing these stabilizer elements. The quotient measure is induced from Haar measure by rational counting: unfolding the indicator of one piece counts exactly the order of this stabilizer on its image, and zero elsewhere. Therefore integration of a rational-invariant continuous function on the image equals its integral on the piece divided by that order. The real group and $K_0$ each have mass one in the prescribed measures; the function in this lemma is constant on each piece by the real and finite invariance just proved. This gives exactly the stated sum. There is no additional index factor, and all integrals exist by compactness and continuity.
+\end{proof}
+
+\begin{lemma}[Class-sum transfer of an exchange identity]\label{res-B3.F20.L622}
+Let \(W,V'\) have signs \(s_j,s_f\) and suppose \(A\) is nonempty; fix
+\(\sigma,e,j,f\) and the determinant indexing sets. There is \(Q_0\)
+such that every \(v\in\mathcal F(s_j,1_A)\) has a scalar \(c'\) with
+this property: for all tame \(\alpha\) of weight \(l-d_\tau\) for
+\((\mathfrak m,\chi)\), all \(\Phi,\Psi\) matched for \(\chi^{-1}\), and
+all \(c\in\mathbb C\), if for every \(y\in U(W)(\mathbb A)\) \[
+ \int_{[I_a]}\Theta_{W,I_a}^{\alpha,1}(\Phi,v;y,h)\,dh
+     =c\int_{[V']}K_{V',W}^{\alpha,\alpha}(\Psi,Q_0;x,y)\,dx,
+\] then for all \(\eta,g\), \[
+ c'\mathcal C_a\bigl(K_{W,I_a}^{\alpha,1}
+          (\Phi,S_e(\eta)^+;g,(1,\cdot))\bigr)
+   =c\int_{[V']}K_{V',W}^{\alpha,\alpha}
+          (\Psi,Q_{f,j}(\eta);x,g)\,dx.
+\]
+\end{lemma}
+\begin{proof}
+Take the universal \(Q_0,c'\) from Lemma~\ref{res-B3.F20.L422} with \(v\) as given. Fix
+admissible finite data and an adelic point \(g\). In Lemma~\ref{res-B3.F20.L513} choose the
+family of test functionals at \(g(y,1)\) for \(y\in U(W)(\mathbb R)\);
+in Lemma~\ref{res-B3.F20.L536} use the linear functional at \(g\), multiplied by \(c\). Write $L_{g(y,1)}(w)$ for the definite integral in Lemma~\ref{res-B3.F20.L513}, and set $\lambda_y=L_{g(y,1)}$. The real action of the pair with characters $(\alpha,1)$ on the inserted vector is $\omega_{\gamma,0}$, by the weight identity $\gamma(\tau)=l-d_\tau$ and commutation of the finite and real insertions. Thus, for real $x,u$,
+\begin{align*}
+ \lambda_y(\omega_{\gamma,0}(x,u)w)
+ &=\int_{[I_a]}\Theta_{W,I_a}^{\alpha,1}(\Phi,w;g(yx,1),h(u,1))\,dh\\
+ &=\lambda_{yx}(w).
+\end{align*}
+All these integrals exist by compactness; the substitution uses right Haar invariance on the quotient. On the other side, if $\omega_{\gamma,0}(1,y)v_{Q_0}=v_H$, the real target action of the characters $(\alpha,\alpha)$ is precisely the indicated action with second point $y$ (the first point is identity, so its weight is immaterial). Hence the theta kernel at $g(y,1)$ with $Q_0$ equals the kernel at $g$ with $H$. The hypothesized exchange at every point supplies $\lambda_y(v)=c\lambda'_g(H)$ for the linear functional $\lambda'_g$ of Lemma~\ref{res-B3.F20.L536}. The modulus has a prime divisor by tameness, as required for that lemma. Apply Lemma~\ref{res-B3.F20.L422} with $c\lambda'_g$, then Lemma~\ref{res-B3.F20.L564} to the definite integral. No nonzero assumption on \(c'\) or on \(c\) is used at this step.
+\end{proof}
+
+\subsection{E. Explicit exchange and its
+normalization}
+
+For a character \(\nu\) and finite set \(S\) of split places, retain the
+notation \[
+ \mathcal L_S(\nu,d)=\left(\prod_{w\in S}q_w\right)^{d^2}
+           \prod_{i=1}^d |L^S(i,\nu)|^2
+\] for the product of the Hecke values of the base change with both
+\(S\) and its conjugate omitted. Its positive value for the admissible
+characters comes from Unit 18's exchange theorem; no new general
+nonvanishing statement is assumed.
+
+\begin{lemma}[Standard-character explicit exchange]\label{res-B3.F20.L697}
+Suppose \(W,V'\) have signs \(s_j,s_f\), respectively, and
+\(\sigma:B\sqcup A\simeq N\), \(e:P\sqcup A\simeq M\). Let
+\(d,s_0\in\mathbb N\) satisfy \(a=b+2d\), \(n=2l+2s_0\), and
+\(s_0\ge1\). With the determinant indexing sets fixed, there are \(C>0\)
+and \(c'\in\mathbb C\) such that for every modulus \(\mathfrak m\) and
+every \(\alpha\) tame for \((\mathfrak m,\chi)\) of weight \(-d_\tau\)
+there is \(c\in\mathbb C\) satisfying, with \(S\) the places of
+\(\mathfrak m\) and \(\nu=\alpha/\upsilon_1^{s_0}\), \[
+ |c|^2=C\mathcal L_S(\nu^{-1},d),
+ \qquad C\mathcal L_S(\nu^{-1},d)\ne0.
+\] For every \(\eta,g,\Phi,\Psi\) with \(\Phi,\Psi\) matched for
+\(\chi^{-1}\), \begin{align*}
+ &c'\mathcal C_a\bigl(h_f\mapsto\alpha(\det_f h_f)
+       K_{W,I_a}^{\upsilon_1^l,1}(\Phi,S_e(\eta)^+;g,(1,h_f))\bigr)\\
+ &=c\,\alpha(\det g)\int_{[V']}\alpha(\det x)^{-1}
+      K_{V',W}^{\upsilon_1^l,\upsilon_1^l}(\Psi,Q_{f,j}(\eta);x,g)\,dx.
+\end{align*} The constant \(c'\) may be zero. Both constants \(C,c'\)
+are chosen before the modulus and characters.
+\end{lemma}
+\begin{proof}
+Here \(\alpha\) has
+negative or zero real weight; the character to which the general
+exchange theorem is applied is instead \(\nu^{-1}\). Indeed its weight
+is \(d_\tau+s_0\), and its tame residue character is \(\chi^{-1}\). The
+rank identities give \(a>0\), \(n=a+b\) even, \(q_W=q_{V'}=l\) and
+\(q_{I_a}=0\). The two bounds of the general theorem are \[
+ 2l+2\le n=2l+2s_0\le 2(d_\tau+s_0)+2l.
+\] Choose the polynomial \(Q_0\) of Lemma~\ref{res-B3.F20.L622} before choosing characters.
+Its Fock vector is Schwartz, so apply Lemma~\ref{res-B3.F18.L1051}
+with this datum and the positive weight \(d_\tau+s_0\). This gives
+\(C>0\) and one Schwartz \(v\) on \((W,I_a)\) before choosing
+\(\mathfrak m,\nu^{-1},\chi^{-1}\); apply Lemma~\ref{res-B3.F20.L622} to \(v\) to choose
+\(c'\). The exchange theorem's rank-twisted character is \[
+ \gamma=\nu\upsilon_1^{n/2}=\alpha\upsilon_1^l.
+\] The two other splitting characters can be chosen as \(1,\gamma\),
+since their space-character product is the inverse base change of
+\(\nu^{-1}\) by Lemma~\ref{res-B3.F18.L862}. The weight of
+\(\gamma\) is \(l-d_\tau\), so Lemma~\ref{res-B3.F20.L622} applies with \(\gamma\) in place of
+its tame \(\alpha\). The kernel twist law restores the displayed
+standard characters, supplying \(\alpha(\det_f h_f)\) on the definite
+side and \(\alpha(\det g)\alpha(\det x)^{-1}\) on the other side. This
+proves the asserted scalar identity at all admissible finite data,
+without asserting nonvanishing of the explicit archimedean projection.
+\end{proof}
+
+\begin{lemma}[Divided exchange with arbitrary source character]\label{res-B3.F20.L788}
+Let \(W\) have signs \(s=s_j\), let \(V'\) have signs \(s_f\), and keep
+the bijections and determinant sets. Assume \(a=b+2d\) for
+\(d\in\mathbb N\) and \(2l+2\le n\). There is \(D\in\mathbb R\) such
+that for every modulus and every \(\alpha\) tame for
+\((\mathfrak m,\chi)\) of weight \(l-d_\tau\), there is
+\(c\in\mathbb C\) satisfying \[
+ |c|^2=\frac{D}{\mathcal L_S(\alpha^{-1}\upsilon_1^{b+d},d)}.
+\] For every \(\eta\), every \(\Phi,\Psi\) matched for \(\chi^{-1}\),
+every automorphic character \(\beta\) and every \(g\), \begin{align*}
+ &c\mathcal C_a\bigl(K_{W,I_a}^{\alpha,\beta}
+          (\Phi,S_e(\eta)^+;g,(1,\cdot))\bigr)\\
+ &=\int_{[V']}K_{V',W}^{\alpha/\beta,\alpha}
+                 (\Psi,Q_{f,j}(\eta);x,g)\,dx.
+\end{align*} The scalar \(c\) may be zero; the Hecke-product denominator
+is nonzero for the given tame character.
+\end{lemma}
+\begin{proof}
+To obtain this result put
+\(s_0=b+d-l\ge1\) and \(\alpha_0=\alpha/\upsilon_1^l\) of weight
+\(-d_\tau\). Apply Lemma~\ref{res-B3.F20.L697} to \(\alpha_0\). Its constants are \(C_0>0\),
+\(c'\) and a nonzero exchange factor \(c_0\), with \[
+ (\alpha_0/\upsilon_1^{s_0})^{-1}
+    =\alpha^{-1}\upsilon_1^{b+d},\qquad
+ D=|c'|^2/C_0,\qquad c=c'/c_0.
+\] This gives the claimed modulus by division only by \(c_0\), whose
+nonvanishing is already proved. For the kernels, the twist from the
+standard-character identity contributes the common factor
+\(\beta(\det g)^{-1}\). On the left the factor \(\alpha_0(\det_f h_f)\)
+stays inside the class sum. On the right the factors are
+\(\beta(\det g)^{-1}\alpha_0(\det g)\alpha_0(\det x)^{-1}\); the first
+two are constant in \(x\). Multiply the equality from Lemma~\ref{res-B3.F20.L697} by
+\(\beta(\det g)^{-1}/c_0\) and use the twist law. The coefficient \(c\)
+is independent of the free character \(\beta\) as well as the data and
+point. The assertion of existence of \(D\) in this statement does not
+require it to be strictly positive.
+\end{proof}
+
+\subsection{F. Rank-zero endpoint}
+
+\begin{lemma}[Matched determinant and constant function]\label{res-B3.F20.L857}
+Let \(B\) be empty, let \(R\) be any commutative ring,
+\(\sigma:B\sqcup A\simeq N\), and \(\chi:R\to\mathbb C\) a
+multiplicative character extended by zero off units. Then \[
+ \Phi(X)=\chi(\det(X|_{\sigma(A)})),\qquad \Psi(Y)=1
+\] are matched over the entire ring for \(\chi^{-1}\).
+\end{lemma}
+\begin{proof}
+With $B$ empty, the bijection identifies the whole row block with the square inverse matrix. Nonzero $\Phi(X)$ implies its determinant is a unit, hence $X$ in these ordered coordinates is invertible by the adjugate formula over the commutative ring. Such an $X$ is the last-row block of an inverse invertible matrix. The column space of empty matrices has one element and it is the first-column block of every invertible matrix, including the identity. For every invertible $k$, $\det(X|_{\sigma(A)})=\det k^{-1}$ at the matching inverse-row block (in the common coordinate order); simultaneous reindexing leaves the determinant unchanged. Thus $\Phi=\chi(\det k)^{-1}=\chi^{-1}(\det k)\Psi$ there. This is exactly the support and value conditions, including the case of a zero-dimensional full matrix.
+\end{proof}
+
+\begin{lemma}[Volume of the rank-zero quotient]\label{res-B3.F20.L872}
+For every rank-zero Hermitian space \(V'\) over the CM field (no Weil
+data needed), with its prescribed measure, \[
+ \int_{[V']}1\,dx=1.
+\]
+\end{lemma}
+\begin{proof}
+The rank-zero group at every place and its rational subgroup are the one-element group. The real Haar probability measure and the finite Haar measure normalized by the standard level both assign its singleton mass one. Quotienting by the rational counting measure leaves that mass unchanged (or use the single double class with stabilizer of order one). This argument uses no Weil data.
+\end{proof}
+
+\begin{lemma}[Rank-zero matched polynomial]\label{res-B3.F20.L889}
+If \(B=\varnothing\), then both \(P\) and \(L\) are empty by
+\(f:P\sqcup L\simeq B\). For every \(j,\eta\), \(Q_{f,j}(\eta)=1\).
+\end{lemma}
+\begin{proof}
+Every determinant in its defining product has size zero, and every power
+of the empty determinant is one, including exponent zero. This identity
+only concerns polynomials and does not require the adelic Weil
+representation.
+\end{proof}
+
+\begin{lemma}[Kernel with rank-zero source]\label{res-B3.F20.L902}
+If \(V'\) has rank zero, let \(W\) be arbitrary, \(\alpha,\beta\)
+arbitrary characters, \(\mathfrak m\) any modulus, and \(x,g\) any
+points of the two groups. With constant finite function and polynomial
+both equal to one, \[
+ K_{V',W}^{\alpha,\beta}(1,1;x,g)=\alpha(\det g).
+\]
+\end{lemma}
+\begin{proof}
+The source group and the Hom space are trivial. Their sole
+determinant and the sole vacuum value are one. The finite datum names
+the integral box of the zero space and gives its vacuum. Thus the theta
+functional has exactly one rational summand, equal to one, and the only
+remaining Weil multiplier is the target character. This calculation is
+for the actual modular datum at arbitrary \(\mathfrak m\), not only for
+the semilocal rank-zero datum of Unit 18.
+\end{proof}
+
+\begin{lemma}[Normalized complementary integral at rank zero]\label{res-B3.F20.L921}
+Let \(B\) be empty, take \(W\) with any signs, \(f:P\sqcup L\simeq B\),
+\(V'\) with signs \(s_f\), \(j:M\sqcup L\simeq N\), any modulus,
+character \(\alpha\), determinant family \(\eta\) and point \(g\). Then
+\[
+ \int_{[V']}\alpha(\det x)^{-1}
+      K_{V',W}^{\upsilon_1^l,\upsilon_1^l}
+              (1,Q_{f,j}(\eta);x,g)\,dx=1.
+\]
+\end{lemma}
+\begin{proof}
+Since \(l=0\), both standard characters are trivial; the rank-zero
+determinant of \(x\) is one, and Lemma~\ref{res-B3.F20.L889} gives the polynomial one. Lemma~\ref{res-B3.F20.L902} makes the entire integrand identically one. Lemma~\ref{res-B3.F20.L872}, with
+the exact quotient volume, gives the claim.
+\end{proof}
+

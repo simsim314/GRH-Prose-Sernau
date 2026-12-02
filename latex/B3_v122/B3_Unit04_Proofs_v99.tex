@@ -1,0 +1,488 @@
+\clearpage
+\section{The cone image and uniform real data}\label{unit-4}
+The cone construction must choose a single enlarged real vector before the exponent and the tame character are varied. We prove the geometric construction, the prescription of all mixed-model slices, the pointwise cone identity and invariance of the smaller theta integral. The final integrated identities use a fixed-source convergence proof, with all analytic interchanges justified at the stated hypotheses.
+
+\subsection{Coordinates and the positive Mellin factor}
+Let $E$ be a CM field and, when needed, let it carry the prescribed Weil data. Let $W,W',V,V'$ have finite index sets $n,n',r,r'$ and respective sign functions $s,s',t,t'$. Write $d=|n|$ and $I=\Phi_E$ for the finite set of infinite places. Fix splittings $A$ of $W'$ over $W$ and $X$ of $V'$ over $V$, each by one hyperbolic plane. Base-adaptedness means that the three adelic frame blocks, in their prescribed basis, are Euclidean orthonormal at the infinite places and integral at the finite places; we require it only in the statements that say so. For a sign function $u$ put $J_u=\operatorname{diag}(u)$. All frame identities here use the standard adelic form, with matrix $J_u$ at infinity and the identity at finite places. Put $b_w=(k_X)_w$, the component at $w$ of the adelic isotropic frame of $X$, and $c_w=\|b_w\|_2^2$.
+
+Let $K$ be the adelic maximal compact subgroup for $V'$, that is the product of the groups $U(J_{t'})\cap U(I_{r'})$ at infinity and the integral group at the finite places. Write $P=K\times(\mathbb C^\times)^I$, and denote its specified product Haar measure by $dp$. There is no replacement of this measure by probability measure. An element of the second factor is denoted by $a=(a_w)_w$. Its associated idele has finite components one, and its norm is
+\[
+ N(a)=\prod_{w\in I}|a_w|^2>0.
+\]
+On the coordinate space $D=\prod_{w\in I}\mathbb C^{r'}$ define $x(\kappa,a)_w=\kappa_w^{-1}(a_w b_w)$. The one-element column index is suppressed. We write $\mathcal M_+(\rho)$, for a real function on $P$, for the two conditions
+\begin{equation}\label{b3-cone-mellin}
+ \rho(p)N(a)^z\in L^1(P,dp),\qquad
+ \int_P\rho(p)N(a)^z\,dp>0\quad(z\in\mathbb R).
+\end{equation}
+In particular, this predicate by itself does not impose pointwise nonnegativity.
+
+\begin{lemma}[Nonzero line vector]\label{b3-cone-55}\label{res-B3.F04.L55}
+For every $w\in I$, $b_w\ne0$.
+\end{lemma}
+\begin{proof}
+In adelic coordinates the dual row to the frame $k_X$ is $\ell_X^*J$, where $J$ denotes the standard adelic form of $V'$. The splitting has $\ell_X^*Jk_X=1$. Taking its component at $w$ gives a row whose product with $b_w$ is one, which excludes $b_w=0$. Neither base-adaptedness nor the Weil character is needed for this identity.
+\end{proof}
+
+\begin{lemma}[Positive squared length]\label{b3-cone-61}\label{res-B3.F04.L61}
+For every $w\in I$, $c_w>0$.
+\end{lemma}
+\begin{proof}
+By Lemma~\ref{b3-cone-55} some coordinate is nonzero. Its squared absolute value is positive, and every other summand of $c_w=\sum_i|b_{w,i}|^2$ is nonnegative.
+\end{proof}
+
+\begin{lemma}[Isotropy]\label{b3-cone-68}\label{res-B3.F04.L68}
+For every $w\in I$, $b_w^*J_{t'}b_w=0$.
+\end{lemma}
+\begin{proof}
+The rational isotropic frame $k$ satisfies $k^*J_{V'}k=0$. If $q$ is the adelic point of $V'$, its standard-coordinate frame is $k_X=q^{-1}k$. Thus $k_X^*Jk_X=k^*J_{V'}k=0$, using $q^*J_{V'}q=J$. Take the component at $w$.
+\end{proof}
+
+\begin{lemma}[Coordinate formula]\label{b3-cone-94}\label{res-B3.F04.L94}
+For each $(\kappa,a)\in P$, $w\in I$ and $i\in r'$, the $(w,i,*)$ coordinate of the cone point is $(\kappa_w^{-1}a_w b_w)_i$.
+\end{lemma}
+\begin{proof}
+This is the defining coordinate formula for $x(\kappa,a)$, with the singleton column index restored. The finite component of the corresponding slice point, unlike that of the idele defining $N(a)$, is zero.
+\end{proof}
+
+\begin{lemma}[Continuity]\label{b3-cone-99}\label{res-B3.F04.L99}
+The cone-point map $x:P\to D$ is continuous.
+\end{lemma}
+\begin{proof}
+For each $w$, the coordinate projections are continuous, as are group inversion and the inclusion of the group of units into $\mathbb C$. Matrix multiplication and scalar multiplication are continuous. Apply the formula of Lemma~\ref{b3-cone-94} and take the finite product.
+\end{proof}
+
+\begin{lemma}[Compact projection]\label{b3-cone-108}\label{res-B3.F04.L108}
+For every $\kappa\in K$ and $w\in I$, $\kappa_w\in U(J_{t'})\cap U(I_{r'})$.
+\end{lemma}
+\begin{proof}
+The maximal compact subgroup just defined is the product of these subgroups with the integral finite subgroup. Membership projects to membership in each factor. Thus $\kappa_w$ preserves the ordinary positive Euclidean norm as well as the signed form.
+\end{proof}
+
+\begin{lemma}[Squared length of the cone point]\label{b3-cone-116}\label{res-B3.F04.L116}
+For every $(\kappa,a)\in P$ and $w\in I$,
+\[
+ \|x(\kappa,a)_w\|_2^2=|a_w|^2c_w.
+\]
+\end{lemma}
+\begin{proof}
+By Lemma~\ref{b3-cone-108}, $(\kappa_w^{-1})^*\kappa_w^{-1}=1$. Applying this identity to $a_wb_w$ gives the claimed equality, including the exact squared modulus.
+\end{proof}
+
+For a pair of signed spaces write $\mathcal F_{S,T}$ for the real Fock model of their hom-space. When $A$ is base adapted, $M_A(z):\mathcal F_{W',V'}\to\mathcal F_{W,V'}$ denotes its prescribed real mixed-model slice. The real slice at an adelic matrix $y$, denoted $S_A(y)$, is by definition $M_A((y_w)_w)$, with entries of the matrix read as a vector. In particular there is no finite-place rescaling in this definition. This uses the adapted basis of the source hom-splitting, specified below in the proof of the pointwise cone theorem.
+
+\begin{lemma}[Real slice at the cone point]\label{b3-cone-135}\label{res-B3.F04.L135}
+Assume $A$ is base adapted. For every $p=(\kappa,a)\in P$,
+\[
+ S_A\bigl((\kappa_\infty,1)^{-1}((a,0)k_X)\bigr)=M_A(x(p)).
+\]
+The group element on the left acts by its standard-coordinate adelic matrix. The equality is an equality of bounded linear operators.
+\end{lemma}
+\begin{proof}
+Taking the infinite component of the adelic product inside $S_A$ gives $\kappa_w^{-1}a_wb_w$ at every place $w$. Taking the finite component gives zero. By the defining rule for $S_A$ only the former components are read. Lemma~\ref{b3-cone-94} identifies their vector with $x(p)$, proving the operator identity without an extra scalar.
+\end{proof}
+
+\begin{lemma}[Compact annular support]\label{b3-cone-148}\label{res-B3.F04.L148}
+Let $\rho:P\to\mathbb R$ be any function such that $\rho(\kappa,a)\ne0$ implies $1/2\le |a_w|^2\le 2$ for all $w$. Then $\rho$ has compact support, with no continuity hypothesis.
+\end{lemma}
+\begin{proof}
+The annulus $C=\{u\in\mathbb C:1/2\le |u|^2\le2\}$ is closed, bounded and excludes zero. Thus it is compact also in $\mathbb C^\times$, whose topology agrees with its subspace topology (inversion is continuous there). The real factors of $K$ are closed subgroups of ordinary unitary matrix groups and are compact. Its finite factor is a product of the groups of integral unitary matrices at every finite place, each compact by recording the matrix and its inverse as a closed subset of a product of local integral matrix spaces. In the restricted-product topology this integral product has its product topology. Hence $K$ is compact. The support of $\rho$ is contained in the compact closed set $K\times C^I$, and so is its closure.
+\end{proof}
+
+\begin{lemma}[Mellin exponent shift]\label{b3-cone-179}\label{res-B3.F04.L179}
+If $\mathcal M_+(\rho)$ holds and $m_0$ is a nonnegative integer, then $\mathcal M_+(\rho N^{m_0/2})$ holds.
+\end{lemma}
+\begin{proof}
+For every real $z$, positivity of $N$ gives $(\rho N^{m_0/2})N^z=\rho N^{m_0/2+z}$. Both clauses of \eqref{b3-cone-mellin} at $m_0/2+z$ prove the assertion, with the same Haar measure.
+\end{proof}
+
+\begin{lemma}[Positive Mellin factor from a bump]\label{b3-cone-197}\label{res-B3.F04.L197}
+Let $\beta:D\to\mathbb R$ be continuous and nonnegative. Assume $\beta(x(1,1))\ne0$ and, whenever $\beta(y)\ne0$,
+\[
+ \tfrac12c_w\le\|y_w\|_2^2\le2c_w\qquad(w\in I).
+\]
+Then $\mathcal M_+(\beta\circ x)$ holds.
+\end{lemma}
+\begin{proof}
+For each real $z$, the function $p\mapsto\beta(x(p))N(a)^z$ is continuous, since $N$ is positive and continuous. On its nonzero set, Lemmas~\ref{b3-cone-61} and \ref{b3-cone-116} permit division by $c_w$, giving the annuli of Lemma~\ref{b3-cone-148}. Thus this function is integrable against the product Haar measure. It is nonnegative and its value at $(1,1)$ is positive. By continuity it exceeds some positive constant on a nonempty relatively compact open neighborhood of that point; Haar measure is positive there. Its integral is therefore strictly positive. This holds for every real $z$.
+\end{proof}
+
+\begin{lemma}[Smooth local isometries and a common bump]\label{b3-cone-225}\label{res-B3.F04.L225}
+There are a real $C^\infty$ compactly supported function $\beta$ on $D$ and a map $k:D\to\prod_{w\in I}U(J_{t'})$, with smooth component matrices, such that $\mathcal M_+(\beta\circ x)$ and
+\[
+ \beta(x(\kappa,a))\ne0\ \Longrightarrow\
+ \kappa_w k_w(x(\kappa,a)) b_w=a_w b_w\quad(w\in I).
+\]
+\end{lemma}
+\begin{proof}
+We first justify the local smooth extension at a nonzero isotropic vector $b$ for $J=J_{t'}$. It is important that the isometry-valued map be smooth on the ambient vector space, not only on the isotropic cone. Set $y=Jb$. Then $y^*Jy=0$ and $b^*Jy=b^*b>0$, because $J^2=1$. For a variable vector $z$ let
+\[
+ \sigma(z)=\tfrac12z^*Jz-z^*Jy,\qquad v(z)=y-z.
+\]
+These satisfy $\sigma(z)+\overline{\sigma(z)}=v(z)^*Jv(z)$ and $\sigma(b)\ne0$. In a ball about $b$ on which $\sigma$ does not vanish put
+\[
+ Q(z)=1-\sigma(z)^{-1}v(z)v(z)^*J.
+\]
+Direct multiplication yields
+\[
+ Q(z)^*JQ(z)=J+\frac{v(z)^*Jv(z)-\sigma(z)-\overline{\sigma(z)}}{|\sigma(z)|^2}Jv(z)v(z)^*J=J.
+\]
+In particular $Q(z)$ is invertible. If $z$ is isotropic, $v(z)^*Jy=\sigma(z)$, and hence $Q(z)y=z$. Choose a smooth real cutoff $\chi$ equal to one in a smaller ball about $b$, between zero and one everywhere, with support strictly inside the original ball. Such cutoffs on finite-dimensional real Euclidean spaces are obtained, for instance, from $h(t)=e^{-1/t}$ for $t>0$ and $h(t)=0$ for $t\le0$: $h(t)/(h(t)+h(1-t))$ is a smooth step, and its composition with an affine function of the squared distance gives the cutoff. Smoothness at zero follows since every derivative of $e^{-1/t}$ is a polynomial in $1/t$ times $e^{-1/t}$ and tends to zero. The map $r(z)=b+\chi(z)(z-b)$ takes the whole space into the nonvanishing ball and is the identity near $b$. Consequently $Q(r(z))Q(b)^{-1}$ is globally smooth, lies in $U(J)$, and sends $b$ to $z$ for isotropic $z$ near $b$ (since $Q(b)y=b$). This is precisely the required smooth Witt specialization.
+
+Apply it to each $b_w$, using Lemmas~\ref{b3-cone-55} and \ref{b3-cone-68}. Near $b_w$ the squared-length shell in Lemma~\ref{b3-cone-197} also holds, since $c_w>0$ and both inequalities are strict at $b_w$. The product of these finitely many neighborhoods contains a ball about $x(1,1)=(b_w)_w$. Choose a smooth nonnegative bump $\beta$ with compact support strictly in that product and $\beta(x(1,1))=1$, by the same cutoff construction. Use the placewise smooth isometries on the respective components to define $k$. Lemma~\ref{b3-cone-197} gives the positive Mellin property. For $x=x(\kappa,a)$, its component $x_w$ is isotropic because $\kappa_w$ preserves $J_{t'}$ and $b_w$ is isotropic. When $\beta(x)\ne0$, the construction gives $k_w(x)b_w=x_w$. Multiplication by $\kappa_w$ proves the stated formula. Both the bump and the entire smooth family were chosen before any real Fock vector or exponent.
+\end{proof}
+
+\subsection{Prescribing a Schwartz family of real slices}
+We use the real $L^1$ reproducing model of Unit~3, not an unspecified Hilbert realization of the oscillator representation. Its measure in complex coordinates of dimension $j$ is $d^{2j}y/\pi^j$. For a vector $v$ put
+\[
+ m_N(v)=\int (1+\|y\|)^N|v(y)|\,d\mu(y)\quad(N\in\mathbb Z_{\ge0}).
+\]
+The norm in these weights may be taken to be the given coordinate maximum norm; all finite-dimensional Euclidean norms are equivalent and finiteness of every moment is unchanged. The Schwartz condition here is $m_N(v)<\infty$ for every $N$; throughout, ``finite-moment vector'' means that all these moments are finite. Denote the vacuum by $e(y)=\exp(-\|y\|_2^2/2)$, the Heisenberg operators by $H_y$, and their bicharacter in signed coordinates by
+\[
+ B_\epsilon(y,z)=\exp\bigl((z^*J_\epsilon y-y^*J_\epsilon z)/2\bigr).
+\]
+The reproducing and superposition formulas of Unit~3, in particular \eqref{b3-neg-reproduce}, apply in the real normed model. Evaluation at a point is bounded by the reproducing formula. The action of the real Weil operator $\mathcal W(u)$, for an isometry $u$ of the signed form, is
+\begin{equation}\label{b3-cone-realweil}
+ \mathcal W(u)v=\Delta(u)\int v(y)H_{uy}e\,d\mu(y),\qquad
+ \Delta(u)=\overline{\det u_{--}},
+\end{equation}
+where the negative principal block is taken in the original signed coordinates. This is the defining integral of the normalized representation, already used in Unit~3; the determinant of a zero-size block is one. The multiplier is smooth as a function of the matrix entries. The associated pair action $R_{S,T}(\gamma,0;1,h)$ is this operator for $u(Y)=hY$, multiplied by $\prod_w\det(h_w)^{\gamma_w}$.
+
+Here are the precise properties of the adapted mixed model used below. For a hyperbolic splitting of the large real model over the smaller one, its normalized frames $L,I_0,K_0$ are the real components of the adapted frame. Every translation vector has unique coordinates $La+I_0w+K_0b$. The bounded slice maps $S_x$ obey
+\begin{align}
+ S_x H_{La+I_0w+K_0b}&=B_+(2x+a,b)H_wS_{x+a},\label{b3-cone-real-law}\\
+ S_x e'&=e^{-\|x\|_2^2}e.\label{b3-cone-real-vac}
+\end{align}
+Here $B_+$ is the real bicharacter with all signs positive on the parameter space and $e',e$ are the large and small real vacua. These formulas are exact in the prescribed model. In Unit~3 the bounded adelic zero term and its translation law were proved in \eqref{b3-neg-zero-term} and \eqref{b3-neg-mixed-law}. For an adapted frame its vacuum formula \eqref{b3-neg-adapted-vac} is a nonzero constant times the product of the real Gaussian $e^{-\|x\|_2^2}$ and the finite integral indicator, times the smaller vacuum. On real coherent states tensored with the finite vacuum, apply the translation law and divide by this one nonzero vacuum constant. The finite vacuum component after applying the zero term is the fixed nonzero scalar multiple of the smaller finite vacuum. This gives exactly \eqref{b3-cone-real-law}--\eqref{b3-cone-real-vac}; the identities on all real vectors follow by boundedness and coherent superposition. In particular the real map is faithful in this extraction, since the product with the nonzero finite vacuum is injective. For an adapted basis $t_0$ this argument uses the frame $(l(t_0^*)^{-1},\iota,kt_0)$ and the common real scaling of the Weil data, so the coordinate $x$ is precisely the real-coordinate parameter of the adapted model. These properties also characterize the real slice uniquely on all vectors: the right sides determine its value on every coherent state and these span a dense subspace. We will use this uniqueness when comparing two different coordinate orders.
+
+\paragraph{The slice-prescription calculation.}
+We prove the needed general form before applying it. Let $S_x$ be such a normalized real mixed model with parameter space $D_0=\mathbb C^p$ (a finite complex coordinate space), and let $u(x)$ be a smooth matrix family of isometries of the smaller model. Suppose $\tau:D_0\to\mathbb C$ is smooth with compact support, and $\xi$ is a vector of the small model with all moments finite. We claim that there is a vector $F$ of the large model with all moments finite and with
+\begin{equation}\label{b3-cone-prescription}
+ S_x F=\tau(x)\mathcal W(u(x))\xi\qquad(x\in D_0).
+\end{equation}
+The following proof also provides the exact Fourier normalization.
+
+Define $d_0(x)=\tau(x)\Delta(u(x))e^{\|x\|_2^2}$ and $A_x y=I_0u(x)y$. The function $d_0$ is smooth with compact support. For each small coordinate $y$, define a large-model-valued function
+\[
+ G_y(x)=d_0(x)\xi(y)H_{A_xy}e'.
+\]
+Use ordinary Lebesgue measure on the real Euclidean space underlying $D_0$ to define $\widehat G_y(b)$ with Fourier kernel $e^{-2\pi i\operatorname{Re}(b^*x)}$. This is a Bochner integral in the large $L^1$ model. Put
+\begin{equation}\label{b3-cone-preimage}
+ F=\int\!\!\int H_{K_0(-\pi i b)}\widehat G_y(b)\,db\,d\mu(y).
+\end{equation}
+We justify this integral and every weighted moment before applying Fourier inversion.
+
+For a large-model coordinate $z$, the coherent-state formula gives
+\[
+ (H_{A_xy}e')(z)=\exp\left(\frac{z^*J A_xy-(A_xy)^*Jz}{2}
+                  -\frac{\|z-A_xy\|_2^2}{2}\right),
+\]
+where $J$ is the signed form of the large real coordinates. The real part of the exponent is $-\|z-A_xy\|_2^2/2$. On a fixed compact neighborhood of the support of $d_0$, all derivatives of the smooth coefficients of $A_x$ and $d_0$ of any specified finite order are bounded. By the product and chain rules, each derivative of order at most $j$ of $d_0(x)(H_{A_xy}e')(z)$ in the real $x$-variables is bounded by
+\[
+ C_j(1+\|y\|+\|z\|)^{2j}e^{-\|z-A_xy\|_2^2/2}.
+\]
+Indeed the exponent and each of its $x$-derivatives is a quadratic expression in $(y,z)$ with bounded coefficients on this compact set; a derivative of order $j$ of the exponential is a sum of products of at most $j$ such expressions times the exponential. Off the support every derivative of the product is zero. Also $\|A_xy\|\le C\|y\|$. It follows, using $z=(z-A_xy)+A_xy$ and boundedness of a polynomial times a Gaussian, that for any nonnegative integer $q$ the derivative bound multiplied by $(1+\|z\|)^q$ is at most $C_{j,q}(1+\|y\|)^{2j+q}$. For fixed $y$ these derivative estimates, retaining the Gaussian decay in $z$, justify differentiation also in the $L^1$ norm by dominated convergence.
+
+Integrate by parts in $x$ with the operator $(1-\Delta_x)^m$, where $\Delta_x$ is the ordinary real Laplacian. Compact support eliminates every boundary term. The scalar Fourier transform of the value at $z$ then satisfies
+\begin{equation}\label{b3-cone-fourier-bound}
+ |\widehat G_y(b)(z)|\le
+ \frac{C_{m,q}|\xi(y)|(1+\|y\|)^{4m+q}}
+ {(1+4\pi^2\|b\|_2^2)^m(1+\|z\|)^q}.
+\end{equation}
+Evaluation commutes with the Fourier integral because it is bounded. The bound follows from the preceding derivative estimate with $j=2m$ integrated over the compact $x$-support. Continuity of coherent vectors in the $L^1$ norm, together with compact support and the same bounds, gives joint strong measurability of $(y,b)\mapsto\widehat G_y(b)$ and its translated vectors. For example on compact sets of $(y,b)$ the integrand defining $\widehat G_y(b)$ is continuous in norm, bounded by an integrable constant on the fixed $x$-support, so dominated convergence gives continuity there.
+
+The translation estimate for every moment follows directly from the modulus-one Heisenberg phase and $1+\|z+c\|\le(1+\|z\|)(1+\|c\|)$:
+\[
+ m_N(H_c f)\le(1+\|c\|)^N m_N(f).
+\]
+Choose $q>N+\dim_{\mathbb R}(\text{large coordinates})$ and $2m>N+\dim_{\mathbb R}D_0$. Then \eqref{b3-cone-fourier-bound} proves, after integration over $z$ and translation by $K_0(-\pi i b)$, that
+\[
+ \int\!\!\int m_N(H_{K_0(-\pi i b)}\widehat G_y(b))\,db\,d\mu(y)<\infty.
+\]
+Indeed the $z$-integral of $(1+\|z\|)^{N-q}$ is finite, the $b$-integral is bounded by that of a constant times $(1+\|b\|)^{N-2m}$, and the remaining $y$-integral is a constant times $m_{4m+q}(\xi)$. All dimensions are finite, and the Schwartz hypothesis is exactly the required finiteness. This proves existence of the Bochner integral \eqref{b3-cone-preimage} in the closed Banach model using $N=0$. For each $N$, commute bounded evaluation with the integral and apply Tonelli and the triangle inequality to its weighted modulus. The last estimate gives $m_N(F)<\infty$. If a coordinate space is zero-dimensional, its Fourier integral is the identity and the corresponding bounds are interpreted as integrals over a point of mass one.
+
+Finally the mixed law gives, for all $x,b$,
+\[
+ S_xH_{K_0(-\pi i b)}=B_+(2x,-\pi i b)S_x
+   =e^{2\pi i\operatorname{Re}(b^*x)}S_x.
+\]
+The signs follow directly by substituting $2x$ and $-\pi i b$ into the defining bicharacter. For each $y$, $G_y$ is continuous and compactly supported in norm, and $\widehat G_y$ is norm integrable by \eqref{b3-cone-fourier-bound} with sufficiently large $m,q$. Fourier inversion gives $\int e^{2\pi i\operatorname{Re}(b^*x)}\widehat G_y(b)\,db=G_y(x)$. This Banach-valued form follows by applying bounded linear functionals, the ordinary scalar inversion theorem for integrable continuous functions with integrable Fourier transform, and separation by the dual. Equivalently the scalar inversion theorem follows by Gaussian regularization of the inverse integral followed by the approximate-identity limit; the two integrability assumptions permit dominated convergence. Boundedness of $S_x$ and the established absolute norm integrals now give
+\begin{align*}
+ S_xF&=\int S_xG_y(x)\,d\mu(y)\\
+ &=d_0(x)e^{-\|x\|_2^2}\int \xi(y)H_{u(x)y}e\,d\mu(y)\\
+ &=\tau(x)\mathcal W(u(x))\xi.
+\end{align*}
+The second equality uses the translation in the embedded small space in \eqref{b3-cone-real-law} and the exact vacuum formula \eqref{b3-cone-real-vac}; the last uses \eqref{b3-cone-realweil}. This proves \eqref{b3-cone-prescription} with no undetermined normalization or regularity assumption on $\xi$ beyond its moments.
+
+\begin{lemma}[Prescribed Schwartz slices]\label{b3-cone-289}\label{res-B3.F04.L289}
+Assume $A$ is base adapted. Let $\gamma:I\to\mathbb Z$, let $\beta:D\to\mathbb R$ be smooth with compact support, and let $k:D\to\prod_wU(J_{t'})$ have smooth matrix components. For every $v\in\mathcal F_{W,V'}$ with all moments finite, there is $v'\in\mathcal F_{W',V'}$ with all moments finite such that for every $x\in D$,
+\[
+ M_A(x)v'=\beta(x)R_{W,V'}(\gamma,0;1,k(x))v.
+\]
+\end{lemma}
+\begin{proof}
+Apply \eqref{b3-cone-prescription} to the adapted source mixed model. The smaller isometry on hom-space coordinates is $Y_w\mapsto k_w(x)Y_w$; its matrix is smooth, and it preserves the signed hom-space form. Take $\tau(x)=\beta(x)\prod_w\det(k_w(x))^{\gamma_w}$. The determinant is a polynomial in the matrix entries and never zero on this family, so every integer power, including negative ones, is smooth. This coefficient has compact support. The definition of the twisted pair action in \eqref{b3-cone-realweil} gives precisely the displayed slice. No positivity of $\gamma$ or evenness of the rank is required for this lemma.
+\end{proof}
+
+\subsection{The pointwise cone identity}
+We need three identities relating the two normalized real mixed models. We spell out their coordinates and scalar factors so that the passage to the cone does not depend on an unverified normalization of an abstract oscillator model.
+
+Let $Z_X:\mathcal F_{W,V'}\to\mathcal F_{W,V}$ be the zero slice for the target hom-splitting. First, $Z_X$ is onto the vectors of finite moments, with a preimage of finite moments: use \eqref{b3-cone-prescription} on that mixed model with $u(x)=1$ and a smooth bump equal to one at zero. Taking the value at zero proves this assertion, including rank zero.
+
+For the next identities all frames and coordinates in a single complex place are written without a place subscript. Base-adaptedness makes the frame matrices $(\ell_A,k_A,i_A)$ and $(\ell_X,k_X,i_X)$ Euclidean unitary. Their signed Gram matrices have the two dual isotropic blocks and the prescribed middle forms, so $J_{s'}\ell_A=k_A$, $J_{s'}k_A=\ell_A$, $J_{s'}i_A=i_AJ_s$, and similarly for $X$. In particular the three coordinate rows of $A$ are $\ell_A^*,k_A^*,i_A^*$ in these real coordinates. The hom-space pairing on maps is $\operatorname{tr}(J_{s'}Y^*J_{t'}Y')$. In the adapted source hom-splitting the three frames on real hom coordinates act as
+\begin{equation}\label{b3-cone-sourceframe}
+ L_1(z)=zk_A^*,\quad K_1(b)=J_{t'}b\ell_A^*,\quad I_1(Y)=Yi_A^*.
+\end{equation}
+In the target hom-splitting, after taking the source slice, they act as
+\begin{equation}\label{b3-cone-targetframe}
+ L_2(z)=\ell_X zJ_s,\quad K_2(b)=k_Xb,\quad I_2(Y)=i_XY.
+\end{equation}
+These are the actual adapted frame formulas: the source basis is $(q_T^{-1})^*\otimes1$ and the target basis is $1\otimes(q_W^{\mathrm{dual}})^{-\mathsf T}$, where the point of $T$ is $q_T$ and $q_W^{\mathrm{dual}}=(q_W^{-1})^*J_s^{\mathbb A}$. Multiplying the induced hom frames by the prescribed basis and its inverse adjoint gives respectively the column blocks $1\otimes k_{A,\mathrm{coord}}^{\mathsf T}$, $J_{t'}^{\mathbb A}\otimes\ell_{A,\mathrm{coord}}^{\mathsf T}$, $1\otimes i_{A,\mathrm{coord}}^{\mathsf T}$ and $\ell_X\otimes J_s^{\mathbb A}$, $k_X\otimes1$, $i_X\otimes1$. At the real places this is exactly \eqref{b3-cone-sourceframe} and \eqref{b3-cone-targetframe}. Each identity follows by the rule $(B\otimes C)\operatorname{vec}(Y)=\operatorname{vec}(BYC^{\mathsf T})$ and the point Gram identities. For the source, the dual frame of $T$ is $(q_T^{-1})^*J_{t'}^{\mathbb A}$, so the $L_1$ product with the inverse adjoint basis cancels the target point factor and leaves the row $k_{A,\mathrm{coord}}$; the dual $K_1$ product leaves $J_{t'}^{\mathbb A}\ell_{A,\mathrm{coord}}$. For the target the analogous product is $q_W^{\mathsf T}((q_W^{\mathrm{dual}})^{\mathsf T})^*=J_s^{\mathbb A}$, and the dual block cancels to identity. The embeddings of the middle parts are the indicated maps. In the real frames one can also verify directly that $\langle K_1(b),L_1(z)\rangle=b^*z$ and $\langle K_2(b),L_2(z)\rangle=\operatorname{tr}(b^*z)$, with the middle parts isometric and orthogonal to the two isotropic blocks. The full collection has the required rank and is Euclidean orthonormal. At the finite places the adapted frame formulas are integral, since the standard form there is the identity and the base-adapted frame and its dual coordinate rows are integral. Thus the prescribed source and target bases really are adapted.
+
+\paragraph{The line slice is the two successive slices.}
+In the branch of the cone under consideration, write $L_{A,X}(a)$ for the real line term at $a=(a_w)$. The line-term splitting has, before the middle block, the following four translation blocks in hom coordinates:
+\[
+ \ell_X z_1 i_A^*,\quad \ell_X z_2 k_A^*,\quad
+ i_Xz_3 k_A^*,\quad k_X z_4 k_A^*.
+\]
+The paired isotropic blocks are respectively $k_X b_1 J_s i_A^*$, $k_X b_2\ell_A^*$, $i_XJ_t b_3\ell_A^*$, $\ell_X b_4\ell_A^*$; the middle block is $i_XY i_A^*$. Here the first coordinate $z_1$ is a row on $W$, $z_2,z_4$ are scalars, and $z_3$ is a column on $V$. These formulas are the adapted frame of the true line splitting: they result by splitting the four corner and side blocks of a map in the $X,A$ frames, with the translation corner the map supported on $k_A$ taking value $k_X$. In particular the first coordinate changes by the signs $J_s$ relative to $L_2$ in \eqref{b3-cone-targetframe}. The same sign change applies to its dual coordinate. The other three translation blocks are $L_1$ of the three components of $z$ in the frame $(\ell_X,i_X,k_X)$; their dual blocks follow from $J_{t'}\ell_X=k_X$, $J_{t'}i_X=i_XJ_t$, $J_{t'}k_X=\ell_X$. Thus these combined frames are exactly those of the two successive mixed models, after one Euclidean-unitary change of parameter coordinates and reordering. Their normalized pairing, and hence the bicharacter $B_+$, is unchanged. This verifies the full adapted real frame, including the last coordinate: the line slice has parameter zero in all blocks except the last, where it is $a_w$ at place $w$.
+
+Now take a coherent state of the large model with arbitrary translation vector
+\[
+ L_1(u)+I_1(L_2(v)+I_2(w)+K_2(d_1))+K_1(b).
+\]
+Applying the source slice at $x=(a_w b_w)_w$ and the target slice at zero gives the small coherent state $H_we$ times
+\[
+ B_+(2x+u,b) B_+(v,d_1)\,
+ e^{-\|x+u\|_2^2-\|v\|_2^2}.
+\]
+The combined line slice gives exactly this factor by \eqref{b3-cone-real-law}--\eqref{b3-cone-real-vac}: the change of coordinates just described preserves both the sum of squared lengths and the sum of the two bicharacter exponents. This calculation is at every place and the global real factors multiply. Since coherent states determine bounded maps, we obtain the exact identity
+\begin{equation}\label{b3-cone-composed}
+ L_{A,X}(a)v'= Z_X S_A((a,0)k_X)v'.
+\end{equation}
+In particular no quotient of nonzero vacuum factors is missing in this identity; both real models have vacuum value one at zero.
+
+\paragraph{Real zero-term covariance, including the character.}
+For a real normalized mixed model with dual isotropic frames, suppose an isometry $g$ preserves the frame span of $K_0$, acting there by $B\in\mathrm{GL}_p(\mathbb C)$, and induces $h$ on the middle Hermitian space. Then
+\begin{equation}\label{b3-cone-realparabolic}
+ S_0\mathcal W(g)=\overline{\det B}\,\mathcal W_0(h)S_0.
+\end{equation}
+This is the real specialization of the calculation in Unit~3, \eqref{b3-neg-levi-normalized} and \eqref{b3-neg-parabolic}. To see that it applies to precisely these real slices, the two translation laws for the zero map are $S_0H_{K_0b}=S_0$ and $S_0H_{I_0w}=H_wS_0$. In the adapted real product coordinates the space of bounded maps satisfying them is one-dimensional: as in the Unit~3 proof, the middle operator commutes with the Heisenberg operators and the rank-one vacuum projection and is scalar, while the bounded invariant functional on the hyperbolic coordinates is determined by its value on the vacuum by the real Gaussian integration in \eqref{b3-neg-adapted-vac}. The chosen real zero map is nonzero by \eqref{b3-cone-real-vac}. In the adapted real coordinates choose the ordinary unitary hyperbolic change of basis as in Unit~3. Its product with the adapted frame, after reindexing signs, is a compact isometry; conjugation by its Weil operator changes the vacuum at most by a nonzero scalar, which cancels in the zero-map intertwining identity. Thus for a Levi element the real calculation of Unit~3 gives multiplier $\det(1+B^*B)/(2^p\det B)$ and overlap factor $2^p/\det(1+(B^*B)^{-1})$. Their product is $\overline{\det B}$. No finite factor is needed in the purely real model. The same radical block argument of Unit~3 works over $\mathbb C$ (the scalars $2,3$ are invertible): the zero-term scalar is a nonzero multiplicative character on the frame parabolic and is one on the radical since each radical element is a commutator with the scalar Levi and another radical element. This proves \eqref{b3-cone-realparabolic} for the full stabilizer of the frame span. Rank zero is included, with determinant one. On a product of infinite places, the scalars multiply.
+
+Apply \eqref{b3-cone-realparabolic} first to $g$ acting by left multiplication on the source hom-space in \eqref{b3-cone-sourceframe}. It acts on the $L_1$ coordinate by $g$, on the $K_1$ coordinate by $J_{t'}gJ_{t'}=(g^*)^{-1}$, and on the middle by the same left multiplication. Since $|\det g|=1$, the scalar of the untwisted zero term is $(\det g)^{-1}$. The Heisenberg covariance moves $H_{L_1(x)}$ through the operator with new point $g^{-1}x$. Multiplying by the determinant twist of weight $\gamma+1$ cancels this one inverse determinant at every place. For arbitrary $h\in U(V')(E_\infty)$ we obtain
+\begin{equation}\label{b3-cone-sourcecov}
+ S_A(y)R_{W',V'}(\gamma+1,0;1,h)v'
+ =R_{W,V'}(\gamma,0;1,h)S_A((h,1)^{-1}y)v'.
+\end{equation}
+Only real components of $y$ enter; no condition on its finite component is required.
+
+Next suppose $g_w b_w=a_wb_w$, $a_w\ne0$. At each place $g_w$ preserves $k_X^\perp$ and induces an isometry $h_w$ on $k_X^\perp/k_X$, identified with $V$. The three diagonal blocks of the parabolic in order $(k_X,i_X,\ell_X)$ are $a_w,h_w,\bar a_w^{-1}$. Thus $\det g_w=(a_w/\bar a_w)\det h_w$. On $K_2$ in \eqref{b3-cone-targetframe}, left multiplication by $g_w$ has matrix $a_w I_d$, and its middle action is left multiplication by $h_w$. Formula \eqref{b3-cone-realparabolic} therefore has scalar $\bar a_w^{\,d}$ on the target zero term. If $d$ is even, set $\gamma_w=d/2-\mu_w$ and $u_w=a_w/|a_w|$. The ratio of the determinant twists on the large and small actions contributes $(a_w/\bar a_w)^{\gamma_w}$. Hence their combined scalar at this place is
+\[
+ \bar a_w^{\,d}(a_w/\bar a_w)^{\gamma_w}=|a_w|^d u_w^{-2\mu_w}.
+\]
+Taking the product gives, for the same $h=(h_w)_w$ and every real vector $v_B$,
+\begin{equation}\label{b3-cone-targetcov}
+ Z_X R_{W,V'}(\gamma,0;1,g)v_B
+ =\left(N(a)^{d/2}\prod_w u_w^{-2\mu_w}\right)
+       R_{W,V}(\gamma,0;1,h)Z_Xv_B.
+\end{equation}
+Here $h$ depends on $g$ and the splitting, not on $v_B$. This checks both the exact norm exponent and the complex phase.
+
+\begin{lemma}[Pointwise cone image]\label{b3-cone-330}\label{res-B3.F04.L330}
+Assume both splittings are base adapted and $d=|n|$ is even. Fix any integer family $\mu$ on $I$, and let $\gamma_w=d/2-\mu_w$. There is a real function $\rho:P\to\mathbb R$ with $\mathcal M_+(\rho)$ such that, for each $v\in\mathcal F_{W,V}$ of finite moments, there exists $v'\in\mathcal F_{W',V'}$ of finite moments satisfying the following: for every real $z$ and $p=(\kappa,a)\in P$ there is $h\in U(V)(E_\infty)$ with
+\[
+ C_{\mu,z}(v';p)=\rho(p)N(a)^z R_{W,V}(\gamma,0;1,h)v.
+\]
+Here $C_{\mu,z}$ is the true-branch cone integrand,
+\[
+ C_{\mu,z}(v';p)=N(a)^z\!\left(\prod_w u_w^{2\mu_w}\right)
+  L_{A,X}(a)R_{W',V'}(\gamma+1,0;1,\kappa_\infty)v'.
+\]
+\end{lemma}
+\begin{proof}
+Choose $\beta,k$ as in Lemma~\ref{b3-cone-225} and set $\rho(p)=\beta(x(p))N(a)^{d/2}$. Lemma~\ref{b3-cone-179} gives $\mathcal M_+(\rho)$. This choice precedes $v$. Given $v$, take a finite-moment preimage $v_B$ under $Z_X$ by the zero-slice surjectivity proved above. Apply Lemma~\ref{b3-cone-289} with this $v_B$, bump $\beta$, family $k$, and weight $\gamma$, to get $v'$ before choosing $p$ or $z$. The source rank increases by two, so the enlarged weight is exactly $\gamma+1$.
+
+Use \eqref{b3-cone-composed}, \eqref{b3-cone-sourcecov} and Lemma~\ref{b3-cone-135}. For $x=x(p)$ they give
+\[
+ L_{A,X}(a) R_{W',V'}(\gamma+1,0;1,\kappa_\infty)v'
+ =\beta(x)Z_XR_{W,V'}(\gamma,0;1,\kappa_\infty k(x))v_B.
+\]
+When $\beta(x)=0$, both sides of the asserted cone identity vanish, and take $h=1$. Otherwise Lemma~\ref{b3-cone-225} says that $g=\kappa_\infty k(x)$ multiplies the line at each place by $a_w$. Apply \eqref{b3-cone-targetcov}. Multiplying by the defining cone factor cancels the phases exactly because $\prod_w u_w^{2\mu_w}u_w^{-2\mu_w}=1$. Using $Z_Xv_B=v$, the remaining scalar is $\beta(x)N(a)^{d/2+z}=\rho(p)N(a)^z$. This proves the entire assertion at every real exponent. We have not selected a measurable family $h$ and do not need one for the pointwise identity.
+\end{proof}
+
+\subsection{The theta integral and target invariance}
+For a split tame character $\mathfrak c$ of weight $\mu$, denote its norm-one character by $\nu$. Its prescribed weights are positive, with nonempty tame support disjoint from its conjugate. Put $\eta=\nu^{-1}\upsilon_{U(1)}^{\lfloor d/2\rfloor}$, and write $\Theta_{\mathfrak c}(v,\Phi;g)$ for the large-side theta integral on the pair $(W,V)$ with equal characters $\eta,\eta$. Its datum has the real vector $v$ inserted into the named finite datum $f_\Phi$ of the given function $\Phi$ at the ramified places. In this notation $\Theta_{\mathfrak c}(v,\Phi;g)=\int_{[U(V)]}\theta(\omega_{\eta,\eta}(g,h)(v\otimes f_\Phi))\,dh$. For arbitrary $v,\Phi$ we keep the same convention as the source that the Bochner integral is zero when the integrand is not integrable. The identity in the next lemma does not claim convergence for arbitrary such data.
+
+\begin{lemma}[Real target invariance]\label{b3-cone-386}\label{res-B3.F04.L386}
+For any $\mathfrak c$ of weight $\mu$, $v\in\mathcal F_{W,V}$, any function $\Phi$ on the semilocal $r\times n$ matrices at its ramified places, $h\in U(V)(E_\infty)$ and $g\in U(W)(\mathbb A)$,
+\[
+ \Theta_{\mathfrak c}(R_{W,V}(\gamma,0;1,h)v,\Phi;g)
+ =\Theta_{\mathfrak c}(v,\Phi;g),\qquad
+ \gamma_w=\lfloor d/2\rfloor-\mu_w.
+\]
+\end{lemma}
+\begin{proof}
+The real/finite product identity used in Unit~3 follows from the product of vacua, bicharacters and measures. In particular the integrated insertion of a real vector $v$ in a product $w\otimes f$ is $w(0)v\otimes f$, by the reproducing identity. On these products the untwisted Weil action of a purely real point acts only on the real vector, by its real Weil action, and the finite group point is identity. Both maps are bounded in the datum, and products span a dense subspace by coherent superposition; hence this insertion identity holds for every datum, not just a tensor or a Schwartz vector. The character $\eta$ on the target at a real point is $\prod_w\det(h_w)^{\lfloor d/2\rfloor-\mu_w}$: $\nu$ has weight $\mu$ and the splitting character has weight one. Thus the paired action of $(1,(h,1))$ on $v\otimes f_\Phi$ gives exactly $(R_{W,V}(\gamma,0;1,h)v)\otimes f_\Phi$; the source character is evaluated at one.
+
+By the representation law the integrand for the left side is the original kernel at $(g,k(h,1))$ in place of $(g,k)$. The kernel is left rationally invariant by the rational theta invariance proved in Unit~3. Only translation by a purely real point is needed. Each real unitary group is unimodular: the adjoint action on its real Lie algebra complexifies to conjugation on the full complex matrix algebra, whose determinant is one. Hence the product Haar measure, with finite component unchanged, is invariant under right translation by $(h,1)$. The quotient by the discrete rational subgroup inherits this invariance by unfolding compactly supported functions and uniqueness of the quotient measure. Right translation is thus a measure-preserving bijection, and substitution gives equality of the integrals whenever they exist. The same substitution preserves integrability in both directions, so the equality also holds with the given zero-on-nonintegrable convention. There is no assumption on support, smoothness of $\Phi$ or moments of $v$ in this assertion.
+\end{proof}
+
+\subsection{Absolute convergence for standard-row data}
+\label{b3-cone-convergence}
+We give the fixed-source-point specialization of the full-rank kernel estimate needed here. All constants in this subsection may depend on the fixed source point, the character, and the finite datum. No uniformity in these parameters is needed for the two cone identities. In particular, we do not require an estimate for an arbitrary finite datum.
+
+\paragraph{Finite support and its representation.}
+Fix a split tame character $\mathfrak c$, a reindexing $\sigma:b\sqcup r\simeq n$, and a semilocal $b\times n$ matrix $y$. Let $S$ be the nonempty finite set of ramified places of $\mathfrak c$; it is disjoint from its conjugate. Denote the standard-row function by $\Phi_y$. It is the inverse tame character of the determinant of the ordered square stack of $y$ and the variable matrix $X$, on the locus where that stack is integrally invertible, and zero elsewhere. This includes arbitrary $y$: if $y$ is not integral the function is zero. Otherwise its support is contained in the compact set of integral $r\times n$ matrices. The invertible integral locus is open and closed in the integral square matrices, and the tame character is locally constant on the units. Thus $\Phi_y$ is locally constant with compact support. If $\Phi_y(X)\ne0$, multiplying the stack by its inverse on the right and taking the rows indexed by $r$ gives a right inverse of $X$ by taking the corresponding columns of the inverse. In particular $X$ is onto at each place in $S$.
+
+Write $\Psi$ for the function of finite adelic matrices obtained by reading $\Phi_y$ at $S$, and $f_0=\Psi\otimes e_f$ for the named datum with the real vacuum; here $e_f$ is the finite vacuum and the real vacuum is understood in $f_0$. Let $\mathcal I(v)=v\otimes f_0$ denote the bounded linear real insertion into the adelic model of $M=\operatorname{Hom}(W,V)$. Its definition, including the normalization of the finite coordinates by the fixed scale idele, is the same as in Unit~3. We shall use the following two properties of the named-data operator. They are the properties of the actual split Schr\"odinger construction, not of a different choice of a Weil representation:
+\begin{enumerate}
+\item The named datum of a locally constant compactly supported function on $S$ belongs to the finite part, the finite linear span of the finite Heisenberg translates of the vacuum. The named-data operation is linear in the function and commutes with real insertion.
+\item In the normalized finite coordinates, let $q$ be supported on $\bar S$. The finite Heisenberg translation of the named datum is the named datum of
+\begin{equation}\label{b3-cone-finite-mult}
+ X\longmapsto \psi_0(q^*e_S X)\Psi(X).
+\end{equation}
+Here matrix entries are read as a vector, the product denotes the sum of the entry pairings, $e_S$ is the finite adelic idempotent of $S$, and $\psi_0$ is the self-dual finite additive character. The finite standard Hermitian form in these coordinates is the identity.
+\end{enumerate}
+For clarity, these facts can be read directly in the construction: the characteristic function of the integral box on $S$ names the projection onto the vacuum above $S\cup\bar S$. A Schr\"odinger translate of that box names the corresponding finite Heisenberg translate after the projection. Such translates span the test functions on $S$: every test function is a finite sum of constant multiples of characteristic functions of compact open cosets. To obtain the characteristic function of a sufficiently small coset inside an integral-box translate, use the finite Fourier expansion of its indicator on the quotient of the integral lattice by the smaller open lattice. Self-duality identifies the character group of that quotient with the dual-lattice quotient; each character is realized by a translation supported on $\bar S$. Thus the named vector of each test function is a finite linear combination of finite vacuum translates. This also proves that real insertion commutes, since the real and finite Heisenberg operators commute. The defining Schr\"odinger action of a vector $q$ is the product of translation of the argument by $q$ and the character with argument $\tfrac12 q^*e_S(2X+q)$. For $q$ supported on $\bar S$, the translation on $S$ and the quadratic term vanish, giving exactly \eqref{b3-cone-finite-mult}. Equivariance on the translates of the box follows from the Heisenberg multiplication law, so linearity extends it to all the test functions just described. These are precisely the finite representation identities in the pinned construction, with no change of the square root or of the self-dual character.
+
+A further consequence is that some positive integer $D_0$ has the property that the (unscaled, adelic-coordinate) finite Heisenberg translation by $(0,D_0 u)$ fixes $f_0$ for every integral finite vector $u$. Indeed, the vacuum is fixed on a sufficiently small compact open subgroup of finite translations: its finite factor is the indicator of the standard integral lattice in normalized coordinates, with the prescribed locally constant vacuum phase. For a fixed finite translate of the vacuum the additional commutator is a continuous locally constant character, trivial on a sufficiently small open subgroup of translations. Intersect these open subgroups for the finitely many translates occurring in $f_0$. Every open neighborhood of zero contains an integer multiple of the integral lattice (take sufficiently high powers at the finitely many restricted places, and use unrestricted integral components at the others). This argument also absorbs the fixed finite scale idele, since it is a unit at all but finitely many places.
+
+\paragraph{Quotient volume and a bound at fixed source point.}
+Write $G=U(V)(\mathbb A)$ in the prescribed standard adelic frame, $G_{\rm rat}$ for its conjugated rational subgroup, and let $x_V$ be the adelic point of $V$, so $x_V^*J_Vx_V=J_t$ at infinity and is the identity at finite places. In the rest of this proof a group element $h$ is in standard coordinates. Put
+\[
+ \Lambda_h=\{\xi\in V(E):(h^{-1}x_V^{-1}\xi)_f\in\widehat{\mathcal O}_E^{\,r}\},
+ \qquad |\xi|_h=\|(h^{-1}x_V^{-1}\xi)_\infty\|_2.
+\]
+Here $r$ in an exponent denotes the size of the target index set, and the Euclidean norm uses all infinite places of the CM field. The rational lattice $\Lambda_h$ is full over $\mathbb Z$: its finite lattice is sandwiched between $D\widehat{\mathcal O}_E^{\,r}$ and $D^{-1}\widehat{\mathcal O}_E^{\,r}$ for some positive integer $D$, and intersection with $E^r$ preserves these inclusions. Let $\lambda(h)$ be the minimum of one and the nonzero Euclidean lengths of this lattice, and let $H(h)=1/\lambda(h)$. If the target has rank zero set $H=1$. In positive rank, discreteness gives $0<\lambda\le1$. The finite frame makes the Hermitian pairing of two lattice vectors integral at every finite place, hence an algebraic integer in $E$. At each infinite place its modulus is at most the product of their full Euclidean lengths, by Cauchy--Schwarz and the fact that the signature matrix has Euclidean operator norm one. If the product of the lengths is less than one the pairing vanishes: a nonzero algebraic integer has nonzero integral absolute norm, whereas the product of the moduli of its conjugates would be less than one. This is the isotropic short-vector criterion.
+
+We use two classical reduction-theoretic facts in explicit specializations. Borel, \emph{Some finiteness properties of adele groups over number fields}, Publ. Math. IH\'ES \textbf{16} (1963), 5--30, Theorem~5.1 (p.~19) gives finite adelic class number; Theorem~5.6(i) (p.~21) gives finite invariant volume of the adelic quotient for a connected group with no nontrivial rational algebraic character. See the \href{https://www.numdam.org/item/PMIHES_1963__16__5_0.pdf}{original paper}. They apply over the maximal totally real subfield $E^+$ to the algebraic unitary group of $J_V$. In positive rank the group becomes $\mathrm{GL}_r$ over $E$, so it is connected, and its algebraic characters there are $\det^m$ for $m\in\mathbb Z$ (restriction to the diagonal torus and invariance under permutation, together with triviality on elementary unipotents). The nontrivial automorphism of $E/E^+$ sends the determinant character to its inverse, so a rational character has $m=-m$, hence $m=0$. In rank zero the group is trivial. The framed adelic group is isomorphic to the usual adelic points by conjugation by $x_V$. The quotient measure in use differs from the finite invariant measure by a fixed positive Haar normalization only; inversion exchanges right and left quotients. Consequently
+\begin{equation}\label{b3-cone-quot-vol}
+ \operatorname{vol}([U(V)])<\infty.
+\end{equation}
+Moreover the finite adelic double coset set for the rational group and the standard integral finite compact open group is finite. The compact open in Borel's theorem can be replaced by this one: their intersection has finite index in each because the groups are compact and the intersection is open. This proves the finite class assertion for exactly our finite lattice, without an anisotropy or a definiteness assumption.
+
+Here is the needed moderate-growth bound at a fixed source point, with its reduction argument included. Set $L_h=\theta\circ\omega_{\eta,\eta}(g,h)$, a bounded functional on the adelic Banach model. We claim that there exist $C>0$ and an integer $A_0\ge0$, independent of $h$, with
+\begin{equation}\label{b3-cone-moderate-fixed}
+ \|L_h\|\le C H(h)^{A_0}.
+\end{equation}
+First, the bound is uniform when $H(h)\le2$. Use the finite class result to translate any sequence of such points on the left by rational points, and take a subsequence whose finite components have the form $k_i u_j$ for a single representative $k_i$ and integral $u_j$. The moved rational finite lattice is now a fixed lattice $\Lambda_i$ since right multiplication by $u_j$ preserves integrality. All Euclidean realizations of $\Lambda_i$ under $h_{j,\infty}^{-1}x_{V,\infty}^{-1}$ have the same positive covolume: a real unitary matrix has complex determinant of modulus one, hence real determinant of absolute value one. Their nonzero lengths are at least $1/2$. Apply Mahler's Euclidean lattice compactness theorem, in J.~W.~S. Cassels, \emph{An Introduction to the Geometry of Numbers}, Springer, corrected 1971 edition, Ch.~V, \S4.2, Theorem~IV, pp.~137--140 (with the basis description of convergence in \S3). There is a subsequence and integral bases $e_{j,a}$ of $\Lambda_i$ for which the moved real basis matrices $Q_j$ converge to an invertible real matrix. Equivalently these basis matrices and their inverses stay bounded. This last formulation follows by applying the near-identity linear maps in the convergence criterion to a basis of the limit lattice.
+
+For completeness the arithmetic unitary refinement of this real compactness is as follows. In the bases $e_{j,a}$, the integer matrices of multiplication by a finite set of integral generators of $\mathcal O_E$ are bounded: they are the matrices $Q_j^{-1}m_\omega Q_j$, since the adelic coordinate changes are $E$-linear. They therefore have finitely many values. The Hermitian pairings $e_{j,a}^*J_Ve_{j,b}$ are algebraic integers and all their archimedean conjugates are bounded by the bounds on $Q_j$. There are only finitely many such integers. Pass to a further subsequence fixing both collections of matrices and values. The map taking the $j$-th integral basis to the first such basis is a rational unitary isometry: it commutes with the generators of $E$ and preserves the form, by the two fixed collections. Denote it by $\delta_j$ in rational coordinates. It preserves $\Lambda_i$, hence also its completed finite lattice, which is the prescribed finite lattice at $k_i$; equality with the completion follows from weak approximation, or from the finite-index sandwich above and reduction modulo a common denominator. In the standard coordinates $\widehat\delta_j=x_V^{-1}\delta_j x_V$, the finite component of $\widehat\delta_j h_j$ thus still belongs to $k_iK_f$. At infinity, the inverse of the translated point sends the fixed real basis $x_{V,\infty}^{-1}e_{1,a}$ to the convergent basis $Q_j$. Hence the translated real matrices and their inverses are bounded, and have a convergent subsequence in the closed unitary group. Together with the compact finite coset this gives a relatively compact family of adelic representatives.
+
+The functional $L_h$ is unchanged by a rational left translate of $h$, by the rational theta invariance of Unit~3. On any compact family of representatives, strong continuity of the Weil representation and the uniform boundedness principle on the Banach model bound the operator norms, hence $\|L_h\|$. If the norms were unbounded on $H\le2$, a sequence with norms tending to infinity would admit the compact representatives just constructed, a contradiction. This proves the uniform bound on that sublevel. The rank-zero case is immediate.
+
+For general $H$, at each infinite place let $U_w$ be the complex span of the coordinates of all lattice vectors of full length less than one. The short-vector criterion makes $U_w$ totally isotropic. With $J=J_{t,w}$, the spaces $U_w$ and $JU_w$ are Euclidean orthogonal, the latter is also isotropic, and their Euclidean orthogonal complement is $J$-stable. Define $D_w$ to be multiplication by two on $U_w$, by $1/2$ on $JU_w$, and by one on that complement. This is a $J$-isometry, since the two scaled isotropic spaces pair with one another and the scalars are inverse. Both $D_w$ and $D_w^{-1}$ have Euclidean operator norm at most two. For $h'=h(D^{-1},1)$ the finite lattice is unchanged, short vectors have twice their lengths, and every other vector has at least half its old length. Consequently
+\[
+ \lambda(h')\ge\min(2\lambda(h),1/2),\qquad
+ H(h')\le\max(H(h)/2,2).
+\]
+After at most $\lceil\log_2 H(h)\rceil$ steps the height is at most two. The real Weil operators of all the intervening $D$ belong to a strongly continuous family indexed by the compact set of real unitary matrices with norm and inverse norm at most two. Their norms are bounded by a common $M_0\ge1$. The representation law now bounds $\|L_h\|$ by the sublevel bound times $M_0^{\lceil\log_2 H(h)\rceil}$. Increase the constant and take an integer exponent at least $\log_2 M_0$. This proves \eqref{b3-cone-moderate-fixed}, with the prescribed representation and normalization.
+
+\paragraph{The mean killed by full-rank support.}
+Assume $H=H(h)>2$. Fix an $E$-basis $c_1,\ldots,c_d$ in the source lattice at $g$ (clear the finitely many denominators of a rational basis). By the definition of height choose a nonzero $a_0\in\Lambda_h$ of length at most $2/H$. It is isotropic by the short-vector criterion. Consider the rational isotropic subspace $Z$ of $M$ spanned by the rank-one maps $a_0c_j^*J_W$. To check its isotropy, the Hermitian form on homomorphisms is the tensor product form, equivalently the trace pairing with the dual source form. The pairing of two of these maps contains the factor $a_0^*J_Va_0=0$. The maps form an $E$-basis of $Z$ because $a_0\ne0$ and the rows $c_j^*J_W$ form a basis. In the coordinates after undoing the pair action of $(g,h)$ their matrices are
+\begin{equation}\label{b3-cone-short-maps}
+ a'=h^{-1}x_V^{-1}a_0,\quad c'_j=g^{-1}x_W^{-1}c_j,\qquad
+ Z'_j=a'(c'_j)^*J_s.
+\end{equation}
+The last $J_s$ means the standard adelic form, identity at finite places. The formula follows from $x_W^*J_Wx_W$ equal to that form and from $g$ preserving it. Each $Z'_j$ is integral at finite places, and its full real Euclidean length is at most $C_1/H$ by the norm identity for a rank-one matrix and the fixed bounds on the $c'_j$. The constant is independent of $h$.
+
+The rational theta functional is invariant under Heisenberg translations of rational vectors, as proved in Unit~3. On an isotropic subspace the translations compose without a phase because its Hermitian form is zero. Thus the average
+\[
+ \theta_Z(F)=\int_{Z(E)\backslash Z(\mathbb A)}\theta(\rho(z)F)\,dz
+\]
+is a bounded functional, with probability Haar measure on the compact additive quotient, and it is invariant under all translations by $Z(\mathbb A)$. Here the rational homomorphisms are first mapped into the fixed adelic coordinates. Boundedness follows from the isometric Heisenberg action and boundedness of $\theta$; continuity of the integrand and the rational invariance justify the probability mean. The quotient is compact since the rational basis identifies it with a finite product of $\mathbb A_E/E$. Its compactness also follows from the explicit representatives used below.
+
+We verify that this average annihilates the datum after the pair action. Let $w_0\in S$ and let $Y$ be any matrix in the support of $\Psi$ above $S$. At $w_0$, $Y$ has a right inverse, and $C'=(c'_1,\ldots,c'_d)$ is invertible. The row $(a')^*$ at $w_0$ is nonzero: its entries are conjugates of the component at $\bar w_0$ of the nonzero rational vector in an invertible adelic coordinate frame. Hence
+\[
+ ((a')^* Y C')_{w_0}\ne0,
+\]
+by right multiplication with the inverses. Some entry is the ordinary finite Hermitian entry-pairing of $Z'_j$ with $Y$ at $w_0$. Choose a scalar finite adele supported at $\bar w_0$ so that the pairing with the corresponding scalar multiple of $Z'_j$ has nontrivial $\psi_0$-value. Such a scalar exists because the local component of the self-dual additive character at $w_0$ is nontrivial and the pairing is nonzero. The fixed scale idele multiplying the normalized finite coordinate vector does not change membership in the adelic span of the $Z'_j$. This translation therefore lies in the pulled-back $Z(\mathbb A)$ under the pair action, and has zero real component. Formula \eqref{b3-cone-finite-mult} shows that it acts on the named function by a character whose value at $Y$ is not one. The value is locally constant on the finite coordinates at $S$.
+
+Partition the compact support into finitely many compact open cosets on each of which $\Phi_y$ is constant and one of these nontrivial multiplier characters is constant with value different from one. Such a partition exists by the compact-open neighborhood basis, compactness, and common refinement of finitely many compact open additive subgroups. Each coset datum is thus an eigenvector for a translation under which $\theta_Z\circ\omega_{\eta,\eta}(g,h)$ is invariant, by Heisenberg covariance. The eigenvalue is different from one, so this functional vanishes on that datum. Finite linearity and commutation with real insertion prove
+\begin{equation}\label{b3-cone-mean-zero}
+ \theta_Z(\omega_{\eta,\eta}(g,h)\mathcal I(v))=0
+ \quad\text{for every real Fock vector }v.
+\end{equation}
+The argument includes the zero datum without needing a choice of support point. If the source rank is zero, nonzero standard-row support forces the target rank to be zero, and there is no large-height case.
+
+\paragraph{Short translations and a weighted difference estimate.}
+Set $T_h=L_h\circ\mathcal I$. Every class of $\mathbb A_E/E$ has a representative with finite part integral and real components in a fixed bounded set: clear the finite denominators by subtracting a rational number, using the Chinese remainder theorem modulo the finitely many denominator primes, and then subtract an algebraic integer to put the real components in a fundamental parallelepiped of $\mathcal O_E$. Applying this to the class divided by $D_0$ gives representatives with finite components in $D_0\widehat{\mathcal O}_E$ and real components bounded by a constant times $D_0$. Use these for the $d$ coefficients in the rational basis of $Z$. After undoing the pair action, the resulting translation vector is a sum of these coefficients times $Z'_j$ in \eqref{b3-cone-short-maps}. It has finite component in $D_0\widehat{\mathcal O}_E^{\dim_E M}$, so the finite translation fixes $f_0$ exactly. Its real component, after dividing by the fixed real scale to use Fock coordinates, has norm at most $C_2/H$.
+
+By the tensor product Heisenberg law, with no cross-place phase, this pulled-back translation acts on $\mathcal I(w)$ as $\mathcal I(H_yw)$ for some real Heisenberg translation $H_y$ of norm parameter $\|y\|_2\le C_2/H$. This assertion holds for every real Fock vector $w$, not just the original $v$. Rational shifts in the choice of representative leave the averaged theta integrand unchanged. Hence \eqref{b3-cone-mean-zero}, the triangle inequality for the probability average, and the representation law give
+\begin{equation}\label{b3-cone-difference}
+ |T_h(w)|\le\sup_{\|y\|_2\le C_2/H}|T_h((1-H_y)w)|.
+\end{equation}
+There is no measurable-selection assumption: for each point of the quotient a good representative exists and the inequality bounds the continuous scalar integrand pointwise. Iterating this inequality $\ell$ times and using the boundedness of $T_h$ gives a bound by its operator norm times
+\[
+ \sup_{\|y_i\|_2\le C_2/H}
+ \|(1-H_{y_\ell})\cdots(1-H_{y_1})v\|_1.
+\]
+We justify the needed bound on this supremum in the weighted $L^1$ model itself. Recall the vacuum $e(w)=\exp(-\|w\|_2^2/2)$ and the real action $H_y f(w)=B(y,w)f(w-y)$, with $B(y,w)$ the exponential of a purely imaginary real bilinear form. For a vacuum translate $H_z e$, consider the ordered expression $H_{t_\ell y_\ell}\cdots H_{t_1y_1}H_z e(w)$, $0\le t_i\le1$. By multiplying the explicit Heisenberg formulas its value is a unit-modulus phase times
+\[
+ \exp\bigl(-\|w-z-\textstyle\sum_i t_i y_i\|_2^2/2\bigr).
+\]
+The phase exponent is a sum of bilinear expressions in the translation parameters and in $z,w$. A mixed derivative once in each of the $t_i$ is a polynomial factor times that same expression. Each differentiated variable contributes its factor $\|y_i\|_2$; the coefficients come from derivatives of the quadratic Gaussian exponent or the bilinear phase, so the remaining polynomial has degree at most $\ell$ in the real coordinates of $w,z$ when the $y_i$ are bounded. More explicitly, a first derivative gives a linear expression bounded by $C\|y_i\|(1+\|w-z-\sum t_i y_i\|+\|z\|)$, a second derivative in different parameters contributes a term bounded by $C\|y_i\|\|y_j\|$, and higher derivatives of the exponent are zero. The product rule gives the stated bound for all mixed derivatives. Integration in $w$, with the fixed normalized Lebesgue measure, then bounds the $L^1$ norm of the mixed derivative by
+\[
+ C_\ell\left(\prod_i\|y_i\|_2\right)(1+\|z\|_2)^\ell.
+\]
+Here the Gaussian in the translated variable has every polynomial moment finite. The constants depend on a fixed bound for the $y_i$, which we may take to be $C_2$, and not on $h,z$. Repeated application of the fundamental theorem of calculus on the cube $[0,1]^\ell$ gives the same bound for the alternating difference of the ordered product. That alternating difference is, up to an overall sign, the displayed ordered product of $1-H_{y_i}$; no commutativity of these translations was used.
+
+By coherent superposition in the Fock model, $v=\int v(z)H_z e\,dz$ as a Banach-space integral. All the difference operators are bounded, so apply them under this integral, and use the preceding bound. Equivalence of the finite-dimensional norms in the definition of moments only changes constants. Thus, writing $m_\ell(v)$ for the weighted $L^1$ moment,
+\begin{equation}\label{b3-cone-difference-est}
+ \|(1-H_{y_\ell})\cdots(1-H_{y_1})v\|_1
+ \le C'_\ell H^{-\ell}m_\ell(v)
+ \quad (\|y_i\|_2\le C_2/H).
+\end{equation}
+For $\ell=0$ take the identity operator and the unweighted norm. This direct bound avoids a differentiability assumption on $v$.
+
+Combining \eqref{b3-cone-moderate-fixed}, boundedness of $\mathcal I$, \eqref{b3-cone-difference}, and \eqref{b3-cone-difference-est} gives, for $H>2$,
+\[
+ |\theta(\omega_{\eta,\eta}(g,h)\mathcal I(v))|
+ \le C''_\ell H^{A_0-\ell}m_\ell(v).
+\]
+Choose an integer $\ell\ge A_0$. For $H\le2$ the sublevel bound and $\|v\|_1\le m_\ell(v)$ give a uniform bound as well. The kernel is continuous in $h$, and descends to the rational quotient by Unit~3. Finite volume \eqref{b3-cone-quot-vol} proves the required absolute convergence:
+\begin{equation}\label{b3-cone-fixed-absolute}
+ F_v(h):=\theta(\omega_{\eta,\eta}(g,h)\mathcal I(v))
+ \in L^1([U(V)])\qquad\text{if all }m_N(v)<\infty.
+\end{equation}
+Every constant was allowed to depend on $g,\mathfrak c,y$; the vector $v$ was arbitrary. In fact one may choose $\ell>A_0$ for any desired power of target-height decay. Only \eqref{b3-cone-fixed-absolute} is used below.
+
+\subsection{The integrated cone identities}
+\begin{lemma}[Uniform integrated cone image]\label{b3-cone-404}\label{res-B3.F04.L404}
+Assume the splittings are base adapted and $d$ is even. Fix $\mu$ and a reindexing $\sigma:b\sqcup r\simeq n$. There exists a function $B:\mathbb R\to\mathbb R$, strictly positive everywhere and real analytic with analytic complex-valued inclusion, such that for every finite-moment $v$ there exists a finite-moment $v'$ satisfying
+\begin{equation}\label{b3-cone-integrated}
+ \Theta_{\mathfrak c}\left(\int_P C_{\mu,z}(v';p)\,dp,\Phi_y;g\right)
+ =B(z)\Theta_{\mathfrak c}(v,\Phi_y;g)
+\end{equation}
+for every $z>0$, every split tame character $\mathfrak c$ of weight $\mu$, every semilocal $b\times n$ matrix $y$ and every adelic source point $g$. The same $B$ works for all $v$, and the same preimage $v'$ works for all these choices of $z,\mathfrak c,y,g$.
+\end{lemma}
+\begin{proof}
+Take the nonnegative function $\rho$ and the preimage construction of Lemma~\ref{b3-cone-330}. Put $B(z)=\int_P\rho(p)N(a)^z\,dp$. Positivity follows from \eqref{b3-cone-mellin}. The constructed $\rho$ is continuous with compact support in the annuli of Lemma~\ref{b3-cone-148}, so $\log N$ is bounded on its support. The series of $e^{\zeta\log N}$ converges uniformly there for $\zeta$ in any bounded disk; the absolute sum after multiplication by $\rho$ has an integrable majorant. Termwise integration thus gives an entire function of $\zeta\in\mathbb C$ whose real restriction is $B$. This proves the precise analyticity requirement as well as positivity, independently of the finite datum.
+
+Choose $v'$ by that same pointwise lemma, before any choice of exponent or finite parameters. For every real $z$ the map $p\mapsto C_{\mu,z}(v';p)$ is continuous into the Banach Fock model: the slice equals a fixed bounded map composed with a strongly continuous Heisenberg translation, the Weil action is strongly continuous, and the scalar factors are continuous. It vanishes outside the compact support of $\rho$, by the pointwise identity. Therefore its Bochner integral exists. At fixed $k\in U(V)(\mathbb A)$ the theta kernel is a bounded linear functional of the real vector, namely $L_k\circ\mathcal I$. It commutes with this Bochner integral.
+
+Fix now $z>0,\mathfrak c,y,g$. The joint kernel $F_{C_{\mu,z}(v';p)}(k)$ is measurable by continuity and rational invariance. By the pointwise identity and the measure-preserving right translation in Lemma~\ref{b3-cone-386},
+\[
+ \int_{[U(V)]}|F_{C_{\mu,z}(v';p)}(k)|\,dk
+ =\rho(p)N(a)^z\int_{[U(V)]}|F_v(k)|\,dk.
+\]
+The last integral is finite by \eqref{b3-cone-fixed-absolute}; at zeros of $\rho$ the equality holds with both sides zero. This calculation uses only the existence of a translating real point for each $p$, not a measurable choice of those points. Tonelli gives absolute joint integrability, since $B(z)$ is finite. Fubini and bounded kernel evaluation then give
+\begin{align*}
+ \Theta_{\mathfrak c}\left(\int_P C_{\mu,z}(v';p)\,dp,\Phi_y;g\right)
+ &=\int_P\int_{[U(V)]}F_{C_{\mu,z}(v';p)}(k)\,dk\,dp\\
+ &=\int_P\rho(p)N(a)^z\,dp\,\Theta_{\mathfrak c}(v,\Phi_y;g)\\
+ &=B(z)\Theta_{\mathfrak c}(v,\Phi_y;g).
+\end{align*}
+In particular the integral on the left is genuinely absolutely convergent. Neither the bump and Mellin multiplier nor the preimage depended on the newly fixed parameters, so the required quantifier order is preserved.
+\end{proof}
+
+\begin{lemma}[Fixed-exponent image]\label{b3-cone-453}\label{res-B3.F04.L453}
+Under the hypotheses of Lemma~\ref{b3-cone-404}, for each fixed $z>0$ and each finite-moment $v$ there exists a finite-moment $v'$ with
+\[
+ \Theta_{\mathfrak c}\left(\int_P C_{\mu,z}(v';p)\,dp,\Phi_y;g\right)
+ =\Theta_{\mathfrak c}(v,\Phi_y;g)
+\]
+for every split tame character of weight $\mu$, every permitted $y$ and every $g$.
+\end{lemma}
+\begin{proof}
+The positive number $B(z)$ from Lemma~\ref{b3-cone-404} is nonzero. The real vector $B(z)^{-1}v$ has finite moments since $m_N(B(z)^{-1}v)=B(z)^{-1}m_N(v)$. Apply that lemma to this vector, obtaining $v'$ independently of the character, finite matrix and source point. The resulting right-hand side of \eqref{b3-cone-integrated} is $B(z)\Theta_{\mathfrak c}(B(z)^{-1}v,\Phi_y;g)$. Absolute convergence \eqref{b3-cone-fixed-absolute} and linearity of insertion, action, theta functional and integral reduce this to $\Theta_{\mathfrak c}(v,\Phi_y;g)$, proving the assertion.
+\end{proof}

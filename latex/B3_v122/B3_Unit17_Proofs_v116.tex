@@ -1,0 +1,69 @@
+\clearpage
+\section{Descent of vanishing}\label{unit-17}
+Fix a split tame character $\mathfrak c=(\nu,S,\mu)$, in the notation of Units~12--16. Write $\mathcal V(W,V,\sigma)$ for the assertion that
+\[
+ \Theta_L^{W,V}(v,\Phi_{\sigma,Z};g)=0
+\]
+for every real Fock vector $v$ having all moments finite, every integral semilocal $b\times n$ row parameter $Z$, and every adelic source point $g$, where $\sigma:b\sqcup r\simeq n$ orders the rows. Here $n=\dim W$, $r=\dim V$; the symbol $b$ denotes the auxiliary index set or its cardinality as appropriate. Unlike the exchange descent in Unit~16, this assertion concerns all vectors, not merely a pair of chosen vectors. The new ingredient is integer nonvanishing of a continued Hecke function at the exponent of a constant term.
+
+\begin{lemma}[Changing the spaces]\label{res-B3.F17.L56}
+If $W_1,V_1$ have the same respective signs as $W,V$ and $\mathcal V(W,V,\sigma)$ holds, then $\mathcal V(W_1,V_1,\sigma)$ holds.
+\end{lemma}
+\begin{proof}
+Apply Lemma~\ref{res-B3.F16.L202} to the two pairs, taking any identical pair for its unused small-side spaces. The large-side value at $g$ is a unit-modulus scalar times the original value at a fixed translated point. Universal vanishing of the latter proves the result for arbitrary $v,Z,g$.
+\end{proof}
+
+\begin{lemma}[Adding a hyperbolic plane]\label{res-B3.F17.L67}
+For every finite sign vector $s$, $\operatorname{neg}(H\oplus s)=1+\operatorname{neg}(s)$, where $H$ has one positive and one negative sign.
+\end{lemma}
+\begin{proof}
+The negative index set of the disjoint union is the disjoint union of the two negative index sets. The first has one element. This includes the empty sign vector.
+\end{proof}
+
+\subsection{Continuation in the exact unitary-character normalization}
+\begin{auxlemma}\label{b3-vanishing-tate}
+If $k\ge0$ is an integer and $k\le\mu_w$ at every infinite place, there is a real-analytic continuation $\Lambda:(-k,\infty)\to\mathbb C$ of $L^S(x,\nu)$ for $x\ge1$, with $\Lambda(j)\ne0$ at every integer $j>-k$.
+\end{auxlemma}
+\begin{proof}
+Use the classical Hecke continuation and functional equation, in the normalization of B. Poonen, \emph{Tate's thesis}, \href{https://math.mit.edu/~poonen/786/notes.pdf#page=38}{Theorem~5.22, pp.~38--39}, with the local factors in \S4.7, p.~19, and the character parameterization in Corollary~4.15, p.~18. We check precisely which Hecke character and which factors occur. Put $\omega(a)=\nu(a/\bar a)$ on the ideles of $E$. It is unitary and is trivial on $E^\times$. At the infinite place $w$ its component is $(z/|z|)^{2\mu_w}$. At a place of $S$ its restriction to integral units is the nontrivial residue character $\chi_w$; at the conjugate place it is the inverse transported by conjugation. These assertions follow by applying the tame determinant-character identity to $a/\bar a$ on finite units. At all other places that identity gives the trivial character on units. Thus both places of each split pair in $S\cup\bar S$ are ramified with conductor exponent one, all other finite places are unramified, and the conductor norm is $Q^2$, with $Q=\prod_{w\in S}q_w$. At an unramified place the Euler factor is $(1-\omega_w(\varpi_w)q_w^{-x})^{-1}$; at a ramified place it is one. Consequently the finite-part Euler product of this Hecke character is exactly the partial function of Unit~12, not an additional product with ramified factors restored.
+
+In the cited parameterization a complex local character is $z^{-a}\bar z^{-b}|z|_{\mathbb C}^{s}$ with $\min(a,b)=0$ and $|z|_{\mathbb C}=|z|^2$. Our character times $|z|_{\mathbb C}^x$ has $a=0$, $b=2\mu_w$, $s=x+\mu_w$; its inverse character with the same variable has $a=2\mu_w,b=0,s=x+\mu_w$. In particular both gamma products are
+\[
+ G(x)=\prod_{w\mid\infty}\Gamma_{\mathbb C}(x+\mu_w),\qquad
+ \Gamma_{\mathbb C}(z)=2(2\pi)^{-z}\Gamma(z).
+\]
+The completed function for $\omega$ is $G(x)L^S(x,\nu)$ on $x>1$. The positive weights exclude all norm powers, since such powers are trivial on the local unit circles. Theorem~5.22 therefore gives an entire completed continuation and its functional equation with the inverse Hecke character, with a nowhere-zero holomorphic epsilon factor. This formulation puts the discriminant and conductor factors into the epsilon factor; in particular it does not require them to be one. For $x>-k$ every $x+\mu_w>0$, so $G(x)$ is positive, finite and nonzero. Division by $G(x)$ defines the required analytic function on the interval. At one it agrees with the given right-continuous value by the endpoint theorem of B2.8.7 used in Unit~12. For integers $j\ge1$, that same Hecke nonvanishing theorem (at one, the positive weights in particular exclude the exceptional real character), together with the absolutely convergent Euler product for $j>1$, gives nonvanishing. If $-k<j\le0$, then $1-j\ge1$, and the finite Euler products of $\omega^{-1}$ at $1-j$ are the complex conjugates of those of $\omega$. This remains true at one by continuity. Its gamma factors there are nonzero as well. The functional equation and the nonzero epsilon factor give a nonzero completed value at $j$ for $\omega$; division by the finite nonzero $G(j)$ completes the proof. No zero-free region at negative nonintegral arguments is asserted or needed.
+\end{proof}
+
+\begin{lemma}[One-plane vanishing descent]\label{res-B3.F17.L83}
+Let $A:W'\to W$ and $X:V'\to V$ be base-adapted one-plane splittings. Let the row orderings $\sigma,\sigma'$ have the same auxiliary index set, let $n$ be even, and put $e=r-n/2$. Suppose $k\in\mathbb N$, $k\le\mu_w$ for all infinite places, and $-k\le e$. Then $\mathcal V(W',V',\sigma')$ implies $\mathcal V(W,V,\sigma)$.
+\end{lemma}
+\begin{proof}
+Fix arbitrary $v,Z,g$ from the smaller predicate and let $I=\Theta_L^{W,V}(v,\Phi_{\sigma,Z};g)$. Lemma~\ref{b3-cone-404} gives an analytic function $B$ on the real line, positive at every real point, and a single larger finite-moment vector $v'$ such that
+\[
+ \Theta_L^{W,V}(C_+(x)v',\Phi_{\sigma,Z};g)=B(x)I\quad(x>0).
+\]
+In particular the vector is chosen before the exponent. We need the analytic family, not merely its positive integer values.
+
+Extract this family from the proof of the quantitative auxiliary lemma of Unit~16 (the proof of the large-side formula \eqref{b3-remove-ct-modulus}). In its notation set $\mathcal Z(x)=c_0\int Z_x$, with the same data $v',Z,g$. The two-sided Mellin bound gives an analytic function on all of $\mathbb R$; its unfolding at $e+1$ is the constant term along $A$ with line Levi coordinate one. The evaluation after \eqref{b3-remove-finite-tate}, including its endpoint limit, gives
+\begin{align*}
+ \mathcal Z(x)&=\epsilon_+ P(x)L^S(x,\nu)
+       \Theta_L^{W,V}(C_+(x)v',\Phi_{\sigma,Z};g),\qquad x\ge1,\\
+ P(x)&=|\alpha_0|^x Q^{x-1/2},\\
+ \epsilon_+&=c_0v_+\lambda_+\eta_+\gamma_S\sqrt Q\,\nu^{\rm bc}(\Delta).
+\end{align*}
+Here the subscript $+$ denotes the ordinary line model, not a choice varying with $x$. The Gauss factor has modulus $Q^{-1/2}$, the character and $\eta_+$ have modulus one, and the fixed measures and vacuum factors give $c_0v_+|\lambda_+|>0$. Hence $\epsilon_+$ is nonzero and independent of the exponent. This extraction uses the full Mellin proof of Unit~16; no assumption of an Euler product at a negative argument is involved.
+
+By the preceding auxiliary lemma, $P(x)\Lambda(x)B(x)I$ is real-analytic on $(-k,\infty)$: $P$ is a product of positive bases to variable powers. The equality
+\[
+ \mathcal Z(x)=\epsilon_+P(x)\Lambda(x)B(x)I
+\]
+holds on $x>1$ and consequently on the entire connected interval by the identity theorem for real-analytic functions. In particular it holds at the integer $e+1>-k$. The enlarged row matrix $ZI'$ is integral by base adaptation of $A$ (here $I'$ is its integral projection onto the middle coordinates). Universal vanishing of the larger theta integral on the Schwartz vector $v'$ and on this datum gives zero constant term. Its unfolded value is $\mathcal Z(e+1)$. Since $\epsilon_+\ne0$, $P(e+1)>0$, $\Lambda(e+1)\ne0$, and $B(e+1)>0$, the displayed equality implies $I=0$. Positivity of $B$ at possibly nonpositive arguments comes from its compactly supported Mellin representation, not from defining a divergent cone integral there. The chosen $v,Z,g$ were arbitrary, proving the assertion.
+\end{proof}
+
+\begin{lemma}[Descent by several hyperbolic planes]\label{res-B3.F17.L153}
+Let the same row index set occur in $\sigma$ for $(W,V)$ and $\sigma'$ for $(W',V')$. Assume $j\ge1$, $\dim W'=n+2j$, $\operatorname{neg}(W')=j+\operatorname{neg}(W)$, $\operatorname{neg}(V')=j+\operatorname{neg}(V)$, $n$ even, and $k\le\mu_w$ for every infinite place, with $k\in\mathbb N$ and $r-n/2\ge-k$. If $\mathcal V(W',V',\sigma')$ then $\mathcal V(W,V,\sigma)$.
+\end{lemma}
+\begin{proof}
+The two row orderings imply $\dim V'=r+2j$. Induct on $j\ge1$. For $j=1$ Lemma~\ref{res-B3.F16.L245} supplies same-sign enlarged spaces with base-adapted one-plane splittings over $W$ and $V$. Transfer the given predicate by Lemma~\ref{res-B3.F17.L56}, using the original row ordering on the same index sets, and apply Lemma~\ref{res-B3.F17.L83}. For $j>1$ take $W_1=H\oplus W$, $V_1=H\oplus V$ with their standard adapted splittings, and choose an intermediate row ordering (the dimension identity ensures its existence). Their ranks grow by two and their negative counts by one by Lemma~\ref{res-B3.F17.L67}. The rank of $W_1$ is even and its difference index is $e+1\ge-k$. Apply the induction hypothesis with $j-1$ to the original enlarged spaces and $W_1,V_1$, keeping the same character and $k$. The last descent is Lemma~\ref{res-B3.F17.L83} at the original $e$. This proves the stated result without assuming that the original enlarged spaces admit a chosen adapted splitting over the original smaller ones.
+\end{proof}

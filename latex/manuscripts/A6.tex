@@ -1,0 +1,505 @@
+\paperheading{A6}{Twisted lattices, heights and the product formula}{A}
+\section{Purpose and mathematical interfaces}
+
+The proof eventually compares a lower bound for the size of integral target forms with an upper bound obtained from the short source forms. This is a determinant comparison, not an analytic continuation argument. The arithmetic contribution enters through matrices which carry finite families into specified integral modules, and the archimedean contribution through the Gram determinant of the trivial twist. The comparison must permit the choice of a different twist at each finite embedding.
+
+This manuscript isolates the general algebraic argument, independently of the construction of the automorphic representations. In the later application, the colength estimates for products of Hecke operators supply the local index, and the near-spanning and shortness results supply the large family of target vectors. The completion vectors and the height of the twist-volume ratio are separate inputs. A6 proves the comparison for any twisted lattice meeting the precise axioms below; it does not assert these specialized inputs for target forms. Their verification belongs to the later manuscripts on composite-lift divisibility, near-spanning, deep-level completion and determinant ratios.
+
+There are four successive proof packages. First, determinant divisibility controls the defect of a module map, without requiring a free module or an inclusion of the two modules. Second, a height calculus over all finite embeddings makes the product formula applicable even when the common multiplier is initially an arbitrary complex number. Third, colength bounds become simultaneous index bounds for twisted lattices. Fourth, mixed Gram determinants combine these local losses with conjugate sizes, leading to the final comparison theorem.
+
+\section{Colength without a choice of basis}
+\label{a6:colength-def}
+Let $O$ be a commutative ring with identity, $U,V$ be $O$-modules, and $M,N$ be submodules of $V$. All families occurring in a determinant are finite, and no linear independence is presumed unless stated. For a family $x=(x_1,\ldots,x_n)$ and a square matrix $u$ over $O$, use the row convention
+\[
+ (ux)_i=\sum_{k=1}^n u_{ik}x_k.
+\]
+For $a\in O$, write $aM=\{ax:x\in M\}$. The condition of colength dividing $z\in O$ will be denoted by $\mathcal C_z(M,N)$: for every $n\in\mathbb N$ and every family $x$ in $M$ there exists $u\in\operatorname{Mat}_n(O)$ such that
+\begin{equation}\label{a6:carrying-div}
+ \det u\mid z,\qquad (ux)_i\in N\quad(1\le i\le n).
+\end{equation}
+The empty matrix has determinant one. This condition is meaningful even for $N\not\subseteq M$, or when $M$ is not finitely generated. The matrix may depend on the family; the scalar $z$ does not. In a valuation domain it bounds the valuation cost of carrying the family. If $O$ is a discrete valuation ring, the corresponding relative length is $\ell_O(M/(M\cap N))$, with length allowed to be infinite. We prove the implication from the determinant condition to a length bound, rather than silently treating these two notions as identical.
+
+For a scalar $p\in O$ (not necessarily a prime element, or even nonzero), an exponent $s\in\mathbb N$, an endomorphism $T$ and a real bound $b$, write $\mathcal A(p,M,s,T,b)$ when
+\begin{equation}\label{a6:onto-def}
+ T(M)\subseteq M,\quad
+ \exists j\in\mathbb N:\quad j\le b,\qquad
+ \mathcal C_{p^j}(M,T(M)+p^sM).
+\end{equation}
+Thus $T$ is onto modulo the given scalar power up to a controlled determinant loss. The bound under an ordered product of operators is additive, which is the point of this formulation. The ring is not assumed discrete until the statements involving length.
+
+\section{Heights of families over all embeddings}
+\label{a6:height-def}
+Let $\mathcal P$ be the set of pairs $\iota=(p,j)$, where $p$ is a rational prime and $j:\mathbb C\xrightarrow{\sim}\overline{\mathbb Q}_p$ is an abstract field isomorphism. Here $\overline{\mathbb Q}_p$ is the algebraic closure of $\mathbb Q_p$, not its completion; the norm is the extension of the usual $p$-adic norm with $|p|_p=p^{-1}$. Write
+\[
+ |x|_\iota=|j(x)|_p,\quad \mathcal O_\iota=\{x\in\mathbb C:|x|_\iota\le1\},\quad
+ \bar\iota=(p,j\circ\mathrm{conj}).
+\]
+Absolute value without a subscript denotes the usual archimedean modulus. Automorphisms of $\mathbb C$ are field automorphisms, not assumed continuous. No choice of a single algebraic number field for all of the data is made. Natural powers and empty sums and products use their usual conventions; lengths are taken in $\mathbb N\cup\{\infty\}$ with $0\cdot\infty=0$.
+
+For a family $y=(y_\iota)_{\iota\in\mathcal P}$ of complex numbers, denote by $\mathcal H_c(y)$ the assertion that there exist one $H\in\mathbb C^\times$, an $\alpha\in\mathbb R$, and a function $h:\mathbb N\to\mathbb R_{\ge0}$ such that
+\begin{align}
+ |\sigma(H)|&\le\exp\alpha &&(\sigma\in\operatorname{Aut}(\mathbb C)),\label{a6:height-arch}\\
+ |Hy_\iota|_\iota&\le p^{h(p)} &&(\iota\text{ over }p),\label{a6:height-fin}\\
+ \alpha+\sum_{p\in F}h(p)\log p&\le c &&(F\text{ any finite set of primes}).\label{a6:height-budget}
+\end{align}
+Use $h_p=h(p)$. Notice the asymmetry: the multiplier and archimedean bound are common to all finite places, while the local number $y_\iota$ can vary with the entire pair $\iota$. The height assertion is an upper-bound relation, not the definition of an absolute logarithmic Weil height. The common multiplier need not be stipulated algebraic. To invoke a product formula for a constant family, we will first force its appropriate multiplier to be algebraic using bounded images at one fixed prime. This step is essential. A conventional product formula for an algebraic scalar, applied without it, would not prove the desired height calculus.
+
+\section{Twisted lattices and their index and covolume}
+\label{a6:lattice-def}
+Let $V$ be a complex vector space, $T$ a set with a distinguished element $1$. A twisted lattice consists of the following data.
+\begin{enumerate}[label=(\alph*)]
+\item A complex inner-product space $H_\xi$ for each $\xi\in T$, with a complex-linear map $\Theta_\xi:V\to H_\xi$. Inner products are conjugate-linear in the first entry.
+\item For each prime $p$ a subset of allowed twists (more generally the predicate of allowedness may be defined for every natural number, and only primes are used). For each $\xi$ and $\iota$, an $\mathcal O_\iota$-submodule $L_{\xi,\iota}\subseteq H_\xi$, with the underlying complex vector space regarded as a module by restriction of scalars. If $\xi$ is allowed at $p$, require
+\begin{equation}\label{a6:paired-int}
+ |\langle v,w\rangle|_\iota\le1\quad
+ (v\in L_{\xi,\bar\iota},\ w\in L_{\xi,\iota}).
+\end{equation}
+\item For $H_1$ a finite coordinate set $I$, a complex-linear coordinate map $c_0:H_1\to\mathbb C^I$, and a rational matrix $G\in\operatorname{Mat}_I(\mathbb Q)$ which is Hermitian positive definite over $\mathbb C$, such that
+\[\langle v,w\rangle=c_0(v)^*G c_0(w)\quad(v,w\in H_1).\]
+No surjectivity of $c_0$ is required.
+\end{enumerate}
+Do not assume $V$ itself has an inner product, or is finite dimensional, until those hypotheses are added below. The module of vectors integral at $\iota$ is
+\begin{equation}\label{a6:int-vectors}
+ I_\iota=\bigcap_{\xi\text{ allowed at }p}\Theta_\xi^{-1}(L_{\xi,\iota}).
+\end{equation}
+The intersection is taken as an $\mathcal O_\iota$-submodule. A matrix $u$ over $\mathcal O_\iota$ carries a finite family $y$ into a submodule $M$ with loss $a\in\mathbb R$ if each $(uy)_i\in M$ and $|\det u|_\iota\ge p^{-a}$. In particular such a determinant is nonzero.
+
+A family $y$ has index at most $\delta$, denoted by $\mathcal I_\delta(y)$, if there exists $e:\mathbb N\to\mathbb R_{\ge0}$ such that
+\begin{equation}\label{a6:index-budget}
+ \sum_{p\in F}e(p)\log p\le\delta\quad(F\text{ any finite set of primes}),
+\end{equation}
+and at each $\iota$ over $p$ some matrix carries $y$ into $I_\iota$ with loss $e(p)$. In particular each such matrix works for \emph{all} the twists allowed at its prime, not merely for a particular choice of twist. This is why one can use the index bound at $\bar\iota$ for a twist chosen at $\iota$.
+
+For $v\in V$ put $c(v)=c_0(\Theta_1v)$ and $c_\sigma(v)=\sigma\circ c(v)$ (apply $\sigma$ to the entries). Let
+\[s_\sigma(v)=\operatorname{Re}\big(c_\sigma(v)^*G c_\sigma(v)\big).\]
+For any coordinate family $x_i$, write $\operatorname{Gr}_G(x)=(x_i^*Gx_k)_{ik}$. For families of vectors in an inner-product space, write $\operatorname{Gr}(x)=(\langle x_i,x_k\rangle)_{ik}$. The covolume assertion $\mathcal V_c(y)$ is
+\begin{equation}\label{a6:cov-def}
+ |\det\operatorname{Gr}_G(c_\sigma\circ y)|\le\exp c
+ \quad\text{for every }\sigma\in\operatorname{Aut}(\mathbb C).
+\end{equation}
+The notation $c$ for a numerical budget is independent of the coordinate map $c(\cdot)$. This convention is a bound for a Gram determinant, or squared volume, rather than for its square root. It is also not initially a bound on the conjugate of the Gram determinant. The latter requires a mixed determinant because $\sigma$ need not commute with ordinary conjugation.
+
+When $V$ is a finite-dimensional complex inner-product space, define $Z(\xi)$ to be the determinant of the Gram matrix of the images under $\Theta_\xi$ of an orthonormal basis of $V$, viewed as a complex number. This nonnegative real is the squared norm determinant of $\Theta_\xi$; the Gram construction shows independence of the orthonormal basis, also when $H_\xi$ is infinite dimensional. The determinant of an empty Gram matrix is one. In finite-dimensional targets we will identify $Z(\xi)$ with $\det(\Theta_\xi^*\Theta_\xi)$.
+
+\subsection*{Why two finite losses and one archimedean loss?}
+For illustration, take one dimension, one twist, ordinary multiplication as coordinates, and $L_{1,\iota}=\mathcal O_\iota\subseteq\mathbb C$. These data satisfy \eqref{a6:paired-int} since $|\overline v|_\iota=|v|_{\bar\iota}$. For $y=p^{-j}$, $j\ge0$, the scalar carrying matrix $p^j$ has loss $j$ at each of the paired embeddings above $p$. The Gram determinant is $p^{-2j}$, whose local norm is $p^{2j}$. Thus two determinant factors really are necessary in the local inequality. The same mechanism persists for a family of many vectors, although their carrying matrices can be quite different at the two places.
+
+To compare global sizes, the subsequent argument completes a nearly spanning family $y$ to one basis using short vectors $z$. The local bound will involve the Gram determinant at the chosen twist, multiplied by a scalar correction for $z$. A basis-change identity then factors the \emph{same} trivial-twist determinant into this local expression, a scalar-denominator family, and the twist-volume ratio. These three height bounds can be multiplied. The conjugate size of the trivial determinant is controlled by a separate archimedean calculation. Their compatibility under the product formula is the comparison theorem at the end of this manuscript.
+
+
+\section{Colength and endomorphism defects}
+The first group keeps track of the determinant cost without introducing a basis for the submodules. The square matrix image theorem is the bridge from linear algebra over valuation domains to this basis-free condition. The last two statements explain how, in a discrete valuation ring, the same condition bounds the length of a quotient.
+
+\begin{theorem}[Inclusion]\label{a6:C39}
+If $M\subseteq N$, then $\mathcal C_z(M,N)$ for every $z\in O$.
+\end{theorem}
+\begin{proof}
+Take the identity matrix; its determinant is $1$, which divides every $z$, and every carried vector is unchanged.
+\end{proof}
+
+\begin{theorem}[Increasing the bound]\label{a6:C42}
+If $\mathcal C_z(M,N)$ and $z\mid z^{\prime}$, then $\mathcal C_{z^{\prime}}(M,N)$.
+\end{theorem}
+\begin{proof}
+For any finite family, the matrix supplied by the hypothesis has determinant dividing $z$ and therefore dividing $z^{\prime}$. The membership clauses have not changed.
+\end{proof}
+
+\begin{theorem}[Composition of carrying operations]\label{a6:C49}
+If $\mathcal C_z(M,N)$ and $\mathcal C_a(N,P)$, then $\mathcal C_{za}(M,P)$.
+\end{theorem}
+\begin{proof}
+For a family $x=(x_k)$ in $M$, choose $m$ such that $mx\in N^n$ and $\det m\mid z$. Choose $m^{\prime}$ carrying $mx$ into $P^n$, with $\det m^{\prime}\mid a$. The finite distributive laws give $(m^{\prime} m)x=m^{\prime}(mx)$, and $\det(m^{\prime} m)=\det m^{\prime}\det m\mid za$. This does not require either matrix to be invertible.
+\end{proof}
+
+\begin{theorem}[Pullback]\label{a6:C64}
+Let $f:U\to V$ be $O$-linear, $M_0,N_0\subseteq U$, and assume $\mathcal C_z(M,N)$, $f(M_0)\subseteq M$ and $x\in M_0,\ f(x)\in N\Rightarrow x\in N_0$. Then $\mathcal C_z(M_0,N_0)$.
+\end{theorem}
+\begin{proof}
+For a family $x$ in $M_0$, apply the hypothesis to $(f(x_k))$. The resulting $m$ satisfies $\det m\mid z$ and $f((mx)_i)=(mf(x))_i\in N$. Since $(mx)_i\in M_0$ by closure under linear combinations, it belongs to $N_0$.
+\end{proof}
+
+\begin{theorem}[Pushforward with an error module]\label{a6:C74}
+Let $f:V\to U$ be $O$-linear and $M_0,N_0\subseteq U$. If $\mathcal C_z(M,N)$, $M_0\subseteq f(M)+N_0$ and $f(N)\subseteq N_0$, then $\mathcal C_z(M_0,N_0)$.
+\end{theorem}
+\begin{proof}
+Write each member $x_k$ of the family in $M_0$ as $f(v_k)+e_k$, with $v_k\in M$, $e_k\in N_0$. Choose $m$ carrying $v$ into $N^n$, with determinant dividing $z$. Then $(mx)_i=f((mv)_i)+(me)_i\in N_0$. No compatibility of the choices of the lifts is needed.
+\end{proof}
+
+\begin{theorem}[Composition modulo a scalar]\label{a6:C91}
+Let $f:V\to V$ be $O$-linear and $f(M)\subseteq M$. If $\mathcal C_z(M,f(M)+aM)$ and $\mathcal C_{z^{\prime}}(M,N+aM)$, then $\mathcal C_{zz^{\prime}}(M,f(N)+aM)$.
+\end{theorem}
+\begin{proof}
+Apply Theorem~\ref{a6:C74} to the second comparison, with source $f(M)+aM$ and target $f(N)+aM$. Indeed $f(N+aM)\subseteq f(N)+aM$ because $f(aM)=af(M)\subseteq aM$. Now use Theorem~\ref{a6:C49} with the first comparison.
+\end{proof}
+
+\begin{theorem}[Products of almost-surjective endomorphisms]\label{a6:C112}
+Fix $z\in O$, $s\in\mathbb N$ and $M\subseteq V$. For a list $(i_1,\dots,i_r)$ of indices, suppose each occurrence $i$ has an endomorphism $T_i$ and a real bound $t_i$ with $\mathcal A(z,M,s,T_i,t_i)$. Then
+\[\mathcal A\left(z,M,s,T_{i_1}\circ\cdots\circ T_{i_r},\sum_{j=1}^r t_{i_j}\right).\]
+\end{theorem}
+\begin{proof}
+The empty product is the identity and the witness exponent is $0$. If the head is $T_i$ and the tail product is $F$, both preserve $M$, so $T_iF$ does. Take the exponents $j,k$ for the head and tail, respectively. Apply Theorem~\ref{a6:C91} with $f=T_i$, $N=F(M)$ and $a=z^s$. The resulting determinant divides $z^jz^k=z^{j+k}$, and $j+k\le t_i+\sum_{\text{tail}}t$. This proves the assertion without commuting the operators or requiring $z\ne0$.
+\end{proof}
+
+\begin{theorem}[One linear congruence]\label{a6:C131}
+Let $O$ be a valuation domain, $M\subseteq V$, $f:V\to O$ be $O$-linear, and $a\in O$. Then $\mathcal C_a(M,M\cap f^{-1}(aO))$.
+\end{theorem}
+\begin{proof}
+For an empty family use the empty identity, whose determinant is $1$. For a nonempty family choose $p$ with $f(x_p)$ generating a largest principal ideal among the $f(x_k)O$; these ideals are totally ordered. Choose $c_i$ with $f(x_i)=c_i f(x_p)$. This is possible even if all the values are zero. In the identity matrix replace column $p$ by the column having $a$ in row $p$ and $-c_i$ in row $i\ne p$. Expanding in the unchanged columns gives determinant $a$. The new vectors are $ax_p$ and $x_i-c_i x_p$ for $i\ne p$. All belong to $M$ and their $f$-values belong to $aO$.
+\end{proof}
+
+\begin{theorem}[Image of a square matrix]\label{a6:C160}
+Let $O$ be a valuation domain, $I$ a finite index set and $A\in\operatorname{Mat}_I(O)$. If $\det A\mid z$ and $A(O^I)\subseteq L\subseteq O^I$, then $\mathcal C_z(O^I,L)$.
+\end{theorem}
+\begin{proof}
+For nonempty $I$, choose an enumeration and apply Drozd's diagonalization theorem for valuation domains, as proved in L. Gregory, \emph{Ziegler Spectra of Valuation Rings} (2010), Theorem~3.2.1, p.~31. It applies to every finite matrix over a valuation domain, without a discrete valuation or nonsingularity hypothesis. Inverting the two change-of-basis matrices gives $A=g\operatorname{diag}(d_i)g^{\prime}$ with $g,g^{\prime}$ invertible over $O$. For $I=\varnothing$ use the empty identity matrix and determinant one.
+
+For each $J\subseteq I$ define $L_J=\{v:(g^{-1}v)_j\in d_j O\ (j\in J)\}$. Starting from $L_\varnothing=O^I$, Theorem~\ref{a6:C131} with the linear form $v\mapsto(g^{-1}v)_j$ gives $\mathcal C_{d_j}(L_J,L_{J\cup\{j\}})$ when $j\notin J$. Theorem~\ref{a6:C49} gives $\mathcal C_{\prod d_i}(O^I,L_I)$. For $v\in L_I$ choose $w$ with $g^{-1}v=\operatorname{diag}(d_i)w$. Then $v=A((g^{\prime})^{-1}w)$, so $L_I\subseteq L$. The product $\prod d_i$ is associated to $\det A$ (including when both are zero), and divides $z$. Apply Theorems~\ref{a6:C42} and \ref{a6:C39} followed by composition.
+\end{proof}
+
+\begin{theorem}[A scalar multiple of a free module]\label{a6:C189}
+For a valuation domain $O$, finite $I$ and $a\in O$, $\mathcal C_{a^{|I|}}(O^I,aO^I)$.
+\end{theorem}
+\begin{proof}
+Take $A=aI_{|I|}$. Its image is exactly $aO^I$ and its determinant is $a^{|I|}$. Apply Theorem~\ref{a6:C160}, including for $a=0$ or $I$ empty.
+\end{proof}
+
+\begin{theorem}[Adding a finite set of generators]\label{a6:C199}
+Let $O$ be a valuation domain, $N\subseteq V$, $S\subseteq V$ a finite set and $z\in O$. Then $\mathcal C_{z^{|S|}}(N+\operatorname{span}_O S,N+zV)$.
+\end{theorem}
+\begin{proof}
+The map $f:O^S\to V$, $f((c_s))=\sum_{s\in S}c_s s$, has image $\operatorname{span}_O S$ and sends $zO^S$ into $zV$. Apply Theorem~\ref{a6:C189}, followed by Theorem~\ref{a6:C74} with error module $N+zV$. The source $N+\operatorname{span}_O S$ is contained in $f(O^S)+(N+zV)$, as required.
+\end{proof}
+
+\begin{theorem}[Comparison with module length]\label{a6:C216}
+Let $O$ be a discrete valuation ring and let $M,N\subseteq V$, with $M$ finitely generated. If $\mathcal C_z(M,N)$, then
+\[\ell_O(M/(M\cap N))\le\ell_O(O/zO).\]
+\end{theorem}
+\begin{proof}
+Use generators $x_1,\dots,x_r$ of $M$. A carrying matrix $m$ has $\det m\mid z$ and $mx\in N^r$. As in the proof of Theorem~\ref{a6:C160}, write $m=Q\operatorname{diag}(a_j)P$ with $P,Q$ invertible. The family $v=Px$ still generates $M$, and applying $Q^{-1}$ gives $a_j v_j\in N$. Thus
+\[\bigoplus_{j=1}^r O/a_jO\twoheadrightarrow M/(M\cap N),\qquad(c_j)\longmapsto\sum_j c_j[v_j].\]
+If $z=0$, the desired upper bound is infinite, so there is nothing to prove. Otherwise every $a_j$ is nonzero and $\sum_j\operatorname{ord}_O(a_j)\le\operatorname{ord}_O(z)$, because their product is associated to $\det m$. Here $\operatorname{ord}_O$ is normalized to be $1$ on a uniformizer. For $a\ne0$, writing $a$ as a unit times a uniformizer power gives $\ell_O(O/aO)=\operatorname{ord}_O(a)$: its filtration by successive uniformizer powers has one-dimensional residue-field quotients. Lengths add on finite direct sums and cannot increase under quotients (by additivity of module length in exact sequences; see \href{https://stacks.math.columbia.edu/tag/00IV}{Stacks Project, Lemma 10.52.3}). The displayed surjection yields the inequality. No hypothesis $N\subseteq M$ is necessary.
+\end{proof}
+
+\begin{theorem}[Length of the defect modulo a power]\label{a6:C257}
+Let $O$ be a discrete valuation ring, $M$ finitely generated, $p\in O$, $n\in\mathbb N$ and $y\in\operatorname{End}_O(V)$. If $\mathcal A(p,M,n,y,c)$, then some $j\in\mathbb N$ satisfies $j\le c$ and
+\[\ell_O\bigl(M/(M\cap(y(M)+p^nM))\bigr)\le j\,\ell_O(O/pO).\]
+\end{theorem}
+\begin{proof}
+Take the exponent $j$ from the definition of $\mathcal A$ and apply Theorem~\ref{a6:C216} with $z=p^j$. The right hand side is $\ell_O(O/p^jO)=j\ell_O(O/pO)$. For $p\ne0$ this is the uniformizer filtration formula. For $p=0$, it is $0$ if $j=0$ and infinity otherwise, with $0\cdot\infty=0$. The preservation of $M$ also gives $y(M)+p^nM\subseteq M$.
+\end{proof}
+
+
+\section{Family heights and the product formula}
+All estimates in this section have the exact common-multiplier quantifier of the definition. The nonnegativity of the height of the unit family is the only arithmetic obstruction used later. It is proved by a rational product formula applied to the field norm of the common multiplier.
+
+\begin{theorem}[Rational product formula with finite support]\label{a6:H53}
+For $q\in\mathbb Q$ in lowest terms with numerator $a\in\mathbb Z$ and positive denominator $b$, and $M\in\mathbb N$ with $|a|,b<M$,
+\[\log|q|+\sum_{p<M,\ p\ \mathrm{prime}}\log|q|_p=0.\]
+In this statement only, use the totalized convention $\log 0=0$.
+\end{theorem}
+\begin{proof}
+If $q=0$, all terms are zero by the stated convention. For $q\ne0$ apply S. Katok, \emph{$p$-adic Analysis Compared with Real} (2007), Proposition~1.51, pp.~45--46, with the ordinary real absolute value and $|p|_p=p^{-1}$. Only primes dividing $ab$ can contribute a nonunit factor; all are less than $M$. Taking the logarithm of the resulting finite product proves the formula.
+\end{proof}
+
+\begin{theorem}[Monotonicity]\label{a6:H77}
+If $\mathcal H_c(y)$, $c\le c^{\prime}$ and $|y^{\prime}_\iota|_\iota\le |y_\iota|_\iota$ at every $\iota$, then $\mathcal H_{c^{\prime}}(y^{\prime})$.
+\end{theorem}
+\begin{proof}
+Keep the witnesses $H,\alpha,h_p$. By multiplicativity of the absolute value, $|Hy^{\prime}_\iota|_\iota\le |Hy_\iota|_\iota\le p^{h_p}$. The finite-sum bound increases from $c$ to $c^{\prime}$; the archimedean and nonnegativity conditions are unchanged.
+\end{proof}
+
+\begin{theorem}[Local units from rational powers]\label{a6:H88}
+Assume $\mathcal H_c(y)$ and $c\le c^{\prime}$. For each $\iota$ over $p$, choose $N_\iota\in\mathbb N$ coprime to $p$ and $r_\iota\in\mathbb Q$. Then $\mathcal H_{c^{\prime}}((N_\iota^{r_\iota}y_\iota)_\iota)$, using positive real rational powers viewed in $\mathbb C$.
+\end{theorem}
+\begin{proof}
+For $r_\iota=a/b$ in lowest terms, $b>0$, the number $N_\iota$ is nonzero and $(N_\iota^{a/b})^b=N_\iota^a$. Every field isomorphism fixes rational numbers, and $|N_\iota|_p=1$. Hence $|N_\iota^{a/b}|_\iota^b=1$ and $|N_\iota^{a/b}|_\iota=1$. Apply Theorem~\ref{a6:H77}.
+\end{proof}
+
+\begin{theorem}[Logarithmic local budgets of either sign]\label{a6:H107}
+Let $H\ne0$ in $\mathbb C$, $\alpha,c\in\mathbb R$, and $e:\mathbb N\to\mathbb R$. Suppose $|\sigma H|\le e^\alpha$ for every automorphism $\sigma$ of $\mathbb C$, $|Hy_\iota|_\iota\le\exp(e(p))$ at each $\iota$ over $p$, and $\alpha+\sum_{p\in U}e(p)\le c$ for every finite set $U$ of primes. Then $\mathcal H_c(y)$.
+\end{theorem}
+\begin{proof}
+For prime $p$ set $h_p=\max(e(p),0)/\log p$, and put $h_m=0$ at nonprimes. Then $p^{h_p}=\exp(\max(e(p),0))$ dominates the required local bound. For a finite set $U$ of primes,
+\[\alpha+\sum_{p\in U}h_p\log p=\alpha+\sum_{p\in U,\ e(p)\ge0}e(p)\le c.\]
+The same multiplier and archimedean budget therefore give the height bound. The quantifier over every finite set, rather than just one particular set, is essential here.
+\end{proof}
+
+\begin{theorem}[Height from local bounds alone]\label{a6:H125}
+Let $e:\mathbb N\to\mathbb R$ satisfy $\sum_{p\in U}e(p)\le c$ for every finite set of primes $U$. If $|y_\iota|_\iota\le\exp(e(p))$ for each $\iota$ over $p$, then $\mathcal H_c(y)$.
+\end{theorem}
+\begin{proof}
+Apply Theorem~\ref{a6:H107} with $H=1$, $\alpha=0$. Every automorphism fixes $1$, whose norm is $1$.
+\end{proof}
+
+\begin{theorem}[Constant reciprocal family]\label{a6:H134}
+If $H\in\mathbb C^\times$ and $|\sigma H|\le\exp(c)$ for every automorphism $\sigma$, then $\mathcal H_c((H^{-1})_\iota)$.
+\end{theorem}
+\begin{proof}
+In the height definition take the multiplier $H$, $\alpha=c$ and $h_p=0$ for all $p$. The local products are $HH^{-1}=1$, and the finite-sum condition is equality.
+\end{proof}
+
+\begin{theorem}[Pointwise products of families]\label{a6:H141}
+If $\mathcal H_c(y)$ and $\mathcal H_{c^{\prime}}(y^{\prime})$, then $\mathcal H_{c+c^{\prime}}(yy^{\prime})$.
+\end{theorem}
+\begin{proof}
+Let $(H,\alpha,h)$ and $(H^{\prime},\alpha^{\prime},h^{\prime})$ be the two witness triples. Their product multiplier is nonzero; its conjugates have norms at most $\exp(\alpha+\alpha^{\prime})$. At each finite place $|HH^{\prime} y_\iota y^{\prime}_\iota|_\iota\le p^{h_p+h^{\prime}_p}$. The sum of the two finite-set inequalities proves the required budget; each $h_p+h^{\prime}_p\ge0$.
+\end{proof}
+
+\begin{theorem}[Finite products]\label{a6:H159}
+For a finite set $S$ and families $y_j$ with $\mathcal H_{c_j}(y_j)$ for all $j\in S$, one has $\mathcal H_{\sum_{j\in S}c_j}(\prod_{j\in S}y_j)$.
+\end{theorem}
+\begin{proof}
+The empty product has height at most zero by Theorem~\ref{a6:H125} with zero local budgets. For a nonempty set remove one member and apply Theorem~\ref{a6:H141} to its family and the product over the other members. The induction gives exactly the sum of the original bounds.
+\end{proof}
+
+\begin{theorem}[Natural powers]\label{a6:H169}
+If $\mathcal H_c(y)$ and $n\in\mathbb N$, then $\mathcal H_{nc}(y^n)$.
+\end{theorem}
+\begin{proof}
+Apply Theorem~\ref{a6:H159} to $n$ copies of $y$ with the common bound $c$.
+\end{proof}
+
+\begin{theorem}[Bounding the norm of an algebraic multiplier]\label{a6:H175}
+Let $F$ be an algebraically closed normed field of characteristic zero with $|F|=|\mathbb C|$ as cardinalities. Let $H\in\mathbb C$ be algebraic over $\mathbb Q$, $K_H=\mathbb Q(H)$ and $n=[K_H:\mathbb Q]$. If $|\iota H|_F\le\exp(b)$ for every field isomorphism $\iota:\mathbb C\xrightarrow{\sim}F$, then
+\[|N_{K_H/\mathbb Q}(H)|_F\le\exp(nb),\]
+where the rational norm is read in $F$ by its canonical embedding.
+\end{theorem}
+\begin{proof}
+Every $\mathbb Q$-embedding $\tau:K_H\to F$ extends to an abstract field isomorphism from $\mathbb C$ to $F$. Indeed both fields are algebraically closed extensions of the corresponding countable embedded field and have transcendence degree $|\mathbb C|$: a field generated by an infinite transcendence basis and then algebraically closed has cardinality the maximum of the cardinality of that basis and $\aleph_0$. Choose transcendence bases, biject them, and extend the resulting isomorphism of rational-function fields to algebraic closures (\href{https://stacks.math.columbia.edu/tag/09GV}{Stacks Project, Lemma 9.10.6}). No continuity is asserted. Since $K_H/\mathbb Q$ is finite separable, its norm is the product of $\tau(H)$ over the $n$ embeddings into $F$ (the conjugates are the roots of the minimal polynomial of $H$). Each factor has norm at most $\exp b$ by the extension just constructed. Multiplicativity gives the result, including $H=0$.
+\end{proof}
+
+\begin{theorem}[Nonnegative height of the unit family]\label{a6:H191}
+If $\mathcal H_c(1)$ for the constant family with value $1$, then $0\le c$.
+\end{theorem}
+\begin{proof}
+Take the witnesses $H\ne0$, $\alpha$ and $h_p$ of the height bound. We first establish algebraicity, which cannot be assumed from the definition. Suppose $H$ is transcendental over $\mathbb Q$. The field $\mathbb Q_2$ has cardinality continuum, while its elements algebraic over $\mathbb Q$ are countable. Choose a transcendental $u\in\mathbb Q_2$. For sufficiently large $k$, $u_0=2^{-k}u$ satisfies $|u_0|_2>2^{h_2}$, and it is still transcendental. The algebraic closure $\overline{\mathbb Q}_2$ has cardinality continuum (algebraic extension of $\mathbb Q_2$). The isomorphism $\mathbb Q(H)\to\mathbb Q(u_0)$ taking $H$ to $u_0$ extends to an isomorphism $\mathbb C\to\overline{\mathbb Q}_2$ by the same transcendence-basis argument as in Theorem~\ref{a6:H175}. This contradicts the uniform bound. Thus $H$ is algebraic.
+
+Set $K_H=\mathbb Q(H)$, $n=[K_H:\mathbb Q]>0$ and $q=N_{K_H/\mathbb Q}(H)\ne0$. Theorem~\ref{a6:H175} with $F=\mathbb C$ gives $\log|q|\le n\alpha$. With $F=\overline{\mathbb Q}_p$ and its extended $p$-adic norm (again of cardinality continuum), the same theorem gives $\log|q|_p\le n h_p\log p$. Choose a natural number larger than the absolute numerator and positive denominator of $q$; call the finite set of primes below it $U$. Theorem~\ref{a6:H53} and the defining budget yield
+\[0=\log|q|+\sum_{p\in U}\log|q|_p\le n\left(\alpha+\sum_{p\in U}h_p\log p\right)\le nc.\]
+Division by the positive degree proves the assertion.
+\end{proof}
+
+\begin{theorem}[Height versus conjugate size]\label{a6:H225}
+Let $z\in\mathbb C^\times$. If $\mathcal H_c((z)_\iota)$ and $|\sigma z|\le\exp(c^{\prime})$ for every automorphism $\sigma$ of $\mathbb C$, then $-c\le c^{\prime}$.
+\end{theorem}
+\begin{proof}
+Theorem~\ref{a6:H134} gives height at most $c^{\prime}$ for the family $z^{-1}$. Theorem~\ref{a6:H141} gives height at most $c+c^{\prime}$ for the constant family $1$. Theorem~\ref{a6:H191} implies $0\le c+c^{\prime}$.
+\end{proof}
+
+
+\section{Finite-place carrying and index bounds}
+We now specialize the coefficient ring to the valuation subring induced by a finite embedding of the complex numbers. Bounds on the determinant of a carrying matrix become prime-wise index costs. Disjoint concatenation of families adds these costs; a finite cover consequently costs at most the number of covering sets times the uniform bound.
+
+\begin{theorem}[Conjugate finite place]\label{a6:T60}
+For $\iota=(p,j)$ and $z\in\mathbb C$, the isomorphism of $\bar\iota$ sends $z$ to $j(\bar z)$.
+\end{theorem}
+\begin{proof}
+By definition $\bar\iota=(p,j\circ\mathrm{conj})$, giving the identity for every $z$.
+\end{proof}
+
+\begin{theorem}[Passage to the completed field]\label{a6:T63}
+For every $x\in\mathbb C$, with $\iota=(p,j)$ and the isometric inclusion $\jmath_p:\overline{\mathbb Q}_p\hookrightarrow\mathbb C_p$, one has $|(\jmath_p\circ j)(x)|_{\mathbb C_p}=|x|_\iota$.
+\end{theorem}
+\begin{proof}
+The inclusion of a normed field in its completion is isometric, by the construction of the completion using Cauchy sequences. Composing this inclusion with $j$ does not change any absolute value.
+\end{proof}
+
+\begin{theorem}[Determinant divisor gives a lower norm bound]\label{a6:T67}
+For $x\in\mathcal O_\iota$, $j\in\mathbb N$, if $x\mid p^j$ in $\mathcal O_\iota$, then $p^{-j}\le |x|_\iota$.
+\end{theorem}
+\begin{proof}
+Write $p^j=xb$ with $b\in\mathcal O_\iota$. Then $p^{-j}=|x|_\iota|b|_\iota\le |x|_\iota$, since $|b|_\iota\le1$. In particular $x\ne0$.
+\end{proof}
+
+\begin{theorem}[Block-diagonal carrying]\label{a6:T86}
+Let $W$ be an $\mathcal O_\iota$-module, $M\subseteq W$, and $S,S^{\prime}$ finite index sets. If $u$ carries a family $y:S\to W$ into $M$ with loss $a$ and $u^{\prime}$ carries $y^{\prime}:S^{\prime}\to W$ into $M$ with loss $a^{\prime}$, then $\operatorname{diag}(u,u^{\prime})$ carries the disjoint union $y\sqcup y^{\prime}$ into $M$ with loss $a+a^{\prime}$.
+\end{theorem}
+\begin{proof}
+The block diagonal matrix has coefficients in $\mathcal O_\iota$ and its carried vectors are precisely the carried vectors in the two original blocks. Its determinant has norm $|\det u|_\iota|\det u^{\prime}|_\iota\ge p^{-a-a^{\prime}}$, as required.
+\end{proof}
+
+\begin{theorem}[Integrality at every allowed twist]\label{a6:T150}
+For a twisted lattice $L$ and $v\in V$, one has
+\[v\in I_\iota\quad\Longleftrightarrow\quad\Theta_\xi v\in L_{\xi,\iota}\quad\text{for every allowed }\xi\text{ at }p.\]
+\end{theorem}
+\begin{proof}
+The inverse image of each $\mathcal O_\iota$-submodule under the scalar-restricted linear map $\Theta_\xi$ is an $\mathcal O_\iota$-submodule. Membership in their intersection is exactly the family of membership conditions in the assertion. The intersection over no allowed twists is $V$.
+\end{proof}
+
+\begin{theorem}[Increasing an index budget]\label{a6:T168}
+If $\mathcal I_\delta(y)$ and $\delta\le\delta^{\prime}$, then $\mathcal I_{\delta^{\prime}}(y)$.
+\end{theorem}
+\begin{proof}
+Use the same nonnegative exponents $e_p$ and all the same matrices. The only changed inequality is the upper bound on each finite prime sum, and that follows by transitivity.
+\end{proof}
+
+\begin{theorem}[Relabeling a finite family]\label{a6:T174}
+Let $f:S^{\prime}\xrightarrow{\sim}S$ be a bijection of finite sets and $y:S\to V$. If $\mathcal I_\delta(y\circ f)$, then $\mathcal I_\delta(y)$.
+\end{theorem}
+\begin{proof}
+For each $\iota$, relabel its witness $u$ by defining $v_{ik}=u_{f^{-1}i,f^{-1}k}$. The determinant is unchanged by simultaneous row and column relabeling. Reindexing the sum shows $(vy)_i=(u(y\circ f))_{f^{-1}i}\in I_\iota$. Thus the original budget is valid.
+\end{proof}
+
+\begin{theorem}[Index from a colength estimate]\label{a6:T188}
+Let $y:\{1,\dots,n\}\to V$. Suppose $e:\mathbb N\to\mathbb R$ is nonnegative and $\sum_{p\in U}e_p\log p\le\delta$ for every finite set of primes $U$. For each $\iota$ over $p$, suppose there exist $j\in\mathbb N$ and an $\mathcal O_\iota$-submodule $M\subseteq V$ with $j\le e_p$, $y_i\in M$ for all $i$, and $\mathcal C_{p^j}(M,I_\iota)$. Then $\mathcal I_\delta(y)$.
+\end{theorem}
+\begin{proof}
+For each $\iota$ the colength condition applied to $y$ supplies a matrix $u$ with $\det u\mid p^j$ and $uy\in I_\iota^n$. By Theorem~\ref{a6:T67}, $|\det u|_\iota\ge p^{-j}\ge p^{-e_p}$. Use the specified $e_p$ as the common budget for all embeddings over $p$.
+\end{proof}
+
+\begin{theorem}[Index of a concatenated family]\label{a6:T207}
+If $\mathcal I_\delta(y)$ and $\mathcal I_{\delta^{\prime}}(y^{\prime})$, then $\mathcal I_{\delta+\delta^{\prime}}(y\sqcup y^{\prime})$.
+\end{theorem}
+\begin{proof}
+Take the two budget families $e_p,e^{\prime}_p$ and add them. Their finite-sum inequalities add, and for each $\iota$ the block matrix of Theorem~\ref{a6:T86} carries the union into $I_\iota$ with the new loss $e_p+e^{\prime}_p$.
+\end{proof}
+
+\begin{theorem}[Finite covers by sets of controlled index]\label{a6:T220}
+Let $A_j\subseteq V$ for $j$ in a finite set $J$. Assume for each $j\in J$ that every finite family of members of $A_j$ has index at most $\delta$. If every member of a finite family $y:S\to V$ lies in some $A_j$, $j\in J$, then $\mathcal I_{|J|\delta}(y)$.
+\end{theorem}
+\begin{proof}
+If $J$ is empty, the membership hypothesis forces $S$ empty and the empty identity gives index at most zero, with zero local budgets. Otherwise assign each $i\in S$ a label $a(i)\in J$ for which $y_i\in A_{a(i)}$. For each $j$, enumerate the fiber $a^{-1}(j)$ by an interval of natural numbers and apply the hypothesis, which includes length-zero families. Theorem~\ref{a6:T174} permits using the fiber itself as index set. Apply Theorem~\ref{a6:T207} repeatedly over the disjoint fibers; the budget is $|J|\delta$. Their disjoint union is in bijection with $S$, so a final application of Theorem~\ref{a6:T174} gives the result. The argument counts covering sets, not the number of vectors.
+\end{proof}
+
+
+\section{Gram determinants and the comparison theorem}
+The proof first treats the archimedean conjugate Gram bounds and the volume. It then treats the finite mixed pairings at the two conjugate places, and finally puts the finite and archimedean estimates together for a full basis. Neither the finite carrying lemma nor its height consequence requires an invertible lift or a nonzero scalar; these enter only when the final constant determinant is formed and corrected.
+
+\begin{theorem}[First diagonal Gram block]\label{a6:T251}
+Let $I$ be finite, $G\in\operatorname{Mat}_I(\mathbb C)$, $v:S\to\mathbb C^I$, $w:S^{\prime}\to\mathbb C^I$. The $S$-by-$S$ diagonal block of $\operatorname{Gr}_G(v\sqcup w)$ equals $\operatorname{Gr}_G(v)$.
+\end{theorem}
+\begin{proof}
+For $i,k\in S$ the corresponding entry of the block is $v_i^*Gv_k$, which is the defining entry of $\operatorname{Gr}_G(v)$.
+\end{proof}
+
+\begin{theorem}[Second diagonal Gram block]\label{a6:T255}
+With the same assumptions, the $S^{\prime}$-by-$S^{\prime}$ diagonal block of $\operatorname{Gr}_G(v\sqcup w)$ equals $\operatorname{Gr}_G(w)$.
+\end{theorem}
+\begin{proof}
+For $i,k\in S^{\prime}$ the entry is $w_i^*Gw_k$, as asserted.
+\end{proof}
+
+\begin{theorem}[Conjugating the trivial-twist pairing]\label{a6:T283}
+For every $\sigma\in\operatorname{Aut}(\mathbb C)$ and $v,w\in V$, with $\sigma^\#=\mathrm{conj}\circ\sigma\circ\mathrm{conj}$, one has
+\[\sigma\langle\Theta_1v,\Theta_1w\rangle=(c_{\sigma^\#}(v))^*G\,c_\sigma(w).\]
+\end{theorem}
+\begin{proof}
+Let $v_0=c(v)$ and $w_0=c(w)$ be the two coordinate vectors. The inner product is $\sum_{i,k}\overline{(v_0)_i}G_{ik}(w_0)_k$. Applying $\sigma$ fixes every $G_{ik}\in\mathbb Q$ and sends $\overline{(v_0)_i}$ to $\overline{\sigma^\#((v_0)_i)}$. The resulting sum is the stated expression. No commutation of $\sigma$ with complex conjugation or continuity is assumed.
+\end{proof}
+
+\begin{theorem}[Conjugate Gram determinant estimate]\label{a6:T294}
+If a finite family $y$ has $\mathcal V_c(y)$, then for every automorphism $\sigma$,
+\[|\sigma(\det\operatorname{Gr}(\Theta_1y))|\le\exp c.\]
+\end{theorem}
+\begin{proof}
+Put $v_i=c_{\sigma^\#}(y_i)$ and $w_i=c_\sigma(y_i)$. Theorem~\ref{a6:T283}, followed by the determinant polynomial identity, expresses the conjugated determinant as $\det(v_i^*G w_k)$. Regard $\mathbb C^I$ as a Hermitian space with inner product $u^*Gv$. In its exterior power the inner product of $v_1\wedge\cdots\wedge v_m$ and $w_1\wedge\cdots\wedge w_m$ is the mixed determinant; this follows by expanding the exterior products in an orthonormal basis. The squared norms are the respective Gram determinants. Cauchy--Schwarz (also valid for dependent families and for the empty exterior product) gives
+\[|\det(v_i^*G w_k)|^2\le\det\operatorname{Gr}_G(v)\,\det\operatorname{Gr}_G(w)\le\exp(2c).\]
+The second inequality uses the covolume hypothesis twice, at $\sigma^\#$ and $\sigma$. Take nonnegative square roots.
+\end{proof}
+
+\begin{theorem}[Hadamard bound for short vectors]\label{a6:T317}
+If $z_1,\dots,z_n\in V$ satisfy $s_\sigma(z_i)\le\exp h$ for all $i$ and every automorphism $\sigma$, then $\mathcal V_{nh}(z)$.
+\end{theorem}
+\begin{proof}
+Fix $\sigma$. In the metric $G$, orthogonalize the coordinate vectors $c_\sigma(z_i)$ by Gram--Schmidt. If they are dependent their Gram determinant is zero. Otherwise their Gram determinant is the product of the squared norms of the orthogonalized vectors; each is at most the original squared norm. Thus it is at most $\prod_i s_\sigma(z_i)\le\exp(nh)$. The empty family has Gram determinant one. This proves the bound for all $\sigma$.
+\end{proof}
+
+\begin{theorem}[Adjoining uniformly short vectors]\label{a6:T330}
+If $\mathcal V_c(y)$ and $z_1,\dots,z_n$ satisfy $s_\sigma(z_i)\le\exp h$ for every $i,\sigma$, then $\mathcal V_{c+nh}(y\sqcup z)$.
+\end{theorem}
+\begin{proof}
+Fix $\sigma$ and use the metric $G$. The two diagonal Gram blocks are those of the two families by Theorems~\ref{a6:T251} and \ref{a6:T255}. If the first family is dependent, the full determinant vanishes. Otherwise orthogonally project the second family onto the perpendicular complement of the span of the first family. Write each second-family vector as the sum of its component in the first span and its perpendicular component. Replacing the second-family vectors by their perpendicular components is a triangular change of vectors of determinant one, so the full Gram determinant is the first block determinant times the Gram determinant of the projected second family. The projected vectors have squared norms at most $s_\sigma(z_i)$. By the same Gram--Schmidt argument as in Theorem~\ref{a6:T317} their Gram determinant is at most $\exp(nh)$. Multiply by the bound $\exp c$ for the first family. This proves the exact conclusion, including empty blocks.
+\end{proof}
+
+For the following two volume assertions, $V$ is a finite-dimensional complex inner-product space. The finite-place carrying statements that follow retain the more general underlying vector-space setting.
+
+\begin{theorem}[Volume as an adjoint determinant]\label{a6:T359}
+Assume $V$ is a finite-dimensional complex inner-product space. If the target $H_\xi$ is finite dimensional, then $Z(\xi)=\det(\Theta_\xi^*\Theta_\xi)$.
+\end{theorem}
+\begin{proof}
+Choose an orthonormal basis $(e_i)$ of $V$. The matrix of $\Theta_\xi^*\Theta_\xi$ has entries $\langle\Theta_\xi e_i,\Theta_\xi e_k\rangle$. Its determinant is by definition the squared volume of these vectors, hence $Z(\xi)$. An orthonormal change of basis has unitary matrix, so this determinant is independent of the choice.
+\end{proof}
+
+\begin{theorem}[Volume of an injective map]\label{a6:T363}
+Let $V$ be a finite-dimensional complex inner-product space and $\Theta_\xi$ injective, without requiring $H_\xi$ to be finite dimensional. Then $Z(\xi)\ne0$.
+\end{theorem}
+\begin{proof}
+The images of a basis of $V$ are linearly independent by injectivity. Their Gram matrix is positive definite, since the quadratic form on any nonzero coefficient vector is the squared norm of a nonzero linear combination. Thus its determinant is positive. When $V=0$ the determinant is one. No adjoint on an infinite-dimensional target is needed.
+\end{proof}
+
+\begin{theorem}[Two-sided integral Gram bound]\label{a6:T375}
+Let $\xi$ be allowed at the prime of $\iota$, let $w:S\to V$ be finite, and let $u,u^{\prime}$ be complex matrices on $S$. Suppose each combination $\sum_k u_{ik}\Theta_\xi w_k$ belongs to $L_{\xi,\iota}$ and each $\sum_k u^{\prime}_{ik}\Theta_\xi w_k$ belongs to $L_{\xi,\bar\iota}$. Then
+\[|\det u^{\prime}|_{\bar\iota}\,|\det\operatorname{Gr}(\Theta_\xi w)|_\iota\,|\det u|_\iota\le1.\]
+\end{theorem}
+\begin{proof}
+Put $A=\operatorname{Gr}(\Theta_\xi w)$. Since the carrying convention uses rows, the mixed matrix of pairings of the $u^{\prime}$-family with the $u$-family is $\overline{u^{\prime}}\,A\,u^{\mathsf T}$. Each entry belongs to $\mathcal O_\iota$ by the paired-integrality axiom for the allowed twist. Its determinant belongs to the same ring by the finite determinant expansion. Multiplicativity gives $\det(\overline{u^{\prime}}Au^{\mathsf T})=\overline{\det u^{\prime}}\det A\det u$. By Theorem~\ref{a6:T60} the norm of the first factor at $\iota$ is $|\det u^{\prime}|_{\bar\iota}$. Taking norms proves the assertion.
+\end{proof}
+
+\begin{theorem}[Completing one local carrying matrix]\label{a6:T388}
+Let $y$ have $n$ members and $z$ have $n^{\prime}$ members, and let $\xi$ be allowed at the prime of $\iota$. Suppose $u\in\operatorname{Mat}_n(\mathcal O_\iota)$ satisfies $uy\in I_\iota^n$, and $\gamma\Theta_\xi z_i\in L_{\xi,\iota}$ for all $i$, with $\gamma\in\mathbb C$. There exists a complex matrix $v$ on the concatenated index set with $\det v=\det u\,\gamma^{n^{\prime}}$, carrying $\Theta_\xi(y\sqcup z)$ into $L_{\xi,\iota}$.
+\end{theorem}
+\begin{proof}
+Take $v=\operatorname{diag}(u,\gamma I_{n^{\prime}})$, viewing $u$ as a complex matrix. The determinant formula is the block determinant identity. The carried vectors in the first block are the images under $\Theta_\xi$ of the carried vectors in $I_\iota$, hence belong to $L_{\xi,\iota}$ by Theorem~\ref{a6:T150}; the second block gives precisely the assumed multiples of the completing vectors. This needs no nonzero or integrality assumption on $\gamma$.
+\end{proof}
+
+\begin{theorem}[Cost of two carrying matrices and completion]\label{a6:T412}
+Let $\xi$ be allowed at the prime $p$ of $\iota$, let $y$ have $n$ members and $z$ have $n^{\prime}$ members. Assume $u$ carries $y$ into $I_\iota$ and $u^{\prime}$ carries $y$ into $I_{\bar\iota}$, both with loss $a$. Assume $\gamma\Theta_\xi z_i$ belongs to $L_{\xi,\iota}$ and to $L_{\xi,\bar\iota}$ for every $i$. With $G_\xi=\det\operatorname{Gr}(\Theta_\xi(y\sqcup z))$,
+\[\big|(|\gamma|^2)^{n^{\prime}}G_\xi\big|_\iota\le\exp(2a\log p).\]
+\end{theorem}
+\begin{proof}
+Theorem~\ref{a6:T388} applied at the two places gives matrices $v,v^{\prime}$ of determinant $\det u\,\gamma^{n^{\prime}}$ and $\det u^{\prime}\,\gamma^{n^{\prime}}$, respectively. Theorem~\ref{a6:T375} implies
+\begin{align*}
+1\ &\ge |\det u^{\prime}|_{\bar\iota}|\det u|_\iota
+  |\gamma|_{\bar\iota}^{n^{\prime}}|G_\xi|_\iota|\gamma|_\iota^{n^{\prime}}\\
+&\ge p^{-2a}\big|(|\gamma|^2)^{n^{\prime}}G_\xi\big|_\iota.
+\end{align*}
+Here the identification of the scalar norms uses $\gamma\bar\gamma=|\gamma|^2$ in $\mathbb C$ and Theorem~\ref{a6:T60}; it is not an assertion that $|\gamma|_\iota$ is an archimedean norm. The carrying conditions bound both determinant factors from below by $p^{-a}>0$. Divide by $p^{-2a}$ to obtain the stated bound. The argument does not divide by $\gamma$, so it also works for $\gamma=0$.
+\end{proof}
+
+\begin{theorem}[Height bound with place-dependent twists]\label{a6:T450}
+Assume $\mathcal I_\delta(y)$, where $y$ has $n$ members and $z$ has $n^{\prime}$ members. For each $\iota$ choose an allowed twist $\theta(\iota)$ at its prime and a scalar $\gamma_\iota\in\mathbb C$. Suppose every $\gamma_\iota\Theta_{\theta(\iota)}z_i$ belongs both to $L_{\theta(\iota),\iota}$ and to $L_{\theta(\iota),\bar\iota}$. Then the family
+\[\left((|\gamma_\iota|^2)^{n^{\prime}}\det\operatorname{Gr}(\Theta_{\theta(\iota)}(y\sqcup z))\right)_\iota\]
+has height at most $2\delta$.
+\end{theorem}
+\begin{proof}
+Let $e_p$ witness the index bound. At $\iota$ and $\bar\iota$ take the corresponding carrying matrices; both have loss $e_p$ because their primes coincide. Their carried vectors are integral for every allowed twist, so both may be used with $\theta(\iota)$, irrespective of $\theta(\bar\iota)$. Apply Theorem~\ref{a6:T412}. The local logarithmic bound for the displayed family is $2e_p\log p$. For every finite prime set $U$ their sum is at most $2\delta$. Apply Theorem~\ref{a6:H125} (equivalently use multiplier one, archimedean budget zero and local exponents $2e_p$).
+\end{proof}
+
+\begin{theorem}[Twisted-lattice comparison theorem]\label{a6:T477}
+Let $V$ be a finite-dimensional complex inner-product space with a twisted lattice as above, and assume $\Theta_\xi$ is injective for every twist $\xi$. Let $y=(y_1,\dots,y_n)$ and $z=(z_1,\dots,z_{n^{\prime}})$ have linearly independent concatenation, with $\dim_\mathbb C V=n+n^{\prime}$. For every $\iota$ choose a twist $\theta(\iota)$ allowed at its prime. Suppose:
+\begin{enumerate}[label=(\roman*)]
+\item $\mathcal V_c(y)$ and $\mathcal I_\delta(y)$;
+\item a scalar $\gamma(\xi)\ne0$ for every twist, with $\gamma(\xi)\Theta_\xi z_i\in L_{\xi,\iota}$ for all $i,\iota,\xi$ such that $\xi$ is allowed at the prime of $\iota$;
+\item $s_\sigma(z_i)\le\exp b_{\rm short}$ for every $i$ and every automorphism $\sigma$;
+\item the family $\big((|\gamma(\theta(\iota))|^2)^{-1}\big)_\iota$ has height at most $b_{\rm denom}$ and $\big(Z(1)/Z(\theta(\iota))\big)_\iota$ has height at most $b_{\rm volume}$.
+\end{enumerate}
+Then
+\[\boxed{0\le c+2\delta+n^{\prime}(b_{\rm short}+b_{\rm denom})+b_{\rm volume}.}\]
+\end{theorem}
+\begin{proof}
+Let $w=y\sqcup z$ and write $D_\xi=\det\operatorname{Gr}(\Theta_\xi w)$, $D_V=\det\operatorname{Gr}(w)$. With respect to an orthonormal basis of $V$, let $X$ be the square matrix of the columns $w_i$, and let $B_\xi$ be the Gram matrix of the images of that orthonormal basis under $\Theta_\xi$. The matrix of the images of $w$ is paired by $X^*B_\xi X$. Consequently
+\begin{equation}\label{a6:basis-volume}
+D_\xi=\det(X^*B_\xi X)=Z(\xi)|\det X|^2=Z(\xi)D_V.
+\end{equation}
+This identity does not require the target $H_\xi$ to be finite dimensional. The dimension and independence assumptions imply that $w$ is a basis and $D_V>0$; Theorem~\ref{a6:T363} implies $Z(\xi)\ne0$ for all $\xi$. In particular $D_1\ne0$.
+
+For a fixed $\iota$ put $\xi=\theta(\iota)$, $r_\iota=|\gamma(\xi)|^2>0$. Equation~\eqref{a6:basis-volume} gives the following factorization of the same constant number $D_1$ at each place:
+\begin{equation}\label{a6:three-factor}
+D_1=\underbrace{r_\iota^{n^{\prime}}D_\xi}_{\text{carried determinant}}\;
+\underbrace{(r_\iota^{-1})^{n^{\prime}}}_{\text{scalar correction}}\;
+\underbrace{\frac{Z(1)}{Z(\xi)}}_{\text{volume correction}}.
+\end{equation}
+Hypothesis (ii) applies at both $\iota$ and $\bar\iota$ for this particular twist, since allowedness depends only on their common prime. Theorem~\ref{a6:T450} bounds the height of the first family in \eqref{a6:three-factor} by $2\delta$. Hypothesis (iv) and Theorems~\ref{a6:H169} and \ref{a6:H141} give
+\[\mathcal H_{2\delta+n^{\prime} b_{\rm denom}+b_{\rm volume}}((D_1)_\iota).\]
+At infinity hypothesis (iii) and Theorem~\ref{a6:T330} give covolume at most $c+n^{\prime} b_{\rm short}$ for $w$. Theorem~\ref{a6:T294} then gives $|\sigma D_1|\le\exp(c+n^{\prime} b_{\rm short})$ for every $\sigma$. Apply Theorem~\ref{a6:H225} to $D_1\ne0$ and combine the two bounds. This yields the boxed inequality. The product formula is applied through the common-height argument to a single nonzero determinant, not separately to an unrelated family of twist determinants.
+\end{proof}
+
+\section{Use in the global comparison}
+The last theorem isolates the determinant argument. The later applications must supply the local index for families of normalized Poincar\'e images, a sufficiently large independent family with a conjugate covolume bound, short completing vectors with their scalar denominators, and allowed twists with a bound on the ratio of volumes. These are distinct mathematical inputs; the comparison proved here does not establish any of them for the specific automorphic target. In particular the factor $2$ on the local index comes from the two conjugate carrying matrices, not from a convention about the logarithm of covolume.
+
+\section{References and scope of their use}
+\begin{readinglist}
+\item[\textbf{[1]}] L. Gregory, \emph{Ziegler Spectra of Valuation Rings}, PhD thesis, University of Manchester, 2010, \href{https://research.manchester.ac.uk/files/54507859/FULL_TEXT.PDF}{Theorem 3.2.1, p.~31}, Drozd's diagonalization theorem. The domain need not be discrete. The carrying-matrix conclusion and determinant loss are proved here.
+\item[\textbf{[2]}] S. Katok, \emph{$p$-adic Analysis Compared with Real}, Student Mathematical Library 37, AMS, 2007, \href{https://www.ams.org/bookstore/pspdf/stml-37-prev.pdf}{Proposition 1.51, pp.~45--46}. The rational product formula is used with $|p|_p=p^{-1}$; finite support and the zero convention are specified separately.
+\item[\textbf{[3]}] The Stacks Project, \href{https://stacks.math.columbia.edu/tag/00IV}{Lemma 10.52.3} (additivity of length) and \href{https://stacks.math.columbia.edu/tag/09GV}{Lemma 9.10.6} (algebraic closures). The length bound and extension of embeddings use these precise inputs, with the necessary module and field hypotheses checked in the proofs.
+\end{readinglist}

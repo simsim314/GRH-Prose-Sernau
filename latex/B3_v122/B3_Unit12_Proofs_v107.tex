@@ -1,0 +1,321 @@
+\clearpage
+\section{Moduli and Hecke-value ratios}\label{unit-12}
+The finite exchange constants depend on a twist through the cardinality of its residue ring and certain critical Hecke values. We separate the twist-independent constants, integer powers of the modulus norm, and products of ratios. This is an algebraic use of the previously established nonvanishing and height calculus. In particular, the height bound below assumes the family of twists has small ratios; it does not construct such a family.
+
+\subsection{The ratio product and its normalization}
+Fix admissible data $D$ as in A4 and B2. Let $M$ denote the set of chosen finite places (not the rational product of the two level primes), and let $q_w$ be the residue cardinality at $w$. A tame character $\vartheta$ has weight zero, specified finite place set $Q=Q(\vartheta)$, and tame part trivial outside $Q$; write the associated norm-one adelic character also as $\vartheta$. Here
+\[
+ N(\vartheta)=\prod_{w\in Q}q_w,\qquad
+ \mathfrak m_e(\vartheta)=\prod_{w\in M}\mathfrak p_w^{e}\prod_{w\in Q}\mathfrak p_w.
+\]
+The sets $M,Q$ are disjoint by the defining coprimality and B2.8.24 (v78, p.~59), and the level places are distinct and conjugation-apart. A twist is a tame character with nontrivial tame part at every member of $Q$. An $m$-fold twist has this property for powers $1,\ldots,m$. The tame-character power $\vartheta^n$ for any $n\ge0$ retains $Q$ and has the powered tame part and character; it need not be a twist unless the stipulated nontriviality holds. Thus $N(\vartheta^n)=N(\vartheta)$; for the trivial twist $1$, the set $Q$ is empty, the character is one, and the norm is one.
+
+A critical pair $p=(\nu,z)$ consists of the character $\nu$, its weight $-c_\tau$, tame family $\psi_p$ trivial off $M$, and $1\le z\le t$, $z\le c_\tau\le4b$ at every infinite place. It is ramified if $\psi_{p,w}\ne1$ exactly on $M$. For $u\in\mathbb N$, $p_u$ is B2's clamped lower-point pair: keep all character data and replace $z$ by $\max(1,\min(u,z))$ (B2.8.23, p.~59). Write $\mathcal Q_p(\vartheta,\epsilon)$ for B2's signed ratio, a real norm ratio embedded in $\mathbb C$; its exact formula is
+\[
+ \mathcal Q_p(\vartheta,\epsilon)=\frac{|L^{M\cup Q}(z,(\nu\vartheta^\epsilon)^{-1})|}{|L^M(z,\nu^{-1})|},\qquad \epsilon\in\{1,-1\}.
+\]
+All partial Euler products $L^S$ erase both $S$ and its conjugate, whereas the norm product below runs over $S$ alone. Use totalized inversion at zero when defining functions for arbitrary characters; every genuine division whose validity requires a nonzero denominator will be justified. For arbitrary $\eta,s,\vartheta$ ($s\in\mathbb N$), define
+\begin{align*}
+ R(\eta,s,\vartheta)&=\prod_{u=1}^s\frac{|L^{M\cup Q}(u,(\eta\vartheta)^{-1})|}{|L^M(u,\eta^{-1})|},\\
+ \mathcal P(S,\eta,s)&=\left(\prod_{w\in S}q_w\right)^{s^2}\prod_{u=1}^s|L^S(u,\eta)|^2.
+\end{align*}
+We use the second expression only for finite $S$. Empty products equal one.
+
+\begin{lemma}[Residue ring cardinality]\label{res-B3.F12.L39}
+For every $e\in\mathbb N$ and tame $\vartheta$,
+\[
+ \#(\mathcal O_E/\mathfrak m_e(\vartheta))=\left(\prod_{w\in M}q_w\right)^eN(\vartheta).
+\]
+\end{lemma}
+\begin{proof}
+Apply B1 v78, Theorem B1.8.40 (p.~75) to the level-place sets $M,Q$ above. Its product ideal has exactly the same exponents $e$ at chosen places and one at twist places; its twist-index family enumerates $Q$. Absolute ideal norms multiply, including the norm one of the unit ideal, so its formula gives the assertion also at $e=0$ and $Q=\varnothing$.
+\end{proof}
+
+\begin{lemma}[Untwisted inverse character]\label{res-B3.F12.L63}
+For every critical pair $p=(\nu,z)$, $L^M(\cdot,\nu^{-1})=L^M(\cdot,\nu)$ as functions of the real argument.
+\end{lemma}
+\begin{proof}
+Use B2 v78, Theorem B2.8.4 (p.~55), with the tame character equal to the trivial twist. Then $Q=\varnothing$ and the twisting character is one. In particular the erased set is exactly $M$, with its conjugate erased in the Euler-product convention. That theorem applies at arbitrary real arguments, not only at the critical point.
+\end{proof}
+
+\begin{lemma}[Twisted inverse character]\label{res-B3.F12.L71}
+For every critical pair $p=(\nu,z)$ and tame $\vartheta$,
+\[
+ L^{M\cup Q}(\cdot,(\nu\vartheta)^{-1})=L^{M\cup Q}(\cdot,\nu\vartheta).
+\]
+\end{lemma}
+\begin{proof}
+This is B2.8.4 (p.~55) at exactly the given critical pair and tame character. Its proof uses trivial tame part outside $M\cup Q$ and the relation between the conjugate local base-change values. The weight/tame product data are the same, and no assumption of ramification at every place in $Q$ is necessary. In particular the result applies to the specified tame-character powers even outside the range of lift indices.
+\end{proof}
+
+\begin{lemma}[Nonnegative ratio product]\label{res-B3.F12.L77}
+For arbitrary $\eta,s,\vartheta$, $R(\eta,s,\vartheta)\ge0$.
+\end{lemma}
+\begin{proof}
+Every norm is nonnegative, so every ratio of norms is nonnegative (also when the denominator is zero by the totalized convention). The finite product is nonnegative.
+\end{proof}
+
+\begin{lemma}[Product of lower-point ratios]\label{res-B3.F12.L83}
+For a critical pair $p=(\nu,z)$ and tame $\vartheta$,
+\[
+ R(\nu,z,\vartheta)=\prod_{u=1}^z\mathcal Q_{p_u}(\vartheta,1)
+\]
+as complex scalars.
+\end{lemma}
+\begin{proof}
+For $1\le u\le z$ the clamp has actual point $u$, with the original character. B2.8.25 (p.~59) at sign $+1$ identifies that ratio with exactly the $u$-th factor defining $R$. Complexification preserves products; multiply the equalities. There is no change of erased places or of the numerator sign.
+\end{proof}
+
+\begin{lemma}[Removing inverses from the ratio product]\label{res-B3.F12.L92}
+For a critical pair $p=(\nu,z)$, every $s\in\mathbb N$ and tame $\vartheta$,
+\[
+ R(\nu,s,\vartheta)=\prod_{u=1}^s\left|\frac{L^{M\cup Q}(u,\nu\vartheta)}{L^M(u,\nu)}\right|.
+\]
+\end{lemma}
+\begin{proof}
+Apply Lemmas~\ref{res-B3.F12.L63} and \ref{res-B3.F12.L71} to the entire functions, and use $|a/b|=|a|/|b|$, valid also for the totalized quotient at zero. This does not require $s\le z$ or invoke nonvanishing outside the critical range.
+\end{proof}
+
+\begin{lemma}[Splitting the Hecke-value product]\label{res-B3.F12.L104}
+For every critical pair and tame $\vartheta$,
+\[
+ \mathcal P(M\cup Q,(\nu\vartheta)^{-1},z)
+ =\mathcal P(M,\nu,z)N(\vartheta)^{z^2}R(\nu,z,\vartheta)^2.
+\]
+\end{lemma}
+\begin{proof}
+B2 v78, Theorem B2.8.26 (pp.~59--60), at sign $+1$, has the identical norm exponent $z^2$, partial product $\mathcal P(M,\nu^{-1},z)$, and product $\prod_{u=1}^z\mathcal Q_{p_u}(\vartheta,1)^2$. It applies to every critical pair and tame character, including $z=1$, with no rank-one lift hypothesis. Use Lemma~\ref{res-B3.F12.L83} and the fact that squaring commutes with finite products. Lemma~\ref{res-B3.F12.L63} changes the untwisted partial product from $\nu^{-1}$ to $\nu$, without changing its norm factor. The equality holds over $\mathbb R$ since the complex embedding of the reals is injective.
+\end{proof}
+
+\begin{lemma}[Normalization at the trivial twist]\label{res-B3.F12.L120}
+For every critical pair and $n\in\mathbb N$, $R(\nu,z,1^n)=1$.
+\end{lemma}
+\begin{proof}
+The specified tame-character power of the trivial $m$-fold twist has empty $Q$ and character one, even for $n=0$. For $1\le u\le z$, the clamped pair $p_u$ is critical and has point $u$. B2.8.16 (p.~57) proves nonvanishing of its signed ratio (including $u=1$ without any lift-rank hypothesis); its proof gives a strictly positive denominator. Consequently the common numerator and denominator norm at $1^n$ are nonzero, so their quotient is one. Multiply over $u$.
+\end{proof}
+
+\subsection{Absolute values up to a modulus norm power}
+For complex functions $a$ and real functions $f$ of an $m$-fold twist define $\mathcal M(a,f)$ by
+\[
+ \exists C\in\mathbb R,\ k\in\mathbb Z:\quad
+ |a(\vartheta)|^2=C N(\vartheta)^k f(\vartheta)^2\quad\text{for every }\vartheta.
+\]
+The witnesses are independent of the twist. In particular $C=0$ is allowed. For this entire subsection $N(\vartheta)>0$ by its definition as a product of positive residue cardinalities.
+
+\begin{lemma}[Multiplicativity]\label{res-B3.F12.L139}
+If $\mathcal M(a,f)$ and $\mathcal M(a',f')$, then $\mathcal M(aa',ff')$.
+\end{lemma}
+\begin{proof}
+Let the witnesses be $(C,k),(C',k')$. Multiply the two equations; the norm is multiplicative and $N^kN^{k'}=N^{k+k'}$ since $N>0$. The new witnesses are $(CC',k+k')$, independent of the twist. No positivity condition on $f,f'$ is required.
+\end{proof}
+
+\begin{lemma}[Absorbing chosen-prime factors]\label{res-B3.F12.L151}
+If $e\in\mathbb N$, $C\in\mathbb R$, $k\in\mathbb Z$ and $|a(\vartheta)|^2=C\#(\mathcal O_E/\mathfrak m_e(\vartheta))^k$ for every $m$-fold twist, then $\mathcal M(a,1)$.
+\end{lemma}
+\begin{proof}
+By Lemma~\ref{res-B3.F12.L39} the cardinality equals $A_eN(\vartheta)$ with the fixed $A_e=(\prod_{w\in M}q_w)^e>0$. For all integer $k$, $(A_eN)^k=A_e^kN^k$. Take witnesses $(C A_e^k,k)$.
+\end{proof}
+
+\begin{lemma}[Identity]\label{res-B3.F12.L157}
+$\mathcal M(1,1)$.
+\end{lemma}
+\begin{proof}
+Take witnesses $(1,0)$.
+\end{proof}
+
+\begin{lemma}[Constant]\label{res-B3.F12.L159}
+For arbitrary $a_0\in\mathbb C$, $\mathcal M(\vartheta\mapsto a_0,1)$.
+\end{lemma}
+\begin{proof}
+Take witnesses $(|a_0|^2,0)$, also for $a_0=0$.
+\end{proof}
+
+\begin{lemma}[Inversion]\label{res-B3.F12.L162}
+If $\mathcal M(a,f)$ then $\mathcal M(a^{-1},f^{-1})$ pointwise.
+\end{lemma}
+\begin{proof}
+Inverting the identity for $|a|^2$ gives $|a^{-1}|^2=C^{-1}N^{-k}(f^{-1})^2$. Inversion of products is multiplicative even with the convention $0^{-1}=0$ in a field, as follows by separating the zero and nonzero cases. Thus $(C^{-1},-k)$ are valid witnesses, with no further nonvanishing assertion.
+\end{proof}
+
+\begin{lemma}[Finite products]\label{res-B3.F12.L168}
+For a finite set $A$, if $\mathcal M(a_i,f_i)$ for each $i\in A$, then $\mathcal M(\prod_{i\in A}a_i,\prod_{i\in A}f_i)$.
+\end{lemma}
+\begin{proof}
+For the empty set apply Lemma~\ref{res-B3.F12.L157}. Successively adjoin the remaining members using Lemma~\ref{res-B3.F12.L139}. Equivalently, take the product of their finitely many witness constants and the sum of their integer exponents. Both are independent of the twist.
+\end{proof}
+
+\begin{lemma}[Actual normalized absolute value]\label{res-B3.F12.L182}
+Assume $\mathcal M(a,f)$, $f(1)=1$, $f(\vartheta)\ge0$ for all twists, and $a(1)\ne0$. Then there is $e\in\mathbb Z$ such that
+\[
+ |a(\vartheta)/a(1)|=N(\vartheta)^{e/2}f(\vartheta)
+\]
+for every $m$-fold twist. The exponent on the right is the positive real power with real exponent $e/2$.
+\end{lemma}
+\begin{proof}
+Evaluate the witnessed identity at one: $N(1)=1$ and $f(1)=1$, so $C=|a(1)|^2>0$. Divide by this nonzero squared norm. For $N>0$, $(N^{k/2})^2=N^k$. Both $|a(\vartheta)/a(1)|$ and $N(\vartheta)^{k/2}f(\vartheta)$ are nonnegative, and their squares are equal by the divided identity. They are equal, proving the result with $e=k$.
+\end{proof}
+
+\begin{lemma}[Modulus from a critical Hecke-value product]\label{res-B3.F12.L202}
+Fix a critical pair $p=(\nu,z)$, $e\in\mathbb N$ with $e>0$, $n\in\mathbb N$ and $C\in\mathbb R$. If, for every $m$-fold twist,
+\[
+ |a(\vartheta)|^2=C\mathcal P(\operatorname{places}(\mathfrak m_e(\vartheta)),(\nu\vartheta^n)^{-1},z),
+\]
+then $\mathcal M(a,\vartheta\mapsto R(\nu,z,\vartheta^n))$.
+\end{lemma}
+\begin{proof}
+By Lemma~\ref{res-B3.F05.L661}, positivity of $e$ gives the dividing set $M\cup Q$. The tame-character power $\vartheta^n$ retains $Q$ and its norm, regardless of whether that power has dropped its ramification. Lemma~\ref{res-B3.F12.L104} therefore applies to that tame character. Substitution gives the witnesses $(C\mathcal P(M,\nu,z),z^2)$. The proof does not use $1\le n\le m$.
+\end{proof}
+
+\subsection{Ramified ratios and heights}
+A real function $f$ of an $m$-fold twist is a ramified ratio if there exist a single ramified critical pair $p=(\nu,z)$ and a single lift index $1\le n\le m$ such that $f(\vartheta)=R(\nu,z,\vartheta^n)$ for all twists. The witnesses do not depend on the twist.
+
+A family $\theta_\iota$ indexed by the prime-adic isomorphisms $\iota$ of A6 has small ratios if for every $\iota$ over $\ell$, $\ell$ is prime to $N(\theta_\iota)$, and for every lift index $n$, every ramified critical pair $p$, and both signs $\epsilon$, the family
+\[
+ \bigl(\mathcal Q_p((\theta_\iota)^n,\epsilon)^{-1}\bigr)_\iota
+\]
+has height at most $x_1$. Here powers with such an index are actual twists, using the $m$-fold condition. This is precisely the small-ratio portion of the regular-family contract of B2 (v78, Section~7, p.~52). Use the A6 family-height relation $\mathcal H_c$, with its common multiplier, not an archimedean estimate. The fixed scale $x_1$ is positive by A4.7.2 and its definition $x_1=\exp Z$.
+
+\begin{lemma}[Height of a product of inverse ramified ratios]\label{res-B3.F12.L227}
+Let $A$ be a finite set, $f_i$ a ramified ratio for every $i\in A$, and let $\theta_\iota$ have small ratios. For every $e\in\mathbb Z$,
+\[
+ \mathcal H_{|A|t x_1}\left(\left(\left[N(\theta_\iota)^{e/2}\prod_{i\in A}f_i(\theta_\iota)\right]^{-1}\right)_\iota\right),
+\]
+with the real expression embedded in $\mathbb C$.
+\end{lemma}
+\begin{proof}
+Fix $i\in A$ and choose the witnesses $p=(\nu,z)$ and $n$ for $f_i$. For each $1\le u\le z$, the critical pair $p_u$ retains $\psi_p$ and is therefore ramified. The power $(\theta_\iota)^n$ is a twist with the same specified set; it agrees with the tame-character power in Lemma~\ref{res-B3.F12.L83}. Applying that lemma and taking pointwise inverses gives
+\[
+ f_i(\theta_\iota)^{-1}=\prod_{u=1}^z\mathcal Q_{p_u}((\theta_\iota)^n,1)^{-1}.
+\]
+The inverse of each factor has the prescribed family-height bound $x_1$ by the small-ratio hypothesis. A6.6.8 (v78, p.~7) for the finite set $\{1,\ldots,z\}$ bounds the product family by $zx_1$. Since $z\le t$ and $x_1\ge0$, A6.6.2 bounds it by $tx_1$. Apply A6.6.8 again to the families for $i\in A$; the resulting bound is $|A|tx_1$, including the empty product.
+
+At a prime-isomorphism pair over $\ell$ the positive integer $N(\theta_\iota)$ is coprime to $\ell$. By A6.6.3 (v78, p.~7), multiplying by its positive real rational power $-e/2$ leaves the height bound unchanged. The powers are interpreted as complex numbers via the real inclusion; they are local units because a positive integral power of each is an integer power of a rational unit. Their product with the preceding inverse factors is exactly the displayed family. All inverses distribute over products, and the norm is positive. This proves the stated bound without choosing a new multiplier for each $\iota$.
+\end{proof}
+
+\begin{lemma}[Nonnegativity of a ramified ratio]\label{res-B3.F12.L256}
+If $f$ is a ramified ratio, $f(\vartheta)\ge0$ for every $m$-fold twist.
+\end{lemma}
+\begin{proof}
+Use its defining fixed witnesses and Lemma~\ref{res-B3.F12.L77} for the corresponding tame-character power.
+\end{proof}
+
+\begin{lemma}[Value of a ramified ratio at one]\label{res-B3.F12.L261}
+If $f$ is a ramified ratio, $f(1)=1$.
+\end{lemma}
+\begin{proof}
+Choose its witnesses and apply Lemma~\ref{res-B3.F12.L120} at their fixed power.
+\end{proof}
+
+\subsection{Quotient pairs and ratios for the lift indices}
+Write $\upsilon$ for the norm-one splitting character of weight one with trivial tame part, $\chi_M$ for the chosen weight-zero character with local family $\omega$, and $\lambda_j$ for the untwisted lift character. Thus
+\[
+ \mu=\upsilon^{-\Delta}\chi_M,\qquad \lambda_j=\chi_0\mu^j,
+\]
+for the fixed weight gap $\Delta$ and character $\chi_0$. The splitting character and the weight-zero family are the prescribed ones from A2 and A4.10.20 (v78, p.~31), as used in Unit~5. In particular products, inverses and powers restrict to the corresponding products, inverses and powers of local characters, giving the indicated weight formulas.
+
+\begin{lemma}[Construction of a quotient critical pair]\label{res-B3.F12.L271}
+For every lift index $1\le n\le m$ there is the critical pair $p(n)$ with character $\mu^n$, negative weight $c_\tau=n\Delta$ at every infinite place, tame family $\omega^n$, and point $z=t$.
+\end{lemma}
+\begin{proof}
+The weight of $\upsilon^{-\Delta}$ is $-\Delta$ at each place and its tame part is trivial. The character $\chi_M$ has weight zero and tame part $\omega$; thus $\mu^n$ has weight $-n\Delta$ and tame part $\omega^n$. The latter is one off $M$ by the chosen-family property. We must also verify the two critical-point bounds and the upper weight bound, rather than assume this is a critical pair.
+
+Use the admissible scales $Y=\log x$, $Z=\log x_1$, $L=\log b$. A4.7.1--2 imply $Y\ge100$, $Z\ge10^6Y$ and $L\ge10^6Z$, so in particular $L\ge10^{12}Y$. A4.9.2, A4.9.9, A4.9.19 and A4.9.21 give
+\[
+ m\le e^{Y/2+2},\quad e^{5Y}\le t\le e^{5Y+8},\quad
+ e^{40Y}\le\Delta\le e^{40Y+27},\quad b=e^L.
+\]
+Thus $1\le t$ and $t\le\Delta\le n\Delta$, since $5Y+8\le40Y$ and $n\ge1$. Also
+\[
+ n\Delta\le m\Delta\le e^{(81/2)Y+29}\le e^L=b\le4b.
+\]
+The penultimate inequality uses $Y\ge100$ and $L\ge10^{12}Y$. Consequently $1\le z=t\le t$, $z\le c_\tau\le4b$ at every place. These, together with the weight and tame-support identities, are every condition of the critical-pair record. The specified data define the pair, not merely a character with similar weights.
+\end{proof}
+
+\begin{lemma}[Character of a quotient pair]\label{res-B3.F12.L286}
+For $1\le n\le m$ and every $i\in\mathbb N$, the character of $p(n)$ is $\lambda_{i+n}/\lambda_i$.
+\end{lemma}
+\begin{proof}
+Since the characters form an abelian group, $\lambda_{i+n}/\lambda_i=(\chi_0\mu^{i+n})/(\chi_0\mu^i)=\mu^n$, the character in the construction. No bound on $i$ is used.
+\end{proof}
+
+\begin{lemma}[Ramification of a quotient pair]\label{res-B3.F12.L292}
+For $1\le n\le m$ the pair $p(n)$ is ramified.
+\end{lemma}
+\begin{proof}
+The tame part of the constructed pair is $\omega^n$. B1.7.30 (v78, p.~55) asserts $\omega_w^a\ne1$ exactly at chosen places for $0<|a|\le8m$. The integer $a=n$ meets these hypotheses, so the required equivalence holds at every finite place.
+\end{proof}
+
+For arbitrary natural $i,j$ and $m$-fold twist $\vartheta$ define
+\[
+ R_{ij}(\vartheta)=R(\lambda_j/\lambda_i,t,\vartheta^{\max(j-i,0)}).
+\]
+
+\begin{lemma}[Quotient ratio at distance $n$]\label{res-B3.F12.L304}
+For $1\le n\le m$, $i\in\mathbb N$ and every $m$-fold twist,
+\[
+ R_{i,i+n}(\vartheta)=R(\operatorname{char}p(n),z(p(n)),\vartheta^n).
+\]
+\end{lemma}
+\begin{proof}
+In the defining ratio, the natural subtraction $(i+n)-i$ equals $n$. Lemma~\ref{res-B3.F12.L286} identifies its quotient character and the construction has $z(p(n))=t$. Substitute both equalities.
+\end{proof}
+
+\begin{lemma}[Ramified quotient ratio]\label{res-B3.F12.L313}
+If $i<j\le m$ then $R_{ij}$ is a ramified ratio.
+\end{lemma}
+\begin{proof}
+Put $n=j-i$, so $1\le n\le m$ and $j=i+n$. Lemma~\ref{res-B3.F12.L292} proves $p(n)$ is ramified and Lemma~\ref{res-B3.F12.L304} gives the required identity at every twist. The same $p(n),n$ are valid witnesses for the entire function.
+\end{proof}
+
+\subsection{Tameness and primitive determinant characters}
+For a modulus $\mathfrak m$ we use tameness in the precise sense of Unit~5: the modulus has a nonempty dividing set, the character has the indicated weight and local tame family with nontriviality exactly at the dividing places, and the associated residue character is $\operatorname{char}_{\mathfrak m}(\psi)=\prod_{w\mid\mathfrak m}\psi_w$ read via the residue-field maps. In particular this definition works for prime powers although the following primitivity criterion is only at exponent one.
+
+\begin{lemma}[Squarefree tameness implies primitivity]\label{res-B3.F12.L325}
+For a tame $\vartheta$, let $\eta$ be tame for $\mathfrak m_1(\vartheta)$ at any weight with residue character $\chi$. Then on $R_1=\mathcal O_E/\mathfrak m_1(\vartheta)$ the character $\chi$ is primitive: for every $a\ne0$ there exists $c$ such that $\chi(1+ca)$ is neither zero nor one.
+\end{lemma}
+\begin{proof}
+The place sets $M,Q$ are disjoint and the modulus is the product of their distinct prime ideals. The Chinese remainder isomorphism in the proof of B1.8.39 (v78, p.~75), identifies $R_1$ with $\prod_{w\in M\cup Q}k_w$, $k_w=\mathcal O_E/\mathfrak p_w$. Tameness says $\chi=\prod_w\psi_w$ through these projections and each $\psi_w$ is nontrivial on $k_w^\times$. For $a\ne0$ choose a coordinate $a_w\ne0$ and choose a unit $u\in k_w^\times$ with $\psi_w(u)\ne1$. The element $c$ with coordinates $c_w=(u-1)/a_w$ and $c_v=0$ at $v\ne w$ exists by this isomorphism. The coordinates of $1+ca$ are $u$ at $w$ and one elsewhere. Thus it is a unit and its character value equals the nonzero $\psi_w(u)\ne1$. This proves the exact primitivity condition from Unit~8, over the whole product ring. No assertion of primitivity for a nonsquarefree modulus is made.
+\end{proof}
+
+\begin{lemma}[Tameness of a twisted ramified pair]\label{res-B3.F12.L364}
+Let $p=(\nu,z)$ be ramified, $\xi$ an actual twist, and $e>0$. Then $\nu\xi$ is tame for $\mathfrak m=\mathfrak m_e(\xi)$ of weight $-c_\tau$ with residue character $\chi_e=\operatorname{char}_{\mathfrak m}(\psi_p\psi_\xi)$.
+\end{lemma}
+\begin{proof}
+The product character has weight $-c_\tau+0=-c_\tau$ and tame part $\psi_p\psi_\xi$, by multiplying the local character identities. The defining ramification of $p$ is precisely the support hypothesis of Lemma~\ref{res-B3.F05.L672}, and $\xi$ is a twist, so that lemma applies at this positive exponent $e$. It gives exactly the displayed character and modulus, including nonemptiness and the two disjoint supports.
+\end{proof}
+
+\begin{lemma}[Inverse tameness]\label{res-B3.F12.L373}
+Under the hypotheses of Lemma~\ref{res-B3.F12.L364}, $(\nu\xi)^{-1}$ is tame for the same modulus at weight $c_\tau$ and residue character $\chi_e^{-1}$.
+\end{lemma}
+\begin{proof}
+Invert the local character identities for the product: the weight changes sign, each residue multiplicative character is inverted on units, and nontriviality is equivalent for a character and its inverse. Thus the support and nonempty modulus are unchanged. On units of $\mathcal O_E/\mathfrak m$, the product of the inverses of the local values is the inverse of their product. On nonunits both residue multiplicative characters are zero by definition. Hence the new character is exactly $\chi_e^{-1}$, with its prescribed extension by zero, not an arbitrary choice of local lifts.
+\end{proof}
+
+\begin{lemma}[Hecke-value product for either sign]\label{res-B3.F12.L384}
+For any critical pair, any actual twist $\xi$, $e>0$ and $\epsilon\in\{1,-1\}$,
+\[
+ \mathcal P(\operatorname{places}(\mathfrak m_e(\xi)),(\nu\xi)^\epsilon,z)
+ =\mathcal P(M,\nu,z)N(\xi)^{z^2}R(\nu,z,\xi)^2.
+\]
+\end{lemma}
+\begin{proof}
+The dividing set is $M\cup Q(\xi)$ by Lemma~\ref{res-B3.F05.L661}. For $\epsilon=-1$ apply Lemma~\ref{res-B3.F12.L104}. For $\epsilon=1$ the entire partial $L$-function agrees with that for the inverse by Lemma~\ref{res-B3.F12.L71}, so every norm factor in $\mathcal P$ agrees as well. This uses no ramification hypothesis on the critical pair.
+\end{proof}
+
+\begin{lemma}[Joint tameness and modulus identity]\label{res-B3.F12.L402}
+Let $p=(\nu,z)$ be ramified, $\xi$ an actual twist, and $e>0$. For the same modulus $\mathfrak m=\mathfrak m_e(\xi)$ and $\chi_e=\operatorname{char}_{\mathfrak m}(\psi_p\psi_\xi)$, all of the following hold: $\nu\xi$ is tame with weight $-c_\tau$ and residue character $\chi_e$; its inverse is tame with weight $c_\tau$ and character $\chi_e^{-1}$; and for every $\epsilon\in\{1,-1\}$,
+\[
+ \mathcal P(\operatorname{places}(\mathfrak m),(\nu\xi)^\epsilon,z)
+ =\mathcal P(M,\nu,z)N(\xi)^{z^2}R(\nu,z,\xi)^2.
+\]
+\end{lemma}
+\begin{proof}
+The first two assertions are Lemmas~\ref{res-B3.F12.L364} and \ref{res-B3.F12.L373} with exactly these data. Lemma~\ref{res-B3.F12.L384} gives the last assertion for either sign with no further premise. The three conclusions therefore hold jointly at the same modulus and characters.
+\end{proof}
+
+\begin{lemma}[Inverse twisted power]\label{res-B3.F12.L420}
+Let $p=(\nu,z)$ be ramified, $e>0$, $1\le n\le m$, and $\vartheta$ an $m$-fold twist. Then $(\nu\vartheta^n)^{-1}$ is tame for $\mathfrak m_e(\vartheta)$ at weight $c_\tau$ with residue character $\operatorname{char}_{\mathfrak m_e(\vartheta)}(\psi_p\psi_\vartheta^n)^{-1}$.
+\end{lemma}
+\begin{proof}
+By the defining $m$-fold property, the $n$-th tame-character power is an actual twist $\xi$ with exactly the same specified $Q$, tame family $\psi_\vartheta^n$, and character $\vartheta^n$. Its level modulus therefore equals $\mathfrak m_e(\vartheta)$ at the same exponent $e$. Apply the inverse-tameness clause of Lemma~\ref{res-B3.F12.L402} with this $\xi$. All the stated data agree. The range of $n$ is essential for the actual-twist premise, unlike the unrestricted tame-character power used in Lemma~\ref{res-B3.F12.L202}.
+\end{proof}

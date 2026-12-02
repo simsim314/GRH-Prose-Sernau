@@ -1,0 +1,125 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,microtype,xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!55!black,urlcolor=blue!65!black]{hyperref}
+\usepackage{fancyhdr,needspace,booktabs,array,tabularx}
+\usepackage{bookmark}
+\pagestyle{fancy}\fancyhf{}\lhead{\small B3 | Matched theta exchange}\rhead{\small v122 | Mathematical manuscript}\cfoot{\thepage}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem*{auxlemma}{Auxiliary lemma}
+\providecommand{\dotminus}{\mathbin{\dot{-}}}
+\setlength{\parskip}{5pt}\setlength{\parindent}{0pt}\allowdisplaybreaks[2]
+\emergencystretch=3em
+\hypersetup{pdftitle={B3 - Matched theta exchange and the determinant of a chain}}
+\setcounter{tocdepth}{2}
+\hypersetup{bookmarksnumbered=true,pdfsubject={Theta exchange, norm identities and determinant factorization}}
+\begin{document}
+\thispagestyle{empty}
+\vspace*{15mm}
+{\large GRH reconstruction\hfill Series B / Manuscript B3}\par\vspace{12mm}
+{\Huge\bfseries B3}\par\vspace{4mm}
+{\LARGE\bfseries Matched theta exchange\\[2mm] and the determinant of a chain}\par\vspace{8mm}
+{\large Mathematical reading manuscript, v122}\par\vspace{12mm}
+\hrule\vspace{5mm}
+\textbf{Abstract.} We compare theta lifts along different paths of Hermitian spaces using matching of complementary matrix frames. A local Fourier identity and a global theta exchange theorem yield two commutation laws for a triangle of lifts. Together with a first-lift norm formula, these laws determine the Gram form of the entire chain. Taking determinants and comparing single lifts isolates a product of Hecke-value ratios and a fixed power of the modulus norm. The relative identity is positive and holds at all admissible twists. The associated height estimate is an implication for families satisfying the small-ratio hypothesis.\par
+\vspace{6mm}
+\textbf{Scope.} The 23 mathematical sections contain the proofs corresponding to all 494 accepted obligations in the frozen B3 scope. The arguments use the mathematical results and prescribed normalizations of A1--A6, B1 and B2. Existence of the small-ratio family is not claimed here. Independent formal replay and the transitive axiom audit are pending. Exact source concordance, historical records and literature-verification limitations are separate companion documents.
+\vfill\hrule\vspace{3mm}
+\textit{29 November 2026}
+\clearpage
+\section*{The mathematical question}
+\addcontentsline{toc}{section}{The mathematical question}
+A theta lift is an integral transformation of automorphic forms. Its Gram operator measures how the lift changes inner products. Even when the norm of one lift is accessible through a stable-range formula, the norm of a long composite is not generally the product of the individual norms: the intermediate adjoints must be transported past the intervening lifts. The central purpose of this manuscript is to justify that transport for the particular chain of Hermitian spaces used here.
+
+Write $[U(V)]=U(V)(E^+)\backslash U(V)(\mathbb A_{E^+})$ for the automorphic quotient of a Hermitian space over the CM field $E$ (the points and Haar normalizations are those of B1 and B2). For a theta kernel $K(g,h)$, the lift and transposed lift integrate $K(g,h)$ in the first and second variables, respectively. The transposed lift is bilinear in the kernel and input form; it becomes an adjoint for the Petersson pairing after the appropriate conjugations. It is important not to identify a transposed lift with the adjoint without these conjugations and changes of datum.
+
+The arithmetic data, signed real types, chosen places and admissible characters are fixed as in A4, A5, B1 and B2. The principal conclusion, with its exact hypotheses and normalizations in Section~\ref{unit-23}, is
+\[
+ \frac{Z(\vartheta)}{Z(1)}=
+ \left(N(Q_\vartheta)^{e/2}\prod_{1\le i<j\le m}\rho_{ij}(\vartheta)\right)^d
+ \prod_{j=1}^{m}\frac{Z_j(\vartheta)}{Z_j(1)}.
+\]
+Here $Z(\vartheta)=\det(\Theta_\vartheta^*\Theta_\vartheta)$, where $\Theta_\vartheta$ is the chain restricted to the good forms. The $Z_j$ are the analogous Gram determinants of the single lifts at the prescribed powers of $\vartheta$; $d$ is the common good-form dimension. The exponent $e\in\mathbb Z$ is independent of the twist, $N(Q_\vartheta)$ is the norm of its modulus, and $\rho_{ij}$ are the quotient ratios of Hecke values specified in Section~\ref{unit-12}. All denominators are nonzero by the positivity assertion. For a zero-dimensional space the Gram determinant is one by the empty-product convention; no nonzero-vector argument is used in that case.
+
+This identity is useful because later arithmetic arguments estimate the single-lift determinants and the inverse quotient ratios separately. It is not an estimate for an arbitrary chain of theta lifts, nor a proof of the existence of the later family of twists.
+\subsection*{Two elementary examples}
+For a path with a right step and a down step, interchanging the two steps changes the area of the path by one square. The path identity of Section~\ref{unit-1} makes such a change precise even when many steps precede or follow the square.
+
+For the finite matching, take the complementary sizes $a=b=1$ and an invertible matrix $k=\begin{pmatrix}u&v\\ w&z\end{pmatrix}$ over a commutative ring, with $D=uz-vw$ a unit. Its first column is $y=(u,w)^{\mathsf T}$; the last row of its inverse is $x=D^{-1}(-w,u)$. Thus $xy=0$, and the row and column are respectively right- and left-invertible. The determinant character $\chi(D)$ relates the two function values in the matching identity. Section~\ref{unit-2} extends this example to rectangular complementary frames and arbitrary sizes, and Section~\ref{unit-9} explains how the group order and Fourier normalization enter the square law.
+\clearpage
+\section*{Reading guide and dependencies}
+\addcontentsline{toc}{section}{Reading guide and dependencies}
+The following five groups are a guide to the proof, not additional hypotheses. The numbered sections retain the exact statements and proofs.
+\Needspace{4\baselineskip}\medskip\noindent\textbf{I. Geometry and real/finite inputs}\par
+\noindent \hyperref[unit-1]{\textbf{1. Path geometry.}} Describe all paths and one-square changes. This is the combinatorial induction used in the chain.\par
+\noindent \hyperref[unit-2]{\textbf{2. Matched frames.}} Relate inverse rows to direct columns and their determinant character; use integral sections to compare functions.\par
+\noindent \hyperref[unit-3]{\textbf{3. Vanishing.}} Exclude forbidden real Fourier indices by the signed Fock action, mixed slices and coefficient unfolding.\par
+\noindent \hyperref[unit-4]{\textbf{4. Cone construction.}} Prescribe real slice families and their Mellin integrals, with a real vector fixed before the character and exponent.\par
+\noindent \hyperref[unit-5]{\textbf{5. Exchange parameters.}} Control ranks, tame characters, weight gaps and the integral monomial datum.\par
+\Needspace{4\baselineskip}\medskip\noindent\textbf{II. Abstract norm algebra and tests}\par
+\noindent \hyperref[unit-6]{\textbf{6. Abstract norms.}} Derive the Gram form and injectivity of a weighted chain from two square laws and base adjointness.\par
+\noindent \hyperref[unit-7]{\textbf{7. Equivariance.}} Show that the difference of the two theta integrals is a linear equivariant function of matched data.\par
+\noindent \hyperref[unit-8]{\textbf{8. Stable test spaces.}} Reduce matching to a standard datum and primitive and self-dual Fourier tests.\par
+\noindent \hyperref[unit-9]{\textbf{9. Finite square law.}} Compute the next datum, group-order factors and the Fourier--Gauss multiplier.\par
+\noindent \hyperref[unit-10]{\textbf{10. One exchange.}} Separate fixed and variable columns and justify kernel integration and block factorization in the comparison.\par
+\noindent \hyperref[unit-11]{\textbf{11. Determinant products.}} Transport stacked determinants into the polynomial coordinates of the Weyl representation.\par
+\noindent \hyperref[unit-12]{\textbf{12. Arithmetic scalars.}} Separate fixed constants, powers of modulus norms and critical Hecke-value ratios, including the height implication.\par
+\noindent \hyperref[unit-13]{\textbf{13. Path data.}} Construct admissible real edges, prove rapid decay, and identify path pairings and finite data.\par
+\Needspace{4\baselineskip}\medskip\noindent\textbf{III. The global exchange theorem}\par
+\noindent \hyperref[unit-14]{\textbf{14. Large triple.}} Prove equal-rank constancy and reduce exchange of theta integrals to comparison of periods.\par
+\noindent \hyperref[unit-15]{\textbf{15. Real vectors.}} Construct real Schwartz vectors independent of the tame character for that period comparison.\par
+\noindent \hyperref[unit-16]{\textbf{16. Plane removal.}} Compute ordinary and dual cone factors, with the exponent-one endpoint, and iterate removal of hyperbolic planes.\par
+\noindent \hyperref[unit-17]{\textbf{17. Vanishing descent.}} Use the functional equation and nonzero cone factors to descend a vanishing assertion.\par
+\noindent \hyperref[unit-18]{\textbf{18. Partner exchange.}} Obtain a nonzero equal-rank ratio and the normalized exchange for general matched residue data.\par
+\Needspace{4\baselineskip}\medskip\noindent\textbf{IV. Local squares and explicit comparison}\par
+\noindent \hyperref[unit-19]{\textbf{19. One square.}} Factor the two kernels, prove uniform integrability and the scalar pairing law, and derive the exchange of paths.\par
+\noindent \hyperref[unit-20]{\textbf{20. Explicit matching.}} Use circle projection and simultaneous determinant polarization to make real data explicit, with the exact class-sum measure.\par
+\Needspace{4\baselineskip}\medskip\noindent\textbf{V. Assembly and determinant}\par
+\noindent \hyperref[unit-21]{\textbf{21. Triangle lifts.}} Construct first lifts and left/reversed edges, compare opposite spaces, and establish the sharp first-lift norm formula.\par
+\noindent \hyperref[unit-22]{\textbf{22. Chain norms.}} Establish both commutation identities, adjoint images, the triangular conditions, and injectivity at the base level.\par
+\noindent \hyperref[unit-23]{\textbf{23. Gram determinant.}} Combine the weighted Gram identities and class indices; take determinants, normalize at the trivial twist and obtain the conditional height bound.\par
+\medskip
+\textbf{Logical joins.} The abstract chain theorem of Section~\ref{unit-6} is used only after the commutation laws of Section~\ref{unit-22}. The global exchange of Section~\ref{unit-18} uses the cone and period identities of Sections~\ref{unit-14}--\ref{unit-17}; the finite sum law of Section~\ref{unit-9} uses its own finite hypotheses and is then applied to the analytic square. The determinant formula uses the first-lift Rallis norm formula and equality of good-space Hecke determinants from B2; it does not assert that arbitrary Gram operators commute.
+\clearpage
+{\small\setlength{\parskip}{0pt}\tableofcontents}
+\clearpage
+\input{B3_v122/B3_Unit01_Proofs_v95.tex}
+\input{B3_v122/B3_Unit02_Proofs_v95.tex}
+\input{B3_v122/B3_Unit03_Proofs_v97.tex}
+\input{B3_v122/B3_Unit04_Proofs_v99.tex}
+\input{B3_v122/B3_Unit05_Proofs_v100.tex}
+\input{B3_v122/B3_Unit06_Proofs_v101.tex}
+\input{B3_v122/B3_Unit07_Proofs_v101.tex}
+\input{B3_v122/B3_Unit08_Proofs_v104.tex}
+\input{B3_v122/B3_Unit09_Proofs_v105.tex}
+\input{B3_v122/B3_Unit10_Proofs_v106.tex}
+\input{B3_v122/B3_Unit11_Proofs_v107.tex}
+\input{B3_v122/B3_Unit12_Proofs_v107.tex}
+\input{B3_v122/B3_Unit13_Partial_Proofs_v108.tex}
+\input{B3_v122/B3_Unit13_Edge_Analytic_Work_v110.tex}
+\input{B3_v122/B3_Unit13_Cusp_Covering_v110.tex}
+\input{B3_v122/B3_Unit13_Remaining_Proofs_v110.tex}
+\input{B3_v122/B3_Unit14_Partial_Proofs_v111.tex}
+\input{B3_v122/B3_Unit14_Constancy_and_Blocks_v112.tex}
+\input{B3_v122/B3_Unit14_Period_Comparison_v113.tex}
+\input{B3_v122/B3_Unit15_Proofs_v114.tex}
+\input{B3_v122/B3_Unit16_Proofs_v115.tex}
+\input{B3_v122/B3_Unit17_Proofs_v116.tex}
+\input{B3_v122/B3_Unit18_Proofs_v116.tex}
+\input{B3_v122/B3_Unit19_Proofs_v117.tex}
+\input{B3_v122/B3_Unit20_Proofs_v118.tex}
+\input{B3_v122/B3_Unit21_Proofs_v119.tex}
+\input{B3_v122/B3_Unit22_Proofs_v120.tex}
+\input{B3_v122/B3_Unit23_Proofs_v121.tex}
+\clearpage
+\section*{Mathematical references and conventions}
+\addcontentsline{toc}{section}{Mathematical references and conventions}
+The precise earlier-manuscript citations in the proofs refer to the v78 reference-first editions of A1--A6, B1 and B2. Their theorem numbering and page references are retained. The following references are additional orientation to the mathematical inputs; citations in the proofs give the relevant specializations.
+
+\begin{itemize}
+\item V. L. Popov, \emph{Witt theorem}, \href{https://encyclopediaofmath.org/index.php?title=Witt_theorem\&oldid=49265}{Encyclopedia of Mathematics}, Hermitian extension. The application in Section~\ref{unit-3} is to a nonsingular Hermitian form and an isometry of nondegenerate lines.
+\item Y. Jing and C.-M. Tran, \emph{A Cauchy--Davenport Theorem for Locally Compact Groups}, Q. J. Math. 75 (2024), 1363--1374, Fact 2.2(2)--(3), \href{https://doi.org/10.1093/qmath/haae049}{DOI}. The relevant rule is the modular homomorphism for left Haar measure under right translation.
+\end{itemize}
+The separate reference companion records the exact proof locations for specialized algebraic and analytic inputs and distinguishes verified statement matches from incomplete primary-literature checks. No blanket literature certification is implied by this list.
+
+\end{document}

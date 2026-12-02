@@ -1,0 +1,249 @@
+\clearpage
+\section{The large triple: parabolic terms}\label{unit-14}
+The exchange comparison ultimately concerns two theta integrals on the same enlarged source. A splitting of the source exposes rational frames in each theta integral. For a suitable determinant datum we will prove absolute summability of the individual frame terms, compute them with the exact Weil scalar, and identify their Fourier coefficients. This makes it possible to compare periods on the smaller source without silently interchanging divergent sums and integrals. The equal-rank constancy assertion, needed later in the comparison, is not included in the accepted results of this section.
+
+\subsection{Coordinates and hypotheses}\label{a.-parabolic-coordinates-and-the-standard-datum}
+Let $E$ be a CM field with the fixed CM type and Weil data. Write $\mathbb A=\mathbb A_E$, $\mathbb A_f$ for its finite part, and $\widehat O$ for its integral subring. Write $\jmath\in E^\times$ for the skew scalar of the Weil data, $\kappa$ for the fixed scale idele, $\upsilon$ for the splitting character, $\upsilon_1$ for its restriction to norm-one ideles, and $\psi$ for the prescribed additive character of $\mathbb A$. The character $\psi$ factors through the trace to the rational adeles, and is trivial on $E$. In particular $\psi(w)=\psi((w+\bar w)/2)$. Use the quotient measures of the preceding chapters, with probability measure on compact additive quotients.
+
+For a pointed Hermitian space $Y$ denote its rational Gram form by $J_Y$, its adelic frame by $x_Y$, its standard adelic form by $J_{s_Y}$ (the prescribed sign matrix at infinity and identity at the finite places), and its adelic unitary group by $G_Y$. Thus $x_Y^*J_Yx_Y=J_{s_Y}$. The star on matrices is conjugate transpose. A group element in a matrix product denotes its matrix in standard adelic coordinates. For a rational matrix $A$ with columns in $Y$, put $\operatorname{coord}_Y(h,A)=h^{-1}x_Y^{-1}A$, with the rational entries embedded in the adeles.
+
+Fix a splitting $D$ of $X$ over $W_1$ by $b$ hyperbolic planes, and a target $V$. Write $M=\operatorname{rk}X=n+2b$, $n=\operatorname{rk}W_1$, and $a=\operatorname{rk}V$. The rational isotropic, middle, and dual isotropic embeddings are $k_D,i_D,l_D$. Put $K_D=x_X^{-1}k_D$ and $I_D=x_X^{-1}i_Dx_{W_1}$, and write $L_D$ for the dual isotropic embedding in the standard coordinates. The basis $(K_D,I_D,L_D)$ has Gram blocks $(K_D,L_D)$ paired by the identity, and middle Gram form $J_s=J_{s_{W_1}}$. The Levi element $m(q,g)$ acts there by $(q,g,q^{-*})$. The radical element $n(c,z)$, for $c\in M_{n,b}(\mathbb A)$ and $z\in M_b(\mathbb A)$, is the block matrix
+\begin{equation}\label{b3-large-radical}
+ \begin{pmatrix}1&c^*J_s&B\\0&1&-c\\0&0&1\end{pmatrix},\qquad
+ B=-\tfrac12\bigl(\jmath^{-1}(z+z^*)+c^*J_sc\bigr).
+\end{equation}
+These are the radical coordinates used for this unit, including the symmetrization of $z$; no Hermitian condition on $z$ is imposed. Let $p=n(c,z)m(q,g)$.
+
+For characters $\alpha,\gamma$ of the norm-one ideles, let $\omega_{\alpha,\gamma}$ be the Weil action on the homomorphism space, with twist $\alpha(\det h)/\gamma(\det g)$ for a pair $(g,h)$. Denote the real Fock space for a pair $(Y,V)$ by $\mathcal H(Y,V)$ and the adelic model by $\mathcal S(Y,V)$. For any $F\in\mathcal S(W_1,V)$ define
+\[
+ \mathcal T^{W_1,V}_{\alpha,\gamma}(F,d,(g,h);v)
+ =\theta_{W_1,V}\bigl(\varrho(d)\omega_{\alpha,\gamma}(g,h)(v\otimes F)\bigr).
+\]
+Here $d\in M_{a,n}(\mathbb A)$, $v\in\mathcal H(W_1,V)$, and $v\otimes F$ is the prescribed integrated vector. With the other arguments fixed this is a bounded complex-linear functional in $v$: it is the composition of the bounded real insertion, the two representation operators, and the bounded theta functional. In particular it vanishes at $v=0$. For an adapted splitting, denote its real mixed-model slice at normalized $Y\in M_{a,b}(\mathbb A)$ by $\operatorname{sl}(Y)v$, a vector in $\mathcal H(W_1,V)$; it reads only the infinite part of $Y$.
+
+\begin{lemma}[Representability under invertible congruence]\label{res-B3.F14.L84}
+Let $t'$ be a sign vector of length $b$. Say $\operatorname{Rep}_{t'}(H)$ if for each infinite place $\tau$ there is a square complex matrix $C_\tau$ such that $H_\tau=C_\tau^*\operatorname{diag}(t')C_\tau$. If $q\in\mathrm{GL}_b(\mathbb A)$ and $\operatorname{Rep}_{t'}(q^*Tq)$, then $\operatorname{Rep}_{t'}(T)$.
+\end{lemma}
+\begin{proof}
+At each $\tau$, choose the matrix $C_\tau$ for $q_\tau^*T_\tau q_\tau$ and multiply on the right by $q_\tau^{-1}$. Then
+\[
+ (C_\tau q_\tau^{-1})^*\operatorname{diag}(t')(C_\tau q_\tau^{-1})
+ =q_\tau^{-*}q_\tau^* T_\tau q_\tau q_\tau^{-1}=T_\tau.
+\]
+This proves the assertion, even when $T$ is singular. The same identity with the empty matrix applies at rank zero. There is no assumption of Weil data in this linear algebra statement.
+\end{proof}
+
+\begin{lemma}[Coordinates of the parabolic frame]\label{res-B3.F14.L114}
+For every splitting $D$, all $c,z,q,g$ as above, and $p=n(c,z)m(q,g)$, one has
+\begin{equation}\label{b3-large-frame}
+ \operatorname{coord}_X(p,(k_D\mid i_D))
+ \begin{pmatrix}q&c^*J_sg\\0&x_{W_1}g\end{pmatrix}
+ =(K_D\mid I_D).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Using the definitions of $K_D,I_D$, the left side before multiplication by $p^{-1}$ equals
+\[
+ (K_D\mid I_Dx_{W_1}^{-1})
+ \begin{pmatrix}q&c^*J_sg\\0&x_{W_1}g\end{pmatrix}
+ =(K_Dq\mid K_Dc^*J_sg+I_Dg).
+\]
+By the first two column blocks of the product of \eqref{b3-large-radical} with the Levi matrix, this is $p(K_D\mid I_D)$. Left multiplication by $p^{-1}$ proves the identity. Neither base adaptation nor invertibility of a Fourier index is needed. This is why the middle block includes $x_{W_1}$ when the input frame is rational, rather than already standard.
+\end{proof}
+
+For the next four results assume $D$ is base adapted. Let $P$ be a finite set of finite places, $F_P=\prod_{w\in P}E_w$, $O_P=\prod_{w\in P}O_w$. Let $\pi:\mathbb A_f\to F_P$ be a reading map at $A$ in the sense of Unit~4: $A\cap\bar A=\varnothing$, $\pi$ is continuous, has a continuous additive section supported at $A$ whose composition with $\pi$ is the projection to $A$, and tests integrality there. Use $K,I,L$ for the read integral frame $K_D,I_D,L_D$. Its inverse consists of the dual coordinate maps, and both matrices preserve integrality. Fix a multiplicative character $\chi$ of $F_P$, and write $\chi^{[-1]}(u)=\chi(u)^{-1}$ if $u\in O_P^\times$, and zero otherwise. Fix $\epsilon\in\mathbb C$, $N\in M_{b+n,a}(F_P)$, and a locally constant compactly supported finite function in the prescribed support class $\Omega$,
+\begin{equation}\label{b3-large-std}
+ \Phi(Z)=\epsilon\,\mathbf1_{M_{a,M}(O_P)}(Z)\,
+      \chi^{[-1]}\bigl(\det(Z(K\mid I)N)\bigr).
+\end{equation}
+The datum $f=\operatorname{loc}(X,V;v,\Phi,\pi)$ inserts the real vector $v$ into the finite named vector for $\Phi$, with vacuum at the other finite places, as in Units~4 and~7. Let $S_u$ denote the full adelic source slice of a datum at $u\in M_{a,b}(\mathbb A)$, with the physical (not normalized by $\kappa$) slice coordinate. For $x\in M_{a,b}(E)$ put $x'=x_V^{-1}x$, and define the parabolic term
+\[
+ T_x(h)=t_D^{V;\beta,\gamma}(f;p,x,h)=
+ \theta_{W_1,V}\bigl(S_{x'}\omega_{\beta,\gamma}(p,h)f\bigr).
+\]
+The notation $T_x(h)$ will always use the characters of the term in question. Write $\mathcal I_{X,V}^{\beta,\gamma}(f)(p)$ for the integral of the full theta kernel over $[G_V]$. The sum of absolute values of the terms is well defined on the quotient $[G_V]$: simultaneous translation of $x$ and $h$ by a rational target isometry leaves the term unchanged, by slice covariance and rational theta invariance (Unit~3). This covariance holds for arbitrary twists because their values at rational determinants are one.
+
+\subsection{Absolute summability on the automorphic quotient}
+\begin{lemma}[Integrability of all frame terms]\label{res-B3.F14.L149}
+If $F_P$ is nontrivial and all the real Fock moments of $v$ are finite, then for any $\beta,\gamma$ and every $c,z,q,g$ one has
+\begin{equation}\label{b3-large-integrable}
+ \int_{[G_V]}\sum_{x\in M_{a,b}(E)}
+       |t_D^{V;\beta,\gamma}(f;p,x,h)|\,dh<\infty.
+\end{equation}
+\end{lemma}
+\begin{proof}
+\par\medskip\noindent\textbf{The support after the change of frame.}\par
+Put $C_p=\operatorname{coord}_X(p,(k_D\mid i_D))$, and denote the read finite component of a matrix by a subscript $\pi$. If $\Phi(Z_\pi)\ne0$, then $A_0=Z_\pi(K\mid I)N$ has unit determinant, hence $A_0^{-1}$ exists over $F_P$. By \eqref{b3-large-frame},
+\[
+ (Z_\pi(C_p)_\pi)\left[
+ \begin{pmatrix}q&c^*J_sg\\0&x_{W_1}g\end{pmatrix}_{\!\pi}N A_0^{-1}\right]=1_a.
+\]
+Thus the restriction of the map in the support to the moved orthogonal complement of the isotropic frame is right invertible. This is a stronger assertion than the original map having full row rank. The nontrivial reading ring and its section ensure that $A$ is nonempty: if $A=\varnothing$ the section would be zero and could not be a right inverse of $\pi$.
+
+\par\medskip\noindent\textbf{A uniform growth estimate for phased finite sums.}\par
+The bounded rational-slice estimate of Unit~3, \eqref{b3-neg-slice-bound} and the Gaussian lattice periodization proved immediately after it, gives a constant $C_0$ such that $\sum_x\|S_{x'}F\|\le C_0\|F\|$ for every datum $F$. Indeed the hom-space splitting is the one whose rational coordinates are exactly $x\in M_{a,b}(E)$; passage to $x'$ is its fixed target-frame coordinate change. Multiplying by the bounded theta functional gives the same estimate for the sum of absolute theta values, with constant $C_1$. Apply rational target covariance to reindex that sum by a rational target isometry. The reduction and pair-action growth estimate in Unit~4 (\eqref{b3-cone-moderate-fixed} and its proof) applies to the norm of the pair action itself after a rational target reduction: with the source fixed at $p$, there exist $C_2,B_0$ such that for every $h$ one can choose a rational $\delta$ with
+\[
+ \|\omega_{\beta,\gamma}(p,\delta h)\|\le C_2 H(h)^{B_0},
+ \qquad H(h)=\operatorname{ht}_V(h)\ge1.
+\]
+The reduction depends on $h$, not on the datum. The real pair-action growth and uniform boundedness on compact sets used there apply without a restriction on the two characters, since their scalar twists have modulus one. We obtain, for every $F$,
+\begin{equation}\label{b3-large-termgrowth}
+ \sum_x|t_D^{V;\beta,\gamma}(F;p,x,h)|\le C_1 C_2 H(h)^{B_0}\|F\|.
+\end{equation}
+For a finite set $J$ of rational matrices and phases $u_x\in\mathbb C$, $|u_x|=1$, define
+\[
+ \ell(F)=\sum_{x\in J}u_x\theta_{W_1,V}(S_{x'}F).
+\]
+It follows from \eqref{b3-large-termgrowth} that the functional $\ell\circ\omega(p,h)$ has norm at most $C_1C_2H(h)^{B_0}$, uniformly in the finite set and the phases. We now apply short-vector cancellation to this functional, rather than just to the full theta distribution.
+
+\par\medskip\noindent\textbf{Invariance of each term along rational maps that kill $k_D$.}\par
+For a rational map $R:X\to V$ with $Rk_D=0$, the physical translation in the hom-space is $R'=x_V^{-1}Rx_X$. The general mixed-model translation law of Unit~3, \eqref{b3-neg-mixed-law}, gives
+\[
+ S_{x'}\varrho(R')F
+ =\psi\bigl(\jmath\operatorname{tr}((Rl_D)^*J_Vx)\bigr)
+    \varrho(x_V^{-1}Ri_Dx_{W_1})S_{x'}F.
+\]
+Here the phase comes from the two equal slice-coordinate terms in that law. Its argument is rational, so the phase is one. The remaining translation is a rational map on the smaller hom-space; its theta value is unchanged by rational Heisenberg invariance. Consequently $\ell$ is invariant under all these rational translations. This proof does not use base adaptation of the moved frame.
+
+\par\medskip\noindent\textbf{Short translations, with the restricted frame.}\par
+If $H(h)>2$, choose a nonzero rational isotropic vector $a_0$ of the target lattice at $h$ of length at most $2/H(h)$, by the short-vector argument of Unit~4. Clear finite denominators of the finitely many columns of $(k_D\mid i_D)$ at $p$ by one positive integer $d$. Their new coordinates at $p$ are integral and have bounded real lengths independent of $h$. Let $c_j$ be these scaled rational columns. They are independent over $E$ and orthogonal to $k_D$. The rational maps $a_0c_j^*J_X$ span an isotropic space $Z_0$ in $\operatorname{Hom}(X,V)$: the pairings contain $a_0^*J_Va_0=0$, and all kill $k_D$. In the coordinates pulled back by the pair action, their matrices are
+\[
+ a'=h^{-1}x_V^{-1}a_0,\qquad c'_j=p^{-1}x_X^{-1}c_j,
+ \qquad Z'_j=a'(c'_j)^*J_{s_X}.
+\]
+They are integral at finite places and have lengths $O(H(h)^{-1})$ at infinity. The compact quotient $Z_0(\mathbb A)/Z_0(E)$ has a Haar probability measure. The functionals $\ell_Z(F)=\int\ell(\varrho(z)F)\,dz$ are invariant under its full adelic translations, by the rational invariance just proved and isotropy. The integral is of a bounded continuous periodic function, and defines a bounded linear functional.
+
+The cancellation mechanism in Unit~4, \eqref{b3-cone-finite-mult}--\eqref{b3-cone-mean-zero}, applies with these particular columns. We verify the changed support hypothesis explicitly. The row $\pi((a'_f)^*)$ has a right inverse: each component of $a'$ is a nonzero vector since $a_0$ is rational nonzero and each local frame invertible. At almost all places it is primitive, so the componentwise row inverses may be chosen integral there and hence form a finite adelic column before reading. The product $Z_\pi(C_p)_\pi$ is right invertible by the first paragraph, so
+\[
+ \pi((a'_f)^*)\,Z_\pi\,(d C_p)_\pi\ne0
+ \quad\text{if }\Phi(Z_\pi)\ne0.
+\]
+The image of the nonzero rational integer $d$ is a unit in the reading ring. Some entry of the displayed row is nonzero. The self-dual additive pairing of the reading ring is nondegenerate: using the additive section at $A$, it is the restriction of the adelic additive pairing to $A$. A scalar supported at $\bar A$ multiplying the corresponding $Z'_j$ therefore produces a nontrivial multiplication character at this support point. Its action on the named datum is the multiplication law of Unit~4, because the read and conjugate supports are disjoint. Partition the compact support into finitely many compact open pieces on each of which one such multiplier is constant and different from one. Invariance of $\ell_Z\circ\omega(p,h)$ under the pulled-back translation kills the datum on each piece. Summing proves $\ell_Z(\omega(p,h)\operatorname{loc}(X,V;w,\Phi,\pi))=0$ for every real vector $w$. This also holds for the zero datum. No bound on the norm of $\ell_Z$ uniform in the number of terms is needed for this identity.
+
+\par\medskip\noindent\textbf{An estimate independent of the finite set.}\par
+The finite named vector is fixed by translations in $D_0\widehat O^{aM}$ for some positive integer $D_0$, as in Unit~4 (finite coset expansion of the named vector). Representatives of each additive coefficient in $\mathbb A/E$ may be taken with finite component in $D_0\widehat O$ and with real components uniformly bounded, using the compact fundamental parallelepiped construction there. Thus each class of $Z_0(\mathbb A)/Z_0(E)$ has a representative for which the pulled-back finite translation fixes the finite datum, and the real translation has size at most $C_3/H(h)$ in normalized Fock coordinates. All constants are independent of $J$ and $u_x$. With $L_h(w)=\ell(\omega(p,h)\operatorname{loc}(X,V;w,\Phi,\pi))$, cancellation and the probability mean give
+\[
+ |L_h(w)|\le\sup_{\|y\|\le C_3/H(h)}|L_h((1-H_y)w)|,
+\]
+where $H_y$ is the real Heisenberg operator. Iterating and applying the weighted difference estimate \eqref{b3-cone-difference-est}, with the growth bound \eqref{b3-large-termgrowth} and bounded insertion, gives
+\[
+ |L_h(v)|\le C_4 H(h)^{B_0-j}m_j(v)
+ \quad (j\in\mathbb N,
+ \;m_j(v)=\int(1+\|y\|)^j|v(y)|\,dy).
+\]
+Take $j\ge B_0$. For $H(h)\le2$ the growth estimate itself suffices. A zero-dimensional target has height one; if the complement frame has no columns and $a>0$, the right-invertibility support condition makes the datum zero. These cases require no short vector. In all cases $|L_h(v)|$ is bounded independently of $h,J,u_x$. Choose $u_x$ so that $u_xt_D(f;p,x,h)=|t_D(f;p,x,h)|$ (choose one when the term is zero). Every finite partial sum of the absolute values is bounded by the same constant. Taking their supremum proves a bound on the full sum. It is measurable as a countable sum of continuous nonnegative functions, and rational invariant as above. Finite quotient volume, established in Unit~4, now proves \eqref{b3-large-integrable}. No cancellation of an unproved absolutely convergent series was used.
+\end{proof}
+
+\subsection{The exact term and its Fourier support}
+We record the slice normalization used in the following calculation. Define $C_D(V)\in\mathbb C^\times$ by the slice of the large vacuum at zero being $C_D(V)$ times the small vacuum. This is the nonzero vacuum factor of the adapted hom-space splitting. In normalized coordinates the vacuum slice at $Y$ is this factor times the real Gaussian $e^{-\|Y_\infty\|^2}$ and the indicator of integral finite $Y$. This is precisely the computation in Unit~3, \eqref{b3-neg-adapted-vac}, with the real slice normalized to have Gaussian vacuum as in Unit~4.
+
+\begin{auxlemma}[Finite slice of a standard datum]\label{b3-large-finslice}
+In the notation of \eqref{b3-large-std}, write $y=Y_f$. Define the finite test function
+\[
+ \Phi_y(w)=\epsilon\,\mathbf1_{M_{a,n}(O_P)}(w)
+       \chi^{[-1]}\bigl(\det((y_\pi\mid w)N)\bigr),
+\]
+and let $F_y$ be its named finite vector for $(W_1,V)$ using the same reading map. Then
+\[
+ S_{\kappa Y}f
+  = C_D(V)\mathbf1_{M_{a,b}(\widehat O)}(y)
+                   \bigl(\operatorname{sl}(Y)v\otimes F_y\bigr).
+\]
+This pointwise identity does not require $F_P$ nontrivial or finite moments of $v$.
+\end{auxlemma}
+\begin{proof}
+The adapted coordinates of the hom-space are the values of a map on the three frame blocks $(K,I,L)$, with the first and last paired and the middle block unchanged. This follows from $K_D^*J_{s_X}L_D=1$, $I_D^*J_{s_X}I_D=J_s$, and the remaining orthogonality relations. At finite places the target standard form is the identity. Consequently, on the fibre with first block $y_\pi$ and middle block $w$, writing $l$ for the last block, the function \eqref{b3-large-std} has value
+\[
+  \mathbf1_{M_{a,b}(O_P)}(y_\pi)
+  \mathbf1_{M_{a,b}(O_P)}(l)\,\Phi_y(w).
+\]
+Integrality in the original coordinates is equivalent to integrality of these three blocks because the adapted frame and its inverse are integral. In particular, if $y_\pi$ is integral, $\Phi_y$ is a Schwartz--Bruhat function: it is obtained by restricting the original test function to this fibre, using $l=0$ and the inverse frame; when $y_\pi$ is not integral its value in the asserted identity is multiplied by zero. On the integral middle box the expression in the determinant is affine in $w$; the equality with the restricted test function is used only in the integral case. For the nonintegral case no regularity of $F_y$ is needed.
+
+Here are the partial Fourier operations in these coordinates. In the finite Schr\"odinger model at the read places, the zero term in the mixed slice is integration in the last isotropic block, with the first fixed at $y_\pi$, and with Fourier character
+\[
+ l\longmapsto \psi_\pi\bigl(\operatorname{tr}((\bar y)_\pi^{\mathsf T}l)\bigr),
+ \qquad \psi_\pi(z)=\psi_0(\operatorname{section}_A(z)),
+\]
+where $\psi_0$ is the self-dual finite additive character in normalized coordinates and $\mathsf T$ is ordinary transpose. The formula follows from the mixed law \eqref{b3-neg-mixed-law}: a translation in the first block shifts the argument, a translation in the paired block acts by its character, and the middle translations act on the remaining vector. Equivalently, on a finite Heisenberg translate of the integral box the formula is evaluation in the first block and the Fourier transform of the translated last box, followed by the same middle translation. This is verified by changing variable in the last-block integral and using the multiplier law of Unit~4. The unshifted box gives exactly the vacuum slice, fixing the scalar; the finite translates and modulations of the integral box span the Schwartz--Bruhat functions by the compact-open coset expansion of that unit. Thus this partial Fourier formula is an equality of the named vectors, not just of their supports. The reading map and its section transport the Haar measure with the integral box of mass one to the product measure with $O_P$ of mass one: the map is onto on the selected additive factor, and the preimage of the integral box, with the other components restricted to their integral boxes, has mass one. This fixes the normalization of the Fourier integral.
+
+For the displayed fibre the Fourier integral over $M_{a,b}(O_P)$ separates by coordinates. Each factor $\int_{O_P}\psi_\pi(c l)\,dl$ is $1$ for $c\in O_P$ and zero otherwise, by self-duality and translation invariance of Haar measure. Hence the selected and conjugate components of $y$ both have to be integral, and the surviving finite datum is exactly $\Phi_y$. The untouched finite components contribute the vacuum indicator off $A\cup\bar A$. Their product is the indicator of integrality of $y$ everywhere, by the reading-at-$A$ property applied also to $\bar y$. This reasoning works when the reading set is empty, with the empty product of Fourier factors equal to one.
+
+Finally, real insertion and finite translation commute. On coherent product vectors the mixed law separates the real slice from the finite slice, and gives the above normalized real slice and the vacuum factor $C_D(V)$; there is no additional scalar from the coordinate change, which was made in the adapted frame. Integrating the real coherent superposition is justified by the bounded slice and real insertion operators (Unit~3), so the identity holds for every real Fock vector $v$, without using moment bounds. In the nonintegral case the partial Fourier expression is zero, including when the corresponding named function is read by its total definition. This proves the stated equality in all cases.
+\end{proof}
+
+\begin{lemma}[Exact term at a parabolic point]\label{res-B3.F14.L194}
+Keep the standard datum hypotheses but do not require $F_P$ nontrivial or $v$ of finite moments. Let $\beta'=\beta\upsilon_1^b$, $x'=x_V^{-1}x$, $x'q=\kappa Y$, and $y=(h^{-1}Y)_f$. Write $\chi_{\gamma,a}(u)=\gamma(u/\bar u)\upsilon(u)^{-a}$ for the prescribed space character. For all $h\in G_V$,
+\begin{align}\label{b3-large-term}
+ t_D^{V;\beta',\gamma}(f;p,x,h)
+ &=\psi\left(\tfrac12\operatorname{tr}(z x^*J_Vx)\right)
+   \chi_{\gamma,a}(\det q)^{-1}|\det q|_{\mathbb A}^{a/2}\notag\\
+ &\quad\cdot C_D(V)\mathbf1_{M_{a,b}(\widehat O)}(y)\notag\\
+ &\quad\cdot\mathcal T^{W_1,V}_{\beta,\gamma}
+       (F_y,x'c^*J_s,(g,h);\operatorname{sl}(h^{-1}Y)v).
+\end{align}
+\end{lemma}
+\begin{proof}
+For clarity the calculation is first in physical slice coordinates. On the hom-space the source radical acts by inverse precomposition. It preserves the integrated isotropic directions and induces identity on the middle hom-space. It therefore fixes the zero term by the full parabolic law \eqref{b3-neg-parabolic}; the determinant twist is one. Move the slice translation at $x'$ through the operator by Heisenberg covariance. Its new values on the three frame blocks are the row $(x',x'c^*J_s,x'B)$ from \eqref{b3-large-radical}. By the mixed law the middle translation is $x'c^*J_s$, and its phase has argument $\tfrac\jmath2\operatorname{tr}(B^*H)$, where $H=x'^*J_{s_V}x'=x^*J_Vx$. Since $H$ is Hermitian, this equals, after taking the conjugation-average of the trace,
+\[
+ \tfrac14\operatorname{tr}((z+z^*)H),
+\]
+as the term $-\tfrac\jmath4\operatorname{tr}(c^*J_scH)$ has zero conjugation-average. Indeed the trace of a product of Hermitian matrices is fixed by conjugation. The additive character therefore equals $\psi(\operatorname{tr}(zH)/2)$. This proves the exact radical law for the prescribed $z$ (and agrees with the central character in Unit~3).
+
+For the Levi $m(q,g)$ and target $h$, the isotropic directions integrated out in the hom-space transform by $U\mapsto hUq^*$, with a change of basis in the target dual coordinates. The determinant of this linear map is $(\det h)^b\overline{\det q}^{\,a}$. By the zero-term Levi scalar \eqref{b3-neg-levi-normalized}, the untwisted scalar is
+\[
+  \upsilon_1(\det h)^{-b}\upsilon(\det q)^a
+      |\det q|_{\mathbb A}^{a/2}.
+\]
+Here $|\det h|_{\mathbb A}=1$ and $\upsilon(\bar u)=\upsilon(u)^{-1}$; the formula is the same for rank zero. The determinant of $m(q,g)$ is $(\det q/\overline{\det q})\det g$. Thus the twist $\beta'(\det h)/\gamma(\det m(q,g))$ cancels the factor $\upsilon_1(\det h)^{-b}$, leaves the smaller pair twist $\beta(\det h)/\gamma(\det g)$, and produces exactly $\chi_{\gamma,a}(\det q)^{-1}$. Heisenberg covariance of the slice moves its argument to $h^{-1}x'q=\kappa h^{-1}Y$. Combining radical and Levi laws by the representation multiplication law, then applying Lemma~\ref{b3-large-finslice} and the bounded theta functional, gives \eqref{b3-large-term}. The modulus, character and phase have all been computed before the finite slice; no scalar from an unnormalized Fourier transform is introduced.
+\end{proof}
+
+\begin{lemma}[Vanishing at an unrepresented index]\label{res-B3.F14.L232}
+Under the assumptions of Lemma~\ref{res-B3.F14.L149}, let $t'$ be any sign vector of length $b$ and $T\in M_b(E)$ with $\neg\operatorname{Rep}_{t'}(T)$. Suppose for every adelic $Y_0\in M_{a,b}(\mathbb A)$ that
+\[
+ \operatorname{sl}(Y_0)v\ne0\ \Longrightarrow\
+     \operatorname{Rep}_{t'}(Y_0^*J_{s_V}Y_0).
+\]
+Then the central Fourier coefficient at $\jmath T$ of $\mathcal I_{X,V}^{\beta,\gamma}(f)$ vanishes at $p$.
+\end{lemma}
+\begin{proof}
+Use the definition of the central coefficient from Unit~3: the mean over $M_b(E)\backslash M_b(\mathbb A)$ of the theta integral at the central translate $z_D(M)p$ multiplied by $\psi(\jmath\operatorname{tr}(TM))$. The central phase of each term is $\psi(-\jmath\operatorname{tr}(x^*J_Vx M))$, as in \eqref{b3-neg-central-phase} (or \eqref{b3-large-radical} with $c=0$ and $z=-2\jmath M$). It has modulus one. By Lemma~\ref{res-B3.F14.L149} the absolute sum is integrable uniformly under these central translates. The rational slice expansion, \eqref{b3-neg-theta-expansion}, and Fubini thus give the exact coefficient
+\[
+ \int_{[G_V]}\sum_{x:x^*J_Vx=T}
+     t_D^{V;\beta,\gamma}(f;p,x,h)\,dh.
+\]
+The character orthogonality on the compact additive matrix quotient uses the nondegenerate rational trace pairing and $\jmath\ne0$, as in Unit~3. This calculation does not require $T$ invertible or even Hermitian; an empty Gram fibre simply gives zero. In particular it does not require rational transitivity on a degenerate Gram fibre.
+
+For any $x$ in the indicated fibre, put $q_0=\kappa^{-1}q$, $Y=x'q_0$. This is possible for every invertible $q$, and $x'q=\kappa Y$. For any $h\in G_V$,
+\[
+ (h^{-1}Y)^*J_{s_V}(h^{-1}Y)=q_0^*Tq_0.
+\]
+If the real slice at $h^{-1}Y$ were nonzero, the hypothesis and Lemma~\ref{res-B3.F14.L84} with $q_0$ would imply $\operatorname{Rep}_{t'}(T)$, a contradiction. Thus the slice is zero. Apply Lemma~\ref{res-B3.F14.L194} with its smaller first character equal to $\beta\upsilon_1^{-b}$, so its larger first character is exactly $\beta$. The functional on the right is linear in the slice, hence every term in the fibre is zero. The integral is zero, as claimed.
+\end{proof}
+
+\begin{lemma}[The combined standard-datum assertion]\label{res-B3.F14.L293}
+Assume $F_P$ nontrivial, the splitting adapted, \eqref{b3-large-std} in its prescribed Schwartz--Bruhat class, $v$ with all moments finite, and $\beta'=\beta\upsilon_1^b$. For the common datum $f$ and parabolic point $p$, the following hold simultaneously: (i) \eqref{b3-large-integrable} for characters $\beta',\gamma$; (ii) \eqref{b3-large-term} for every rational $x$, every $x',Y$ satisfying the two coordinate equations there, and every target point $h$; (iii) for every sign vector $t'$ and rational $T$ not represented by $t'$, under the slice-support hypothesis of the preceding lemma the central coefficient at $\jmath T$ vanishes for $\beta',\gamma$.
+\end{lemma}
+\begin{proof}
+Lemma~\ref{res-B3.F14.L149} is applied with its first character $\beta'$. Lemma~\ref{res-B3.F14.L194} applies with the given relation $\beta'=\beta\upsilon_1^b$ and gives (ii) at every argument. For (iii), apply Lemma~\ref{res-B3.F14.L232} with the same first character $\beta'$ and with the given $t'$ and $T$. These three applications have the identical finite test function, real datum, and parabolic point, so their conclusions form the asserted conjunction. No extra choice depending on the index is made.
+\end{proof}
+
+\subsection{Factorization along the target orthogonal sum}
+\label{b.-factorization-equal-rank-and-self-dual-finite-slices}
+\begin{lemma}[Product of theta functionals on real data]\label{res-B3.F14.L337}
+Let $V'$ have rank $b$, and use the actual orthogonal sum $V_+=V'\oplus W_1$. For all characters $\alpha,\beta$, vectors $f_1\in\mathcal S(W_1,V')$, $f_2\in\mathcal S(W_1,W_1)$, $d\in M_{b,n}(\mathbb A)$, points $g,l\in G_{W_1}$, $u\in G_{V'}$, and real Fock vectors $\phi,v$ for the two pairs,
+\begin{align*}
+ &\mathcal T^{W_1,V_+}_{\alpha,\alpha\beta}
+       (f_1\boxtimes f_2,\binom d0,(g,u\oplus l);\phi\boxtimes v)\\
+ &\qquad=\mathcal T^{W_1,V'}_{\alpha,\beta}(f_1,d,(g,u);\phi)\,
+       \theta_{W_1,W_1}\bigl(\omega_{\alpha,\alpha}(g,l)(v\otimes f_2)\bigr).
+\end{align*}
+\end{lemma}
+\begin{proof}
+The sum of the two targets decomposes the hom-space into two orthogonal blocks with their actual induced signs and prescribed coordinate reindexing. The integrated product is the product of the integrated vectors: on coherent vectors this is the product of the two Heisenberg actions and vacuum vectors with the product measure; for arbitrary real vectors this follows by the coherent superposition integrals and boundedness, or direct Fubini on the product integrable vectors. This does not require $f_1,f_2$ to be purely finite. The Weil action on the orthogonal sum factors on the two blocks by the product calculation of Unit~10 (the auxiliary lemma on the direct-sum product with fixed theta phase). The relevant twist is
+\[
+ \frac{\alpha(\det u\det l)}{(\alpha\beta)(\det g)}
+ =\frac{\alpha(\det u)}{\beta(\det g)}\,
+  \frac{\alpha(\det l)}{\alpha(\det g)}.
+\]
+The translation with components $(d,0)$ acts as $\varrho(d)$ on the first factor and as the identity on the second. Finally the canonical theta functional is multiplicative on these product vectors, including its exact phase, by the same normalization proof of Unit~10. Applying that equality to the transformed product gives the result. Both sides are pointwise evaluations of bounded compositions, so there is no issue of integrability over an automorphic quotient in this lemma.
+\end{proof}

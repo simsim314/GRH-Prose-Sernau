@@ -1,0 +1,412 @@
+\clearpage
+\section{Finite square law}\label{unit-9}
+
+The analytic comparison of theta lifts gives a relation between row and column tests. This unit turns that relation into two explicit finite-sum identities. The first describes how a weight changes when another block is added. The second passes to Fourier transforms and supplies the precise norm of the resulting scalar. Keeping the group orders and Fourier normalization visible is essential for the subsequent determinant calculation: the balanced square uses the reciprocal of the Gauss multiplier. The analytic square itself is proved later. The underlying ring need not be a field, even in the Fourier argument.
+
+\subsection{Finite sums and the next datum}
+
+For finite index sets $A,B$, write $M_{A,B}(R)$ for the matrices with rows $A$ and columns $B$ over $R$, and $M_A(R)$ when the sets agree. We use $a,b,n,N,M,T$ for index sets (and their cardinalities when used in exponents or matrix sizes). Write $I_A$ for the identity on $A$. The sum $A\sqcup B$ is ordered by its two labelled blocks, not by any implicit numerical ordering of its elements. An identification of index sets relabels the corresponding rows or columns. If $R$ is a finite set, all the matrix sums below are ordinary finite sums. When $R$ is a unital ring, its cardinality is at least one; a matrix with an empty index dimension is unique, and an empty determinant equals one.
+
+\begin{lemma}[Splitting a row sum]\label{res-B3.F09.L87}
+For a finite set $R$ and $f:M_{N\sqcup n,a}(R)\to\mathbb C$,
+\[
+ \sum_{W\in M_{N\sqcup n,a}(R)} f(W)
+ =\sum_{Y\in M_{N,a}(R)}\sum_{Z\in M_{n,a}(R)} f\!\binom{Y}{Z}.
+\]
+\end{lemma}
+\begin{proof}
+Restriction to the two labelled row sets is the inverse of the map $(Y,Z)\mapsto\binom{Y}{Z}$. Every entry of a matrix belongs to exactly one of the two row blocks, so this map is a bijection. Reindex the finite sum along the bijection and write the sum over the product as an iterated sum in the displayed order. This proof does not require any operations on $R$.
+\end{proof}
+
+\begin{lemma}[Splitting a column sum]\label{res-B3.F09.L94}
+For a finite set $R$ and $f:M_{a,N\sqcup n}(R)\to\mathbb C$,
+\[
+ \sum_{W\in M_{a,N\sqcup n}(R)} f(W)
+ =\sum_{Z\in M_{a,n}(R)}\sum_{Y\in M_{a,N}(R)} f(Y\ Z).
+\]
+\end{lemma}
+\begin{proof}
+The inverse of $(Y,Z)\mapsto(Y\ Z)$ is restriction to the first and second column sets. The finite product sum can be evaluated with the second coordinate in the outer sum, giving exactly the stated order.
+\end{proof}
+
+\begin{lemma}[Four-block sum]\label{res-B3.F09.L101}
+For a finite set $R$ and $f:M_{N\sqcup n,a\sqcup b}(R)\to\mathbb C$,
+\[
+ \sum_W f(W)=\sum_{B\in M_{N,b}}\sum_{A\in M_{N,a}}
+ \sum_{D\in M_{n,b}}\sum_{C\in M_{n,a}}
+ f\!\begin{pmatrix}A&B\\ C&D\end{pmatrix}.
+\]
+Here and below a matrix space without an explicit coefficient ring has coefficients in $R$.
+\end{lemma}
+\begin{proof}
+First use Lemma~\ref{res-B3.F09.L87}. The upper row block is $(A\ B)$ and the lower one is $(C\ D)$. Apply Lemma~\ref{res-B3.F09.L94} separately to these two blocks. The resulting order of the four summations is $B,A,D,C$, as claimed.
+\end{proof}
+
+From now on assume that $R$ is a commutative unital ring unless otherwise indicated. For an injection $i:A\to B$ let $J_i$ denote its inclusion matrix, whose entry in row $v$ and column $u$ is $1_R$ if $v=i(u)$ and $0_R$ otherwise. Write $\iota_a^{(a,b)}$ for the inclusion matrix of the first block $a\hookrightarrow a\sqcup b$; the superscript will be dropped when the ambient rows are clear.
+
+\begin{lemma}[First-block inclusion]\label{res-B3.F09.L111}
+For any commutative unital $R$ the inclusion matrix of $a$ in $a\sqcup b$ is $\iota_a=\binom{I_a}{0_{b,a}}$.
+\end{lemma}
+\begin{proof}
+In a row indexed by the first summand, the inclusion has entry $1_R$ precisely on its matching column. In a row indexed by the second summand, every entry is zero. These are the defining entries of the two blocks. In particular this identity does not require finiteness of $R$.
+\end{proof}
+
+For finite $R$, the point datum on $M_{a\sqcup b,a}(R)$ is the indicator of $\iota_a$. Given $p:M_{n,a}(R)\to\mathbb C$, define the next datum $\mathcal N_b p$ on $M_{n\sqcup b,a\sqcup b}(R)$ by
+\begin{equation}\label{b3-square-next-datum}
+ (\mathcal N_b p)\!\begin{pmatrix}\eta&s\\ C&D\end{pmatrix}
+ =\begin{cases}
+ p(-\eta)/d_{n,b},& C=0,\ D=I_b,\\
+ 0,&\text{otherwise},
+ \end{cases}\qquad d_{n,b}=\#M_{n,b}(R)=|R|^{|n||b|}.
+\end{equation}
+This weight is constant in the upper-right block $s$; the division makes the total weight over its possible values equal to $p(-\eta)$.
+
+\begin{lemma}[Averaging the new block]\label{res-B3.F09.L116}
+If $R$ is finite, for any $p:M_{n,a}(R)\to\mathbb C$ and $F:M_{n\sqcup b,a\sqcup b}(R)\to\mathbb C$,
+\[
+ \sum_X (\mathcal N_b p)(X)F(X)=
+ \sum_{s\in M_{n,b}}\sum_{\eta\in M_{n,a}}
+ \frac{p(-\eta)}{d_{n,b}}F\!\begin{pmatrix}\eta&s\\0&I_b\end{pmatrix}.
+\]
+\end{lemma}
+\begin{proof}
+Apply the four-block sum, Lemma~\ref{res-B3.F09.L101}, with row sets $n,b$ and column sets $a,b$. By \eqref{b3-square-next-datum}, the only lower blocks which can contribute are $C=0$ and $D=I_b$. Each is one particular matrix in its summation set. The two remaining sums are over $s$ and $\eta$ with the displayed coefficient. Since the set $M_{n,b}$ contains its zero matrix, $d_{n,b}>0$, including when a block is empty.
+\end{proof}
+
+\begin{lemma}[Conjugation of a next datum]\label{res-B3.F09.L128}
+For finite $R$ and every $p:M_{n,a}(R)\to\mathbb C$,
+\[
+ \overline{\mathcal N_b p}=\mathcal N_b\overline p,
+\]
+where conjugation on functions is pointwise complex conjugation of their values.
+\end{lemma}
+\begin{proof}
+On the defining cell $C=0,D=I_b$ the denominator is a positive real integer and is fixed by conjugation. The conjugate of the numerator is $\overline p(-\eta)$. Off that cell both sides are zero. No operation on the entries in $R$ is involved.
+\end{proof}
+
+As in Unit~2, a multiplicative character $\chi$ is a group character on $R^\times$ extended by zero on nonunits; $\chi^{-1}$ denotes its inverse character with that same zero extension. Let $g_a=\#\mathrm{GL}_a(R)$ when $R$ is finite.
+
+\begin{lemma}[Summing an inverse determinant character]\label{res-B3.F09.L134}
+Let $R$ be finite and $f:M_a(R)\to\mathbb C$, $v\in\mathbb C$. If $f(k)=\chi(\det k)v$ for every $k\in\mathrm{GL}_a(R)$, then
+\[
+ \sum_{u\in M_a(R)}\chi^{-1}(\det u)f(u)=g_a v.
+\]
+\end{lemma}
+\begin{proof}
+By the adjugate criterion over a commutative ring, $u$ is invertible exactly when $\det u$ is a unit. Thus all the terms outside $\mathrm{GL}_a(R)$ vanish, regardless of $f(u)$. On that group each term equals $v$, since the two character values are multiplicative inverses. Summation over the group gives the result. The character need not be primitive.
+\end{proof}
+
+\subsection{The square law on the open cell and on the next datum}
+
+Let $\sigma:b\sqcup a\simeq n$ be the fixed block identification. For $x=(x_1\ x_2)$, use $(x_1\ x_2)_\sigma$ to mean relabelling its columns by $\sigma$; for a column-block matrix use the corresponding relabelling of rows. For a matrix $k\in\mathrm{GL}_n(R)$ retain the notation $Y_k$ and $X_k$ of Unit~2: the first $b$ columns of $k$ and last $a$ rows of $k^{-1}$ in this splitting. Matched pairs over $R$ have the two support conditions and satisfy $\Phi(X_k)=\chi(\det k)\Psi(Y_k)$.
+
+For a finite commutative ring $R$, a \emph{square law} for $\chi,\sigma,c$ and a pair of functions $L:M_{a,n}(R)\to\mathbb C$, $L':M_{n,b}(R)\to\mathbb C$ means precisely the following three conditions:
+\begin{align}
+ L(hx)&=\chi(\det h)L(x) &&(h\in\mathrm{GL}_a(R)),\label{b3-square-left}\\
+ L'(yh)&=\chi(\det h)L'(y) &&(h\in\mathrm{GL}_b(R)),\label{b3-square-right}\\
+ \sum_y\Psi(y)L'(y)&=c\sum_x\Phi(x)L(x)
+ &&\text{for every matched pair }(\Phi,\Psi).\label{b3-square-match}
+\end{align}
+No nonzero hypothesis on $c$ or on either function is part of this definition.
+
+\begin{lemma}[Point identity on the open cell]\label{res-B3.F09.L152}
+Under the square law for $\chi,\sigma,c,L,L'$, every $w\in M_{a,b}(R)$ satisfies
+\begin{equation}\label{b3-square-point}
+ g_b L'\!\left(\binom{I_b}{-w}_{\!\sigma}\right)
+ =c\,g_a L((w\ I_a)_\sigma).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Use the already proved block matching of Unit~2, Lemma~\ref{b3-partner-74}, with the function $f$ there equal to the indicator of $w$. This lemma applies to every commutative unital ring and every splitting, so the present finite $R$ and $\sigma$ have exactly its hypotheses. In particular the row function is zero unless $x_2$ is invertible, in which case its value is
+\[
+ \chi^{-1}(\det x_2)\,\mathbf1_{\{w\}}(x_2^{-1}x_1).
+\]
+The column function vanishes unless $y_1$ is invertible; there it is $\chi^{-1}(\det y_1)\mathbf1_{\{w\}}(-y_2y_1^{-1})$. These cutoffs matter over nonfields: even a nonzero nonunit determinant contributes zero.
+
+In the row sum of \eqref{b3-square-match}, for each $x_2=h\in\mathrm{GL}_a(R)$ only $x_1=hw$ contributes. Since $(hw\ h)_\sigma=h(w\ I_a)_\sigma$, its contribution is
+\[
+ \chi^{-1}(\det h)L(h(w\ I_a)_\sigma)=L((w\ I_a)_\sigma).
+\]
+The row sum therefore equals $g_a L((w\ I_a)_\sigma)$ by the same cancellation as Lemma~\ref{res-B3.F09.L134}. On the column side, for each $y_1=k\in\mathrm{GL}_b(R)$ only $y_2=-wk$ contributes. Now $\binom{k}{-wk}_\sigma=\binom{I_b}{-w}_\sigma k$, so the contribution is $L'(\binom{I_b}{-w}_\sigma)$ by \eqref{b3-square-right}. Its sum is $g_b$ times that value. Substitution in \eqref{b3-square-match} proves \eqref{b3-square-point}, with the same given $c$. We have not asserted that all matched pairs are supported in this cell.
+\end{proof}
+
+For the next identity the ambient columns or rows are in the order $n\sqcup a\sqcup b$. The square law uses the splitting $a\sqcup(n\sqcup b)\simeq n\sqcup(a\sqcup b)$ that puts $a$ first and then uses the two outer blocks $n,b$. Explicitly an index in the first summand $a$ is sent to the middle $a$ block, and the two other index sets to their respective outer blocks. Thus the left function has $n\sqcup b$ rows, and the right function has $a$ columns.
+
+\begin{lemma}[Square law for a next weight]\label{res-B3.F09.L185}
+Let $L:M_{n\sqcup b,n\sqcup a\sqcup b}(R)\to\mathbb C$ and $L':M_{n\sqcup a\sqcup b,a}(R)\to\mathbb C$ satisfy the square law with constant $c$ for the preceding splitting. For every $p:M_{n,a}(R)\to\mathbb C$,
+\begin{align}
+ g_a\sum_{y\in M_{n,a}}p(y)L'\!\binom{y}{\iota_a}
+ =c\,g_{n\sqcup b}\sum_{X\in M_{n\sqcup b,a\sqcup b}}
+ (\mathcal N_b p)(X)L(\iota_n\ X),\label{b3-square-next-rule}
+\end{align}
+where $\iota_a=\binom{I_a}{0_{b,a}}$ has rows $a\sqcup b$ and $\iota_n=\binom{I_n}{0_{b,n}}$ has rows $n\sqcup b$.
+\end{lemma}
+\begin{proof}
+Fix $\eta\in M_{n,a}$ and let $w=\binom{\eta}{0_{b,a}}$, a matrix with rows $n\sqcup b$. In the block order of Lemma~\ref{res-B3.F09.L152}, the row argument is $(w\ I_{n\sqcup b})$ and the column argument is $\binom{I_a}{-w}$. Relabel these in the actual ambient order $n,a,b$. They become respectively
+\[
+ X_0=\begin{pmatrix} I_n&\eta&0\\0&0&I_b\end{pmatrix},\qquad
+ Y_0=\begin{pmatrix}-\eta\\I_a\\0\end{pmatrix}.
+\]
+For every $s\in M_{n,b}$ the block matrix $u_s=\begin{pmatrix}I_n&s\\0&I_b\end{pmatrix}$ is invertible, with inverse $u_{-s}$ and determinant one. Therefore
+\[
+ u_sX_0=\begin{pmatrix}I_n&\eta&s\\0&0&I_b\end{pmatrix}
+       =\left(\iota_n\ \begin{pmatrix}\eta&s\\0&I_b\end{pmatrix}\right),
+ \qquad L(u_sX_0)=L(X_0).
+\]
+The point identity for $w$ consequently gives
+\[
+ g_a L'\!\binom{-\eta}{\iota_a}
+ =c\,g_{n\sqcup b}L\!\left(\iota_n\ \begin{pmatrix}\eta&s\\0&I_b\end{pmatrix}\right)
+\]
+for every $\eta,s$. Multiply by $p(-\eta)/d_{n,b}$ and sum over $s$ and $\eta$. The $s$ sum on the left cancels $d_{n,b}$; changing $\eta$ to $-y$ there is a bijective reindexing. On the right the sum is the weighted next-datum sum of Lemma~\ref{res-B3.F09.L116}. The resulting identity is \eqref{b3-square-next-rule}. No division by $c$ or equality of the two group orders was used.
+\end{proof}
+
+\subsection{Intrinsic matching and completion over a ring}
+
+The following algebraic results are valid over arbitrary commutative unital rings, except where finiteness is explicitly retained in a statement. We continue to use $Y_k,X_k,U_k$ from Unit~2, where $U_k$ denotes the first $b$ inverse rows. In particular $U_kY_k=I_b$ and $X_kY_k=0$. Under $e:b\sqcup a\simeq n$, write $J_b,J_a$ for the two inclusion matrices, so $Y_k=kJ_b$, $X_k=J_a^t k^{-1}$ and $U_k=J_b^t k^{-1}$. The transpose here is ordinary transpose, and the two projections and inclusions give a direct sum decomposition of the free coordinate module.
+
+For $h\in\mathrm{GL}_b(R)$ the block embedding in $\mathrm{GL}_n(R)$ is $h\oplus I_a$ after relabelling by $e$.
+
+\begin{lemma}[Empty complementary block]\label{res-B3.F09.L224}
+For the canonical identification $b\sqcup\varnothing\simeq b$, the block embedding of any $h\in\mathrm{GL}_b(R)$ equals $h$ itself.
+\end{lemma}
+\begin{proof}
+After removing the empty row and column blocks, the underlying matrix of $h\oplus I_\varnothing$ has precisely the entries of $h$. Equality of the invertible matrices follows, since their inverse matrices are uniquely determined. The assertion is independent of the cardinality of $R$.
+\end{proof}
+
+\begin{lemma}[Equal inverse rows and their determinant ratio]\label{res-B3.F09.L238}
+Let $k,k'\in\mathrm{GL}_n(R)$ with $X_k=X_{k'}$. Then there exists $h\in\mathrm{GL}_b(R)$ with
+\[
+ Y_{k'}=Y_k h,\qquad \det k'=\det k\det h.
+\]
+\end{lemma}
+\begin{proof}
+Consider $B=k^{-1}k'$, with its rows and columns relabelled by $e$. The equality $J_a^t(k')^{-1}=J_a^t k^{-1}$, multiplied on the right by $k'$, gives $J_a^t B=J_a^t$. Thus in the $b,a$ block order, $B$ has the form
+\[
+ B=\begin{pmatrix}h&v\\0&I_a\end{pmatrix}.
+\]
+Its determinant is $\det h$, a unit because $B$ is invertible. By the adjugate criterion $h$ is invertible over $R$. The first $b$ columns give $k'J_b=kBJ_b=kJ_bh$, and the determinant of $k'=kB$ gives the second formula. This argument proves both conclusions with the same $h$ and uses only block triangular determinants over a commutative ring; in particular no field-rank argument is required.
+\end{proof}
+
+For a function $\Psi:M_{n,b}(R)\to\mathbb C$, define $\operatorname{Match}_{\chi,e}(\Psi)$ on $M_{a,n}(R)$ as follows: it is zero outside the image of $k\mapsto X_k$; for each point in the image choose one preimage $k$ and give the point the value $\chi(\det k)\Psi(Y_k)$. This construction by choice does not in itself guarantee that a different preimage would give the same value. The following result supplies the precise sufficient condition.
+
+\begin{lemma}[Construction of a matched partner]\label{res-B3.F09.L262}
+Assume that $\Psi(y)\ne0$ implies $y=Y_k$ for some $k\in\mathrm{GL}_n(R)$, and that for every $y\in M_{n,b}(R)$ and $h\in\mathrm{GL}_b(R)$,
+\[
+ \chi(\det h)\Psi(yh)=\Psi(y).
+\]
+Then $(\operatorname{Match}_{\chi,e}(\Psi),\Psi)$ is matched over $R$.
+\end{lemma}
+\begin{proof}
+The first support clause follows from the definition of the row function, and the second is the hypothesis on $\Psi$. For any two preimages $k,k'$ of a row point, Lemma~\ref{res-B3.F09.L238} supplies $h$ such that $Y_{k'}=Y_kh$ and $\det k'=\det k\det h$. Consequently
+\begin{align*}
+ \chi(\det k')\Psi(Y_{k'})
+ &=\chi(\det k)\chi(\det h)\Psi(Y_kh)\\
+ &=\chi(\det k)\Psi(Y_k).
+\end{align*}
+The defined value at every image point is independent of the chosen preimage and is therefore the value required by the matching equation for every $k$. This completes all three conditions.
+\end{proof}
+
+\begin{lemma}[Uniqueness of a row partner]\label{res-B3.F09.L281}
+If $(\Phi,\Psi)$ and $(\widetilde\Phi,\Psi)$ are matched over $R$, then $\Phi=\widetilde\Phi$.
+\end{lemma}
+\begin{proof}
+At a point $x=X_k$ the two matching equations prescribe the identical value $\chi(\det k)\Psi(Y_k)$. At a point not of that form the support clauses force both values to vanish. Hence they agree everywhere. Finiteness of $R$ is not needed for this pointwise proof.
+\end{proof}
+
+\begin{lemma}[Translation of a matched pair]\label{res-B3.F09.L296}
+If $(\Phi,\Psi)$ is matched over $R$, then for every $c\in\mathbb C$ and $g\in\mathrm{GL}_n(R)$ the pair
+\[
+ \Phi_g(x)=c\chi(\det g)\Phi(xg),\qquad
+ \Psi_g(y)=c\Psi(g^{-1}y)
+\]
+is matched over $R$.
+\end{lemma}
+\begin{proof}
+For any $k$, the coordinate formulas above give $X_k g=X_{g^{-1}k}$ and $g^{-1}Y_k=Y_{g^{-1}k}$. If $\Phi_g(x)\ne0$, then $xg=X_k$ for some $k$, hence $x=X_{gk}$. If $\Psi_g(y)\ne0$, then $g^{-1}y=Y_k$ for some $k$, hence $y=Y_{gk}$. Thus both support clauses hold. At $X_k$, using the original matching identity at $g^{-1}k$, we have
+\begin{align*}
+ \Phi_g(X_k)&=c\chi(\det g)\chi(\det(g^{-1}k))\Psi(Y_{g^{-1}k})\\
+ &=\chi(\det k)\Psi_g(Y_k).
+\end{align*}
+This uses multiplicativity on the group. It also holds when $c=0$, in which case both functions are zero. This is matching over all of $R$; no stronger same-section condition is asserted.
+\end{proof}
+
+\begin{lemma}[A left inverse in the complementary columns]\label{res-B3.F09.L318}
+Let $k\in\mathrm{GL}_n(R)$, and suppose $s\in M_{b,n}(R)$ satisfies $sY_k=I_b$. Let $f:N\hookrightarrow n$ be any injection and suppose the restriction of $s$ to the columns $f(N)$ is zero. Then the restriction of $X_k$ to those columns has a left inverse.
+\end{lemma}
+\begin{proof}
+Form the square matrix $P$ with first rows $s$ and last rows $X_k$, in the order $e$. Its product with $k$, when written in blocks in that order, is
+\[
+ Pk=\begin{pmatrix}I_b&s kJ_a\\0&I_a\end{pmatrix}.
+\]
+Indeed $s kJ_b=I_b$ and $X_k k=J_a^t$. This triangular matrix is invertible with diagonal blocks equal to identities, so $P$ is invertible over $R$. Let $J_f$ be the inclusion matrix for $f$. By hypothesis $sJ_f=0$, hence $P J_f=J_a X_k J_f$. Since $f$ is injective, $J_f^t J_f=I_N$. Multiplying $P^{-1}P J_f=J_f$ by $J_f^t$ gives
+\[
+ (J_f^tP^{-1}J_a)(X_k J_f)=I_N.
+\]
+The first factor is the promised left inverse. This proof is also valid for an empty set of selected columns.
+\end{proof}
+
+\begin{lemma}[Left inverses of complementary blocks]\label{res-B3.F09.L335}
+Let $e:b\sqcup a\simeq N\sqcup n$ and $k\in\mathrm{GL}_{N\sqcup n}(R)$. Write $Y_k=\binom{Y_1}{Y_2}$ according to the row sets $N,n$ and $X_k=(X_1\ X_2)$ according to the same column sets. If $Y_1$ has a left inverse, then $X_2$ has a left inverse; if $Y_2$ has a left inverse, then $X_1$ has a left inverse.
+\end{lemma}
+\begin{proof}
+If $uY_1=I_b$, extend $u$ by zero to $s=(u\ 0)$, which has $sY_k=I_b$. Its columns in the second block vanish. Apply Lemma~\ref{res-B3.F09.L318} to the injection of the second summand. If $uY_2=I_b$, instead take $s=(0\ u)$ and apply the lemma to the first summand. These are the two asserted implications; neither requires a division by an entry of the matrix.
+\end{proof}
+
+\begin{lemma}[Completion of a column frame]\label{res-B3.F09.L357}
+Suppose $R$ satisfies the valuation-pair property with integer ring equal to $R$ itself: for any $r,s\in R$ some idempotent $\epsilon\in R$ makes both $r,s$ multiples in $R$ of $(1-\epsilon)r+\epsilon s$. Let $e:b\sqcup a\simeq N\sqcup n$. If $y\in M_{N\sqcup n,b}(R)$ has a left-invertible upper row block or a left-invertible lower row block, then $y=Y_k$ for some $k\in\mathrm{GL}_{N\sqcup n}(R)$.
+\end{lemma}
+\begin{proof}
+Extend the given left inverse by zero on the other row block. This gives $Ly=I_b$ with $L\in M_{b,N\sqcup n}(R)$. Use the rectangular Hermite argument proved in Unit~2, paragraph ``Proofs of the normal-form inputs used here'', with both coefficient rings equal to $R$ and with the prescribed injection $e|_b$. That argument uses only the stated idempotent property and elementary invertible row operations, not the topology or semilocal hypotheses used for other parts of Unit~2. Thus it gives $y=H_bD$, where $H\in\mathrm{GL}_{N\sqcup n}(R)$, $H_b=HJ_b$ consists of its columns prescribed by the injection, and $D\in M_b(R)$. The equation $(L H_b)D=I_b$ implies that $\det D$ is a unit, so $D$ is invertible over $R$. Take $k=H\operatorname{diag}_e(D,I_a)$. Then $k$ is invertible and $kJ_b=H_bD=y$, as required. This specialization does not replace the valuation-pair hypothesis by an unsupported statement about all commutative rings, and does not require $R$ to be finite.
+\end{proof}
+
+\subsection{Fourier normalization and the Gauss scalar}
+
+Return to a finite commutative unital ring $R$. An additive character $\psi:(R,+)\to\mathbb C^\times$ is primitive here when for every nonzero $z\in R$ some $u\in R$ has $\psi(zu)\ne1$. This is equivalent to its kernel containing no nonzero ideal: if all $zu$ are killed then the ideal $zR$ is killed, and conversely any nonzero ideal contains such a $z$. A multiplicative character $\chi$ is primitive when for every $z\ne0$ some $u\in R$ has $\chi(1+uz)\notin\{0,1\}$, exactly as in Unit~8. All additive character values and multiplicative character values on units have modulus one, because the corresponding groups are finite. The inverse multiplicative character on every element of $R$ is therefore its complex conjugate, including the zero extension on nonunits.
+
+Our Fourier transform on $M_{a,n}(R)$ is unnormalized and has a plus sign:
+\begin{equation}\label{b3-square-fourier-definition}
+ \widehat f(Y)=\sum_{X\in M_{a,n}(R)} f(X)\psi(\operatorname{tr}(YX)),
+ \qquad Y\in M_{n,a}(R).
+\end{equation}
+We first record the two exact finite Fourier inputs, including the proof of the matrix Gauss identity needed for arbitrary covariant functions. The support argument is the one used already in Unit~8 for singular indices; what is new here is the universal scalar and its modulus.
+
+\begin{auxlemma}[Matrix orthogonality and inversion]
+For primitive $\psi$ and every $Y\in M_{n,a}(R)$,
+\[
+ \sum_{X\in M_{a,n}(R)}\psi(\operatorname{tr}(YX))
+ =\begin{cases}|R|^{|a||n|},&Y=0,\\0,&Y\ne0.\end{cases}
+\]
+For every complex-valued $f$ on $M_{a,n}(R)$, the double transform in the opposite matrix spaces is $\widehat{\widehat f}(Z)=|R|^{|a||n|}f(-Z)$.
+\end{auxlemma}
+\begin{proof}
+For $Y=0$ every summand is one. Otherwise choose a nonzero entry $Y_{ij}$. By primitivity, choose $u$ with $\psi(Y_{ij}u)\ne1$ and let $X_0$ have only the entry $u$ at position $(j,i)$. Translation of the finite $X$ sum by $X_0$ multiplies it by the nontrivial scalar $\psi(Y_{ij}u)$. The sum is unchanged by this bijection, hence is zero. For inversion expand the two finite sums and use $\operatorname{tr}(ZY)=\operatorname{tr}(YZ)$ for rectangular matrices over a commutative ring. The inner sum in $Y$ is the orthogonality sum for $X+Z$, so only $X=-Z$ survives with the stated cardinality. This establishes the exact transform normalization without any additional assumptions on the ring.
+\end{proof}
+
+\begin{lemma}[Fourier transform of the next datum]\label{res-B3.F09.L394}
+Let $\psi$ be primitive. For every $p:M_{n,a}(R)\to\mathbb C$ and blocks $A\in M_{a,n}$, $B\in M_{a,b}$, $C\in M_{b,n}$ and $D\in M_b$,
+\begin{equation}\label{b3-square-next-fourier}
+ \widehat{\mathcal N_b p}\!\begin{pmatrix}A&B\\C&D\end{pmatrix}
+ =\begin{cases}\widehat p(-A)\psi(\operatorname{tr}D),&C=0,\\0,&C\ne0.\end{cases}
+\end{equation}
+\end{lemma}
+\begin{proof}
+On the defining cell of the next datum, block multiplication gives
+\[
+ \operatorname{tr}\!\left(\begin{pmatrix}A&B\\C&D\end{pmatrix}
+                           \begin{pmatrix}\eta&s\\0&I_b\end{pmatrix}\right)
+ =\operatorname{tr}(A\eta)+\operatorname{tr}(Cs)+\operatorname{tr}D.
+\]
+In particular $B$ does not appear in the trace. Apply Lemma~\ref{res-B3.F09.L116} with the Fourier character as $F$, and use multiplicativity of the additive character on sums. This yields the product
+\[
+ \left(\sum_{\eta\in M_{n,a}}p(-\eta)\psi(\operatorname{tr}(A\eta))\right)
+ \psi(\operatorname{tr}D)
+ \frac{\sum_{s\in M_{n,b}}\psi(\operatorname{tr}(Cs))}{d_{n,b}}.
+\]
+Change $\eta$ to $-u$ in the first sum; it is $\widehat p(-A)$. The last ratio is one if $C=0$ and zero otherwise by matrix orthogonality, since the denominator is exactly the cardinality of its summation set. This proves \eqref{b3-square-next-fourier} with the indicated negative sign in the first argument.
+\end{proof}
+
+\begin{auxlemma}[Matrix Gauss identity]
+Let both $\psi$ and $\chi$ be primitive. For a square index set $T$ define
+\[
+ G_T=\sum_{u\in M_T(R)}\chi(\det u)\psi(\operatorname{tr}u).
+\]
+Then $|G_T|^2=|R|^{|T|^2}$. Moreover for every $S:M_T(R)\to\mathbb C$ with
+$S(hu)=\chi(\det h)S(u)$ for all $h\in\mathrm{GL}_T(R)$ and $u\in M_T(R)$,
+\begin{equation}\label{b3-square-universal-gauss}
+ \widehat S(Y)=G_T\chi^{-1}(\det Y)S(I_T)\qquad(Y\in M_T(R)).
+\end{equation}
+\end{auxlemma}
+\begin{proof}
+We give the argument at the finite-ring scope; in particular one must not assume a rank classification over a field. First, changing variables $u$ to $hu$ for invertible $h$ gives
+\begin{equation}\label{b3-square-gauss-cov}
+ \chi(\det h)\widehat S(Yh)=\widehat S(Y).
+\end{equation}
+For invertible $Y$ take $h=Y$ and use \eqref{b3-square-gauss-cov} with initial index $I_T$; this gives $\widehat S(Y)=\chi^{-1}(\det Y)\widehat S(I_T)$.
+
+For noninvertible $Y$, reuse the rank-one stabilizer construction in Unit~8, Lemma~\ref{res-B3.F08.L235}. Namely the endomorphism $v\mapsto Yv$ of the finite module $R^T$ is not injective, since injectivity would imply surjectivity, hence a right inverse and a unit determinant. Choose $v\ne0$ with $Yv=0$, choose a nonzero coordinate $v_i$, and by multiplicative primitivity choose $c$ with $\chi(1+cv_i)\notin\{0,1\}$. The matrix $h=I_T+cv e_i^t$ has determinant $1+cv_i$ by the determinant expansion in its $i$-th column. It is a unit determinant since the character value is nonzero. Thus $h$ is invertible, $Yh=Y$, and \eqref{b3-square-gauss-cov} gives $\widehat S(Y)=0$. The only change from the singular-index Gauss proof of Unit~8 is that the substitution now uses the stated covariance of an arbitrary $S$. Thus on the whole square matrix space,
+\begin{equation}\label{b3-square-gauss-proportional}
+ \widehat S(Y)=\chi^{-1}(\det Y)\widehat S(I_T).
+\end{equation}
+
+Let $m_T=\#M_T(R)=|R|^{|T|^2}>0$. Apply Fourier inversion at $-I_T$ to \eqref{b3-square-gauss-proportional}. As complex conjugation turns $\chi$ into $\chi^{-1}$ and $\psi(z)$ into $\psi(-z)$, one obtains
+\begin{align*}
+ m_T S(I_T)&=\widehat{\widehat S}(-I_T)\\
+ &=\widehat S(I_T)\sum_Y\chi^{-1}(\det Y)\psi(-\operatorname{tr}Y)\\
+ &=\overline{G_T}\,\widehat S(I_T).
+\end{align*}
+Taking $S(u)=\chi(\det u)$, which has the required covariance by multiplicativity, gives $\widehat S(I_T)=G_T$ and $S(I_T)=1$. Thus $|G_T|^2=m_T$. In particular $G_T\ne0$ and the equality for a general $S$ now implies $\widehat S(I_T)=G_T S(I_T)$, proving \eqref{b3-square-universal-gauss}. The same proof applies if the ring is the zero ring or the square index set is empty: there is then a single matrix and all determinants are units; no nonzero kernel vector is needed. This also shows why a mere formula for the transform of $\chi\circ\det$ would not by itself be enough: the scalar must work uniformly for every covariant function $S$.
+\end{proof}
+
+\subsection{The Fourier square law and its uniform scalar}
+
+\begin{lemma}[Replacing the transformed next datum]\label{res-B3.F09.L421}
+Let $N,M,T$ be finite index sets. For primitive $\chi,\psi$ over $R$ there exists one $\gamma_0\in\mathbb C$ such that
+\begin{equation}\label{b3-square-gamma0}
+ |\gamma_0|^2=|R|^{|T|(|T|+2|N|)},
+\end{equation}
+and the following holds simultaneously for all $p:M_{M,N}(R)\to\mathbb C$ and all $L:M_{N\sqcup T,N\sqcup M\sqcup T}(R)\to\mathbb C$ satisfying
+$L(kZ)=\chi(\det k)L(Z)$ for every $k\in\mathrm{GL}_{N\sqcup T}(R)$ and $Z$. With $\iota_N=\binom{I_N}{0_{T,N}}$,
+\begin{equation}\label{b3-square-transformed-next}
+ \sum_{X\in M_{N\sqcup T,M\sqcup T}}\widehat{\overline{\mathcal N_T p}}(X)L(\iota_N\ X)
+ =\gamma_0\sum_{X\in M_{N\sqcup T,M\sqcup T}}
+ (\mathcal N_T\widehat{\overline p})(X)L(\iota_N\ X).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Put $q=\widehat{\overline p}:M_{N,M}(R)\to\mathbb C$ and $d=\#M_{N,T}(R)$. From Lemmas~\ref{res-B3.F09.L128} and \ref{res-B3.F09.L394}, the transformed weight is zero unless the lower-left block of $X$ vanishes. At $X=\begin{pmatrix}\eta&s\\0&D\end{pmatrix}$ it equals $q(-\eta)\psi(\operatorname{tr}D)$. For fixed $\eta\in M_{N,M}$ and $s\in M_{N,T}$ define the function on $M_T(R)$
+\[
+ K_{\eta,s}(D)=L\!\begin{pmatrix}I_N&\eta&s\\0&0&D\end{pmatrix}.
+\]
+For every $h\in\mathrm{GL}_T(R)$, multiplying the argument of $L$ on the left by $I_N\oplus h$ changes only $D$ to $hD$. Its determinant is $\det h$, so the hypothesis on $L$ proves
+$K_{\eta,s}(hD)=\chi(\det h)K_{\eta,s}(D)$ for all $D$.
+Apply the preceding auxiliary matrix Gauss identity to $K_{\eta,s}$ at $I_T$. This gives
+\[
+ \sum_{D\in M_T}K_{\eta,s}(D)\psi(\operatorname{tr}D)=G_T K_{\eta,s}(I_T),
+\]
+where the same $G_T$ works for all $\eta,s,p,L$.
+
+The left side of \eqref{b3-square-transformed-next}, split into its four blocks and restricted to the nonzero cell, is therefore
+\begin{align*}
+ &\sum_{s,\eta}q(-\eta)\sum_D K_{\eta,s}(D)\psi(\operatorname{tr}D)\\
+ &=G_T\sum_{s,\eta}q(-\eta)K_{\eta,s}(I_T)\\
+ &=G_T d\sum_X (\mathcal N_T q)(X)L(\iota_N\ X).
+\end{align*}
+The last equality is the averaged next-datum identity (Lemma~\ref{res-B3.F09.L116}); it is here that the cardinality $d$ must be restored rather than absorbed into a Fourier normalization. Set $\gamma_0=G_Td$. Since $d=|R|^{|N||T|}$ and $|G_T|^2=|R|^{|T|^2}$,
+\[
+ |\gamma_0|^2=|R|^{|T|^2+2|N||T|},
+\]
+which is \eqref{b3-square-gamma0}. Both the definition of $\gamma_0$ and this norm are independent of $p,L$ (and also of the middle index set $M$). This proves the stated quantifier order. The comparison only concerns the finite square-law data, not the existence of the analytic square.
+\end{proof}
+
+\begin{lemma}[Fourier square law with balanced outer ranks]\label{res-B3.F09.L477}
+Let $N,T$ be finite index sets and $\chi,\psi$ primitive. There exists $\gamma\in\mathbb C$ depending only on these data, with
+\begin{equation}\label{b3-square-final-norm}
+ |\gamma|^2\,|R|^{|T|(|T|+2|N|)}=1,
+\end{equation}
+such that for every $c\in\mathbb C$, every $p:M_{N\sqcup T,N}(R)\to\mathbb C$, and every square-law pair $L,L'$ of shapes
+\[
+ L:M_{N\sqcup T,N\sqcup(N\sqcup T)\sqcup T}(R)\to\mathbb C,\quad
+ L':M_{N\sqcup(N\sqcup T)\sqcup T,N\sqcup T}(R)\to\mathbb C,
+\]
+with constant $c$ for the splitting that puts the middle $N\sqcup T$ block first,
+\begin{equation}\label{b3-square-final-rule}
+ \begin{aligned}
+ &\sum_{y\in M_{N,N\sqcup T}}\widehat{\overline p}(y)L'\!\binom{y}{\iota_{N\sqcup T}}\\
+ &\quad=\gamma c\sum_{X\in M_{N\sqcup T,(N\sqcup T)\sqcup T}}
+       \widehat{\overline{\mathcal N_T p}}(X)L(\iota_N\ X).
+ \end{aligned}
+\end{equation}
+Here $\iota_{N\sqcup T}$ is the inclusion of the first block in $(N\sqcup T)\sqcup T$ and $\iota_N$ the inclusion in $N\sqcup T$.
+\end{lemma}
+\begin{proof}
+Choose the universal $\gamma_0$ of Lemma~\ref{res-B3.F09.L421} with middle set $M=N\sqcup T$. The positive norm in \eqref{b3-square-gamma0} implies $\gamma_0\ne0$. Take $q=\widehat{\overline p}$ in Lemma~\ref{res-B3.F09.L185}, with $n=N,a=N\sqcup T,b=T$. Both group orders there are exactly $g_{N\sqcup T}$, the order of the same general linear group. This is positive (it contains the identity). Cancelling it gives
+\[
+ \sum_y q(y)L'\!\binom{y}{\iota_{N\sqcup T}}
+ =c\sum_X(\mathcal N_T q)(X)L(\iota_N\ X).
+\]
+The left covariance assumed in Lemma~\ref{res-B3.F09.L421} is exactly the first clause of the square law. Hence by \eqref{b3-square-transformed-next}, the right sum without $c$ equals
+$\gamma_0^{-1}\sum_X \widehat{\overline{\mathcal N_T p}}(X)L(\iota_N\ X)$. Put $\gamma=\gamma_0^{-1}$. The displayed equality becomes \eqref{b3-square-final-rule} and the norm formula becomes \eqref{b3-square-final-norm}. The same constant is chosen before $c,p,L,L'$ are specified; no division by any of these quantities occurs. In particular, the proof allows $c=0$, zero functions, and empty index sets.
+\end{proof}
+
+

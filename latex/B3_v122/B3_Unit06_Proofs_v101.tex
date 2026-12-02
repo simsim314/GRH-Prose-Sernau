@@ -1,0 +1,291 @@
+\clearpage
+\section{Abstract triangular norms}\label{unit-6}
+This section separates two calculations from the theta correspondence itself. The first computes the size of a block upper triangular group. The second computes Gram forms of weighted chains from the square relations and the first arrows of an abstract triangle. It will be applied to the particular theta lifts only after their square and adjoint identities have been proved.
+
+\subsection{Orders of block triangular groups}
+Let $B_0=N$ and $B_{j+1}=B_j\sqcup T$, with block numbers $0$ on $N$ and $h$ on the $h$-th copy of $T$. An upper triangular block matrix is one whose $(x,y)$ entry is zero whenever the block number of $x$ exceeds that of $y$.
+
+\begin{lemma}[Appending one block]\label{res-B3.F06.L52}
+For arbitrary sets $N,T$, a coefficient set $R$ with a distinguished zero, and four matrices of the indicated sizes,
+\[
+\begin{pmatrix}A&B\\ C&D\end{pmatrix}\quad\text{on }B_j\sqcup T
+\]
+is block upper triangular if and only if $A$ is block upper triangular on $B_j$ and $C=0$.
+\end{lemma}
+\begin{proof}
+The block numbers of all old indices are unchanged, and every new index has number $j+1$. Hence among two old indices the zero-entry condition is exactly the condition on $A$. Every new row and old column must have zero entry, which is precisely $C=0$. No old row and new column is required to vanish, since the old block number is smaller. No pair of new indices is required to vanish, since their numbers are equal. These four cases exhaust the entries, proving both directions without a finiteness assumption.
+\end{proof}
+
+For the following two lemmas $N,T$ are finite and $R$ is a commutative ring with identity. Write $P_j(R)$ for the subgroup of $\mathrm{GL}_{B_j}(R)$ of block upper triangular matrices. In cardinality formulas $\#_0 X$ denotes the ordinary cardinality of a finite set and zero for an infinite set. In particular the empty product of sets is a singleton and the empty product of numerical factors is one.
+
+\begin{lemma}[Cardinality recurrence]\label{res-B3.F06.L70}
+For every $j\geq 0$,
+\[
+\#_0 P_{j+1}(R)=\#_0 P_j(R)\,\#_0\operatorname{Mat}_{B_j,T}(R)\,\#_0\mathrm{GL}_T(R).
+\]
+\end{lemma}
+\begin{proof}
+By Lemma~\ref{res-B3.F06.L52} the lower left corner is zero. In the Leibniz expansion of the determinant, a term which sends a new row to an old column is zero; the remaining permutations preserve both index blocks. Their signs are the products of the two block signs, so
+\[
+\det\begin{pmatrix}A&B\\0&D\end{pmatrix}=\det A\det D.
+\]
+For square matrices over a commutative ring, invertibility is equivalent to a unit determinant: the forward implication follows by multiplicativity, the reverse by the adjugate identity. A product in a commutative ring is a unit if and only if each factor is a unit. Thus an invertible matrix in this block form has invertible $A$ and $D$. Conversely, invertible $A,D$ give the inverse with diagonal blocks $A^{-1},D^{-1}$ and upper right block $-A^{-1}BD^{-1}$. Extraction of the three blocks and assembly of the block matrix therefore give mutually inverse bijections
+\[
+P_{j+1}(R)\simeq P_j(R)\times\operatorname{Mat}_{B_j,T}(R)\times\mathrm{GL}_T(R).
+\]
+All three factors are nonempty (use the identity matrices and zero rectangular matrix), so their product is infinite exactly when some factor is infinite. Otherwise ordinary finite cardinalities multiply. Taking $\#_0$ proves the asserted formula in both cases, including empty blocks and the zero ring.
+\end{proof}
+
+\begin{lemma}[Ring-independent exponent]\label{res-B3.F06.L101}
+For each $j$ there is a natural number $k_j$, independent of the commutative ring $R$, such that
+\[
+\#_0 P_j(R)=\#_0\mathrm{GL}_N(R)\,(\#_0\mathrm{GL}_T(R))^j(\#_0 R)^{k_j}.
+\]
+One may take $k_j=j|N||T|+\binom j2|T|^2$.
+\end{lemma}
+\begin{proof}
+There is only one block at $j=0$, so $P_0(R)=\mathrm{GL}_N(R)$ and $k_0=0$. A rectangular matrix is an arbitrary choice of an entry of $R$ for each of its $|B_j||T|$ positions. Hence
+\[
+\#_0\operatorname{Mat}_{B_j,T}(R)=(\#_0 R)^{(|N|+j|T|)|T|}.
+\]
+If the number of positions is zero this is one even when $R$ is infinite. If it is positive and $R$ is infinite, both sides are zero. Applying the recurrence of Lemma~\ref{res-B3.F06.L70} and the induction hypothesis gives the required exponent $k_{j+1}=k_j+(|N|+j|T|)|T|$. Summing this finite arithmetic progression yields the displayed expression for $k_j$. No part of the calculation requires $R$ to be a field.
+\end{proof}
+
+\subsection{The triangle and its square laws}
+Fix a parameter set $I$, a size $m\in\mathbb N$, complex inner-product spaces $V,F_{i,n}$ for every pair of nonnegative indices, natural weights $w_t(n)$, and linear maps
+\begin{align*}
+a_{t,i,n}&:F_{i,n}\longrightarrow F_{i,n+1},\\
+d_{t,i,n}&:F_{i,n+1}\longrightarrow F_{i+1,n},\\
+j_i&:V\longrightarrow F_{i,0}.
+\end{align*}
+Each $j_i$ is a linear isometry. Inner products are conjugate-linear in the first variable and linear in the second. Completeness and finite-dimensionality are not required. We suppress $t$ on arrows and write $w_n=w_t(n)$ during calculations at a fixed $t$. All functions of $t$ are multiplied pointwise. We use the totalized inverse $0^{-1}=0$ in the square and chain relations, so that these are statements even before nonvanishing has been proved. Division by a nonzero number always has its ordinary meaning.
+
+The weighted chain $X_{t,i,n}:F_{i,0}\to F_{i,n}$ is the composite of the first $n$ arrows of row $i$, each multiplied by its weight in order, with $X_{t,i,0}$ the identity. This is the chain travelling to the right from the leftmost vertex. We abbreviate it to $X_{i,n}$ at fixed $t$.
+
+For a function $\beta:I\to\mathbb C$, the square commutation relation $Q_{i,n}(\beta)$ is the following equality for every $t$ and every $y\in F_{i,n+1}$:
+\begin{equation}\label{b3-tri-square}
+w_n a_{i+1,n}d_{i,n}y=\frac{w_{n+2}}{\overline{\beta(t)}}d_{i,n+1}a_{i,n+1}y.
+\end{equation}
+For $\kappa:I\to\mathbb C$, the square adjoint relation $A_{i,n}(\kappa)$ requires that for each $t$ and $z\in F_{i,n+2}$ there exists $x\in F_{i,n+1}$ satisfying, for every $u\in F_{i,n+1}$ and $v\in F_{i+1,n}$,
+\begin{align}
+\langle a_{i,n+1}u,z\rangle&=\langle u,x\rangle,\label{b3-tri-adj1}\\
+\langle d_{i,n}x,v\rangle&=\kappa(t)\langle d_{i,n+1}z,a_{i+1,n}v\rangle.\label{b3-tri-adj2}
+\end{align}
+The representing vector is part of the hypothesis. In particular we do not infer its existence from a Hilbert-space adjoint theorem.
+
+\textbf{Triangle hypotheses.} The following conditions define a triangle of size $m$.
+For every $i,n$ with $i+n+1<m$ there is a function $\beta$ satisfying $Q_{i,n}(\beta)$. Moreover for every $i<m$, $t\in I$, $y\in V$ and $z\in F_{i,1}$,
+\begin{align}
+\langle z,a_{i,0}j_i y\rangle&=\langle d_{i,0}z,j_{i+1}y\rangle,\label{b3-tri-firstadj}\\
+d_{i,0}a_{i,0}j_i y&\in j_{i+1}(V),\label{b3-tri-range}\\
+d_{i,0}a_{i,0}j_i y=0&\Longrightarrow y=0.\label{b3-tri-firstinj}
+\end{align}
+The last two conditions refer only to the embedded copies of $V$.
+
+\textbf{Square modulus data.} Let $M$ be a relation between complex-valued and real-valued functions on $I$ and $L(r,k):I\to\mathbb R$ for natural $r,k$. We require $M(1,1)$ and
+\[
+M(c,f),\ M(c',f')\quad\Longrightarrow\quad M(cc',ff').
+\]
+For each $i+n+1<m$, there must exist $\beta$ satisfying $Q_{i,n}(\beta)$ and $M(\beta,L(i+1,i+n+2))$, and a function $\kappa$ satisfying $A_{i,n}(\kappa)$ and $M(\kappa,1)$. We make no other assumptions about $M$; in particular it need not be ordinary absolute value, and the modulus relations alone cannot justify cancellation of a complex number.
+
+The chain commutation relation $C_{i,n}(\beta)$ is the following equality for every $t$ and $y\in F_{i,0}$:
+\begin{equation}\label{b3-tri-chain}
+X_{i+1,n}d_{i,0}a_{i,0}y=\frac{w_{n+1}}{w_1w_0\overline{\beta(t)}}d_{i,n}X_{i,n+1}y.
+\end{equation}
+The chain adjoint relation $D_{i,n}(\kappa)$ is, for every $t,y\in V,z\in F_{i,n+1}$,
+\begin{equation}\label{b3-tri-chainadj}
+\langle z,a_{i,n}X_{i,n}j_i y\rangle=\kappa(t)\langle d_{i,n}z,X_{i+1,n}j_{i+1}y\rangle.
+\end{equation}
+
+\subsection{Transport of the two relations}
+\begin{lemma}[Empty chain]\label{res-B3.F06.L187}
+For all $t,i$ and $y\in F_{i,0}$, $X_{t,i,0}y=y$.
+\end{lemma}
+\begin{proof}
+The chain contains zero arrows and is the identity map on its source. No weight is used.
+\end{proof}
+
+\begin{lemma}[Successor chain]\label{res-B3.F06.L190}
+For all $t,i,n,y\in F_{i,0}$,
+$X_{i,n+1}y=w_n a_{i,n}X_{i,n}y$.
+\end{lemma}
+\begin{proof}
+The first $n+1$ weighted arrows consist of the first $n$ followed by $w_n a_{i,n}$; composing in this order gives the identity. Zero weights are permitted.
+\end{proof}
+
+\begin{lemma}[Commutation step]\label{res-B3.F06.L218}
+If $C_{i,n}(\beta)$ and $Q_{i,n}(\beta')$ hold, then $C_{i,n+1}(\beta\beta')$ holds, with no nonzero-weight or nonzero-scalar assumption.
+\end{lemma}
+\begin{proof}
+Fix $t,y\in F_{i,0}$. Set $Y=X_{i,n+1}y$ and $c=w_{n+1}/(w_1w_0\overline{\beta(t)})$. The successor rule, linearity and the two assumed relations give
+\begin{align*}
+X_{i+1,n+1}d_{i,0}a_{i,0}y
+ &=w_n a_{i+1,n}(c\,d_{i,n}Y)\\
+ &=c\frac{w_{n+2}}{\overline{\beta'(t)}}d_{i,n+1}a_{i,n+1}Y.
+\end{align*}
+In the totalized convention $u^{-1}v^{-1}=(uv)^{-1}$ for all complex $u,v$: if either is zero both sides vanish, and otherwise this is the field identity. Thus
+\[
+c\frac{w_{n+2}}{\overline{\beta'(t)}}
+=\frac{w_{n+2}}{w_1w_0\overline{\beta(t)\beta'(t)}}w_{n+1}.
+\]
+Use $w_{n+1}a_{i,n+1}Y=X_{i,n+2}y$ inside the linear map $d_{i,n+1}$. The resulting equality is $C_{i,n+1}(\beta\beta')$. No denominator was cancelled.
+\end{proof}
+
+\begin{lemma}[Adjoint step]\label{res-B3.F06.L240}
+If $D_{i,n}(\kappa)$ and $A_{i,n}(\kappa')$ hold, then $D_{i,n+1}(\kappa\kappa')$ holds.
+\end{lemma}
+\begin{proof}
+For $t$, $y\in V$ and $z\in F_{i,n+2}$, choose the representing vector $x$ for $z$ in \eqref{b3-tri-adj1}--\eqref{b3-tri-adj2}. Put $X=X_{i,n}j_i y$ and $Y=X_{i+1,n}j_{i+1}y$. Conjugate symmetry of \eqref{b3-tri-adj1}, the fact that the weight is a real integer, and $D_{i,n}(\kappa)$ give
+\begin{align*}
+\langle z,a_{i,n+1}X_{i,n+1}j_i y\rangle
+ &=w_n\langle x,a_{i,n}X\rangle\\
+ &=w_n\kappa(t)\langle d_{i,n}x,Y\rangle\\
+ &=w_n\kappa(t)\kappa'(t)\langle d_{i,n+1}z,a_{i+1,n}Y\rangle\\
+ &=\kappa(t)\kappa'(t)\langle d_{i,n+1}z,X_{i+1,n+1}j_{i+1}y\rangle.
+\end{align*}
+The third line is \eqref{b3-tri-adj2}; the last follows from the successor rule and linearity in the second argument. This proves the relation for all $t,y,z$ without requiring nonzero weights.
+\end{proof}
+
+\begin{lemma}[Adjoint relation along a chain]\label{res-B3.F06.L268}
+Under the triangle hypotheses and square modulus data, for every $i+n<m$ there exists $\kappa:I\to\mathbb C$ with $M(\kappa,1)$ and $D_{i,n}(\kappa)$.
+\end{lemma}
+\begin{proof}
+Fix $i$ and induct on $n$ in the indicated range. At $n=0$ take the constant function $1$; \eqref{b3-tri-firstadj} is precisely the required chain relation, and $M(1,1)$ holds. If $i+n+1<m$, the induction hypothesis supplies $\kappa$ at $n$, while the square data at $(i,n)$ supply $\kappa'$ with $M(\kappa',1)$ and $A_{i,n}(\kappa')$. Lemma~\ref{res-B3.F06.L240} gives the next adjoint relation. Multiplicativity gives $M(\kappa\kappa',1)$, as required. The induction does not use nonzero weights or nontriviality of $V$.
+\end{proof}
+
+\begin{lemma}[Empty commutation relation]\label{res-B3.F06.L281}
+If all weights are nonzero, then $C_{i,0}(1)$ holds for every $i$.
+\end{lemma}
+\begin{proof}
+The left hand side of \eqref{b3-tri-chain} at $n=0$ is $d_{i,0}a_{i,0}y$. The right hand side is $w_1/(w_1w_0)$ times $d_{i,0}(w_0 a_{i,0}y)$, which equals the left hand side since $w_0,w_1\ne0$. This holds for every $t$ and every $y$, independently of the triangle hypotheses.
+\end{proof}
+
+\begin{lemma}[Commutation along a row]\label{res-B3.F06.L292}
+Assume the triangle hypotheses and all weights nonzero. For each $i+n<m$ there exists $\beta:I\to\mathbb C$ with $C_{i,n}(\beta)$.
+\end{lemma}
+\begin{proof}
+For fixed $i$, induct on $n$. The base is Lemma~\ref{res-B3.F06.L281}. At the next step $i+n+1<m$, choose $\beta$ at $n$ by induction and a square witness $\beta'$ at $(i,n)$ by the triangle hypotheses. Lemma~\ref{res-B3.F06.L218} gives $\beta\beta'$ as the next witness. Nonvanishing of these witnesses and the modulus data are not needed.
+\end{proof}
+
+\begin{lemma}[Modulus along a row]\label{res-B3.F06.L310}
+Assume all weights nonzero and the square modulus data. For each $i+n<m$ there is $\beta:I\to\mathbb C$ with $C_{i,n}(\beta)$ and
+\[
+M\left(\beta,\prod_{i+1<k\le i+1+n}L(i+1,k)\right).
+\]
+\end{lemma}
+\begin{proof}
+The base case follows from Lemma~\ref{res-B3.F06.L281} and $M(1,1)$, since the index set is empty. If $i+n+1<m$, choose the witness $\beta$ for length $n$ and $\beta'$ for the square $(i,n)$, using the square modulus data. By Lemma~\ref{res-B3.F06.L218} the product witnesses the length $n+1$ relation. The product law for $M$ appends precisely the factor $L(i+1,i+n+2)$, extending the upper endpoint by one. No other triangle hypothesis is required.
+\end{proof}
+
+\begin{lemma}[Joint choice of scalar functions]\label{res-B3.F06.L330}
+Under the triangle hypotheses and nonzero weights, for each $i+n<m$ there exist $\beta,\kappa:I\to\mathbb C$ satisfying $C_{i,n}(\beta)$, such that if the square modulus data hold then $D_{i,n}(\kappa)$ holds and
+\[
+M\left(\kappa\beta,\prod_{i+1<k\le i+1+n}L(i+1,k)\right).
+\]
+\end{lemma}
+\begin{proof}
+If the square modulus data hold, choose $\beta$ from Lemma~\ref{res-B3.F06.L310} and $\kappa$ from Lemma~\ref{res-B3.F06.L268}. Their modulus relations combine by multiplication and the two chain laws already hold. If the data do not hold, use Lemma~\ref{res-B3.F06.L292} to choose $\beta$ and take $\kappa=1$; the implication about square modulus data is then vacuous. Thus the commutation law is unconditional under the stated triangle hypotheses, whereas the adjoint and modulus conclusions retain their additional premise.
+\end{proof}
+
+\subsection{Injectivity before division}
+The preceding relations were proved with totalized division. We now prove that the scalar in a commutation law cannot vanish when the base space is nonzero. This order of argument is important: otherwise using an inverse scalar to prove injectivity could be circular.
+
+\begin{lemma}[Injectivity on the base space]\label{res-B3.F06.L349}
+Assume the triangle hypotheses and all weights nonzero. If $i+n\le m$, $t\in I$, $y\in V$, and $X_{i,n}j_i y=0$, then $y=0$.
+\end{lemma}
+\begin{proof}
+Induct on $n$ simultaneously for all $i$ in the range. At zero, the chain is the identity and $j_i$ is injective because it preserves norms. For length $n+1$ with $i+n+1\le m$, use \eqref{b3-tri-range} to choose $x\in V$ with $j_{i+1}x=d_{i,0}a_{i,0}j_i y$. The length $n$ commutation relation exists by Lemma~\ref{res-B3.F06.L292}, since $i+n<m$. Therefore
+\[
+X_{i+1,n}j_{i+1}x=\frac{w_{n+1}}{w_1w_0\overline{\beta(t)}}d_{i,n}X_{i,n+1}j_i y=0.
+\]
+The equality to zero uses linearity, regardless of the scalar. Since $(i+1)+n\le m$, induction gives $x=0$. It follows that $d_{i,0}a_{i,0}j_i y=0$, so \eqref{b3-tri-firstinj} gives $y=0$. This finishes the proof without any cancellation of a square scalar. The map $X_{i,n}j_i$ is linear, so its trivial kernel is equivalent to injectivity.
+\end{proof}
+
+\begin{lemma}[Nonzero chain scalar]\label{res-B3.F06.L370}
+Assume the triangle hypotheses, all weights nonzero, and $V\ne\{0\}$. If $i+n<m$ and $C_{i,n}(\beta)$ holds, then $\beta(t)\ne0$ for every $t\in I$.
+\end{lemma}
+\begin{proof}
+Suppose $\beta(t)=0$ at one parameter. Choose $y\ne0$ in $V$ and $x\in V$ with $j_{i+1}x=d_{i,0}a_{i,0}j_i y$. With the stipulated inverse of zero, the right hand side of \eqref{b3-tri-chain} is zero. Hence $X_{i+1,n}j_{i+1}x=0$. Lemma~\ref{res-B3.F06.L349} gives $x=0$, since $(i+1)+n\le m$. Now \eqref{b3-tri-firstinj} gives $y=0$, a contradiction. This proves the required pointwise nonvanishing, not merely that $\beta$ is a nonzero function.
+\end{proof}
+
+\begin{lemma}[Nonzero square scalar]\label{res-B3.F06.L390}
+Under the hypotheses of Lemma~\ref{res-B3.F06.L370}, if $i+n+1<m$ and $Q_{i,n}(\beta')$ holds, then $\beta'(t)\ne0$ for all $t$.
+\end{lemma}
+\begin{proof}
+Choose a length $n$ commutation witness $\beta$ by Lemma~\ref{res-B3.F06.L292}. Lemma~\ref{res-B3.F06.L218} gives $C_{i,n+1}(\beta\beta')$. Since $i+(n+1)<m$, Lemma~\ref{res-B3.F06.L370} gives $\beta(t)\beta'(t)\ne0$ for every $t$. Each factor of a nonzero product in $\mathbb C$ is nonzero.
+\end{proof}
+
+\subsection{Gram form of a full chain}
+\begin{lemma}[One-step Gram transport]\label{res-B3.F06.L406}
+Assume the triangle hypotheses, nonzero weights, $i+n<m$, and the relations $C_{i,n}(\beta)$ and $D_{i,n}(\kappa)$. Fix $t$ and $x,x'\in V$ such that $j_{i+1}x'=d_{i,0}a_{i,0}j_i x$. For every $z\in V$,
+\begin{align*}
+&\langle X_{i,n+1}j_i x,X_{i,n+1}j_i z\rangle\\
+&\qquad=\kappa(t)\beta(t)\frac{w_0w_1w_n}{w_{n+1}}
+\langle X_{i+1,n}j_{i+1}x',X_{i+1,n}j_{i+1}z\rangle.
+\end{align*}
+\end{lemma}
+\begin{proof}
+If $V=\{0\}$ both sides vanish because all vectors in the inner products are zero. Otherwise Lemma~\ref{res-B3.F06.L370} proves $\beta(t)\ne0$. Write $X=X_{i,n+1}j_i x$, $X'=X_{i+1,n}j_{i+1}x'$ and $Y=X_{i+1,n}j_{i+1}z$. The commutation relation gives
+\[
+X'=\frac{w_{n+1}}{w_1w_0\overline{\beta(t)}}d_{i,n}X.
+\]
+Conjugate-linearity in the first variable and reality of the weights imply
+\[
+\langle X',Y\rangle=\frac{w_{n+1}}{w_1w_0\beta(t)}\langle d_{i,n}X,Y\rangle.
+\]
+The factor on the right is nonzero. On the other hand the successor rule and the chain adjoint law give
+\begin{align*}
+\langle X,X_{i,n+1}j_i z\rangle
+ &=w_n\langle X,a_{i,n}X_{i,n}j_i z\rangle\\
+ &=w_n\kappa(t)\langle d_{i,n}X,Y\rangle.
+\end{align*}
+Substitute the preceding formula for $\langle d_{i,n}X,Y\rangle$. This is exactly the asserted coefficient; neither $\kappa(t)$ nor any assumed modulus was divided out.
+\end{proof}
+
+\begin{lemma}[Full triangular Gram identity]\label{res-B3.F06.L442}
+Assume the triangle hypotheses, square modulus data and all weights nonzero. Let $U$ be a complex vector space, $s:U\to V$ an arbitrary map, and $S_{t,i}\in\operatorname{End}_{\mathbb C}(U)$ for all $t,i$. Let $C_i:I\to\mathbb C$ satisfy $M(C_i,1)$ for every $i$. Suppose for all $i<m,t\in I,x\in V,y\in U$,
+\begin{equation}\label{b3-tri-firstgram}
+w_0\langle a_{i,0}j_i x,a_{i,0}j_i s(y)\rangle=C_i(t)\langle x,s(S_{t,i}y)\rangle.
+\end{equation}
+For every $i+n=m$ there is a function $\kappa:I\to\mathbb C$ with
+\begin{equation}\label{b3-tri-fullmod}
+M\left(\kappa,\prod_{i<r\le m}\prod_{r<k\le m}L(r,k)\right)
+\end{equation}
+and, for every $t,x\in V,y\in U$,
+\begin{align*}
+&\langle X_{i,n}j_i x,X_{i,n}j_i s(y)\rangle\\
+&\qquad=\kappa(t)\frac{w_0w_1^n}{w_n}
+\langle x,s(S_{t,i}S_{t,i+1}\cdots S_{t,m-1}y)\rangle.
+\end{align*}
+Here the operator product is composition, with the rightmost operator acting first. The empty product is the identity.
+\end{lemma}
+\begin{proof}
+Induct on $n$ with $i+n=m$. For $n=0$, $i=m$; choose $\kappa=1$, so \eqref{b3-tri-fullmod} is the unit law of $M$. Both chains are identities, $j_m$ is isometric, and $w_0 w_1^0/w_0=1$ because $w_0\ne0$. This proves the formula, without requiring linearity of $s$.
+
+Now suppose $i+n+1=m$. Write $\kappa_0$ for the induction witness at $(i+1,n)$. Lemma~\ref{res-B3.F06.L310} supplies a chain commutation scalar $\beta$ with modulus $\prod_{i+1<k\le m} L(i+1,k)$, while Lemma~\ref{res-B3.F06.L268} supplies a chain adjoint scalar $\kappa_1$ with $M(\kappa_1,1)$. These functions are chosen before fixing $t,x,y$. The index condition in both applications is $i+n=m-1<m$. At fixed $t$, put
+\[
+T=S_{t,i+1}S_{t,i+2}\cdots S_{t,m-1}.
+\]
+Choose $x'\in V$ by \eqref{b3-tri-range}, so $j_{i+1}x'=d_{i,0}a_{i,0}j_i x$. The isometry $j_{i+1}$ and \eqref{b3-tri-firstadj} with $z=a_{i,0}j_i x$ and base vector $s(Ty)$ imply
+\begin{align*}
+w_0\langle x',s(Ty)\rangle
+ &=w_0\langle a_{i,0}j_i x,a_{i,0}j_i s(Ty)\rangle\\
+ &=C_i(t)\langle x,s(S_{t,i}Ty)\rangle
+\end{align*}
+by \eqref{b3-tri-firstgram} applied to $Ty\in U$. Lemma~\ref{res-B3.F06.L406}, followed by the induction formula at $(i+1,n)$, expresses the length $n+1$ Gram form as
+\begin{align*}
+&\kappa_1(t)\beta(t)\kappa_0(t)
+ \frac{w_0w_1w_n}{w_{n+1}}\frac{w_0w_1^n}{w_n}\langle x',s(Ty)\rangle\\
+&\qquad=\kappa_1(t)\beta(t)\kappa_0(t)C_i(t)\frac{w_0w_1^{n+1}}{w_{n+1}}
+\langle x,s(S_{t,i}Ty)\rangle.
+\end{align*}
+Only nonzero weights were cancelled in this calculation. Take the function $\kappa=\kappa_1\beta\kappa_0 C_i$. Its modulus is the product of the two unit factors and the two remaining products. The latter join as
+\[
+\left(\prod_{i+1<k\le m}L(i+1,k)\right)
+\left(\prod_{i+1<r\le m}\prod_{r<k\le m}L(r,k)\right)
+=\prod_{i<r\le m}\prod_{r<k\le m}L(r,k).
+\]
+This proves \eqref{b3-tri-fullmod} by the multiplicative law of $M$, and completes the induction. The case $V=\{0\}$ is already included by Lemma~\ref{res-B3.F06.L406}. No adjoint beyond the stated representing-vector conditions, and no commutation of the $S_{t,i}$, has been used.
+\end{proof}
+
+For example, with a two-step chain starting at $i=m-2$, the double product contains just $L(m-1,m)$, and the Gram coefficient has weight $w_0w_1^2/w_2$ multiplying the ordered two-operator product. A one-step chain has empty double product and weight $w_0$, in agreement with \eqref{b3-tri-firstgram}. These are symbolic specializations of the theorem, not additional hypotheses on its arithmetic application. The actual square laws and first Gram operators for the theta spaces remain to be established in the subsequent units.
