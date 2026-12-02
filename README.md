@@ -1,4 +1,4 @@
-# A Full Pedagogical Prosification of the Lean Proof of the Generalized Riemann Hypothesis for Dirichlet L-functions
+# A Full Prosification of Lean proof of GRH 
 
 **Michael Simkin**<br>
 Independent Researcher, Tbilisi, Georgia<br>
