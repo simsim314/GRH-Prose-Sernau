@@ -26,6 +26,15 @@ The [complete five-tome PDF](pdf/GRH_Complete_v480_rc4.pdf) joins A–E in readi
 
 The editable LaTeX is in [`latex/`](latex/). See its [build instructions](latex/BUILD.md). Four inherited PDF annexes supply eight pages for which editable LaTeX was unavailable; they are source inputs for rebuilding, not additional reading volumes.
 
+### From the Lean reading guide to the prose
+
+The upstream [Lean `GUIDE.md`](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/GUIDE.md) gives a reading order for the edition followed here. For its final two reduction modules, use this concordance (page numbers are those printed in Tome E):
+
+| Lean module | Prose location |
+| --- | --- |
+| [`src/New/Reduction/MainInequality.lean`](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/MainInequality.lean) | [Tome E](pdf/Tome_E.pdf), E5, especially §6, pp. 379–380. The determinant and index bounds combined there are developed in E5, pp. 373–378. |
+| [`src/New/Reduction/OneSidedBound.lean`](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/OneSidedBound.lean) | [Tome E](pdf/Tome_E.pdf), E6, §§3–4, pp. 382–385: the real-cutoff estimate and its conversion to half-plane nonvanishing. The final zero statements follow on pp. 385–386. A1 supplies the signed analytic criterion, and A4 supplies the remainder identity used in E6. |
+
 ## Provenance and review
 
 The underlying argument is by **Levent Alpöge with Claude**. The shortened Lean development is by **Luke Sernau, colleagues at Anthropic, and Claude**, building on Mathlib. The [public Lean repository](https://github.com/lsernau/grh-lean) reports machine checks of its formal proof; [Andrew Sutherland's verification record](https://math.mit.edu/~drew/shortgrh/) documents additional independent formal checks. Those checks apply to the Lean source. This repository is a prose exposition for mathematical reading and review.
