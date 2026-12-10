@@ -28,7 +28,7 @@ The editable LaTeX is in [`latex/`](latex/). See its [build instructions](latex/
 
 ### From the Lean reading guide to the prose
 
-The upstream [Lean `GUIDE.md`](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/GUIDE.md) gives a reading order for the edition followed here. For its final two reduction modules, use this concordance (page numbers are those printed in Tome E):
+The upstream [Lean `GUIDE.md`](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/GUIDE.md) gives a reading order for the edition followed here. Our [guide-to-prose concordance](LEAN_GUIDE_CONCORDANCE.md) maps that reading order, its topic folders and its terminology to the five volumes. For its final two reduction modules, the shortest route is below (page numbers are those printed in Tome E):
 
 | Lean module | Prose location |
 | --- | --- |
